@@ -1,0 +1,12 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\begin{center}
+    \Large{\textbf{TÓM TẮT NỘI DUNG ĐỀ TÀI}}\\
+\end{center}
+\vspace{1cm}
+Các mô hình suy luận lớn (LRM) như OpenAI-o1, Qwen-QwQ và DeepSeek-R1 đạt được năng lực suy luận nhiều bước ấn tượng nhờ học tăng cường quy mô lớn. Tuy nhiên, trong các chuỗi suy luận dài, các mô hình này thường xuyên gặp phải tình trạng thiếu hụt kiến thức, biểu hiện qua việc sử dụng nhiều từ ngữ thể hiện sự không chắc chắn và dẫn tới các lỗi lan truyền trong toàn bộ chuỗi lập luận. Báo cáo này tìm hiểu và phân tích Search-o1, một framework tích hợp cơ chế tạo sinh tăng cường truy xuất dạng tác tử (Agentic RAG) vào quá trình suy luận của LRM, cho phép mô hình tự quyết định thời điểm và nội dung cần tìm kiếm thông tin bên ngoài ngay trong khi suy luận.
+
+Điểm cốt lõi của hệ thống là mô-đun Reason-in-Documents, một quá trình sinh độc lập với chuỗi suy luận chính, giúp phân tích và tinh lọc các tài liệu thô thành thông tin súc tích dựa trên truy vấn hiện tại và các bước suy luận trước đó, từ đó giảm nhiễu và duy trì dòng lập luận mạch lạc. Báo cáo hệ thống hóa nền tảng lý thuyết, khảo sát các nghiên cứu liên quan trước và sau Search-o1, phân tích chi tiết phương pháp đối chiếu với mã nguồn công bố, đồng thời tổng hợp và phân tích lại các kết quả thực nghiệm trên năm bộ dữ liệu suy luận khó (khoa học, toán học, lập trình) và sáu bộ dữ liệu hỏi đáp miền mở. Kết quả cho thấy Search-o1 vượt trội so với suy luận trực tiếp và các phương pháp RAG truyền thống, đặc biệt trên các bài toán khoa học chuyên sâu và hỏi đáp nhiều bước. Báo cáo cũng chỉ ra các hạn chế của phương pháp về chi phí tính toán, độ tin cậy của mô-đun tinh lọc và cơ chế quyết định truy xuất, làm cơ sở cho các hướng cải tiến ở giai đoạn tiếp theo.
+
+\end{document}

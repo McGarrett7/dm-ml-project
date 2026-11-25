@@ -1,0 +1,12 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\begin{center}
+    \Large{\textbf{ABSTRACT}}\\
+\end{center}
+\vspace{1cm}
+Large reasoning models (LRMs) such as OpenAI-o1, Qwen-QwQ and DeepSeek-R1 have demonstrated impressive long, step-by-step reasoning capabilities through large-scale reinforcement learning. However, their extended reasoning processes often suffer from knowledge insufficiency, which manifests as frequent expressions of uncertainty and leads to errors that propagate through the entire reasoning chain. This report studies and analyzes Search-o1, a framework that integrates an agentic retrieval-augmented generation (agentic RAG) mechanism into the reasoning process of LRMs, allowing the model to decide by itself when and what to search for while it is reasoning.
+
+The core of the system is the Reason-in-Documents module, a generation process that runs separately from the main reasoning chain. It analyzes and refines raw retrieved documents into concise information based on the current search query and the previous reasoning steps, thereby reducing noise and keeping the reasoning coherent. The report reviews the theoretical background, surveys related work before and after Search-o1, analyzes the method in detail against its released source code, and summarizes and re-examines the experimental results on five challenging reasoning benchmarks (science, mathematics and coding) and six open-domain question answering benchmarks. The results show that Search-o1 outperforms direct reasoning and conventional RAG methods, especially on expert-level science questions and multi-hop question answering. The report also identifies limitations of the method regarding computational cost, the reliability of the refinement module and the retrieval decision mechanism, which form the basis for improvements in the next phase of this project.
+
+\end{document}
