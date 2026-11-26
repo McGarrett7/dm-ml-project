@@ -12,7 +12,8 @@
 #   bash scripts/kaggle_run.sh hotpotqa sweep           # A2: top_k in {1,3,5}
 #   bash scripts/kaggle_run.sh <hotpotqa|2wiki> analyze # A2 + A3 + B2 tables -> analysis/<dataset>
 #
-# Env overrides: MODEL (default Qwen/Qwen3-4B), N (default 200), GPU_UTIL (default 0.80).
+# Env overrides: MODEL (default Qwen/Qwen3-4B), N (default 200), GPU_UTIL (default 0.80),
+#                EXTRA_ARGS (extra vLLM flags, e.g. "--enforce_eager").
 set -euo pipefail
 
 D=${1:?dataset}
@@ -23,7 +24,8 @@ GPU_UTIL=${GPU_UTIL:-0.80}   # leaves room on cuda:0 for the NLI model
 SHORT=$(basename "$MODEL" | tr '[:upper:]' '[:lower:]' | sed 's/-instruct//')
 
 # T4 has no bfloat16 -> half. Context capped to fit the KV cache in 2x16 GB.
-VLLM_ARGS="--dtype half --max_model_len 16384 --gpu_memory_utilization $GPU_UTIL"
+MAX_LEN=${MAX_LEN:-16384}
+VLLM_ARGS="--dtype half --max_model_len $MAX_LEN --gpu_memory_utilization $GPU_UTIL ${EXTRA_ARGS:-}"
 S_O1="python scripts/run_search_o1.py --dataset_name $D --split test --model_path $MODEL $VLLM_ARGS \
       --max_tokens 8192 --refine_max_tokens 4096 --retriever local"
 
