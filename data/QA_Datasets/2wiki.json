@@ -1,0 +1,2700 @@
+[
+  {
+    "id": "ad193b1808b411ebbd88ac1f6bf848b6",
+    "Question": "Which film has the director who died earlier, Max And Helen or Held Einer Nacht?",
+    "answer": [
+      "Held Einer Nacht"
+    ],
+    "supporting_titles": [
+      "Held einer Nacht",
+      "Martin Frič",
+      "Max and Helen",
+      "Philip Saville"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "5b168cd8089811ebbd77ac1f6bf848b6",
+    "Question": "Who is younger, Jule Mallonee or Mimí Lazo?",
+    "answer": [
+      "Mimí Lazo"
+    ],
+    "supporting_titles": [
+      "Jule Mallonee",
+      "Mimí Lazo"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "b23a2b360baf11ebab90acde48001122",
+    "Question": "Who is Sophie Of France (1786-1787)'s maternal grandfather?",
+    "answer": [
+      "Francis I, Holy Roman Emperor"
+    ],
+    "supporting_titles": [
+      "Marie Antoinette",
+      "Sophie of France (1786-1787)"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "c5ffa16a0bdb11eba7f7acde48001122",
+    "Question": "Where was the place of death of the director of film The Ages Of Lulu?",
+    "answer": [
+      "La Riera de Gaià"
+    ],
+    "supporting_titles": [
+      "Bigas Luna",
+      "The Ages of Lulu"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "eb3ff1900baf11ebab90acde48001122",
+    "Question": "Who is Thomas Lloyd-Mostyn's paternal grandfather?",
+    "answer": [
+      "Edward Lloyd, 1st Baron Mostyn"
+    ],
+    "supporting_titles": [
+      "Edward Lloyd-Mostyn, 2nd Baron Mostyn",
+      "Thomas Lloyd-Mostyn"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "59a16ade0baf11ebab90acde48001122",
+    "Question": "Who is the maternal grandfather of Claudia Antonia?",
+    "answer": [
+      "Sextus Aelius Catus"
+    ],
+    "supporting_titles": [
+      "Aelia Paetina",
+      "Claudia Antonia"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "5c9ef1d80bdd11eba7f7acde48001122",
+    "Question": "What nationality is Isabelle Coutant-Peyre's husband?",
+    "answer": [
+      "Venezuelan"
+    ],
+    "supporting_titles": [
+      "Carlos the Jackal",
+      "Isabelle Coutant-Peyre"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "a537c442086d11ebbd62ac1f6bf848b6",
+    "Question": "Which film whose director is younger, Era D'Estate or Mr. Baseball?",
+    "answer": [
+      "Era D'Estate"
+    ],
+    "supporting_titles": [
+      "Era d'estate",
+      "Fiorella Infascelli",
+      "Fred Schepisi",
+      "Mr. Baseball"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "01588f7208be11ebbd8aac1f6bf848b6",
+    "Question": "Which film has the director born later, Jungle Ka Jawahar or Frankenstein'S Daughter?",
+    "answer": [
+      "Frankenstein'S Daughter"
+    ],
+    "supporting_titles": [
+      "Frankenstein's Daughter",
+      "Homi Wadia",
+      "Jungle Ka Jawahar",
+      "Richard E. Cunha"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "6b55ac320bdb11eba7f7acde48001122",
+    "Question": "When did Prince John Konstantinovich Of Russia's mother die?",
+    "answer": [
+      "24 March 1927"
+    ],
+    "supporting_titles": [
+      "Prince John Konstantinovich of Russia",
+      "Princess Elisabeth of Saxe-Altenburg (1865–1927)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "fde95590089c11ebbd78ac1f6bf848b6",
+    "Question": "Was Jorge Ledezma or Yuliya Baraley born first?",
+    "answer": [
+      "Jorge Ledezma"
+    ],
+    "supporting_titles": [
+      "Jorge Ledezma",
+      "Yuliya Baraley"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "1f8a41b60bde11eba7f7acde48001122",
+    "Question": "Where did Henry Of Castile The Senator's father die?",
+    "answer": [
+      "Seville"
+    ],
+    "supporting_titles": [
+      "Ferdinand III of Castile",
+      "Henry of Castile the Senator"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "50008e080bda11eba7f7acde48001122",
+    "Question": "What is the date of death of Deuteria's husband?",
+    "answer": [
+      "548"
+    ],
+    "supporting_titles": [
+      "Deuteria",
+      "Theudebert I"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "9f62be2008ac11ebbd83ac1f6bf848b6",
+    "Question": "Do Kreesha Turner and Samantha Jo share the same nationality?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Kreesha Turner",
+      "Samantha Jo"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "6bb800f00bde11eba7f7acde48001122",
+    "Question": "Where was the father of Cernach Mac Fogartaig born?",
+    "answer": [
+      "Irish"
+    ],
+    "supporting_titles": [
+      "Cernach mac Fogartaig",
+      "Fogartach mac Néill"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "1822cbb4089111ebbd72ac1f6bf848b6",
+    "Question": "Which film has the director born earlier, The Newest Pledge or Más Allá De La Aventura?",
+    "answer": [
+      "Más Allá De La Aventura"
+    ],
+    "supporting_titles": [
+      "Jason Michael Brescia",
+      "Más allá de la aventura",
+      "Oscar Barney Finn",
+      "The Newest Pledge"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "87154f1e0bda11eba7f7acde48001122",
+    "Question": "Which country Aleksandra Marianna Wiesiołowska's father is from?",
+    "answer": [
+      "Polish–Lithuanian Commonwealth"
+    ],
+    "supporting_titles": [
+      "Aleksandra Marianna Wiesiołowska",
+      "Marek Sobieski"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "709430f20bda11eba7f7acde48001122",
+    "Question": "Which country the performer of song That'S Good, That'S Bad (Frankie Laine Song) is from?",
+    "answer": [
+      "America"
+    ],
+    "supporting_titles": [
+      "Frankie Laine",
+      "That's Good, That's Bad (Frankie Laine song)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "1aecfdf608a011ebbd78ac1f6bf848b6",
+    "Question": "Who died earlier, Magdalene Of Jülich-Cleves-Berg or Ludwig Moroder?",
+    "answer": [
+      "Magdalene Of Jülich-Cleves-Berg"
+    ],
+    "supporting_titles": [
+      "Ludwig Moroder",
+      "Magdalene of Jülich-Cleves-Berg"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "03d68971096e11ebbdb0ac1f6bf848b6",
+    "Question": "Are Chão Bom and Karam Bast located in the same country?",
+    "answer": [
+      "no"
+    ],
+    "supporting_titles": [
+      "Chão Bom",
+      "Karam Bast"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "8a6eec600bda11eba7f7acde48001122",
+    "Question": "Where was the director of film Ninja Iii: The Domination born?",
+    "answer": [
+      "Poland"
+    ],
+    "supporting_titles": [
+      "Ninja III: The Domination",
+      "Sam Firstenberg"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "3497795008bb11ebbd88ac1f6bf848b6",
+    "Question": "Which film whose director is younger, Oklahoma Cyclone or The World Of Apu?",
+    "answer": [
+      "The World Of Apu"
+    ],
+    "supporting_titles": [
+      "John P. McCarthy",
+      "Oklahoma Cyclone",
+      "Satyajit Ray",
+      "The World of Apu"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "305e54500bde11eba7f7acde48001122",
+    "Question": "Where was the performer of song Do You Like This born?",
+    "answer": [
+      "Benton Harbor, Michigan"
+    ],
+    "supporting_titles": [
+      "Do You Like This",
+      "Rome (singer)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "6aa8edb5086411ebbd5eac1f6bf848b6",
+    "Question": "Which film was released more recently, Far And Away or Lahiri Lahiri Lahirilo?",
+    "answer": [
+      "Lahiri Lahiri Lahirilo"
+    ],
+    "supporting_titles": [
+      "Far and Away",
+      "Lahiri Lahiri Lahirilo"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "4a8d58f0085811ebbd5aac1f6bf848b6",
+    "Question": "Which film has the director born first, Lawless Valley or L'Inhumaine?",
+    "answer": [
+      "L'Inhumaine"
+    ],
+    "supporting_titles": [
+      "David Howard (director)",
+      "L'Inhumaine",
+      "Lawless Valley",
+      "Marcel L'Herbier"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "00ce250d095f11ebbdafac1f6bf848b6",
+    "Question": "Which film was released more recently, Royal Treasure or When Love Begins?",
+    "answer": [
+      "Royal Treasure"
+    ],
+    "supporting_titles": [
+      "Royal Treasure",
+      "When Love Begins"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "c6128932093b11ebbdaeac1f6bf848b6",
+    "Question": "Which film was released first, Running (Film) or ... Nur Ein Komödiant?",
+    "answer": [
+      "... Nur Ein Komödiant"
+    ],
+    "supporting_titles": [
+      "... nur ein Komödiant",
+      "Running (film)"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "d6c5f2680bdd11eba7f7acde48001122",
+    "Question": "What nationality is Beatrice Of Savoy's mother?",
+    "answer": [
+      "France"
+    ],
+    "supporting_titles": [
+      "Beatrice of Savoy",
+      "Margaret of Geneva"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "07626317086e11ebbd62ac1f6bf848b6",
+    "Question": "Which film has the director who was born later, This Year'S Blonde or Something Like Love?",
+    "answer": [
+      "This Year'S Blonde"
+    ],
+    "supporting_titles": [
+      "Enzo Muzii",
+      "John Erman",
+      "Something Like Love",
+      "This Year's Blonde"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "61f9bff8089711ebbd77ac1f6bf848b6",
+    "Question": "Which film has the director who was born later, The Silver Treasure or Taxi To Paradise?",
+    "answer": [
+      "Taxi To Paradise"
+    ],
+    "supporting_titles": [
+      "Adrian Brunel",
+      "Rowland V. Lee",
+      "Taxi to Paradise",
+      "The Silver Treasure"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "c3e1ad9e090d11ebbdadac1f6bf848b6",
+    "Question": "Which film was released more recently, Oss 117 – Double Agent or A Man On His Knees?",
+    "answer": [
+      "A Man On His Knees"
+    ],
+    "supporting_titles": [
+      "A Man on His Knees",
+      "OSS 117 – Double Agent"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "093fcf360bdc11eba7f7acde48001122",
+    "Question": "Where was the founder of university Vermont Studio Center born?",
+    "answer": [
+      "New York"
+    ],
+    "supporting_titles": [
+      "Jonathan Gregg",
+      "Vermont Studio Center"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "6a419ba2087611ebbd67ac1f6bf848b6",
+    "Question": "Which film has the director who is older than the other, Ven Mi Corazón Te Llama or Waking The Dead (Film)? ",
+    "answer": [
+      "Ven Mi Corazón Te Llama"
+    ],
+    "supporting_titles": [
+      "Keith Gordon",
+      "Manuel Romero",
+      "Ven mi corazón te llama",
+      "Waking the Dead (film)"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "9bd0c7e60bdd11eba7f7acde48001122",
+    "Question": "Where was the place of death of Herman I, Duke Of Swabia's father?",
+    "answer": [
+      "Augsburg"
+    ],
+    "supporting_titles": [
+      "Gebhard, Duke of Lorraine",
+      "Herman I, Duke of Swabia"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "fdbb770408da11ebbd9cac1f6bf848b6",
+    "Question": "Which film has the director born earlier, Frozen Land or Leaves From Satan'S Book?",
+    "answer": [
+      "Leaves From Satan'S Book"
+    ],
+    "supporting_titles": [
+      "Aku Louhimies",
+      "Carl Theodor Dreyer",
+      "Frozen Land",
+      "Leaves from Satan's Book"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "3cc74fb60bda11eba7f7acde48001122",
+    "Question": "Where was the director of film Anywhere But Here (Film) born?",
+    "answer": [
+      "Hong Kong"
+    ],
+    "supporting_titles": [
+      "Anywhere but Here (film)",
+      "Wayne Wang"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "234c4f060bde11eba7f7acde48001122",
+    "Question": "When is Robert Henley, 2Nd Earl Of Northington's father's birthday?",
+    "answer": [
+      "1708"
+    ],
+    "supporting_titles": [
+      "Robert Henley, 1st Earl of Northington",
+      "Robert Henley, 2nd Earl of Northington"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "c807422a0bda11eba7f7acde48001122",
+    "Question": "Where did the director of film Terror Ship die?",
+    "answer": [
+      "Durban, South Africa"
+    ],
+    "supporting_titles": [
+      "Terror Ship",
+      "Vernon Sewell"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "77119398087411ebbd67ac1f6bf848b6",
+    "Question": "Which film was released earlier, The Apocalypse Code or Just Imagine?",
+    "answer": [
+      "Just Imagine"
+    ],
+    "supporting_titles": [
+      "Just Imagine",
+      "The Apocalypse Code"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "922587b80bdd11eba7f7acde48001122",
+    "Question": "What nationality is the director of film Louder Than Bombs (Film)?",
+    "answer": [
+      "Norwegian"
+    ],
+    "supporting_titles": [
+      "Joachim Trier",
+      "Louder Than Bombs (film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "7de9188c088b11ebbd6fac1f6bf848b6",
+    "Question": "Which film has the director who died earlier, Toen 'T Licht Verdween or Boum Sur Paris?",
+    "answer": [
+      "Toen 'T Licht Verdween"
+    ],
+    "supporting_titles": [
+      "Boum sur Paris",
+      "Maurice de Canonge",
+      "Maurits Binger",
+      "Toen 't licht verdween"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "ba3380fe0bdb11eba7f7acde48001122",
+    "Question": "Where did the director of film Spicy Love Soup graduate from?",
+    "answer": [
+      "Central Academy of Drama"
+    ],
+    "supporting_titles": [
+      "Spicy Love Soup",
+      "Zhang Yang (director)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "710d0e740bde11eba7f7acde48001122",
+    "Question": "When did Hermann Otto I Of Limburg-Styrum's father die?",
+    "answer": [
+      "7 August 1621"
+    ],
+    "supporting_titles": [
+      "Hermann Otto I of Limburg-Styrum",
+      "Jobst of Limburg"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "562aab540baf11ebab90acde48001122",
+    "Question": "Who is Erdmann August, Hereditary Prince Of Brandenburg-Bayreuth's paternal grandfather?",
+    "answer": [
+      "John George, Elector of Brandenburg"
+    ],
+    "supporting_titles": [
+      "Christian, Margrave of Brandenburg-Bayreuth",
+      "Erdmann August, Hereditary Prince of Brandenburg-Bayreuth"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "9ab545800bdd11eba7f7acde48001122",
+    "Question": "What is the place of birth of the performer of song Today I Started Loving You Again?",
+    "answer": [
+      "Bakersfield"
+    ],
+    "supporting_titles": [
+      "Merle Haggard",
+      "Today I Started Loving You Again"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "61456758085411ebbd59ac1f6bf848b6",
+    "Question": "Which film has the director died first, Taste Of Cherry or Renegades Of The Sage?",
+    "answer": [
+      "Renegades Of The Sage"
+    ],
+    "supporting_titles": [
+      "Abbas Kiarostami",
+      "Ray Nazarro",
+      "Renegades of the Sage",
+      "Taste of Cherry"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "26f25e9d089c11ebbd78ac1f6bf848b6",
+    "Question": "Who was born earlier, Elmer W. Conti or Seth Joshua?",
+    "answer": [
+      "Seth Joshua"
+    ],
+    "supporting_titles": [
+      "Elmer W. Conti",
+      "Seth Joshua"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "ce5bfc90086c11ebbd61ac1f6bf848b6",
+    "Question": "Do both films: Gammat Jammat and Ready (2011 Film) have the directors from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Anees Bazmee",
+      "Gammat Jammat",
+      "Ready (2011 film)",
+      "Sachin (actor)"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "f893967608a811ebbd7fac1f6bf848b6",
+    "Question": "Who is younger, Karl Brocks or Franklin Roosevelt Bueres?",
+    "answer": [
+      "Franklin Roosevelt Bueres"
+    ],
+    "supporting_titles": [
+      "Franklin Roosevelt Bueres",
+      "Karl Brocks"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "346a41b4084e11ebbd56ac1f6bf848b6",
+    "Question": "Which film has the director died later, Il Coraggio or Shark Monroe?",
+    "answer": [
+      "Il Coraggio"
+    ],
+    "supporting_titles": [
+      "Domenico Paolella",
+      "Il coraggio",
+      "Shark Monroe",
+      "William S. Hart"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "bcbd76e608a111ebbd79ac1f6bf848b6",
+    "Question": "Which film has the director born earlier, Needhikku Thalaivanangu or I Drink Your Blood?",
+    "answer": [
+      "Needhikku Thalaivanangu"
+    ],
+    "supporting_titles": [
+      "David E. Durston",
+      "I Drink Your Blood",
+      "Needhikku Thalaivanangu",
+      "P. Neelakantan"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "f26542c808c511ebbd8fac1f6bf848b6",
+    "Question": "Which film has the director died later, Rosaura At 10 O'Clock or Uncle'S New Blazer?",
+    "answer": [
+      "Rosaura At 10 O'Clock"
+    ],
+    "supporting_titles": [
+      "Mario Soffici",
+      "Rosaura at 10 O'Clock",
+      "Uncle's New Blazer",
+      "William Garwood"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "5b1e1f240bdc11eba7f7acde48001122",
+    "Question": "Who is the father of the director of film La Caída?",
+    "answer": [
+      "Leopoldo Torres Ríos"
+    ],
+    "supporting_titles": [
+      "La caída",
+      "Leopoldo Torre Nilsson"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "b146f47c0bda11eba7f7acde48001122",
+    "Question": "What is the place of birth of the composer of film Moses Und Aron (Film)?",
+    "answer": [
+      "Viennese"
+    ],
+    "supporting_titles": [
+      "Arnold Schoenberg",
+      "Moses und Aron (film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "9c996f860bdb11eba7f7acde48001122",
+    "Question": "Where did Meritaten Tasherit's father die?",
+    "answer": [
+      "Akhetaten"
+    ],
+    "supporting_titles": [
+      "Akhenaten",
+      "Meritaten Tasherit"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "f491b33e0bda11eba7f7acde48001122",
+    "Question": "What is the award that the director of film The Last Night Of The Barbary Coast got?",
+    "answer": [
+      "Jean Hersholt Humanitarian Award"
+    ],
+    "supporting_titles": [
+      "Sol Lesser",
+      "The Last Night of the Barbary Coast"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "21d2a107091911ebbdaeac1f6bf848b6",
+    "Question": "Which album came out first, Tranquility Base Hotel & Casino or Zvezdopad?",
+    "answer": [
+      "Zvezdopad"
+    ],
+    "supporting_titles": [
+      "Tranquility Base Hotel & Casino",
+      "Zvezdopad"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "10e63c10087211ebbd64ac1f6bf848b6",
+    "Question": "Which film has the director born later, A Demon For Trouble or Now, Voyager?",
+    "answer": [
+      "Now, Voyager"
+    ],
+    "supporting_titles": [
+      "A Demon for Trouble",
+      "Irving Rapper",
+      "Now, Voyager",
+      "Robert F. Hill"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "5c7ce15a0bde11eba7f7acde48001122",
+    "Question": "What is the award that the director of film Story Of A Poor Young Man (1968 Film) got?",
+    "answer": [
+      "ACE Award"
+    ],
+    "supporting_titles": [
+      "Enrique Cahen Salaberry",
+      "Story of a Poor Young Man (1968 film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "b0e112940bdd11eba7f7acde48001122",
+    "Question": "Which country the director of film Almost Married (1919 Film) is from?",
+    "answer": [
+      "German"
+    ],
+    "supporting_titles": [
+      "Almost Married (1919 film)",
+      "Charles Swickard"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "e6a74e020bdd11eba7f7acde48001122",
+    "Question": "What is the place of birth of the director of film Martial Law (1991 Film)?",
+    "answer": [
+      "Memphis"
+    ],
+    "supporting_titles": [
+      "Martial Law (1991 film)",
+      "Steve Cohen"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "0963c8b80bdd11eba7f7acde48001122",
+    "Question": "Which country the director of film Used People is from?",
+    "answer": [
+      "United Kingdom"
+    ],
+    "supporting_titles": [
+      "Beeban Kidron",
+      "Used People"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "09beb233086d11ebbd61ac1f6bf848b6",
+    "Question": "Are the bands Crooked Lettaz and Cripper, from the same country?",
+    "answer": [
+      "no"
+    ],
+    "supporting_titles": [
+      "Cripper",
+      "Crooked Lettaz"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "963fffd60bdd11eba7f7acde48001122",
+    "Question": "What is the date of death of Alexander Meadows Rendel's father?",
+    "answer": [
+      "21 November 1856"
+    ],
+    "supporting_titles": [
+      "Alexander Meadows Rendel",
+      "James Meadows Rendel (engineer)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "f0d6f50c08eb11ebbda7ac1f6bf848b6",
+    "Question": "Who is older, Alex Barris or Eneill Buitendag?",
+    "answer": [
+      "Alex Barris"
+    ],
+    "supporting_titles": [
+      "Alex Barris",
+      "Eneill Buitendag"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "33d1a6d60bda11eba7f7acde48001122",
+    "Question": "Who is the spouse of the director of film Kranthiyogi Basavanna?",
+    "answer": [
+      "B. V. Radha"
+    ],
+    "supporting_titles": [
+      "K. S. L. Swamy",
+      "Kranthiyogi Basavanna"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "f31afa16094511ebbdaeac1f6bf848b6",
+    "Question": "Which film was released more recently, Cabin Fever: Patient Zero or That Awkward Moment?",
+    "answer": [
+      "Cabin Fever: Patient Zero"
+    ],
+    "supporting_titles": [
+      "Cabin Fever: Patient Zero",
+      "That Awkward Moment"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "3654974a08df11ebbda0ac1f6bf848b6",
+    "Question": "Which film has the director who was born earlier, The Rise And Rise Of Michael Rimmer or Bar 51?",
+    "answer": [
+      "The Rise And Rise Of Michael Rimmer"
+    ],
+    "supporting_titles": [
+      "Amos Guttman",
+      "Bar 51",
+      "Kevin Billington",
+      "The Rise and Rise of Michael Rimmer"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "2d2fdefe085311ebbd59ac1f6bf848b6",
+    "Question": "Who was born later, Domingo Quiñones or Anatoly Antonov?",
+    "answer": [
+      "Domingo Quiñones"
+    ],
+    "supporting_titles": [
+      "Anatoly Antonov",
+      "Domingo Quiñones"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "7a01a52a089c11ebbd78ac1f6bf848b6",
+    "Question": "Which film has the director who died first, Through The Neighbor'S Window or Lake Of The Dead?",
+    "answer": [
+      "Through The Neighbor'S Window"
+    ],
+    "supporting_titles": [
+      "Kåre Bergstrøm",
+      "Lake of the Dead",
+      "Lorimer Johnston",
+      "Through the Neighbor's Window"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "d8a00ed40bdd11eba7f7acde48001122",
+    "Question": "Who is the child of the director of film A Ticket In Tatts (1934 Film)?",
+    "answer": [
+      "Francis William Thring"
+    ],
+    "supporting_titles": [
+      "A Ticket in Tatts (1934 film)",
+      "F. W. Thring"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "c37f944e08e611ebbda5ac1f6bf848b6",
+    "Question": "Who is younger, Bizunesh Deba or Bill Schuffenhauer?",
+    "answer": [
+      "Bizunesh Deba"
+    ],
+    "supporting_titles": [
+      "Bill Schuffenhauer",
+      "Bizunesh Deba"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "b670607d08b611ebbd88ac1f6bf848b6",
+    "Question": "Which film has the director who died earlier, Long Vacations Of 36 or Mother Joan Of The Angels?",
+    "answer": [
+      "Mother Joan Of The Angels"
+    ],
+    "supporting_titles": [
+      "Jaime Camino",
+      "Jerzy Kawalerowicz",
+      "Long Vacations of 36",
+      "Mother Joan of the Angels"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "62a0531e0bde11eba7f7acde48001122",
+    "Question": "Where was the mother of Marie Henriette Of Austria born?",
+    "answer": [
+      "Pokój"
+    ],
+    "supporting_titles": [
+      "Duchess Maria Dorothea of Württemberg",
+      "Marie Henriette of Austria"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "03f2846e0bb011ebab90acde48001122",
+    "Question": "Who is Robert Deane, 1St Baron Muskerry's paternal grandfather?",
+    "answer": [
+      "Sir Matthew Deane, 3rd Baronet"
+    ],
+    "supporting_titles": [
+      "Robert Deane, 1st Baron Muskerry",
+      "Sir Robert Deane, 5th Baronet"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "98da1bb608d411ebbd96ac1f6bf848b6",
+    "Question": "Which film has the director born first, The Bong Connection or The Whole Shootin' Match?",
+    "answer": [
+      "The Whole Shootin' Match"
+    ],
+    "supporting_titles": [
+      "Anjan Dutt",
+      "Eagle Pennell",
+      "The Bong Connection",
+      "The Whole Shootin' Match"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "bb792556091811ebbdaeac1f6bf848b6",
+    "Question": "Which film was released earlier, Drive Hard or Make-Out With Violence?",
+    "answer": [
+      "Make-Out With Violence"
+    ],
+    "supporting_titles": [
+      "Drive Hard",
+      "Make-out with Violence"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "46e99a3d094111ebbdaeac1f6bf848b6",
+    "Question": "Which film was released earlier, For You I Have Sinned or The Trouble Shooter?",
+    "answer": [
+      "The Trouble Shooter"
+    ],
+    "supporting_titles": [
+      "For You I Have Sinned",
+      "The Trouble Shooter"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "2f6aa3ba0bb011ebab90acde48001122",
+    "Question": "Who is Adolf Viii Of Berg's paternal grandfather?",
+    "answer": [
+      "Henry IV, Duke of Limburg"
+    ],
+    "supporting_titles": [
+      "Adolf VII of Berg",
+      "Adolf VIII of Berg"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "41b295500bb011ebab90acde48001122",
+    "Question": "Who is Henry Ii, Duke Of Münsterberg's paternal grandfather?",
+    "answer": [
+      "Nicholas the Small"
+    ],
+    "supporting_titles": [
+      "Bolko III of Münsterberg",
+      "Henry II, Duke of Münsterberg"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "132a5430085d11ebbd5cac1f6bf848b6",
+    "Question": "Were Kyle Wiltjer and Christopher T. Russell from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Christopher T. Russell",
+      "Kyle Wiltjer"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "08e7eb340bde11eba7f7acde48001122",
+    "Question": "What is the place of birth of Jill Krementz's husband?",
+    "answer": [
+      "Indianapolis, Indiana"
+    ],
+    "supporting_titles": [
+      "Jill Krementz",
+      "Kurt Vonnegut"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "91ec5b380bdc11eba7f7acde48001122",
+    "Question": "Where was the director of film Once And Forever born?",
+    "answer": [
+      "Polish"
+    ],
+    "supporting_titles": [
+      "Once and Forever",
+      "Phil Goldstone"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "bf5c81fa0bdd11eba7f7acde48001122",
+    "Question": "What nationality is Adur-Anahid's father?",
+    "answer": [
+      "Persia"
+    ],
+    "supporting_titles": [
+      "Adur-Anahid",
+      "Shapur I"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "cf9a08f608c911ebbd92ac1f6bf848b6",
+    "Question": "Which film has the director died earlier, No, No, Nanette (1930 Film) or What'S Your Husband Doing??",
+    "answer": [
+      "What'S Your Husband Doing?"
+    ],
+    "supporting_titles": [
+      "Clarence G. Badger",
+      "Lloyd Ingraham",
+      "No, No, Nanette (1930 film)",
+      "What's Your Husband Doing?"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "0e5e54c908c211ebbd8bac1f6bf848b6",
+    "Question": "Were Tony Mendoza (Politician) and Ruthie Matthes from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Ruthie Matthes",
+      "Tony Mendoza (politician)"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "af1ee605093511ebbdaeac1f6bf848b6",
+    "Question": "Which film was released earlier, The Dark Past or Rosa De América?",
+    "answer": [
+      "Rosa De América"
+    ],
+    "supporting_titles": [
+      "Rosa de América",
+      "The Dark Past"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "3e0cebde0bd911eba7f7acde48001122",
+    "Question": "Which country the director of film And The Spring Comes is from?",
+    "answer": [
+      "Chinese"
+    ],
+    "supporting_titles": [
+      "And the Spring Comes",
+      "Gu Changwei"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "0518615a0bde11eba7f7acde48001122",
+    "Question": "What is the date of death of Papianilla (Wife Of Sidonius Apollinaris)'s husband?",
+    "answer": [
+      "489"
+    ],
+    "supporting_titles": [
+      "Papianilla (wife of Sidonius Apollinaris)",
+      "Sidonius Apollinaris"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "3d22de280bb011ebab90acde48001122",
+    "Question": "Who is the paternal grandmother of Maud De Clare?",
+    "answer": [
+      "Maud de Lacy, Countess of Gloucester"
+    ],
+    "supporting_titles": [
+      "Maud de Clare",
+      "Thomas de Clare, Lord of Thomond"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "b6afbad60bdd11eba7f7acde48001122",
+    "Question": "Where was the performer of song Barefoot And Buckwild born?",
+    "answer": [
+      "Rossville"
+    ],
+    "supporting_titles": [
+      "Barefoot and Buckwild",
+      "Lauren Alaina"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "0b91d3200bdb11eba7f7acde48001122",
+    "Question": "Where was the director of film The Beautiful Adventure (1932 German-Language Film) born?",
+    "answer": [
+      "Hamburg"
+    ],
+    "supporting_titles": [
+      "Reinhold Schünzel",
+      "The Beautiful Adventure (1932 German-language film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "1621c01108f011ebbda8ac1f6bf848b6",
+    "Question": "Which film was released first, Sesh Sangbad or Theresa: The Body Of Christ?",
+    "answer": [
+      "Theresa: The Body Of Christ"
+    ],
+    "supporting_titles": [
+      "Sesh Sangbad",
+      "Theresa: The Body of Christ"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "8b5f752e0bdd11eba7f7acde48001122",
+    "Question": "Which award the director of film Edelweiss Pirates (Film) received?",
+    "answer": [
+      "Deutscher Filmpreis"
+    ],
+    "supporting_titles": [
+      "Edelweiss Pirates (film)",
+      "Niko von Glasow"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "5e02b99208b811ebbd88ac1f6bf848b6",
+    "Question": "Which film has the director who is older than the other, The Carousel Of Death or Nameless Star? ",
+    "answer": [
+      "The Carousel Of Death"
+    ],
+    "supporting_titles": [
+      "Heinz Paul",
+      "Mikhail Kozakov",
+      "Nameless Star",
+      "The Carousel of Death"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "a809d3720bdd11eba7f7acde48001122",
+    "Question": "Where does Nicholas Hughes's mother work at?",
+    "answer": [
+      "Smith College"
+    ],
+    "supporting_titles": [
+      "Nicholas Hughes",
+      "Sylvia Plath"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "ade9a5980baf11ebab90acde48001122",
+    "Question": "Who is the paternal grandmother of Hieronim Augustyn Lubomirski?",
+    "answer": [
+      "Zofia Ostrogska"
+    ],
+    "supporting_titles": [
+      "Hieronim Augustyn Lubomirski",
+      "Jerzy Sebastian Lubomirski"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "8012a1e008af11ebbd83ac1f6bf848b6",
+    "Question": "Are director of film Up And Down (1965 Film) and director of film Anna (1951 Film) both from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Alberto Lattuada",
+      "Anna (1951 film)",
+      "Mino Guerrini",
+      "Up and Down (1965 film)"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "d19a4bb80bdd11eba7f7acde48001122",
+    "Question": "Where did Hugh I, Duke Of Burgundy's father die?",
+    "answer": [
+      "France"
+    ],
+    "supporting_titles": [
+      "Henry, son of Robert I of Burgundy",
+      "Hugh I, Duke of Burgundy"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "b6b306fa0bdd11eba7f7acde48001122",
+    "Question": "What nationality is Al-Aziz Uthman's father?",
+    "answer": [
+      "Ayyubid dynasty"
+    ],
+    "supporting_titles": [
+      "Al-Aziz Uthman",
+      "Saladin"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "d71f453b085811ebbd5bac1f6bf848b6",
+    "Question": "Are director of film Nights On The Road and director of film Swann In Love (Film) from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Nights on the Road",
+      "Rudolf Jugert",
+      "Swann in Love (film)",
+      "Volker Schlöndorff"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "2de71a8a0bda11eba7f7acde48001122",
+    "Question": "Where was the place of death of the director of film The Lion And The Mouse (1914 Film)?",
+    "answer": [
+      "New York"
+    ],
+    "supporting_titles": [
+      "Barry O'Neil",
+      "The Lion and the Mouse (1914 film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "cee7790e08cc11ebbd93ac1f6bf848b6",
+    "Question": "Do both films, The Glass Castle (1950 Film) and The Ferret (Film), have the directors who are from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Raymond Leboursier",
+      "René Clément",
+      "The Ferret (film)",
+      "The Glass Castle (1950 film)"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "623ea4080bb011ebab90acde48001122",
+    "Question": "Who is Prince Christian-Sigismund Of Prussia's maternal grandmother?",
+    "answer": [
+      "Princess Victoria Melita of Saxe-Coburg and Gotha"
+    ],
+    "supporting_titles": [
+      "Grand Duchess Kira Kirillovna of Russia",
+      "Prince Christian-Sigismund of Prussia"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "8d9bf1c80bb011ebab90acde48001122",
+    "Question": "Who is Duke Georg Alexander Of Mecklenburg-Strelitz's maternal grandfather?",
+    "answer": [
+      "Grand Duke Michael Pavlovich of Russia"
+    ],
+    "supporting_titles": [
+      "Duke Georg Alexander of Mecklenburg-Strelitz",
+      "Grand Duchess Catherine Mikhailovna of Russia"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "572c3827088311ebbd6dac1f6bf848b6",
+    "Question": "Which film has the director died earlier, Self-Made Maids or A Day For Lionhearts?",
+    "answer": [
+      "Self-Made Maids"
+    ],
+    "supporting_titles": [
+      "A Day for Lionhearts",
+      "Jules White",
+      "Nanni Loy",
+      "Self-Made Maids"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "b1e64cc60bd911eba7f7acde48001122",
+    "Question": "Where was the director of film Digna... Hasta El Último Aliento born?",
+    "answer": [
+      "France"
+    ],
+    "supporting_titles": [
+      "Digna... hasta el último aliento",
+      "Felipe Cazals"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "0b9a520108c211ebbd8bac1f6bf848b6",
+    "Question": "Which film has the director who was born earlier, Sorority Row or Mumbai Delhi Mumbai?",
+    "answer": [
+      "Mumbai Delhi Mumbai"
+    ],
+    "supporting_titles": [
+      "Mumbai Delhi Mumbai",
+      "Satish Rajwade",
+      "Sorority Row",
+      "Stewart Hendler"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "04e9521d088b11ebbd6fac1f6bf848b6",
+    "Question": "Who was born first out of Aboud Omar and Hala Hameed?",
+    "answer": [
+      "Hala Hameed"
+    ],
+    "supporting_titles": [
+      "Aboud Omar",
+      "Hala Hameed"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "8522d9b2092011ebbdaeac1f6bf848b6",
+    "Question": "Which film was released first, Koko And The Ghosts or Cheppave Chirugali?",
+    "answer": [
+      "Cheppave Chirugali"
+    ],
+    "supporting_titles": [
+      "Cheppave Chirugali",
+      "Koko and the Ghosts"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "ec697d900bda11eba7f7acde48001122",
+    "Question": "Who is the father of the performer of song Instant Pleasure (Song)?",
+    "answer": [
+      "Loudon Wainwright III"
+    ],
+    "supporting_titles": [
+      "Instant Pleasure (song)",
+      "Rufus Wainwright"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "950bd11a090f11ebbdadac1f6bf848b6",
+    "Question": "Which album was released earlier, No Talking, Just Head or Product Perfect?",
+    "answer": [
+      "Product Perfect"
+    ],
+    "supporting_titles": [
+      "No Talking, Just Head",
+      "Product Perfect"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "c1b9c0ac0bdd11eba7f7acde48001122",
+    "Question": "What is the date of death of Catherine Of Guelders's father?",
+    "answer": [
+      "23 February 1473"
+    ],
+    "supporting_titles": [
+      "Arnold, Duke of Guelders",
+      "Catherine of Guelders"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "d2c47e1008df11ebbda1ac1f6bf848b6",
+    "Question": "Which film whose director is younger, Many Tanks Mr. Atkins or Do Musafir?",
+    "answer": [
+      "Do Musafir"
+    ],
+    "supporting_titles": [
+      "Devendra Goel",
+      "Do Musafir",
+      "Many Tanks Mr. Atkins",
+      "Roy William Neill"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "7b2bf8fc0bd911eba7f7acde48001122",
+    "Question": "When was Stephanie Zu Guttenberg's husband born?",
+    "answer": [
+      "5 December 1971"
+    ],
+    "supporting_titles": [
+      "Karl-Theodor zu Guttenberg",
+      "Stephanie zu Guttenberg"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "b5ccab240bdd11eba7f7acde48001122",
+    "Question": "What is the date of death of Thomas Foley, 2Nd Baron Foley (1703–1766)'s father?",
+    "answer": [
+      "22 January 1733"
+    ],
+    "supporting_titles": [
+      "Thomas Foley, 1st Baron Foley (1673–1733)",
+      "Thomas Foley, 2nd Baron Foley (1703–1766)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "6a70f6f80bb011ebab90acde48001122",
+    "Question": "Who is the mother-in-law of Blanche Of Navarre, Duchess Of Brittany?",
+    "answer": [
+      "Alix"
+    ],
+    "supporting_titles": [
+      "Blanche of Navarre, Duchess of Brittany",
+      "John I, Duke of Brittany"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "1f9e4658084f11ebbd56ac1f6bf848b6",
+    "Question": "Which film has the director who was born first, Final Destination 3 or Emily Brontë'S Wuthering Heights?",
+    "answer": [
+      "Emily Brontë'S Wuthering Heights"
+    ],
+    "supporting_titles": [
+      "Emily Brontë's Wuthering Heights",
+      "Final Destination 3",
+      "James Wong (filmmaker)",
+      "Peter Kosminsky"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "5caef2f8096411ebbdafac1f6bf848b6",
+    "Question": "Which film was released more recently, An Empress And The Warriors or Die Screaming, Marianne?",
+    "answer": [
+      "An Empress And The Warriors"
+    ],
+    "supporting_titles": [
+      "An Empress and the Warriors",
+      "Die Screaming, Marianne"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "b081e08408e111ebbda3ac1f6bf848b6",
+    "Question": "Which film has the director who was born first, Bat*21 or The Lunatic At Large?",
+    "answer": [
+      "The Lunatic At Large"
+    ],
+    "supporting_titles": [
+      "Bat*21",
+      "Henry Edwards (actor)",
+      "Peter Markle",
+      "The Lunatic at Large"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "f113f24e08ad11ebbd83ac1f6bf848b6",
+    "Question": "Which film whose director was born first, Flesh And The Spur or Memories Of A Mexican?",
+    "answer": [
+      "Memories Of A Mexican"
+    ],
+    "supporting_titles": [
+      "Edward L. Cahn",
+      "Flesh and the Spur",
+      "Memories of a Mexican",
+      "Salvador Toscano"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "a6d397ea0bdd11eba7f7acde48001122",
+    "Question": "Where did Franciszek Ferdynant Lubomirski's father die?",
+    "answer": [
+      "Janowiec"
+    ],
+    "supporting_titles": [
+      "Franciszek Ferdynant Lubomirski",
+      "Jerzy Dominik Lubomirski"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "04a065a60bde11eba7f7acde48001122",
+    "Question": "Where was the place of death of Nancy Kassebaum's father?",
+    "answer": [
+      "Topeka"
+    ],
+    "supporting_titles": [
+      "Alf Landon",
+      "Nancy Kassebaum"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "534fbfd00bd911eba7f7acde48001122",
+    "Question": "When did Margaret Kenyatta (Mayor)'s mother die?",
+    "answer": [
+      "2007"
+    ],
+    "supporting_titles": [
+      "Grace Wahu",
+      "Margaret Kenyatta (mayor)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "286461f808ba11ebbd88ac1f6bf848b6",
+    "Question": "Who is younger, Jean Hérold-Paquis or Nick Stephens?",
+    "answer": [
+      "Nick Stephens"
+    ],
+    "supporting_titles": [
+      "Jean Hérold-Paquis",
+      "Nick Stephens"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "2fa40dae0bdc11eba7f7acde48001122",
+    "Question": "Where was the director of film The Kinsman born?",
+    "answer": [
+      "Weston-super-Mare, Somerset"
+    ],
+    "supporting_titles": [
+      "Henry Edwards (actor)",
+      "The Kinsman"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "a19ca5c80bdd11eba7f7acde48001122",
+    "Question": "What nationality is Mór Ingen Cearbhaill's father?",
+    "answer": [
+      "Ireland"
+    ],
+    "supporting_titles": [
+      "Cerball mac Dúnlainge",
+      "Mór ingen Cearbhaill"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "6a807fc40bb011ebab90acde48001122",
+    "Question": "Who is Princess Marie Alexandra Of Schleswig-Holstein's maternal grandfather?",
+    "answer": [
+      "Ernst II, Prince of Hohenlohe-Langenburg"
+    ],
+    "supporting_titles": [
+      "Princess Marie Alexandra of Schleswig-Holstein",
+      "Princess Marie Melita of Hohenlohe-Langenburg"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "1118315c0bdd11eba7f7acde48001122",
+    "Question": "What nationality is Blanche Of Valois's father?",
+    "answer": [
+      "France"
+    ],
+    "supporting_titles": [
+      "Blanche of Valois",
+      "Charles, Count of Valois"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "185a906e0bdc11eba7f7acde48001122",
+    "Question": "Where did the director of film Racing Luck (1924 Film) die?",
+    "answer": [
+      "Long Island"
+    ],
+    "supporting_titles": [
+      "Herman C. Raymaker",
+      "Racing Luck (1924 film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "77f4e0140bb011ebab90acde48001122",
+    "Question": "Who is the paternal grandfather of Bohemond Iii Of Antioch?",
+    "answer": [
+      "William IX"
+    ],
+    "supporting_titles": [
+      "Bohemond III of Antioch",
+      "Raymond of Poitiers"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "2a98df6408d111ebbd95ac1f6bf848b6",
+    "Question": "Are both Andy Hilbert and Barbara Rylko-Bauer from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Andy Hilbert",
+      "Barbara Rylko-Bauer"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "025359200bde11eba7f7acde48001122",
+    "Question": "Where did the director of film Breakfast In Bed (Film) die?",
+    "answer": [
+      "Münchner"
+    ],
+    "supporting_titles": [
+      "Axel von Ambesser",
+      "Breakfast in Bed (film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "bd34477e0baf11ebab90acde48001122",
+    "Question": "Who is William Hare, 5Th Earl Of Listowel's paternal grandfather?",
+    "answer": [
+      "William Hare, 3rd Earl of Listowel"
+    ],
+    "supporting_titles": [
+      "Richard Hare, 4th Earl of Listowel",
+      "William Hare, 5th Earl of Listowel"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "6a8a71280bb011ebab90acde48001122",
+    "Question": "Who is the uncle of John Kennedy, 2Nd Lord Kennedy?",
+    "answer": [
+      "James Kennedy"
+    ],
+    "supporting_titles": [
+      "Gilbert Kennedy, 1st Lord Kennedy",
+      "John Kennedy, 2nd Lord Kennedy"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "ef9cbeca0bdd11eba7f7acde48001122",
+    "Question": "Where does Edward Bibring's wife work at?",
+    "answer": [
+      "Harvard"
+    ],
+    "supporting_titles": [
+      "Edward Bibring",
+      "Grete L. Bibring"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "c218a802090711ebbdadac1f6bf848b6",
+    "Question": "Which film was released more recently, Skateland or The Arsenal Stadium Mystery?",
+    "answer": [
+      "Skateland"
+    ],
+    "supporting_titles": [
+      "Skateland",
+      "The Arsenal Stadium Mystery"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "f94832c408b811ebbd88ac1f6bf848b6",
+    "Question": "Which film has the director who was born later, Journey To The Sun or Frankenstein Created Woman?",
+    "answer": [
+      "Journey To The Sun"
+    ],
+    "supporting_titles": [
+      "Frankenstein Created Woman",
+      "Journey to the Sun",
+      "Terence Fisher",
+      "Yeşim Ustaoğlu"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "8d2382e0085811ebbd5aac1f6bf848b6",
+    "Question": "Was Şemsettin Baş or Gwenc'Hlan Le Scouëzec born first?",
+    "answer": [
+      "Gwenc'Hlan Le Scouëzec"
+    ],
+    "supporting_titles": [
+      "Gwenc'hlan Le Scouëzec",
+      "Şemsettin Baş"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "86fb31260bdd11eba7f7acde48001122",
+    "Question": "When did Augusta Marie Of Holstein-Gottorp's father die?",
+    "answer": [
+      "10 August 1659"
+    ],
+    "supporting_titles": [
+      "Augusta Marie of Holstein-Gottorp",
+      "Frederick III, Duke of Holstein-Gottorp"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "18c0ccb1086911ebbd5eac1f6bf848b6",
+    "Question": "Who is younger, Alan Morrissey or Ashley Hoffman?",
+    "answer": [
+      "Ashley Hoffman"
+    ],
+    "supporting_titles": [
+      "Alan Morrissey",
+      "Ashley Hoffman"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "e6f8d00a089611ebbd76ac1f6bf848b6",
+    "Question": "Did Inga Broberg and Erik Gabrielsson Emporagrius share the same nationality?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "Erik Gabrielsson Emporagrius",
+      "Inga Broberg"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "8919fb50085311ebbd59ac1f6bf848b6",
+    "Question": "Who was born later, S. M. Junaid Zaidi or Piero Gorgatto?",
+    "answer": [
+      "S. M. Junaid Zaidi"
+    ],
+    "supporting_titles": [
+      "Piero Gorgatto",
+      "S. M. Junaid Zaidi"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "d5a61878086b11ebbd60ac1f6bf848b6",
+    "Question": "Which film was released earlier, Rocky'S Knife or Tu Mo Love Story?",
+    "answer": [
+      "Rocky'S Knife"
+    ],
+    "supporting_titles": [
+      "Rocky's Knife",
+      "Tu Mo Love Story"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "f6973183085a11ebbd5cac1f6bf848b6",
+    "Question": "Which film has the director who died earlier, Lies My Father Told Me or Jons Und Erdme?",
+    "answer": [
+      "Lies My Father Told Me"
+    ],
+    "supporting_titles": [
+      "Jons und Erdme",
+      "Ján Kadár",
+      "Lies My Father Told Me",
+      "Victor Vicas"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "fc031d360baf11ebab90acde48001122",
+    "Question": "Who is the maternal grandfather of Berthold (Patriarch Of Aquileia)?",
+    "answer": [
+      "Dedi III, Margrave of Lusatia"
+    ],
+    "supporting_titles": [
+      "Agnes of Rochlitz",
+      "Berthold (patriarch of Aquileia)"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "e5c738900bdc11eba7f7acde48001122",
+    "Question": "Where did the director of film Mary Jane'S Pa die?",
+    "answer": [
+      "New York"
+    ],
+    "supporting_titles": [
+      "Mary Jane's Pa",
+      "William Keighley"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "6b466508097711ebbdb0ac1f6bf848b6",
+    "Question": "Which film came out earlier, Uliyin Osai or It Chapter Two?",
+    "answer": [
+      "Uliyin Osai"
+    ],
+    "supporting_titles": [
+      "It Chapter Two",
+      "Uliyin Osai"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "46bd0bd6087511ebbd67ac1f6bf848b6",
+    "Question": "Which film has the director born later, Symbiopsychotaxiplasm or Autumn Milk?",
+    "answer": [
+      "Autumn Milk"
+    ],
+    "supporting_titles": [
+      "Autumn Milk",
+      "Joseph Vilsmaier",
+      "Symbiopsychotaxiplasm",
+      "William Greaves"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "d1bdbdbe087711ebbd67ac1f6bf848b6",
+    "Question": "Are the directors of films What Made Her Do It? and The Stunt Man both from the same country?",
+    "answer": [
+      "no"
+    ],
+    "supporting_titles": [
+      "Richard Rush (director)",
+      "Shigeyoshi Suzuki (film director)",
+      "The Stunt Man",
+      "What Made Her Do It?"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "6152f66c08df11ebbda0ac1f6bf848b6",
+    "Question": "Which film has the director who was born later, Bárbara Atómica or Three Lucky Fools?",
+    "answer": [
+      "Bárbara Atómica"
+    ],
+    "supporting_titles": [
+      "Bárbara atómica",
+      "Julio Saraceni",
+      "Mario Bonnard",
+      "Three Lucky Fools"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "98a3e5e9089111ebbd73ac1f6bf848b6",
+    "Question": "Which film has the director born later, The Borrowed Babies or Ayaash?",
+    "answer": [
+      "Ayaash"
+    ],
+    "supporting_titles": [
+      "Ayaash",
+      "Michael Curtiz",
+      "Shakti Samanta",
+      "The Borrowed Babies"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "6946f8d20baf11ebab90acde48001122",
+    "Question": "Who is the mother-in-law of Countess Palatine Maria Franziska Of Sulzbach?",
+    "answer": [
+      "Caroline of Nassau-Saarbrücken"
+    ],
+    "supporting_titles": [
+      "Countess Palatine Maria Franziska of Sulzbach",
+      "Frederick Michael, Count Palatine of Zweibrücken"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "3d4662300bb011ebab90acde48001122",
+    "Question": "Who is the maternal grandmother of Eleanor Of Brittany (Abbess)?",
+    "answer": [
+      "Eleanor of Provence"
+    ],
+    "supporting_titles": [
+      "Beatrice of England",
+      "Eleanor of Brittany (abbess)"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "c504923408fe11ebbdadac1f6bf848b6",
+    "Question": "Which film came out first, Amman Kovil Thiruvizha or Like Minds?",
+    "answer": [
+      "Amman Kovil Thiruvizha"
+    ],
+    "supporting_titles": [
+      "Amman Kovil Thiruvizha",
+      "Like Minds"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "922a629c0bb011ebab90acde48001122",
+    "Question": "Who is the maternal grandfather of Anne Marie Thérèse De Lorraine?",
+    "answer": [
+      "Henry II, Duke of Lorraine"
+    ],
+    "supporting_titles": [
+      "Anne Marie Thérèse de Lorraine",
+      "Claude Françoise de Lorraine"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "0e967bac08a711ebbd7fac1f6bf848b6",
+    "Question": "Which film has the director died earlier, Island Of Lost Men or Call Of The Jungle?",
+    "answer": [
+      "Call Of The Jungle"
+    ],
+    "supporting_titles": [
+      "Call of the Jungle",
+      "Island of Lost Men",
+      "Kurt Neumann (director)",
+      "Phil Rosen"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "c1aa9b640bdc11eba7f7acde48001122",
+    "Question": "Where was the father of Fidel Castro Díaz-Balart born?",
+    "answer": [
+      "Birán"
+    ],
+    "supporting_titles": [
+      "Fidel Castro",
+      "Fidel Castro Díaz-Balart"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "dba424900baf11ebab90acde48001122",
+    "Question": "Who is Thomas Of Woodstock, 1St Duke Of Gloucester's paternal grandmother?",
+    "answer": [
+      "Isabella of France"
+    ],
+    "supporting_titles": [
+      "Edward III of England",
+      "Thomas of Woodstock, 1st Duke of Gloucester"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "f4cc9d4908b311ebbd86ac1f6bf848b6",
+    "Question": "Which film has the director who is older, Trader Tom Of The China Seas or Lykkens Musikanter?",
+    "answer": [
+      "Trader Tom Of The China Seas"
+    ],
+    "supporting_titles": [
+      "Franklin Adreon",
+      "Lykkens musikanter",
+      "Peer Guldbrandsen",
+      "Trader Tom of the China Seas"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "6b850e0e0baf11ebab90acde48001122",
+    "Question": "Who is Eleanor Of Portugal, Holy Roman Empress's maternal grandmother?",
+    "answer": [
+      "Eleanor of Alburquerque"
+    ],
+    "supporting_titles": [
+      "Eleanor of Aragon, Queen of Portugal",
+      "Eleanor of Portugal, Holy Roman Empress"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "abce7ee208b111ebbd85ac1f6bf848b6",
+    "Question": "Which film has the director died later, Zombie Wars or The Mad Martindales?",
+    "answer": [
+      "Zombie Wars"
+    ],
+    "supporting_titles": [
+      "Alfred L. Werker",
+      "David A. Prior",
+      "The Mad Martindales",
+      "Zombie Wars"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "6615041e0bb011ebab90acde48001122",
+    "Question": "Who is the paternal grandfather of Volodar Of Peremyshl?",
+    "answer": [
+      "Vladimir of Novgorod"
+    ],
+    "supporting_titles": [
+      "Rostislav of Tmutarakan",
+      "Volodar of Peremyshl"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "dc4754a80bdc11eba7f7acde48001122",
+    "Question": "Where did Marie Antoinette Murat's husband die?",
+    "answer": [
+      "Bologna"
+    ],
+    "supporting_titles": [
+      "Karl, Prince of Hohenzollern-Sigmaringen",
+      "Marie Antoinette Murat"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "6bd86dd4087f11ebbd6bac1f6bf848b6",
+    "Question": "Which film has the director born later, The Girl Of Gold or Harriet Craig?",
+    "answer": [
+      "Harriet Craig"
+    ],
+    "supporting_titles": [
+      "Harriet Craig",
+      "John Ince (actor)",
+      "The Girl of Gold",
+      "Vincent Sherman"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "98ab6cfe08c411ebbd8eac1f6bf848b6",
+    "Question": "Which film has the director who is older, Prem Parbat or L'Affaire Maurizius?",
+    "answer": [
+      "L'Affaire Maurizius"
+    ],
+    "supporting_titles": [
+      "Julien Duvivier",
+      "L'affaire Maurizius",
+      "Prem Parbat",
+      "Ved Rahi"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "c30b9f8108b211ebbd85ac1f6bf848b6",
+    "Question": "Who was born later, Levon Julfalakyan or Charlotte Spurkeland?",
+    "answer": [
+      "Charlotte Spurkeland"
+    ],
+    "supporting_titles": [
+      "Charlotte Spurkeland",
+      "Levon Julfalakyan"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "49e0153808ac11ebbd82ac1f6bf848b6",
+    "Question": "Which film has the director who was born later, Alla Luce Del Sole or Allegheny Uprising?",
+    "answer": [
+      "Alla Luce Del Sole"
+    ],
+    "supporting_titles": [
+      "Alla luce del sole",
+      "Allegheny Uprising",
+      "Roberto Faenza",
+      "William A. Seiter"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "2fcc3e3e0bda11eba7f7acde48001122",
+    "Question": "What nationality is Urania Mella Serrano's father?",
+    "answer": [
+      "Spain"
+    ],
+    "supporting_titles": [
+      "Ricardo Mella",
+      "Urania Mella Serrano"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "8a6610400bda11eba7f7acde48001122",
+    "Question": "Where was the place of death of the director of film Stella (1943 Film)?",
+    "answer": [
+      "Madrid"
+    ],
+    "supporting_titles": [
+      "Benito Perojo",
+      "Stella (1943 film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "e172d3b20baf11ebab90acde48001122",
+    "Question": "Who is the uncle of Hasan Pasha (Son Of Barbarossa)?",
+    "answer": [
+      "Oruç Reis"
+    ],
+    "supporting_titles": [
+      "Hasan Pasha (son of Barbarossa)",
+      "Hayreddin Barbarossa"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "c365be0608ae11ebbd83ac1f6bf848b6",
+    "Question": "Which film came out first, Starsuckers or Enemies Closer?",
+    "answer": [
+      "Starsuckers"
+    ],
+    "supporting_titles": [
+      "Enemies Closer",
+      "Starsuckers"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "a9406286088d11ebbd70ac1f6bf848b6",
+    "Question": "Which film whose director is younger, And Now Tomorrow or Angel On The Amazon?",
+    "answer": [
+      "Angel On The Amazon"
+    ],
+    "supporting_titles": [
+      "And Now Tomorrow",
+      "Angel on the Amazon",
+      "Irving Pichel",
+      "John H. Auer"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "6b84004a0baf11ebab90acde48001122",
+    "Question": "Who is Marie Friederike Of Hesse-Kassel's paternal grandmother?",
+    "answer": [
+      "Princess Mary of Great Britain"
+    ],
+    "supporting_titles": [
+      "Marie Friederike of Hesse-Kassel",
+      "William I, Elector of Hesse"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "caa0a77908ac11ebbd83ac1f6bf848b6",
+    "Question": "Which film has the director who was born later, Arya Surya or No Place For Jennifer?",
+    "answer": [
+      "Arya Surya"
+    ],
+    "supporting_titles": [
+      "Arya Surya",
+      "Henry Cass",
+      "No Place for Jennifer",
+      "Rama Narayanan"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "63a51a37096711ebbdafac1f6bf848b6",
+    "Question": "Which film came out first, Lucky 13 or Recollections Of The Yellow House?",
+    "answer": [
+      "Recollections Of The Yellow House"
+    ],
+    "supporting_titles": [
+      "Lucky 13",
+      "Recollections of the Yellow House"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "647eba07088f11ebbd72ac1f6bf848b6",
+    "Question": "Which film has more directors, The King'S Cup or Two Sons Of Ringo?",
+    "answer": [
+      "The King'S Cup"
+    ],
+    "supporting_titles": [
+      "The King's Cup",
+      "Two Sons of Ringo"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "6e765ee508f611ebbdaaac1f6bf848b6",
+    "Question": "Which film was released earlier, Dreams Of Glass or Strange Triangle?",
+    "answer": [
+      "Strange Triangle"
+    ],
+    "supporting_titles": [
+      "Dreams of Glass",
+      "Strange Triangle"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "dc6e054e0baf11ebab90acde48001122",
+    "Question": "Who is the paternal grandfather of Euphemia Of Pomerania?",
+    "answer": [
+      "Barnim I"
+    ],
+    "supporting_titles": [
+      "Bogislaw IV, Duke of Pomerania",
+      "Euphemia of Pomerania"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "5c82bfe20bdb11eba7f7acde48001122",
+    "Question": "Where does the director of film La Collectionneuse work at?",
+    "answer": [
+      "Cahiers du cinéma"
+    ],
+    "supporting_titles": [
+      "La Collectionneuse",
+      "Éric Rohmer"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "47a59362091411ebbdadac1f6bf848b6",
+    "Question": "Which film came out first, Georgootty C/O Georgootty or Mosaico?",
+    "answer": [
+      "Mosaico"
+    ],
+    "supporting_titles": [
+      "Georgootty C/O Georgootty",
+      "Mosaico"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "5bab48ec0bda11eba7f7acde48001122",
+    "Question": "Where did Agnes Of Meissen's mother die?",
+    "answer": [
+      "Frankfurt"
+    ],
+    "supporting_titles": [
+      "Agnes of Meissen",
+      "Margaret of Sicily"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "d3c779240bdd11eba7f7acde48001122",
+    "Question": "Where was the place of burial of John Coleman Burroughs's father?",
+    "answer": [
+      "Tarzana"
+    ],
+    "supporting_titles": [
+      "Edgar Rice Burroughs",
+      "John Coleman Burroughs"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "57e0ae020bb011ebab90acde48001122",
+    "Question": "Who is the mother of Infanta Maria Cristina Of Spain (1833–1902)?",
+    "answer": [
+      "Princess Luisa Carlotta of Naples and Sicily"
+    ],
+    "supporting_titles": [
+      "Infanta Maria Cristina of Spain (1833–1902)",
+      "Infante Francisco de Paula, Duke of Cádiz"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "9e2fc7ef08c711ebbd91ac1f6bf848b6",
+    "Question": "Are both director of film Krodham and director of film Sangamam (1977 Film) from the same country?",
+    "answer": [
+      "yes"
+    ],
+    "supporting_titles": [
+      "A. Jagannathan",
+      "Hariharan (director)",
+      "Krodham",
+      "Sangamam (1977 film)"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "be9369c80bdd11eba7f7acde48001122",
+    "Question": "Where was the place of burial of Lucy Beall Candler Owens Heinz Leide's father?",
+    "answer": [
+      "Georgia"
+    ],
+    "supporting_titles": [
+      "Asa Griggs Candler",
+      "Lucy Beall Candler Owens Heinz Leide"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "abaff0940bdb11eba7f7acde48001122",
+    "Question": "Where did Rudra Mohammad Shahidullah's wife study at?",
+    "answer": [
+      "Mymensingh Medical College"
+    ],
+    "supporting_titles": [
+      "Rudra Mohammad Shahidullah",
+      "Taslima Nasrin"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "09aa4e1a0bdc11eba7f7acde48001122",
+    "Question": "Where did the director of film A Woman Of The Sea die?",
+    "answer": [
+      "Hollywood"
+    ],
+    "supporting_titles": [
+      "A Woman of the Sea",
+      "Josef von Sternberg"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "e4e02a240bda11eba7f7acde48001122",
+    "Question": "Who is the father of the director of film Wonders Of The Sea 3D?",
+    "answer": [
+      "Jacques Cousteau"
+    ],
+    "supporting_titles": [
+      "Jean-Michel Cousteau",
+      "Wonders of the Sea 3D"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "fc9d859008a011ebbd78ac1f6bf848b6",
+    "Question": "Who was born earlier, Geoff Bagnall or Caroline Huppert?",
+    "answer": [
+      "Caroline Huppert"
+    ],
+    "supporting_titles": [
+      "Caroline Huppert",
+      "Geoff Bagnall"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "3c3204c8084d11ebbd56ac1f6bf848b6",
+    "Question": "Which film whose director is younger, I Enjoy The World With You or Fear On Trial?",
+    "answer": [
+      "I Enjoy The World With You"
+    ],
+    "supporting_titles": [
+      "Fear on Trial",
+      "I Enjoy the World with You",
+      "Lamont Johnson",
+      "Marie Poledňáková"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "d5bf657c0bdb11eba7f7acde48001122",
+    "Question": "Which country Ordwulf's father is from?",
+    "answer": [
+      "England"
+    ],
+    "supporting_titles": [
+      "Ordgar, Ealdorman of Devon",
+      "Ordwulf"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "f4aa6595093611ebbdaeac1f6bf848b6",
+    "Question": "Which film was released earlier, Spy Of Napoleon or The Hairdresser'S Husband?",
+    "answer": [
+      "Spy Of Napoleon"
+    ],
+    "supporting_titles": [
+      "Spy of Napoleon",
+      "The Hairdresser's Husband"
+    ],
+    "type": "comparison",
+    "level": ""
+  },
+  {
+    "id": "5a34b04e0bd911eba7f7acde48001122",
+    "Question": "What nationality is Matilda Of Frisia's husband?",
+    "answer": [
+      "France"
+    ],
+    "supporting_titles": [
+      "Henry I of France",
+      "Matilda of Frisia"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "1a3bb74508dc11ebbd9cac1f6bf848b6",
+    "Question": "Which film has the director who died earlier, Il Contratto or The Fiddler Of Florence?",
+    "answer": [
+      "The Fiddler Of Florence"
+    ],
+    "supporting_titles": [
+      "Giorgio Mangiamele",
+      "Il Contratto",
+      "Paul Czinner",
+      "The Fiddler of Florence"
+    ],
+    "type": "bridge_comparison",
+    "level": ""
+  },
+  {
+    "id": "8031698e0bdb11eba7f7acde48001122",
+    "Question": "Where was the father of Prince Boris Of Leiningen born?",
+    "answer": [
+      "Coburg"
+    ],
+    "supporting_titles": [
+      "Prince Boris of Leiningen",
+      "Prince Karl of Leiningen"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "637434540bde11eba7f7acde48001122",
+    "Question": "Where was the father of Louise Sophie Of Hanau-Lichtenberg born?",
+    "answer": [
+      "Bouxwiller"
+    ],
+    "supporting_titles": [
+      "Johann Reinhard II, Count of Hanau-Lichtenberg",
+      "Louise Sophie of Hanau-Lichtenberg"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "943b50b20bda11eba7f7acde48001122",
+    "Question": "What is the award that the director of film Priest (1994 Film) got?",
+    "answer": [
+      "FRSA"
+    ],
+    "supporting_titles": [
+      "Antonia Bird",
+      "Priest (1994 film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  },
+  {
+    "id": "736afe9e0baf11ebab90acde48001122",
+    "Question": "Who is Infante Philip, Duke Of Calabria's paternal grandfather?",
+    "answer": [
+      "Philip V"
+    ],
+    "supporting_titles": [
+      "Charles III of Spain",
+      "Infante Philip, Duke of Calabria"
+    ],
+    "type": "inference",
+    "level": ""
+  },
+  {
+    "id": "fb6ff1e20bdb11eba7f7acde48001122",
+    "Question": "Where was the place of death of the director of film Happy Go Lucky (1936 Film)?",
+    "answer": [
+      "Los Angeles"
+    ],
+    "supporting_titles": [
+      "Aubrey Scotto",
+      "Happy Go Lucky (1936 film)"
+    ],
+    "type": "compositional",
+    "level": ""
+  }
+]

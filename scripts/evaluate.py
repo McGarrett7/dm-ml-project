@@ -5,7 +5,6 @@ from collections import Counter
 import string
 import os, time
 from collections import defaultdict
-from lcb_runner.evaluation import codegen_metrics
 from utils.math_equivalence import is_equiv
 
 
@@ -166,6 +165,7 @@ def run_evaluation(filtered_data, input_list, output_list, dataset_name, output_
 
 
         # Call codegen_metrics with pass@1
+        from lcb_runner.evaluation import codegen_metrics  # lazy: only LiveCodeBench needs it (pyext)
         metrics, results, final_metadata = codegen_metrics(
             samples_list,
             generations_list,

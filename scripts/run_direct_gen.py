@@ -85,6 +85,14 @@ def parse_args():
         help="Maximum number of tokens to generate. If not set, defaults based on the model and dataset."
     )
     
+    # vLLM settings for small GPUs (e.g. Kaggle T4) + output naming (course project)
+    parser.add_argument('--dtype', type=str, default='auto')
+    parser.add_argument('--max_model_len', type=int, default=None)
+    parser.add_argument('--gpu_memory_utilization', type=float, default=0.95)
+    parser.add_argument('--enforce_eager', action='store_true')
+    parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--run_tag', type=str, default='')
+
     return parser.parse_args()
 
 def main():
@@ -147,13 +155,21 @@ def main():
             output_dir = f'./outputs/runs.qa/{dataset_name}.{model_short_name}.direct'
     else:
         output_dir = f'./outputs/runs.baselines/{dataset_name}.{model_short_name}.direct'
+    if args.run_tag:
+        output_dir = f'{output_dir}.{args.run_tag}'
     os.makedirs(output_dir, exist_ok=True)
     
-    llm = LLM(
+    llm_kwargs = dict(
         model=model_path,
         tensor_parallel_size=torch.cuda.device_count(),
-        gpu_memory_utilization=0.95,
+        gpu_memory_utilization=args.gpu_memory_utilization,
+        dtype=args.dtype,
+        enforce_eager=args.enforce_eager,
+        seed=args.seed,
     )
+    if args.max_model_len:
+        llm_kwargs['max_model_len'] = args.max_model_len
+    llm = LLM(**llm_kwargs)
     
     # Load data
     with open(data_path, mode='r', encoding='utf-8') as json_file:
@@ -223,6 +239,7 @@ def main():
     )
     total_time = time.time() - t_start
     
+    questions = [item['Question'] for item in filtered_data]  # overwritten by run_evaluation
     # Run evaluation
     run_evaluation(
         filtered_data, 
@@ -233,6 +250,22 @@ def main():
         total_time, 
         split,
     )
+
+    # Per-question cost log (A2)
+    per_question = []
+    for i, (item, out) in enumerate(zip(filtered_data, output_list)):
+        per_question.append({
+            'idx': i, 'id': item.get('id'), 'question_text': questions[i],
+            'answer': item.get('answer'), 'supporting_titles': item.get('supporting_titles', []),
+            'type': item.get('type'), 'pred_answer': item.get('Pred_Answer'), 'metrics': item.get('Metrics'),
+            'finished': True, 'search_count': 0, 'gen_tokens': len(out.outputs[0].token_ids),
+            'refine_prompt_tokens': 0, 'refine_output_tokens': 0, 'searches': [],
+        })
+    with open(os.path.join(output_dir, 'run_stats.json'), 'w', encoding='utf-8') as f:
+        json.dump({'config': vars(args), 'total_time_s': total_time,
+                   'timers_s': {'generation': total_time, 'retrieval': 0.0, 'refine': 0.0, 'verify': 0.0},
+                   'num_questions': len(per_question), 'per_question': per_question},
+                  f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     main()

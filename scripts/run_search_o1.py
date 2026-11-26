@@ -70,33 +70,57 @@ def parse_args():
     )
 
     # Search and document retrieval configuration
+    # Defaults are None so the dataset-specific defaults below apply only when the flag is not given.
     parser.add_argument(
         '--max_search_limit',
         type=int,
-        default=10,
+        default=None,
         help="Maximum number of searches per question."
     )
 
     parser.add_argument(
         '--max_turn',
         type=int,
-        default=15,
+        default=None,
         help="Maximum number of turns."
     )
 
     parser.add_argument(
         '--top_k',
         type=int,
-        default=10,
+        default=None,
         help="Maximum number of search documents to return."
     )
 
     parser.add_argument(
         '--max_doc_len',
         type=int,
-        default=3000,
+        default=None,
         help="Maximum length of each searched document."
     )
+
+    # ---- Extensions (course project): local retriever (A1), cost logging (A2), NLI verification (B2) ----
+    parser.add_argument('--retriever', type=str, default='bing', choices=['bing', 'local'],
+                        help="'local' = BM25 over --corpus_path instead of Bing + Jina.")
+    parser.add_argument('--corpus_path', type=str, default=None,
+                        help="JSONL corpus for --retriever local (default ./data/corpus/{dataset}.jsonl).")
+    parser.add_argument('--refine_mode', type=str, default='reason_in_docs', choices=['reason_in_docs', 'raw'],
+                        help="'raw' inserts retrieved documents directly (ablation without Reason-in-Documents).")
+    parser.add_argument('--verify', type=str, default='none', choices=['none', 'log', 'filter', 'drop'],
+                        help="NLI verification of Reason-in-Documents output. 'log' only scores it.")
+    parser.add_argument('--nli_model', type=str, default='MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli')
+    parser.add_argument('--nli_threshold', type=float, default=0.5)
+    parser.add_argument('--nli_device', type=str, default='cuda:0')
+    parser.add_argument('--refine_max_tokens', type=int, default=None,
+                        help="Max tokens for the Reason-in-Documents call (default: same as --max_tokens).")
+    parser.add_argument('--run_tag', type=str, default='',
+                        help="Suffix for the output directory, e.g. 'local.rid.nli'.")
+    # vLLM settings needed on small GPUs (e.g. Kaggle T4: no bfloat16)
+    parser.add_argument('--dtype', type=str, default='auto')
+    parser.add_argument('--max_model_len', type=int, default=None)
+    parser.add_argument('--gpu_memory_utilization', type=float, default=0.95)
+    parser.add_argument('--enforce_eager', action='store_true')
+    parser.add_argument('--seed', type=int, default=0)
 
     parser.add_argument(
         '--use_jina',
@@ -152,7 +176,7 @@ def parse_args():
     parser.add_argument(
         '--max_tokens',
         type=int,
-        default=32768,
+        default=None,
         help="Maximum number of tokens to generate. If not set, defaults based on the model and dataset."
     )
 
@@ -160,8 +184,8 @@ def parse_args():
     parser.add_argument(
         '--bing_subscription_key',
         type=str,
-        required=True,
-        help="Bing Search API subscription key."
+        default=None,
+        help="Bing Search API subscription key (required when --retriever bing)."
     )
 
     parser.add_argument(
@@ -195,17 +219,30 @@ def main():
     use_jina = args.use_jina
     jina_api_key = args.jina_api_key
     
-    # Adjust parameters based on dataset
+    # Adjust parameters based on dataset (original defaults; explicit flags take precedence)
+    d_search, d_turn, d_topk, d_doclen = 10, 15, 10, 3000
     if dataset_name in ['nq', 'triviaqa', 'hotpotqa', 'musique', 'bamboogle', '2wiki', 'medmcqa', 'pubhealth']:
-        MAX_SEARCH_LIMIT = 5
-        if dataset_name in ['hotpotqa', 'musique', 'bamboogle', '2wiki']:
-            MAX_SEARCH_LIMIT = 10
-            MAX_TURN = 15
-        top_k = 10
-        max_doc_len = 3000
-    
+        d_search = 10 if dataset_name in ['hotpotqa', 'musique', 'bamboogle', '2wiki'] else 5
+    MAX_SEARCH_LIMIT = MAX_SEARCH_LIMIT if MAX_SEARCH_LIMIT is not None else d_search
+    MAX_TURN = MAX_TURN if MAX_TURN is not None else d_turn
+    top_k = top_k if top_k is not None else d_topk
+    max_doc_len = max_doc_len if max_doc_len is not None else d_doclen
+
     if args.jina_api_key == 'None':
         jina_api_key = None
+
+    if args.retriever == 'bing' and not bing_subscription_key:
+        raise ValueError("--bing_subscription_key is required when --retriever bing")
+    local_retriever = None
+    if args.retriever == 'local':
+        from local_retriever import LocalRetriever
+        local_retriever = LocalRetriever(args.corpus_path or f'./data/corpus/{dataset_name}.jsonl')
+    verifier = None
+    if args.verify != 'none':
+        from nli_verifier import NLIVerifier
+        verifier = NLIVerifier(args.nli_model, device=args.nli_device,
+                               threshold=args.nli_threshold, policy=args.verify)
+    timers = {'generation': 0.0, 'retrieval': 0.0, 'refine': 0.0, 'verify': 0.0}
 
     # Set default repetition_penalty if not provided
     if repetition_penalty is None:
@@ -267,16 +304,24 @@ def main():
         else:
             output_dir = f'./outputs/runs.qa/{dataset_name}.qwq.search_o1'
     else:
-        model_short_name = model_path.split('/')[-1].lower().replace('-instruct', '')
+        model_short_name = model_path.rstrip('/').split('/')[-1].lower().replace('-instruct', '')
         output_dir = f'./outputs/runs.baselines/{dataset_name}.{model_short_name}.search_o1'
+    if args.run_tag:
+        output_dir = f'{output_dir}.{args.run_tag}'
     os.makedirs(output_dir, exist_ok=True)
 
     # Initialize the LLM
-    llm = LLM(
+    llm_kwargs = dict(
         model=model_path,
         tensor_parallel_size=torch.cuda.device_count(),
-        gpu_memory_utilization=0.95,
+        gpu_memory_utilization=args.gpu_memory_utilization,
+        dtype=args.dtype,
+        enforce_eager=args.enforce_eager,
+        seed=args.seed,
     )
+    if args.max_model_len:
+        llm_kwargs['max_model_len'] = args.max_model_len
+    llm = LLM(**llm_kwargs)
 
     # ---------------------- Data Loading ----------------------
     with open(data_path, 'r', encoding='utf-8') as json_file:
@@ -314,15 +359,19 @@ def main():
 
         raw_outputs = [out.outputs[0].text for out in output]
         extracted_infos = [extract_answer(raw, mode='infogen') for raw in raw_outputs]
+        in_tokens = [len(out.prompt_token_ids) for out in output]
+        out_tokens = [len(out.outputs[0].token_ids) for out in output]
 
         for i, (p, r, e) in enumerate(zip(prompts, raw_outputs, extracted_infos)):
             batch_output_records.append({
                 'prompt': p,
                 'raw_output': r,
-                'extracted_info': e
+                'extracted_info': e,
+                'prompt_tokens': in_tokens[i],
+                'output_tokens': out_tokens[i],
             })
 
-        return extracted_infos
+        return extracted_infos, in_tokens, out_tokens
 
     # ---------------------- Preparation of Input Prompts ----------------------
     input_list = []
@@ -375,6 +424,8 @@ def main():
 
     # Initialize active sequences
     active_sequences = [{
+        'idx': i,
+        'question': item['Question'],
         'item': item,
         'prompt': prompt,
         'output': '',
@@ -382,16 +433,23 @@ def main():
         'history': [],
         'search_count': 0,
         'executed_search_queries': set(),
-    } for item, prompt in zip(filtered_data, input_list)]
+        # cost / trace logging (A2, A3)
+        'gen_tokens': 0,
+        'refine_prompt_tokens': 0,
+        'refine_output_tokens': 0,
+        'searches': [],
+    } for i, (item, prompt) in enumerate(zip(filtered_data, input_list))]
 
     # ---------------------- Set Max Tokens ----------------------
-    if 'qwq' in model_path.lower():
-        if dataset_name in ['aime', 'amc', 'livecode']:
-            max_tokens = 32768
+    if max_tokens is None:
+        if 'qwq' in model_path.lower():
+            if dataset_name in ['aime', 'amc', 'livecode']:
+                max_tokens = 32768
+            else:
+                max_tokens = 20480
         else:
-            max_tokens = 20480
-    else:
-        max_tokens = 8192
+            max_tokens = 8192
+    refine_max_tokens = args.refine_max_tokens or max_tokens
 
     # ---------------------- Generation Function ----------------------
     def run_generation(sequences: List[Dict], max_tokens: int) -> List:
@@ -501,7 +559,9 @@ def main():
             turn += 1
             print(f'\n-------------- Turn {turn} --------------')
             print(f"We have {len(sequences_needing_generation)} sequences needing generation...")
+            _t = time.time()
             outputs = run_generation(sequences_needing_generation, max_tokens)
+            timers['generation'] += time.time() - _t
             print("Generation completed, processing outputs...")
 
             # Initialize batch variables
@@ -520,6 +580,7 @@ def main():
             # Process each sequence and collect URLs
             for seq, out in zip(sequences_needing_generation, outputs):
                 text = out.outputs[0].text
+                seq['gen_tokens'] += len(out.outputs[0].token_ids)
                 seq['history'].append(text)
                 # Append generated text to prompt and output
                 seq['prompt'] += text
@@ -532,7 +593,10 @@ def main():
                 if search_query and seq['output'].rstrip().endswith(END_SEARCH_QUERY):
                     if seq['search_count'] < MAX_SEARCH_LIMIT and search_query not in seq['executed_search_queries']:
                         # Execute search, use cache if available
-                        if search_query in search_cache:
+                        _t = time.time()
+                        if local_retriever is not None:
+                            results = local_retriever.search(search_query, top_k=top_k)
+                        elif search_query in search_cache:
                             results = search_cache[search_query]
                             print(f"Using cached search results for query: \"{search_query}\"")
                         else:
@@ -547,13 +611,20 @@ def main():
 
                         # Extract relevant information from Bing search results
                         relevant_info = extract_relevant_info(results)[:top_k]
+                        timers['retrieval'] += time.time() - _t
                         seq['relevant_info'] = relevant_info
+                        seq['searches'].append({
+                            'query': search_query,
+                            'titles': [it['title'] for it in relevant_info],
+                        })
 
                         # Extract URLs and snippets
                         urls_to_fetch = [it['url'] for it in relevant_info]
                         snippets = {info['url']: info['snippet'] for info in relevant_info if 'snippet' in info}
 
-                        # Filter URLs that are not cached
+                        # Filter URLs that are not cached (local corpus needs no fetching)
+                        if local_retriever is not None:
+                            urls_to_fetch = []
                         urls_to_fetch_filtered = [u for u in urls_to_fetch if u not in url_cache]
                         cached_urls = [u for u in urls_to_fetch if u in url_cache]
 
@@ -635,7 +706,10 @@ def main():
                 formatted_documents = ""
                 for i, doc_info in enumerate(relevant_info):
                     url = doc_info['url']
-                    raw_context = url_cache.get(url, "")
+                    if local_retriever is not None:
+                        raw_context = local_retriever.get_text(url)
+                    else:
+                        raw_context = url_cache.get(url, "")
                     doc_info['snippet'] = doc_info['snippet'].replace('<b>','').replace('</b>','')            
                     success, filtered_context = extract_snippet_with_context(raw_context, doc_info['snippet'], context_chars=max_doc_len)
                     if success:
@@ -650,19 +724,50 @@ def main():
                 batch_documents.append(formatted_documents)
 
             # After fetching, prepare for batch processing if there are any
-            if batch_sequences:
+            if batch_sequences and args.refine_mode == 'raw':
+                # Ablation: no Reason-in-Documents, insert the retrieved documents directly
+                webpage_analyses = []
+                for relevant_info in batch_relevant_info:
+                    raw_docs = "\n\n".join(
+                        f"[{i + 1}] {d['title']}: {d.get('context', '')}" for i, d in enumerate(relevant_info)
+                    )
+                    webpage_analyses.append(raw_docs if raw_docs else "No helpful information found.")
+                for seq, analysis in zip(batch_sequences, webpage_analyses):
+                    seq['searches'][-1]['refined_info'] = analysis
+            elif batch_sequences:
                 print(f"Batch processing {len(batch_sequences)} sequences with generate_webpage_to_reasonchain_batch...")
-                webpage_analyses = generate_webpage_to_reasonchain_batch(
+                _t = time.time()
+                webpage_analyses, r_in, r_out = generate_webpage_to_reasonchain_batch(
                     original_questions=batch_original_questions,
                     prev_reasonings=batch_prev_reasonings,
                     search_queries=batch_search_queries,
                     documents=batch_documents,
                     dataset_name=dataset_name,
                     batch_output_records=batch_output_records,  # Pass the collection list
-                    max_tokens=max_tokens,
+                    max_tokens=refine_max_tokens,
                 )
+                timers['refine'] += time.time() - _t
                 print("Batch generation completed, assigning outputs to sequences...")
 
+                for j, seq in enumerate(batch_sequences):
+                    seq['refine_prompt_tokens'] += r_in[j]
+                    seq['refine_output_tokens'] += r_out[j]
+                    seq['searches'][-1]['refined_info'] = webpage_analyses[j]
+
+                # B2: verify refined information against the retrieved documents
+                if verifier is not None:
+                    _t = time.time()
+                    verified = []
+                    for j, (seq, info, relevant_info) in enumerate(zip(batch_sequences, webpage_analyses, batch_relevant_info)):
+                        docs = [f"{d['title']}. {d.get('context', '')}" for d in relevant_info]
+                        new_info, detail = verifier.verify(info, docs)
+                        seq['searches'][-1]['verified_info'] = new_info
+                        seq['searches'][-1]['nli'] = detail
+                        verified.append(new_info)
+                    webpage_analyses = verified
+                    timers['verify'] += time.time() - _t
+
+            if batch_sequences:
                 for seq, analysis in zip(batch_sequences, webpage_analyses):
                     if isinstance(analysis, str):
                         append_text = f"\n\n{BEGIN_SEARCH_RESULT}{analysis}{END_SEARCH_RESULT}\n\n"
@@ -702,6 +807,36 @@ def main():
 
     # Run evaluation
     run_evaluation(filtered_data, input_list, output_list, dataset_name, output_dir, total_time, split)
+
+    # ---------------------- Per-question cost / trace log (A2, A3) ----------------------
+    per_question = []
+    for seq in active_sequences:
+        item = seq['item']
+        per_question.append({
+            'idx': seq['idx'],
+            'id': item.get('id'),
+            'question_text': seq['question'],  # item['Question'] is overwritten by run_evaluation
+            'answer': item.get('answer'),
+            'supporting_titles': item.get('supporting_titles', []),
+            'type': item.get('type'),
+            'pred_answer': item.get('Pred_Answer'),
+            'metrics': item.get('Metrics'),
+            'finished': seq['finished'],
+            'search_count': seq['search_count'],
+            'gen_tokens': seq['gen_tokens'],
+            'refine_prompt_tokens': seq['refine_prompt_tokens'],
+            'refine_output_tokens': seq['refine_output_tokens'],
+            'searches': seq['searches'],
+            'output_tail': seq['output'][-2000:],  # end of the reasoning chain, for manual error analysis
+        })
+    run_config = {k: v for k, v in vars(args).items() if k not in ('bing_subscription_key', 'jina_api_key')}
+    run_config.update(max_search_limit_eff=MAX_SEARCH_LIMIT, top_k_eff=top_k, max_tokens_eff=max_tokens,
+                      refine_max_tokens_eff=refine_max_tokens, max_turn_eff=MAX_TURN)
+    with open(os.path.join(output_dir, 'run_stats.json'), 'w', encoding='utf-8') as f:
+        json.dump({'config': run_config, 'total_time_s': total_time, 'timers_s': timers,
+                   'num_questions': len(active_sequences), 'per_question': per_question},
+                  f, ensure_ascii=False, indent=2)
+    print(f"Run stats saved to {os.path.join(output_dir, 'run_stats.json')}")
 
     # ---------------------- Update Search and URL Cache ----------------------
     print('Updating Search and URL Cache...')
