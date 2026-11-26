@@ -28,6 +28,14 @@ Thứ năm, hệ thống phụ thuộc vào các dịch vụ thương mại (Bin
 \section{Hướng phát triển}
 \label{section:5.3}
 
-Từ các hạn chế trên, đề tài xác định một số hướng cải tiến và phát triển cho Search-o1 sẽ được nghiên cứu ở giai đoạn tiếp theo. Hướng thứ nhất là kiểm soát việc truy xuất một cách hiệu quả hơn, ví dụ kết hợp tín hiệu bất định ở mức token với quyết định của mô hình để giảm số lần tìm kiếm không cần thiết. Hướng thứ hai là nâng cao độ tin cậy của mô-đun Reason-in-Documents, chẳng hạn bổ sung bước kiểm chứng tri thức tinh lọc hoặc trích dẫn nguồn cụ thể cho từng mẩu thông tin. Hướng thứ ba là thay thế các dịch vụ thương mại bằng bộ truy xuất cục bộ mã nguồn mở để tăng khả năng tái lập và giảm chi phí. Hướng thứ tư là đánh giá định lượng chi phí tính toán (số lần tìm kiếm, số token, thời gian) song song với độ chính xác. Về dài hạn, việc kết hợp ưu điểm tinh lọc tài liệu của Search-o1 với hướng học tăng cường của Search-R1 \cite{jin2025searchr1} và các công trình tương tự, cũng như mở rộng sang các công cụ khác như trình thực thi mã, là những hướng đầy tiềm năng. Chi tiết phương pháp cải tiến và kết quả thực nghiệm sẽ được trình bày trong phiên bản tiếp theo của báo cáo.
+Trong phạm vi đề tài, ba hạn chế đã được xử lý một phần thông qua các đề xuất ở Mục \ref{section:3.8}: bộ truy xuất BM25 cục bộ thay cho dịch vụ thương mại (hạn chế thứ năm), bước kiểm chứng tri thức tinh lọc bằng NLI (hạn chế thứ hai), và việc đo lường chi phí cùng phân loại lỗi (hạn chế thứ nhất). Từ đó, một số hướng phát triển tiếp theo có thể được đặt ra.
+
+Thứ nhất, về kiểm chứng tri thức, bước kiểm chứng ở mức câu đơn lẻ có thể được mở rộng thành kiểm chứng trên nhiều tài liệu đồng thời, để không loại nhầm các câu tổng hợp thông tin từ nhiều nguồn. Một hướng khác là yêu cầu Reason-in-Documents trích dẫn nguồn cụ thể cho từng mẩu thông tin, hoặc truy xuất lại khi toàn bộ thông tin bị loại.
+
+Thứ hai, về kiểm soát truy xuất, có thể kết hợp tín hiệu bất định ở mức token như FLARE \cite{jiang2023flare} hay DRAGIN với quyết định của mô hình, nhằm giảm số lần tìm kiếm không cần thiết mà các số liệu chi phí ở Mục \ref{section:4.7} giúp lượng hóa.
+
+Thứ ba, về quy mô thực nghiệm, cần đánh giá các đề xuất với mô hình nền lớn hơn (như QwQ-32B), trên kho tài liệu toàn bộ Wikipedia hoặc tìm kiếm Web, trên các bộ suy luận khó như GPQA, và với nhiều lần chạy để có khoảng tin cậy.
+
+Về dài hạn, việc kết hợp ưu điểm tinh lọc tài liệu của Search-o1 với hướng học tăng cường của Search-R1 \cite{jin2025searchr1} và các công trình tương tự, chẳng hạn dùng điểm hỗ trợ NLI như một thành phần của hàm thưởng, cũng như mở rộng sang các công cụ khác như trình thực thi mã, là những hướng đầy tiềm năng.
 
 \end{document}

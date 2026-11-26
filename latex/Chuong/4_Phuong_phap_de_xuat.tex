@@ -1,7 +1,7 @@
 \documentclass[../DoAn.tex]{subfiles}
 \begin{document}
 
-Chương này phân tích chi tiết phương pháp Search-o1 \cite{li2025searchO1}. Mục \ref{section:3.1} phát biểu bài toán dưới dạng hình thức. Mục \ref{section:3.2} so sánh ba phương thức suy luận để làm rõ động lực thiết kế. Mục \ref{section:3.3} và \ref{section:3.4} lần lượt trình bày cơ chế Agentic RAG và mô-đun Reason-in-Documents. Mục \ref{section:3.5} trình bày quy trình suy luận và thuật toán xử lý theo lô. Mục \ref{section:3.6} mô tả thiết kế chỉ dẫn, và Mục \ref{section:3.7} phân tích các chi tiết cài đặt quan trọng trong mã nguồn công bố.
+Chương này phân tích chi tiết phương pháp Search-o1 \cite{li2025searchO1}. Mục \ref{section:3.1} phát biểu bài toán dưới dạng hình thức. Mục \ref{section:3.2} so sánh ba phương thức suy luận để làm rõ động lực thiết kế. Mục \ref{section:3.3} và \ref{section:3.4} lần lượt trình bày cơ chế Agentic RAG và mô-đun Reason-in-Documents. Mục \ref{section:3.5} trình bày quy trình suy luận và thuật toán xử lý theo lô. Mục \ref{section:3.6} mô tả thiết kế chỉ dẫn, Mục \ref{section:3.7} phân tích các chi tiết cài đặt quan trọng trong mã nguồn công bố, và Mục \ref{section:3.8} trình bày các đề xuất cải tiến, phát triển của đề tài.
 
 \section{Phát biểu bài toán}
 \label{section:3.1}
@@ -191,5 +191,141 @@ Với mỗi kết quả tìm kiếm, hệ thống lấy nội dung trang Web đ�
 \subsection{Phân tích chi phí tính toán}
 
 Gọi $n_s$ là số lần tìm kiếm trung bình mỗi câu hỏi, $k$ là số tài liệu mỗi lần, $L_d$ là độ dài trung bình một tài liệu sau tiền xử lý, và $|\mathcal{R}|$ là độ dài chuỗi suy luận. Với Agentic RAG chèn trực tiếp, ngữ cảnh của chuỗi chính tăng thêm khoảng $n_s k L_d$ token, khiến chi phí chú ý (theo công thức \eqref{eq:attention}) tăng theo bình phương độ dài ngữ cảnh. Với Search-o1, ngữ cảnh chuỗi chính chỉ tăng thêm $\sum_i |r_{\text{final}}^{(i)}|$, thường nhỏ hơn nhiều so với $n_s k L_d$; đổi lại hệ thống phải thực hiện thêm $n_s$ lượt sinh Reason-in-Documents, mỗi lượt có ngữ cảnh khoảng $|\mathcal{R}^{(<i)}| + k L_d$ token. Như vậy, Search-o1 chuyển chi phí từ việc kéo dài ngữ cảnh của chuỗi chính sang các lượt sinh phụ ngắn hơn và có thể chạy song song theo lô. Bài báo gốc không báo cáo định lượng về thời gian hay số token tiêu thụ, đây là một điểm cần được đánh giá bổ sung.
+
+\section{Đề xuất cải tiến và phát triển}
+\label{section:3.8}
+
+\subsection{Tổng quan}
+\label{section:3.8.1}
+
+Các phân tích ở Mục \ref{section:3.7} và Chương \ref{chapter:Experiment} chỉ ra ba vấn đề của Search-o1 mà đề tài lựa chọn để cải tiến và phát triển. Vấn đề thứ nhất là khả năng tái lập: hệ thống phụ thuộc vào Bing Web Search API và Jina Reader, là các dịch vụ thương mại có chi phí, có kết quả thay đổi theo thời gian và có thể ngừng cung cấp. Vấn đề thứ hai là độ tin cậy của tri thức tinh lọc: như ví dụ GPQA ở Mục \ref{section:4.6}, Reason-in-Documents không chỉ trích xuất mà còn tự suy diễn, và có thể đưa vào chuỗi suy luận chính những thông tin không có trong tài liệu. Vấn đề thứ ba là thiếu đánh giá về chi phí và về nguồn gốc lỗi: bài báo chỉ báo cáo độ chính xác, không báo cáo số lần tìm kiếm, số token tiêu thụ hay thời gian, và không phân tích các câu trả lời sai xuất phát từ khâu nào trong hệ thống.
+
+Tương ứng với ba vấn đề trên, đề tài đề xuất bốn nội dung:
+\begin{itemize}
+    \item \textbf{Đề xuất 1 -- Bộ truy xuất cục bộ:} thay Bing Web Search và Jina Reader bằng bộ truy xuất BM25 trên một kho đoạn văn Wikipedia cục bộ, giữ nguyên giao diện của hàm Search để không phải thay đổi phần còn lại của hệ thống (Mục \ref{section:3.8.2}).
+    \item \textbf{Đề xuất 2 -- Kiểm chứng tri thức tinh lọc:} bổ sung một bước kiểm chứng dựa trên suy diễn ngôn ngữ tự nhiên (Natural Language Inference -- NLI) giữa Reason-in-Documents và chuỗi suy luận chính, chỉ cho phép các câu được tài liệu hỗ trợ đi vào chuỗi suy luận (Mục \ref{section:3.8.3}).
+    \item \textbf{Đề xuất 3 -- Đo lường chi phí:} ghi nhận chi tiết số lần tìm kiếm, số token và thời gian của từng thành phần cho mỗi câu hỏi, từ đó phân tích sự đánh đổi giữa độ chính xác và chi phí (Mục \ref{section:3.8.4}).
+    \item \textbf{Đề xuất 4 -- Phân tích lỗi:} xây dựng một hệ phân loại lỗi theo các khâu của hệ thống, kết hợp phân loại tự động bằng luật với gán nhãn thủ công (Mục \ref{section:3.8.5}).
+\end{itemize}
+Trong đó, Đề xuất 2 là cải tiến về mặt phương pháp; Đề xuất 1 là thay đổi về hạ tầng giúp các thực nghiệm có thể tái lập; Đề xuất 3 và Đề xuất 4 là các công cụ phân tích bổ sung cho những điểm bài báo gốc chưa đánh giá. Cả bốn nội dung đều giữ nguyên tinh thần không cần huấn luyện của Search-o1: không có tham số nào của mô hình suy luận được cập nhật.
+
+\subsection{Đề xuất 1: Bộ truy xuất cục bộ dựa trên BM25}
+\label{section:3.8.2}
+
+\textbf{Kho tài liệu.} Với mỗi bộ dữ liệu hỏi đáp nhiều bước (HotpotQA và 2WikiMultihopQA), kho tài liệu $\mathcal{C}$ được xây dựng bằng cách gộp toàn bộ các đoạn văn ngữ cảnh của \emph{tất cả} câu hỏi trong tập phát triển (dev), loại trùng theo tiêu đề bài viết Wikipedia. Mỗi phần tử của $\mathcal{C}$ là một cặp (tiêu đề, nội dung đoạn văn). Cách xây dựng này bảo đảm các đoạn văn chứa bằng chứng (supporting facts) của mọi câu hỏi đều có mặt trong kho, đồng thời mỗi câu hỏi phải tìm được bằng chứng của mình giữa hàng chục nghìn đoạn văn thay vì chỉ giữa 10 đoạn ngữ cảnh đi kèm như thiết lập ``distractor'' gốc.
+
+\textbf{Hàm tính điểm.} Với truy vấn $q_{\text{search}}$ gồm các từ $t_1, \ldots, t_m$ (sau khi tách từ và loại bỏ từ dừng tiếng Anh), điểm BM25 của một đoạn văn $d \in \mathcal{C}$ là
+\begin{equation}
+    \mathrm{BM25}(q_{\text{search}}, d) = \sum_{j=1}^{m} \mathrm{IDF}(t_j) \cdot
+    \frac{f(t_j, d)\,(k_1 + 1)}{f(t_j, d) + k_1 \left(1 - b + b \dfrac{|d|}{\mathrm{avgdl}}\right)},
+    \label{eq:bm25}
+\end{equation}
+trong đó $f(t_j, d)$ là tần suất của $t_j$ trong $d$, $|d|$ là độ dài của $d$, $\mathrm{avgdl}$ là độ dài trung bình các đoạn văn trong $\mathcal{C}$, và $\mathrm{IDF}(t_j)$ là tần suất nghịch đảo văn bản của $t_j$. Đề tài dùng các giá trị mặc định $k_1 = 1{,}5$ và $b = 0{,}75$. Hàm Search trong công thức \eqref{eq:search_basic} khi đó trả về $k$ đoạn văn có điểm cao nhất (bỏ qua các đoạn có điểm bằng 0).
+
+\textbf{Tích hợp vào hệ thống.} Bộ truy xuất cục bộ trả kết quả theo đúng định dạng phản hồi của Bing Web Search API, gồm tiêu đề, một địa chỉ định danh và đoạn trích (là câu đầu tiên của đoạn văn). Nội dung đầy đủ được lấy trực tiếp từ kho thay cho bước gọi Jina Reader. Nhờ đó, bước tiền xử lý tài liệu ở Mục \ref{section:3.7}, mô-đun Reason-in-Documents và vòng lặp suy luận theo lô được giữ nguyên.
+
+So với tìm kiếm trên Web, bộ truy xuất cục bộ có ba ưu điểm: kết quả xác định (cùng truy vấn luôn cho cùng tài liệu), không tốn chi phí API, và độ trễ truy xuất không đáng kể. Đổi lại, kho tài liệu nhỏ hơn và ``sạch'' hơn nhiều so với Internet, nên kết quả thu được không thể so sánh trực tiếp với số liệu của bài báo gốc. Hạn chế này được thảo luận thêm ở Chương \ref{chapter:Experiment}.
+
+\subsection{Đề xuất 2: Kiểm chứng tri thức tinh lọc bằng NLI}
+\label{section:3.8.3}
+
+\textbf{Ý tưởng.} Mục tiêu của Reason-in-Documents là trích xuất thông tin \emph{có trong} tài liệu. Do đó, một mẩu tri thức tinh lọc được xem là đáng tin khi nó được tài liệu suy ra (entail). Đây chính là bài toán NLI: cho một tiền đề (premise) và một giả thuyết (hypothesis), xác định tiền đề suy ra, mâu thuẫn hay trung lập với giả thuyết. Đề tài sử dụng một mô hình NLI nhỏ, độc lập với LRM, để kiểm tra từng câu của $r_{\text{final}}^{(i)}$ với các tài liệu $\mathcal{D}^{(i)}$ trước khi chèn vào chuỗi suy luận. Việc dùng một mô hình khác, được huấn luyện riêng cho NLI, giúp bước kiểm chứng không mắc cùng thiên lệch với mô hình đã sinh ra tri thức.
+
+\textbf{Hình thức hóa.} Tách $r_{\text{final}}^{(i)}$ thành các câu $s_1, \ldots, s_n$ (bỏ các mảnh có ít hơn ba từ) và chia mỗi tài liệu trong $\mathcal{D}^{(i)}$ thành các đoạn $c_1, \ldots, c_L$ dài tối đa 200 từ, chồng lấn 50 từ, để phù hợp với giới hạn 512 token của mô hình NLI. Điểm hỗ trợ của câu $s_j$ là xác suất suy ra lớn nhất trên mọi đoạn:
+\begin{equation}
+    e(s_j) = \max_{1 \le l \le L} P_{\text{NLI}}\big(\text{entailment} \mid c_l, s_j\big).
+    \label{eq:nli_score}
+\end{equation}
+Lấy giá trị lớn nhất phản ánh việc một câu chỉ cần được một đoạn tài liệu nào đó hỗ trợ là đủ. Với ngưỡng $\tau$, tập câu được hỗ trợ là
+\begin{equation}
+    \mathcal{S}^{(i)}_\tau = \{\, s_j \mid e(s_j) \ge \tau \,\}.
+    \label{eq:nli_support}
+\end{equation}
+
+\textbf{Các chính sách.} Từ $\mathcal{S}^{(i)}_\tau$, tri thức đã kiểm chứng $\tilde{r}^{(i)}$ thay thế $r_{\text{final}}^{(i)}$ trong công thức \eqref{eq:searcho1} theo một trong ba chính sách:
+\begin{itemize}
+    \item \textbf{Ghi nhận (log):} $\tilde{r}^{(i)} = r_{\text{final}}^{(i)}$. Hệ thống không thay đổi, chỉ lưu các điểm $e(s_j)$ để đo mức độ trung thực (faithfulness) của Reason-in-Documents gốc.
+    \item \textbf{Lọc câu (filter):} $\tilde{r}^{(i)}$ là ghép nối các câu thuộc $\mathcal{S}^{(i)}_\tau$ theo thứ tự ban đầu; nếu $\mathcal{S}^{(i)}_\tau = \emptyset$ thì $\tilde{r}^{(i)}$ là ``No helpful information found.''. Đây là chính sách chính được đề xuất.
+    \item \textbf{Loại bỏ cả đoạn (drop):} giữ nguyên $r_{\text{final}}^{(i)}$ nếu $|\mathcal{S}^{(i)}_\tau| / n \ge \tau$, ngược lại thay bằng ``No helpful information found.''.
+\end{itemize}
+Khi Reason-in-Documents đã trả về ``No helpful information found.'' thì bước kiểm chứng được bỏ qua. Với chính sách filter, khi mọi thông tin bị loại, mô hình chính nhận được tín hiệu rằng lần tìm kiếm không thành công và có thể tự sinh một truy vấn khác, thay vì tiếp tục suy luận trên một thông tin không có căn cứ.
+
+\textbf{Mô hình NLI.} Đề tài sử dụng mô hình DeBERTa-v3-base \cite{he2023debertav3} đã được tinh chỉnh trên các bộ dữ liệu NLI (MNLI, FEVER-NLI, ANLI), khoảng 184 triệu tham số, chạy ở độ chính xác FP16 trên cùng GPU với LRM. Ngưỡng mặc định là $\tau = 0{,}5$.
+
+\textbf{Vị trí trong thuật toán.} Trong Thuật toán \ref{alg:searcho1}, bước kiểm chứng được chèn ngay sau khi trích xuất $r_{\text{final}}$ từ đầu ra của Reason-in-Documents và trước khi ghép vào chuỗi suy luận, như trình bày ở Thuật toán \ref{alg:verify}. Bước này cũng được thực hiện theo lô cho mọi chuỗi đang chờ truy xuất trong cùng một vòng lặp.
+
+\begin{algorithm}[!htbp]
+\caption{Kiểm chứng tri thức tinh lọc bằng NLI (chính sách filter)}
+\label{alg:verify}
+\SetKwInOut{Input}{Đầu vào}
+\SetKwInOut{Output}{Đầu ra}
+\Input{Tri thức tinh lọc $r_{\text{final}}$, tài liệu $\mathcal{D}$, mô hình NLI, ngưỡng $\tau$}
+\Output{Tri thức đã kiểm chứng $\tilde{r}$}
+\If{$r_{\text{final}}$ là ``No helpful information found.''}{
+    \Return{$r_{\text{final}}$}\;
+}
+$\{s_1,\ldots,s_n\} \leftarrow \mathrm{SplitSentences}(r_{\text{final}})$\;
+$\{c_1,\ldots,c_L\} \leftarrow \mathrm{Chunk}(\mathcal{D})$\;
+$\mathcal{S} \leftarrow \emptyset$\;
+\ForEach{$s_j$}{
+    $e(s_j) \leftarrow \max_{l} P_{\text{NLI}}(\text{entailment} \mid c_l, s_j)$ \tcp*{Theo lô $n \times L$ cặp}
+    \If{$e(s_j) \ge \tau$}{Thêm $s_j$ vào $\mathcal{S}$\;}
+}
+\eIf{$\mathcal{S} = \emptyset$}{
+    \Return{``No helpful information found.''}\;
+}{
+    \Return{$\mathrm{Concat}(\mathcal{S})$}\;
+}
+\end{algorithm}
+
+\textbf{Chi phí.} Mỗi lần kiểm chứng cần $n \times L$ lượt suy luận của mô hình NLI cỡ nhỏ (chỉ mã hóa, không sinh token). Với $k = 10$ đoạn văn Wikipedia ngắn và $r_{\text{final}}$ vài câu, số cặp thường ở mức vài chục, nên chi phí dự kiến nhỏ so với một lượt sinh của LRM. Chi phí thực tế được đo ở Chương \ref{chapter:Experiment}.
+
+\textbf{Giới hạn của cách tiếp cận.} Kiểm chứng ở mức câu đơn lẻ có thể loại nhầm những câu tổng hợp thông tin từ nhiều tài liệu (ví dụ một phép so sánh giữa hai thực thể nằm ở hai trang khác nhau), vì không đoạn nào riêng lẻ suy ra được câu đó. Ngoài ra, mô hình NLI được huấn luyện trên các tiền đề ngắn nên có thể kém chính xác với văn bản bách khoa dài. Mức độ ảnh hưởng của các giới hạn này được đánh giá qua so sánh từng câu hỏi giữa hai chính sách log và filter.
+
+\subsection{Đề xuất 3: Đo lường chi phí}
+\label{section:3.8.4}
+
+Để lượng hóa phân tích chi phí ở Mục \ref{section:3.7}, hệ thống được bổ sung bộ ghi nhận cho từng câu hỏi $q$ các đại lượng: số lần tìm kiếm $n_s(q)$; số token do chuỗi suy luận chính sinh ra $T_{\text{gen}}(q)$; tổng số token đầu vào $T_{\text{ref}}^{\text{in}}(q)$ và đầu ra $T_{\text{ref}}^{\text{out}}(q)$ của các lượt Reason-in-Documents; và thời gian thực thi của từng thành phần (sinh chính, truy xuất, tinh lọc, kiểm chứng). Tổng chi phí token của một câu hỏi được định nghĩa là
+\begin{equation}
+    T_{\text{total}}(q) = T_{\text{gen}}(q) + T_{\text{ref}}^{\text{in}}(q) + T_{\text{ref}}^{\text{out}}(q).
+    \label{eq:cost}
+\end{equation}
+Đại lượng $T_{\text{ref}}^{\text{in}}$ phản ánh phần chi phí mà Search-o1 chuyển từ ngữ cảnh chuỗi chính sang các lượt sinh phụ, còn $T_{\text{ref}}^{\text{out}}$ bao gồm cả phần suy nghĩ của LRM trong lượt tinh lọc. Các đại lượng được lấy trung bình trên tập câu hỏi và đặt cạnh độ chính xác để so sánh các cấu hình. Ngoài ra, việc thay đổi số tài liệu $k$ mỗi lần truy xuất cho phép vẽ đường đánh đổi giữa độ chính xác và chi phí, bổ sung cho phân tích chỉ theo độ chính xác của bài báo gốc.
+
+\subsection{Đề xuất 4: Phân loại lỗi}
+\label{section:3.8.5}
+
+Với một câu trả lời sai, lỗi có thể nằm ở bất kỳ khâu nào của chuỗi xử lý: mô hình không đưa ra đáp án, không tìm kiếm, tìm kiếm nhưng không lấy được tài liệu đúng, lấy được tài liệu đúng nhưng Reason-in-Documents làm mất thông tin, hoặc có đủ thông tin nhưng suy luận sai. Tận dụng việc HotpotQA và 2WikiMultihopQA cung cấp tiêu đề các trang chứa bằng chứng, đề tài xây dựng hệ phân loại ở Bảng \ref{tab:error_taxonomy}. Các nhóm được xét theo thứ tự từ trên xuống, câu sai được gán vào nhóm đầu tiên thỏa điều kiện.
+
+\begin{table}[!htbp]
+\centering
+\caption{Hệ phân loại lỗi theo các khâu của Search-o1}
+\label{tab:error_taxonomy}
+\small
+\begin{tabular}{|l|p{4.2cm}|p{7.2cm}|}
+\hline
+\textbf{Nhóm} & \textbf{Tên} & \textbf{Điều kiện tự động} \\
+\hline
+E1 & Không có đáp án & Không trích xuất được đáp án trong \texttt{\textbackslash boxed\{\}} (thường do hết giới hạn độ dài sinh) \\
+\hline
+E2 & Không tìm kiếm & Mô hình trả lời mà không thực hiện lần tìm kiếm nào \\
+\hline
+E3 & Truy xuất trượt & Không trang bằng chứng nào xuất hiện trong các kết quả truy xuất \\
+\hline
+E3b & Truy xuất thiếu & Có ít nhất một nhưng không đủ các trang bằng chứng \\
+\hline
+E4 & Mất thông tin khi tinh lọc & Đủ trang bằng chứng, đáp án đúng có trong tài liệu nhưng không có trong tri thức được chèn vào chuỗi suy luận \\
+\hline
+E5 & Suy luận sai & Các trường hợp còn lại: thông tin cần thiết đã có nhưng mô hình kết luận sai (bao gồm mọi câu hỏi có/không) \\
+\hline
+\end{tabular}
+\end{table}
+
+Phân loại tự động dựa trên so khớp chuỗi nên có sai số. Chẳng hạn, đáp án có thể xuất hiện dưới dạng diễn đạt khác, hoặc câu trả lời bị chấm sai chỉ vì khác cách viết. Vì vậy, đề tài lấy ngẫu nhiên 30 câu sai của mỗi cấu hình chính để gán nhãn thủ công, đối chiếu với nhãn tự động và ghi nhận thêm các trường hợp đáp án đúng về ngữ nghĩa nhưng bị chấm sai.
+
+\subsection{Cài đặt}
+\label{section:3.8.6}
+
+Các đề xuất được cài đặt trên nền mã nguồn công bố của Search-o1, dưới dạng các mô-đun độc lập và các tham số dòng lệnh mới để có thể bật/tắt từng thành phần. Bộ truy xuất cục bộ (\texttt{local\_retriever.py}) dùng thư viện \texttt{bm25s}. Bộ kiểm chứng (\texttt{nli\_verifier.py}) dùng thư viện \texttt{transformers}. Tệp \texttt{run\_search\_o1.py} được bổ sung các tùy chọn \texttt{--retriever local}, \texttt{--verify \{log, filter, drop\}} và \texttt{--refine\_mode raw} (chèn trực tiếp tài liệu, dùng cho thí nghiệm loại bỏ Reason-in-Documents), đồng thời ghi toàn bộ vết xử lý (truy vấn, tiêu đề tài liệu truy xuất, tri thức trước và sau kiểm chứng, số token, thời gian) của từng câu hỏi ra tệp JSON. Tệp \texttt{analyze\_runs.py} tổng hợp các tệp này thành các bảng độ chính xác, chi phí và phân loại lỗi. Trong quá trình cài đặt, đề tài cũng sửa một chi tiết của mã gốc: các giá trị \texttt{top\_k} và \texttt{MAX\_SEARCH\_LIMIT} bị gán cứng cho các bộ hỏi đáp, ghi đè giá trị truyền vào từ dòng lệnh. Nếu không sửa, thí nghiệm thay đổi $k$ sẽ không có tác dụng.
 
 \end{document}

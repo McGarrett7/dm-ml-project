@@ -1,7 +1,7 @@
 \documentclass[../DoAn.tex]{subfiles}
 \begin{document}
 
-Chương này trình bày thiết lập thực nghiệm và phân tích các kết quả của Search-o1 được công bố trong bài báo gốc \cite{li2025searchO1}. Toàn bộ số liệu trong các Bảng \ref{tab:main_reasoning} đến \ref{tab:open_qa} được trích dẫn từ bài báo; các phép tính trung bình, chênh lệch và nhận xét phân tích là của nhóm thực hiện đề tài. Kết quả tái lập và các thực nghiệm cho phần cải tiến sẽ được bổ sung ở Mục \ref{section:4.7}.
+Chương này trình bày thiết lập thực nghiệm và phân tích các kết quả của Search-o1 được công bố trong bài báo gốc \cite{li2025searchO1}. Toàn bộ số liệu trong các Bảng \ref{tab:main_reasoning} đến \ref{tab:open_qa} được trích dẫn từ bài báo; các phép tính trung bình, chênh lệch và nhận xét phân tích là của nhóm thực hiện đề tài. Các thực nghiệm do nhóm tự thực hiện cho phần cải tiến được trình bày ở Mục \ref{section:4.7}.
 
 \section{Bộ dữ liệu đánh giá}
 \label{section:4.1}
@@ -273,9 +273,112 @@ Câu hỏi là ``Goo Goo Dolls và Echosmith có được thành lập ở cùng
 \section{Tái lập và thực nghiệm bổ sung}
 \label{section:4.7}
 
-% TODO: Bổ sung kết quả tái lập Search-o1 trên một tập con dữ liệu và
-% các thực nghiệm cho phương pháp cải tiến ở giai đoạn tiếp theo.
-Mục này sẽ trình bày kết quả tái lập Search-o1 bằng mã nguồn công bố cùng các thực nghiệm cho phần cải tiến, phát triển của đề tài. Nội dung sẽ được bổ sung ở giai đoạn tiếp theo.
+Mục này trình bày các thực nghiệm do nhóm tự thực hiện bằng mã nguồn công bố của Search-o1 cùng các đề xuất ở Mục \ref{section:3.8}. Khác với các mục trước, mọi số liệu trong mục này là kết quả chạy thực tế của nhóm.
+
+\subsection{Mục tiêu thực nghiệm}
+
+Các thực nghiệm nhằm trả lời bốn câu hỏi:
+\begin{itemize}
+    \item \textbf{Q1:} Với mô hình nền nhỏ và bộ truy xuất cục bộ (Đề xuất 1), các xu hướng chính của bài báo có còn đúng không? Cụ thể: Search-o1 có tốt hơn suy luận trực tiếp, và Reason-in-Documents có tốt hơn việc chèn trực tiếp tài liệu?
+    \item \textbf{Q2:} Tri thức do Reason-in-Documents sinh ra trung thực với tài liệu tới mức nào, và việc lọc bằng NLI (Đề xuất 2) ảnh hưởng thế nào tới độ chính xác?
+    \item \textbf{Q3:} Mỗi cấu hình tốn bao nhiêu lần tìm kiếm, bao nhiêu token và bao nhiêu thời gian; độ chính xác thay đổi thế nào theo số tài liệu $k$ (Đề xuất 3)?
+    \item \textbf{Q4:} Các câu trả lời sai chủ yếu bắt nguồn từ khâu nào của hệ thống (Đề xuất 4)?
+\end{itemize}
+
+\subsection{Thiết lập}
+\label{section:4.7.2}
+
+\textbf{Dữ liệu.} Do giới hạn tài nguyên tính toán, thực nghiệm sử dụng hai bộ hỏi đáp nhiều bước là HotpotQA (thiết lập distractor) và 2WikiMultihopQA. Từ tập phát triển của mỗi bộ, 200 câu hỏi được lấy ngẫu nhiên với hạt giống cố định (seed 42); mọi cấu hình đều được đánh giá trên cùng 200 câu này. Tập HotpotQA được lấy mẫu gồm 164 câu dạng bắc cầu (bridge) và 36 câu so sánh (comparison), mỗi câu có 2 trang bằng chứng. Tập 2WikiMultihopQA gồm 77 câu tổ hợp (compositional), 46 câu so sánh, 49 câu so sánh bắc cầu (bridge-comparison) và 28 câu suy luận (inference); trong đó 151 câu có 2 trang bằng chứng và 49 câu có 4 trang. Kho tài liệu được xây dựng như ở Mục \ref{section:3.8.2}, gồm 66.581 đoạn văn với HotpotQA (gộp từ 7.405 câu hỏi dev) và 54.957 đoạn văn với 2WikiMultihopQA (gộp từ 12.576 câu hỏi dev).
+
+\textbf{Mô hình và phần cứng.} Mô hình suy luận nền là Qwen3-4B ở chế độ suy nghĩ (thinking mode), là một LRM mã nguồn mở cỡ nhỏ thay cho QwQ-32B-Preview vốn không vừa bộ nhớ GPU sẵn có. Thực nghiệm chạy trên nền tảng Kaggle với 2 GPU NVIDIA T4 (16 GB mỗi GPU), mô hình được phân tán bằng tensor parallelism qua vLLM. Do T4 không hỗ trợ bfloat16, mô hình chạy ở FP16; độ dài ngữ cảnh tối đa đặt là 16.384 token để vừa bộ nhớ đệm KV.
+
+\textbf{Tham số.} Các tham số sinh giữ như bài báo: nhiệt độ 0,7, top-$p$ 0,8, top-$k$ 20, hệ số phạt lặp 1,0 (giá trị mặc định của mã nguồn cho mô hình không phải QwQ). Độ dài sinh tối đa mỗi lượt của chuỗi chính là 8.192 token (giá trị mã nguồn dùng cho mô hình không phải QwQ), của Reason-in-Documents là 4.096 token. Với các bộ hỏi đáp nhiều bước, $\texttt{MAX\_SEARCH\_LIMIT} = 10$, $\texttt{MAX\_TURN} = 15$, $k = 10$ tài liệu mỗi lần truy xuất, giống thiết lập gốc. Bộ kiểm chứng NLI dùng ngưỡng $\tau = 0{,}5$. Khác với bài báo, chiến lược dự phòng (back-off) về kết quả của suy luận trực tiếp \emph{không} được áp dụng, để độ chính xác phản ánh đúng từng cấu hình. Mỗi cấu hình được chạy một lần.
+
+\textbf{Các cấu hình so sánh.} Bảng \ref{tab:our_configs} liệt kê các cấu hình. Cấu hình (2) tương ứng với Agentic RAG chèn trực tiếp tài liệu, đóng vai trò thí nghiệm loại bỏ Reason-in-Documents tương tự RAgent trong bài báo, nhưng dùng cùng chỉ dẫn với Search-o1 để chỉ khác nhau ở bước tinh lọc. Cấu hình (3) là Search-o1 nguyên bản trên bộ truy xuất cục bộ; bộ NLI chỉ ghi nhận điểm nên đầu ra không bị thay đổi. Cấu hình (4) là phương pháp đề xuất. Thí nghiệm thay đổi $k \in \{1, 3, 5, 10\}$ được thực hiện với cấu hình (3) trên HotpotQA.
+
+\begin{table}[!htbp]
+\centering
+\caption{Các cấu hình trong thực nghiệm của đề tài}
+\label{tab:our_configs}
+\small
+\begin{tabular}{|c|l|c|c|c|}
+\hline
+\textbf{STT} & \textbf{Cấu hình} & \textbf{Truy xuất} & \textbf{Reason-in-Documents} & \textbf{Kiểm chứng NLI} \\
+\hline
+(1) & Suy luận trực tiếp & -- & -- & -- \\
+(2) & Agentic RAG (chèn tài liệu) & BM25 & Không & -- \\
+(3) & Search-o1 & BM25 & Có & log \\
+(4) & Search-o1 + NLI (đề xuất) & BM25 & Có & filter \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Độ đo.} Ngoài EM và F1 ở Mục \ref{section:4.2}, đề tài báo cáo độ đo Acc như trong mã nguồn đánh giá: Acc bằng 1 nếu đáp án chuẩn (sau chuẩn hóa) xuất hiện trong đáp án dự đoán. Độ đo này ít khắt khe hơn EM với các đáp án diễn đạt dài hơn. Về chi phí, đề tài báo cáo các đại lượng ở Mục \ref{section:3.8.4}. Về độ trung thực của Reason-in-Documents, đề tài báo cáo tỉ lệ câu được hỗ trợ (tỉ lệ câu $s_j$ có $e(s_j) \ge \tau$ trên tổng số câu) và tỉ lệ đoạn tri thức được hỗ trợ hoàn toàn (mọi câu đều được hỗ trợ). Để đánh giá ý nghĩa thống kê của chênh lệch giữa hai cấu hình trên cùng tập câu hỏi, đề tài dùng kiểm định McNemar chính xác (dạng nhị thức) trên số câu chỉ một trong hai cấu hình trả lời đúng.
+
+\subsection{Kiểm tra bộ truy xuất cục bộ}
+
+Trước khi chạy các cấu hình có LRM, đề tài kiểm tra năng lực của bộ truy xuất BM25 bằng cách dùng nguyên câu hỏi làm truy vấn. Bảng \ref{tab:bm25_recall} báo cáo tỉ lệ câu hỏi mà top-$k$ chứa ít nhất một trang bằng chứng và chứa đầy đủ các trang bằng chứng.
+
+\begin{table}[!htbp]
+\centering
+\caption{Độ phủ (\%) của BM25 khi dùng nguyên câu hỏi làm truy vấn, trên 200 câu mỗi bộ}
+\label{tab:bm25_recall}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{$k$} & \multicolumn{2}{c|}{\textbf{HotpotQA}} & \multicolumn{2}{c|}{\textbf{2WikiMultihopQA}} \\
+\cline{2-5}
+ & $\ge 1$ trang & Đủ các trang & $\ge 1$ trang & Đủ các trang \\
+\hline
+1  & 83,0 & 0,0  & 89,5  & 0,0  \\
+3  & 94,5 & 33,0 & 97,5  & 20,5 \\
+5  & 96,5 & 43,0 & 98,5  & 24,5 \\
+10 & 98,5 & 64,0 & 100,0 & 33,0 \\
+\hline
+\end{tabular}
+\end{table}
+
+Kết quả cho thấy một lần truy xuất bằng câu hỏi gốc gần như luôn tìm được ít nhất một trang bằng chứng, nhưng thường không tìm được đủ: với $k = 10$, chỉ 64,0\% câu HotpotQA và 33,0\% câu 2WikiMultihopQA có đủ các trang cần thiết. Điều này phù hợp với bản chất nhiều bước của hai bộ dữ liệu. Chẳng hạn, trang của thực thể ở bước thứ hai thường chỉ tìm được sau khi đã biết đáp án của bước thứ nhất. Đây cũng là động lực cho cơ chế truy xuất nhiều lần, có điều kiện trên chuỗi suy luận của Search-o1, và là cơ sở để đánh giá khả năng sinh truy vấn của LRM trong các thực nghiệm tiếp theo. Mặt khác, tỉ lệ cao ở cột ``$\ge 1$ trang'' cũng xác nhận rằng kho tài liệu gộp từ tập dev dễ truy xuất hơn so với toàn bộ Wikipedia hay Internet.
+
+% ======================================================================
+% TODO (sau khi chạy xong trên Kaggle): điền các tiểu mục kết quả dưới đây.
+% Số liệu lấy từ analysis/<dataset>/summary.csv, errors.csv, compare.json
+% và các tệp manual_*.csv (sau khi gán nhãn thủ công).
+%
+% \subsection{Kết quả chính}                      -> Q1, Q2 (Bảng EM/F1/Acc của 4 cấu hình x 2 bộ)
+% \begin{table}[!htbp]
+% \centering
+% \caption{Kết quả trên 200 câu hỏi mỗi bộ (Qwen3-4B, BM25 cục bộ)}
+% \label{tab:our_main}
+% \small
+% \begin{tabular}{|l|c|c|c|c|c|c|}
+% \hline
+% \multirow{2}{*}{\textbf{Cấu hình}} & \multicolumn{3}{c|}{\textbf{HotpotQA}} & \multicolumn{3}{c|}{\textbf{2WikiMultihopQA}} \\
+% \cline{2-7}
+%  & EM & F1 & Acc & EM & F1 & Acc \\
+% \hline
+% (1) Suy luận trực tiếp      & & & & & & \\
+% (2) Agentic RAG             & & & & & & \\
+% (3) Search-o1               & & & & & & \\
+% (4) Search-o1 + NLI         & & & & & & \\
+% \hline
+% \end{tabular}
+% \end{table}
+%
+% \subsection{Độ trung thực của Reason-in-Documents và tác động của NLI}
+%   -> supported_sent%, fully_supported_info%, changed_info%; win/loss + p McNemar (compare.json)
+%
+% \subsection{Chi phí tính toán}                   -> Q3
+%   -> Bảng: searches/q, gen_tok/q, refine_in_tok/q, refine_out_tok/q, total_tok/q, sec/q, t_verify%
+%   -> Hình: độ chính xác theo k in {1,3,5,10} và theo total_tok/q
+%
+% \subsection{Phân tích lỗi}                       -> Q4
+%   -> Bảng tỉ lệ E1..E5 cho cấu hình (2), (3), (4); đối chiếu 30 câu gán nhãn tay
+%
+% \subsection{Hạn chế của thực nghiệm}
+%   -> kho tài liệu gộp từ dev (dễ hơn Web), mô hình 4B thay vì 32B, 200 câu,
+%      một lần chạy, không back-off; không so sánh trực tiếp được với số liệu bài báo.
+% ======================================================================
 
 \section{Thảo luận}
 \label{section:4.8}
@@ -284,6 +387,6 @@ Tổng hợp các kết quả trên, có thể đánh giá Search-o1 ở ba khí
 
 Về hạn chế, mức cải thiện trên các bài toán toán học và lập trình là khiêm tốn, trên AMC2023 và AIME2024 không có khác biệt so với RAgent, và trên các câu hỏi một bước Search-o1 có thể kém Standard RAG. Các bộ dữ liệu suy luận khó có kích thước nhỏ, bài báo chỉ báo cáo một lần chạy duy nhất với nhiệt độ 0,7 mà không có khoảng tin cậy hay độ lệch chuẩn, nên một phần các chênh lệch nhỏ có thể nằm trong phạm vi dao động ngẫu nhiên.
 
-Về chi phí, bài báo không báo cáo số lần tìm kiếm trung bình, số token tiêu thụ hay thời gian suy luận. Mỗi lần tìm kiếm phát sinh thêm một lượt gọi API tìm kiếm, một lượt lấy nội dung trang Web và một lượt sinh Reason-in-Documents của mô hình 32B, nên chi phí thực tế có thể lớn đáng kể so với suy luận trực tiếp. Đây là những điểm sẽ được xem xét trong phần cải tiến của đề tài.
+Về chi phí, bài báo không báo cáo số lần tìm kiếm trung bình, số token tiêu thụ hay thời gian suy luận. Mỗi lần tìm kiếm phát sinh thêm một lượt gọi API tìm kiếm, một lượt lấy nội dung trang Web và một lượt sinh Reason-in-Documents của mô hình 32B, nên chi phí thực tế có thể lớn đáng kể so với suy luận trực tiếp. Đây là những điểm được đề tài xem xét trong phần cải tiến ở Mục \ref{section:3.8} và Mục \ref{section:4.7}.
 
 \end{document}
