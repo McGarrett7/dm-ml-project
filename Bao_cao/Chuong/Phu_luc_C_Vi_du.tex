@@ -1,6 +1,15 @@
 \documentclass[../DoAn.tex]{subfiles}
 \begin{document}
 
+\setlength{\emergencystretch}{3em}
+\lstdefinestyle{promptstyle}{
+  language={}, basicstyle=\ttfamily\footnotesize\linespread{1}\selectfont, numbers=none, frame=none,
+  backgroundcolor={}, breaklines=true, breakatwhitespace=true,
+  columns=fullflexible, keepspaces=true, showstringspaces=false, upquote=true,
+  aboveskip=2pt, belowskip=2pt, xleftmargin=0pt, xrightmargin=0pt,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space}
+}
+
 Phụ lục này trích hai vết suy luận thật của Qwen3-14B-AWQ, giữ nguyên văn tiếng Anh. Chỗ lược bớt được đánh dấu bằng \texttt{[...]}. Khối giữa \bsr{} và \esr{} do mô-đun Reason-in-Documents viết, không phải trang web gốc.
 
 \section{Hai lần tìm nối tiếp trên Bamboogle}
@@ -51,6 +60,6 @@ Okay, so the search result tells me that EMS causes G/C to A/T transitions. [...
 \end{lstlisting}
 \end{promptbox}
 
-Đoạn ngay trước điểm kích hoạt có mật độ do dự nhận thức 36.4 từ trên 1\,000 từ, vừa chạm ngưỡng $\tau$ đã hiệu chỉnh. Sau câu gợi ý (Mục~\ref{sec:plA-hint}), mô hình tự viết một truy vấn hợp lý về cơ chế gây đột biến của EMS rồi so lại trình tự và trả lời đúng. Ví dụ này không chứng minh lần tìm kiếm đã sửa câu trả lời, vì hai lượt chạy còn khác nhau ở mẫu ngẫu nhiên. Ví dụ chỉ cho thấy cơ chế hoạt động đúng thiết kế.
+Đoạn ngay trước điểm kích hoạt có mật độ do dự nhận thức 36.4 từ trên 1\,000 từ, vừa chạm ngưỡng $\tau$ đã hiệu chỉnh. Sau câu gợi ý (Mục~\ref{sec:ch5-policy}), mô hình tự viết một truy vấn hợp lý về cơ chế gây đột biến của EMS rồi so lại trình tự và trả lời đúng. Ví dụ này không chứng minh lần tìm kiếm đã sửa câu trả lời, vì hai lượt chạy còn khác nhau ở mẫu ngẫu nhiên. Ví dụ chỉ cho thấy cơ chế hoạt động đúng thiết kế.
 
 \end{document}

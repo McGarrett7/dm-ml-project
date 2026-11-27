@@ -8,7 +8,7 @@ Chương này gồm hai phần. Phần đầu (Mục~\ref{sec:ch4p-setup} đến
 
 \subsection{Bộ dữ liệu}
 
-Search-o1 được đánh giá trên hai nhóm nhiệm vụ (Bảng~\ref{tab:paper-datasets}). Nhóm suy luận khó gồm khoa học, toán và lập trình, chấm bằng Pass@1. Nhóm hỏi đáp miền mở gồm hai bộ một bước và bốn bộ nhiều bước, chấm bằng EM và F1 trên 500 câu đầu của bản FlashRAG~\cite{jin2025flashrag}.
+Search-o1 được đánh giá trên hai nhóm nhiệm vụ (Bảng~\ref{tab:paper-datasets}). Nhóm suy luận khó gồm khoa học, toán và lập trình, chấm bằng Pass@1. Nhóm hỏi đáp miền mở gồm hai bộ một bước và bốn bộ nhiều bước, chấm bằng EM và F1 trên 500 câu đầu của bản FlashRAG.
 
 \begin{table}[htbp]
 \centering
@@ -20,15 +20,15 @@ Search-o1 được đánh giá trên hai nhóm nhiệm vụ (Bảng~\ref{tab:pap
 \textbf{Nhóm} & \textbf{Bộ dữ liệu} & \textbf{Mô tả} & \textbf{Độ đo} \\
 \midrule
 Suy luận khó & GPQA diamond~\cite{rein2024gpqa} & 198 câu trắc nghiệm khoa học trình độ tiến sĩ (vật lý, hóa học, sinh học); bản extended có 546 câu & Pass@1 \\
- & MATH500~\cite{lightman2024verify} & 500 bài từ tập kiểm tra MATH~\cite{hendrycks2021math} & Pass@1 \\
+ & MATH500 & 500 bài từ tập kiểm tra MATH & Pass@1 \\
  & AMC23, AIME24 & 40 và 30 bài thi toán năm 2023 và 2024; AIME khó hơn hẳn & Pass@1 \\
- & LiveCodeBench~\cite{jain2025livecodebench} & 112 bài lập trình (08--11/2024), chia mức dễ, trung bình, khó & Pass@1 \\
+ & LiveCodeBench & 112 bài lập trình (08--11/2024), chia mức dễ, trung bình, khó & Pass@1 \\
 \midrule
-Hỏi đáp một bước & NQ~\cite{kwiatkowski2019nq}, TriviaQA~\cite{joshi2017triviaqa} & Câu hỏi tra cứu sự kiện & EM, F1 \\
+Hỏi đáp một bước & NQ, TriviaQA & Câu hỏi tra cứu sự kiện & EM, F1 \\
 \midrule
 Hỏi đáp nhiều bước & HotpotQA~\cite{yang2018hotpotqa} & Suy luận qua nhiều đoạn Wikipedia & EM, F1 \\
  & 2WikiMultihopQA~\cite{ho2020twowiki} & Có đường suy luận tường minh & EM, F1 \\
- & MuSiQue~\cite{trivedi2022musique} & Câu hỏi 2 đến 4 bước ghép từ câu một bước & EM, F1 \\
+ & MuSiQue & Câu hỏi 2 đến 4 bước ghép từ câu một bước & EM, F1 \\
  & Bamboogle~\cite{press2023selfask} & 125 câu mà Google trả lời sai & EM, F1 \\
 \bottomrule
 \end{tabularx}
@@ -38,7 +38,7 @@ GPQA được thiết kế để ``chống tra Google'': câu hỏi do chuyên g
 
 \subsection{Các phương pháp so sánh}
 
-Nhóm suy luận trực tiếp gồm năm mô hình mở và ba mô hình đóng. Các mô hình mở là QwQ-32B-Preview~\cite{qwen2024qwq}, Llama3.3-70B-Instruct và ba mô hình Qwen2.5~\cite{yang2024qwen25}: bản 32B, bản 72B và bản lập trình Coder-32B, đều ở dạng Instruct. Các mô hình đóng là DeepSeek-R1-Lite-Preview, GPT-4o và o1-preview~\cite{openai2024o1card}. Kết quả của mô hình đóng lấy từ công bố chính thức. Nhóm có truy xuất gồm RAG tiêu chuẩn, lấy 10 tài liệu cho câu hỏi gốc, và RAgent. RAgent để mô hình tự quyết định khi nào tìm; theo kiểu ReAct~\cite{yao2023react}, hệ thống trả về 10 đoạn trích và mô hình tự chọn URL cần tải toàn văn. Trong các bảng, tiền tố ``RAG-'' và ``RAgent-'' chỉ mô hình nền dùng với hai phương pháp này. Mọi mô hình dùng chung tham số sinh: tối đa 32\,768 token, nhiệt độ 0.7, top-$p$ 0.8, top-$k$ 20, hệ số phạt lặp 1.05. Tìm kiếm dùng Bing (khu vực US-EN, $k=10$) và Jina Reader. Thực nghiệm chạy trên tám GPU NVIDIA A800-80GB. Mục~\ref{section:3.7} đã chỉ ra rằng ngân sách token thực tế trong mã khác với mô tả này.
+Nhóm suy luận trực tiếp gồm năm mô hình mở và ba mô hình đóng. Các mô hình mở là QwQ-32B-Preview~\cite{qwen2024qwq}, Llama3.3-70B-Instruct và ba mô hình Qwen2.5: bản 32B, bản 72B và bản lập trình Coder-32B, đều ở dạng Instruct. Các mô hình đóng là DeepSeek-R1-Lite-Preview, GPT-4o và o1-preview~\cite{openai2024o1card}. Kết quả của mô hình đóng lấy từ công bố chính thức. Nhóm có truy xuất gồm RAG tiêu chuẩn, lấy 10 tài liệu cho câu hỏi gốc, và RAgent. RAgent để mô hình tự quyết định khi nào tìm; theo kiểu ReAct~\cite{yao2023react}, hệ thống trả về 10 đoạn trích và mô hình tự chọn URL cần tải toàn văn. Trong các bảng, tiền tố ``RAG-'' và ``RAgent-'' chỉ mô hình nền dùng với hai phương pháp này. Mọi mô hình dùng chung tham số sinh: tối đa 32\,768 token, nhiệt độ 0.7, top-$p$ 0.8, top-$k$ 20, hệ số phạt lặp 1.05. Tìm kiếm dùng Bing (khu vực US-EN, $k=10$) và Jina Reader. Thực nghiệm chạy trên tám GPU NVIDIA A800-80GB. Mục~\ref{section:3.7} đã chỉ ra rằng ngân sách token thực tế trong mã khác với mô tả này.
 
 % ======================================================================
 \section{Độ đo và kiểm định thống kê}\label{sec:ch2-metrics}
@@ -50,7 +50,7 @@ Với các bộ hỏi đáp, báo cáo dùng khớp chính xác (exact match, EM
 \mathrm{EM}(\hat y,Y)=\max_{y\in Y}\mathbb{I}\big[\mathrm{norm}(\hat y)=\mathrm{norm}(y)\big],\qquad
 \mathrm{F1}(\hat y,Y)=\max_{y\in Y}\frac{2P_yR_y}{P_y+R_y}.
 \end{equation}
-EM rất khắt khe, chẳng hạn ``Barack Obama'' và ``Obama'' bị coi là khác nhau. F1 cho điểm một phần theo số token trùng~\cite{manning2008iir}.
+EM rất khắt khe, chẳng hạn ``Barack Obama'' và ``Obama'' bị coi là khác nhau. F1 cho điểm một phần theo số token trùng.
 
 Với GPQA, độ đo là tỉ lệ trả lời đúng (accuracy) $\mathrm{Acc}=\frac1n\sum_{i=1}^{n}c_i$, với $c_i=1$ khi câu $i$ được trả lời đúng và $c_i=0$ nếu sai. Bài báo gọi đây là Pass@1 vì mỗi câu chỉ sinh một lần ở nhiệt độ 0.7~\cite{li2025searcho1}. Chiến lược dự phòng (back-off) của bài báo dùng đáp án của suy luận trực tiếp khi phương pháp có truy xuất không đưa ra đáp án cuối.
 
@@ -72,7 +72,7 @@ Khi điểm $u$ được học từ một véc-tơ đặc trưng $\mathbf{x}$, b
 \begin{equation}\label{eq:ch2-auroc}
 \mathrm{AUROC}=\frac{1}{n_{+}n_{-}}\sum_{i=1}^{n_{+}}\sum_{j=1}^{n_{-}}\Big(\mathbb{I}[u_i>u_j]+\tfrac12\,\mathbb{I}[u_i=u_j]\Big).
 \end{equation}
-AUROC là xác suất một mẫu dương ngẫu nhiên có điểm cao hơn một mẫu âm ngẫu nhiên~\cite{hanley1982auc}. Giá trị 0.5 ứng với điểm không mang thông tin, giá trị 1 ứng với tách hoàn toàn. AUROC không phụ thuộc ngưỡng $\tau$ và không đổi khi tỉ lệ hai lớp thay đổi. Khoảng tin cậy 95\% của AUROC lấy bằng bootstrap phân tầng 2\,000 lần, tức lấy mẫu lại riêng trong từng lớp.
+AUROC là xác suất một mẫu dương ngẫu nhiên có điểm cao hơn một mẫu âm ngẫu nhiên. Giá trị 0.5 ứng với điểm không mang thông tin, giá trị 1 ứng với tách hoàn toàn. AUROC không phụ thuộc ngưỡng $\tau$ và không đổi khi tỉ lệ hai lớp thay đổi. Khoảng tin cậy 95\% của AUROC lấy bằng bootstrap phân tầng 2\,000 lần, tức lấy mẫu lại riêng trong từng lớp.
 
 \subsection{Khoảng tin cậy bootstrap ghép cặp}
 
@@ -276,7 +276,7 @@ Kết quả cũng có mặt hạn chế. Trên TriviaQA, Search-o1 (EM 63.4) ké
 % ======================================================================
 \section{Phân tích trường hợp cụ thể}\label{sec:ch4p-cases}
 
-Bài báo đưa ra các ví dụ đầu ra trên GPQA, AMC23 và HotpotQA~\cite{li2025searcho1}. Mục này phân tích hai ví dụ tiêu biểu. Phụ lục~\ref{appendix:Examples} có thêm hai ví dụ lấy từ các lượt chạy của nhóm.
+Bài báo đưa ra các ví dụ đầu ra trên GPQA, AMC23 và HotpotQA~\cite{li2025searcho1}. Mục này phân tích hai ví dụ tiêu biểu. Phần \hyperref[appendix:Examples]{Phụ lục} có thêm hai ví dụ lấy từ các lượt chạy của nhóm.
 
 \subsection{Ví dụ trên GPQA}
 
@@ -312,7 +312,7 @@ Kho mã cần vLLM~\cite{kwon2023vllm} 0.6.4 trên GPU NVIDIA, còn máy của n
 
 Rà soát mã chính thức trước khi chạy phát hiện ba loại lỗi không làm chương trình dừng mà âm thầm làm sai số liệu.
 \begin{itemize}
-\item \textbf{Hỏng nội dung tài liệu.} Tùy chọn bật Jina Reader~\cite{jinareader} bị khai báo sai kiểu nên luôn bật. Khi không có khóa, thông báo lỗi xác thực bị lưu vào bộ nhớ đệm như nội dung trang. Reason-in-Documents vì thế chỉ đọc được thông báo lỗi và đoạn trích (snippet). Thiếu gói tách câu của NLTK cũng làm mọi trang bị cắt về 6\,000 ký tự đầu.
+\item \textbf{Hỏng nội dung tài liệu.} Tùy chọn bật Jina Reader bị khai báo sai kiểu nên luôn bật. Khi không có khóa, thông báo lỗi xác thực bị lưu vào bộ nhớ đệm như nội dung trang. Reason-in-Documents vì thế chỉ đọc được thông báo lỗi và đoạn trích (snippet). Thiếu gói tách câu của NLTK cũng làm mọi trang bị cắt về 6\,000 ký tự đầu.
 \item \textbf{Khó tái lập.} Phương án GPQA được xáo không seed. Back-off (Mục~\ref{sec:ch2-metrics}) ghép đáp án của suy luận trực tiếp theo số thứ tự câu, nên lấy nhầm câu khi chạy trên tập con.
 \item \textbf{So sánh thiếu công bằng.} Trái với mô tả của bài báo, Search-o1 ở phần lớn bộ dữ liệu được ít token hơn hai phương pháp còn lại (20\,480 so với 32\,768). Khi prompt vượt ngữ cảnh, vLLM trả về đầu ra rỗng mà không báo lỗi. Back-off sau đó lặng lẽ điền đáp án của suy luận trực tiếp.
 \end{itemize}
@@ -329,7 +329,7 @@ Các lượt chạy được điều khiển từ máy cá nhân qua Kaggle API,
 
 Mô hình nền là Qwen3~\cite{qwen2025qwen3} ở chế độ suy nghĩ (thinking mode). Qwen3 cùng họ với QwQ và có bản lượng tử hóa AWQ chính thức. Nhóm chạy thử (pilot) ba cỡ 4B, 8B và 14B trên 12 câu GPQA và 12 câu Bamboogle của tập dev (Mục~\ref{sec:ch5-res-pilot}). Qwen3-14B-AWQ được chọn. Đây là cỡ gần QwQ-32B-Preview nhất mà hai T4 còn chạy được ở ngữ cảnh đầy đủ. Tiêu chí quyết định là hành vi tìm kiếm. Trên GPQA, bản 14B tự sinh truy vấn ở 3 trong 12 câu, bản 8B ở 2 câu, bản 4B không lần nào. Độ chính xác trên 12 câu không được dùng để chọn, vì lệch một câu đã là 8.3 điểm.
 
-Tham số lấy mẫu giữ như bài báo (nhiệt độ 0.7, top\_p 0.8, top\_k 20, hệ số phạt lặp 1.05), dù Qwen3 khuyến nghị cấu hình khác. Mỗi lời gọi sinh có seed riêng. Prompt dùng đúng biến thể dành cho QwQ trong kho mã (Phụ lục~\ref{appendix:Prompts}).
+Tham số lấy mẫu giữ như bài báo (nhiệt độ 0.7, top\_p 0.8, top\_k 20, hệ số phạt lặp 1.05), dù Qwen3 khuyến nghị cấu hình khác. Mỗi lời gọi sinh có seed riêng. Prompt dùng đúng biến thể dành cho QwQ trong kho mã (Mục~\ref{section:3.6}).
 
 \subsection{Công cụ tìm kiếm và đọc trang}\label{sec:ch4-search}
 
@@ -343,7 +343,7 @@ GPQA diamond được chia phân tầng theo lĩnh vực thành tập dev 49 câ
 
 Ba phương pháp được so sánh là suy luận trực tiếp, RAG tiêu chuẩn và Search-o1 (Chương~\ref{chapter:Method}). RAG tiêu chuẩn tìm kiếm một lần bằng chính câu hỏi rồi đưa 10 tài liệu đầu vào prompt. Phương pháp này chỉ chạy trên GPQA để tái hiện Hình 1 của bài báo. Nhóm không chạy RAgent để tiết kiệm hạn mức GPU. Vì vậy, kết quả không tách được đóng góp riêng của việc tự tìm kiếm và của Reason-in-Documents.
 
-Mã gốc sinh theo lô ở chế độ ngoại tuyến, mỗi lượt phải chờ chuỗi chậm nhất. Nhóm viết lại vòng điều khiển thành một bộ điều phối bất đồng bộ, trong đó mỗi câu hỏi là một tác vụ riêng. Khi một câu chờ tìm kiếm, GPU vẫn sinh cho các câu khác. Cách này cũng cho phép can thiệp giữa quá trình sinh ở Chương~\ref{chapter:Development}. Prompt, các thẻ, giới hạn tìm kiếm, định dạng tài liệu và cách chấm điểm được giữ như mã gốc (Phụ lục~\ref{appendix:Code}).
+Mã gốc sinh theo lô ở chế độ ngoại tuyến, mỗi lượt phải chờ chuỗi chậm nhất. Nhóm viết lại vòng điều khiển thành một bộ điều phối bất đồng bộ, trong đó mỗi câu hỏi là một tác vụ riêng. Khi một câu chờ tìm kiếm, GPU vẫn sinh cho các câu khác. Cách này cũng cho phép can thiệp giữa quá trình sinh ở Chương~\ref{chapter:Development}. Prompt, các thẻ, giới hạn tìm kiếm, định dạng tài liệu và cách chấm điểm được giữ như mã gốc.
 
 \subsection{Khác biệt so với bài báo}\label{sec:ch4-deviations}
 

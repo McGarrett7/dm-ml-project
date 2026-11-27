@@ -8,7 +8,7 @@ Chương này trình bày các kiến thức nền tảng cần thiết để hi
 
 \subsection{Khái niệm và kiến trúc}
 
-Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là các mô hình ngôn ngữ quy mô hàng tỷ tham số, được huấn luyện trên lượng dữ liệu văn bản rất lớn nhằm thực hiện các nhiệm vụ hiểu và sinh ngôn ngữ tự nhiên. Khác với các mô hình xử lý ngôn ngữ truyền thống được thiết kế cho từng nhiệm vụ cụ thể, LLM học các biểu diễn ngôn ngữ tổng quát, từ đó có thể được sử dụng cho nhiều nhiệm vụ khác nhau như trả lời câu hỏi, tóm tắt văn bản, dịch máy, sinh mã nguồn và suy luận, thậm chí chỉ với một vài ví dụ minh họa trong ngữ cảnh (in-context learning) \cite{brown2020gpt3}.
+Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là các mô hình ngôn ngữ quy mô hàng tỷ tham số, được huấn luyện trên lượng dữ liệu văn bản rất lớn nhằm thực hiện các nhiệm vụ hiểu và sinh ngôn ngữ tự nhiên. Khác với các mô hình xử lý ngôn ngữ truyền thống được thiết kế cho từng nhiệm vụ cụ thể, LLM học các biểu diễn ngôn ngữ tổng quát, từ đó có thể được sử dụng cho nhiều nhiệm vụ khác nhau như trả lời câu hỏi, tóm tắt văn bản, dịch máy, sinh mã nguồn và suy luận, thậm chí chỉ với một vài ví dụ minh họa trong ngữ cảnh (in-context learning).
 
 Về kiến trúc, LLM hiện đại hầu hết dựa trên Transformer \cite{vaswani2017attention}, trong đó cơ chế tự chú ý (self-attention) cho phép mô hình xác định mối quan hệ giữa các token trong chuỗi đầu vào. Với ma trận truy vấn $Q$, khóa $K$ và giá trị $V$ được chiếu tuyến tính từ biểu diễn đầu vào, phép chú ý được tính theo công thức
 \begin{equation}
@@ -24,7 +24,7 @@ bằng cách cực tiểu hóa hàm mất mát log-likelihood âm trên tập d�
 
 \subsection{Quy luật mở rộng và tinh chỉnh}
 
-Các nghiên cứu về quy luật mở rộng (scaling laws) cho thấy hiệu năng của mô hình ngôn ngữ cải thiện theo quy luật lũy thừa khi tăng số tham số, lượng dữ liệu và năng lực tính toán trong huấn luyện \cite{kaplan2020scaling}. Đây là động lực chính cho sự ra đời của các mô hình ngày càng lớn như GPT-3 \cite{brown2020gpt3}, Llama 3 hay Qwen2.5. Sau giai đoạn tiền huấn luyện, mô hình thường được tinh chỉnh theo chỉ dẫn (instruction tuning) và học tăng cường từ phản hồi của con người (RLHF) để bám sát yêu cầu của người dùng.
+Các nghiên cứu về quy luật mở rộng (scaling laws) cho thấy hiệu năng của mô hình ngôn ngữ cải thiện theo quy luật lũy thừa khi tăng số tham số, lượng dữ liệu và năng lực tính toán trong huấn luyện. Đây là động lực chính cho sự ra đời của các mô hình ngày càng lớn như GPT-3, Llama 3 hay Qwen2.5. Sau giai đoạn tiền huấn luyện, mô hình thường được tinh chỉnh theo chỉ dẫn (instruction tuning) và học tăng cường từ phản hồi của con người (RLHF) để bám sát yêu cầu của người dùng.
 
 \subsection{Tri thức tham số và các hạn chế}
 
@@ -37,7 +37,7 @@ Có hai hướng chính để khắc phục các hạn chế này. Hướng th�
 
 \subsection{Khái niệm LRM}
 
-Mô hình suy luận lớn (Large Reasoning Model -- LRM) là hướng phát triển của LLM tập trung vào việc nâng cao khả năng giải quyết các bài toán phức tạp thông qua quá trình suy luận nhiều bước. Khác với các LLM truyền thống chủ yếu cải thiện năng lực bằng cách mở rộng quy mô mô hình hoặc dữ liệu trong giai đoạn huấn luyện \cite{kaplan2020scaling}, LRM chú trọng khai thác thêm năng lực tính toán tại thời điểm suy luận (test-time compute) bằng cách sinh ra các chuỗi suy luận kéo dài trước khi trả lời. Snell và cộng sự \cite{snell2025testtime} đã chỉ ra rằng việc phân bổ tối ưu năng lực tính toán lúc suy luận có thể hiệu quả hơn việc tăng số tham số của mô hình đối với nhiều bài toán.
+Mô hình suy luận lớn (Large Reasoning Model -- LRM) là hướng phát triển của LLM tập trung vào việc nâng cao khả năng giải quyết các bài toán phức tạp thông qua quá trình suy luận nhiều bước. Khác với các LLM truyền thống chủ yếu cải thiện năng lực bằng cách mở rộng quy mô mô hình hoặc dữ liệu trong giai đoạn huấn luyện, LRM chú trọng khai thác thêm năng lực tính toán tại thời điểm suy luận (test-time compute) bằng cách sinh ra các chuỗi suy luận kéo dài trước khi trả lời. Snell và cộng sự đã chỉ ra rằng việc phân bổ tối ưu năng lực tính toán lúc suy luận có thể hiệu quả hơn việc tăng số tham số của mô hình đối với nhiều bài toán.
 
 Các mô hình tiêu biểu thuộc nhóm này gồm OpenAI-o1 \cite{openai2024o1card}, Qwen-QwQ \cite{qwen2024qwq} và DeepSeek-R1 \cite{guo2025deepseekr1}. Kiểu suy luận của các mô hình này thường được ví như lối ``tư duy chậm'' (System 2) trong tâm lý học nhận thức: mô hình ngầm phân rã bài toán phức tạp, xây dựng một chuỗi suy luận nội bộ dài, tự kiểm tra, phản tỉnh (reflection) và quay lui khi phát hiện sai sót trước khi đưa ra đáp án cuối cùng.
 
@@ -45,7 +45,7 @@ Các mô hình tiêu biểu thuộc nhóm này gồm OpenAI-o1 \cite{openai2024o
 
 Sự xuất hiện của OpenAI-o1 đã thúc đẩy nhiều nghiên cứu nhằm tái hiện khả năng suy luận theo phong cách o1 trên các mô hình mã nguồn mở. Một số hướng tiếp cận kết hợp mô hình chính sách (policy model), mô hình phần thưởng (reward model) và tìm kiếm cây Monte Carlo (MCTS) để tìm các chuỗi suy luận chất lượng cao, tuy nhiên cách làm này không nội tại hóa năng lực suy luận vào bên trong mô hình. Các mô hình phần thưởng theo quá trình (process reward model) đánh giá từng bước suy luận cũng được chứng minh là hiệu quả hơn mô hình chỉ đánh giá kết quả cuối. Một số nghiên cứu khác đưa các lỗi có chủ đích vào đường suy luận trong quá trình huấn luyện để mô hình học cách phát hiện và sửa sai, hoặc chưng cất (distillation) dữ liệu suy luận dài từ các mô hình mạnh hơn.
 
-Đáng chú ý nhất là hướng học tăng cường quy mô lớn với phần thưởng dựa trên luật. DeepSeek-R1 \cite{guo2025deepseekr1} sử dụng thuật toán GRPO (Group Relative Policy Optimization) \cite{shao2024deepseekmath}, trong đó với mỗi câu hỏi $q$, mô hình lấy mẫu một nhóm $G$ đầu ra $\{o_1, \ldots, o_G\}$, tính phần thưởng $r_i$ cho từng đầu ra (ví dụ đúng hay sai so với đáp án) và chuẩn hóa thành lợi thế tương đối
+Đáng chú ý nhất là hướng học tăng cường quy mô lớn với phần thưởng dựa trên luật. DeepSeek-R1 \cite{guo2025deepseekr1} sử dụng thuật toán GRPO (Group Relative Policy Optimization), trong đó với mỗi câu hỏi $q$, mô hình lấy mẫu một nhóm $G$ đầu ra $\{o_1, \ldots, o_G\}$, tính phần thưởng $r_i$ cho từng đầu ra (ví dụ đúng hay sai so với đáp án) và chuẩn hóa thành lợi thế tương đối
 \begin{equation}
     \hat{A}_i = \frac{r_i - \mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\})}.
     \label{eq:grpo}
@@ -76,7 +76,7 @@ Trong Search-o1, LRM đóng vai trò thành phần trung tâm thực hiện quá
 
 \subsection{Khái niệm Chain-of-Thought}
 
-Chain-of-Thought (CoT) là phương pháp tổ chức quá trình suy luận của mô hình ngôn ngữ thành một chuỗi các bước trung gian trước khi đưa ra đáp án cuối cùng. Wei và cộng sự \cite{wei2022cot} lần đầu chỉ ra rằng chỉ cần cung cấp vài ví dụ có kèm lời giải từng bước trong prompt, các LLM đủ lớn có thể cải thiện đáng kể độ chính xác trên các bài toán số học, suy luận thường thức và suy luận ký hiệu. Kojima và cộng sự \cite{kojima2022zeroshot} tiếp tục cho thấy chỉ cần thêm câu ``Let's think step by step'' (zero-shot CoT) cũng đủ để kích hoạt khả năng suy luận từng bước.
+Chain-of-Thought (CoT) là phương pháp tổ chức quá trình suy luận của mô hình ngôn ngữ thành một chuỗi các bước trung gian trước khi đưa ra đáp án cuối cùng. Wei và cộng sự \cite{wei2022cot} lần đầu chỉ ra rằng chỉ cần cung cấp vài ví dụ có kèm lời giải từng bước trong prompt, các LLM đủ lớn có thể cải thiện đáng kể độ chính xác trên các bài toán số học, suy luận thường thức và suy luận ký hiệu. Kojima và cộng sự tiếp tục cho thấy chỉ cần thêm câu ``Let's think step by step'' (zero-shot CoT) cũng đủ để kích hoạt khả năng suy luận từng bước.
 
 Về mặt hình thức, thay vì mô hình hóa trực tiếp $P(a \mid q)$, CoT đưa vào một biến ẩn là chuỗi suy luận $R$:
 \begin{equation}
@@ -87,7 +87,7 @@ trong đó mô hình sinh $R$ trước rồi sinh $a$ dựa trên $R$. Có thể
 
 \subsection{Các biến thể của Chain-of-Thought}
 
-Từ ý tưởng CoT ban đầu, nhiều biến thể đã được đề xuất. Self-Consistency \cite{wang2023selfconsistency} lấy mẫu nhiều chuỗi suy luận độc lập rồi chọn đáp án theo đa số phiếu, tương ứng với việc xấp xỉ tổng trong công thức \eqref{eq:cot}. Tree of Thoughts tổ chức các bước suy luận thành cây, cho phép mô hình khám phá nhiều nhánh, tự đánh giá và quay lui. Các LRM như o1 hay DeepSeek-R1 có thể xem là bước phát triển tiếp theo, khi năng lực tạo ra chuỗi suy luận dài, tự phản tỉnh và sửa sai được nội tại hóa vào mô hình thông qua học tăng cường thay vì phụ thuộc vào kỹ thuật prompt \cite{guo2025deepseekr1}.
+Từ ý tưởng CoT ban đầu, nhiều biến thể đã được đề xuất. Self-Consistency lấy mẫu nhiều chuỗi suy luận độc lập rồi chọn đáp án theo đa số phiếu, tương ứng với việc xấp xỉ tổng trong công thức \eqref{eq:cot}. Tree of Thoughts tổ chức các bước suy luận thành cây, cho phép mô hình khám phá nhiều nhánh, tự đánh giá và quay lui. Các LRM như o1 hay DeepSeek-R1 có thể xem là bước phát triển tiếp theo, khi năng lực tạo ra chuỗi suy luận dài, tự phản tỉnh và sửa sai được nội tại hóa vào mô hình thông qua học tăng cường thay vì phụ thuộc vào kỹ thuật prompt \cite{guo2025deepseekr1}.
 
 \subsection{Long Chain-of-Thought và lan truyền sai số}
 
@@ -104,11 +104,11 @@ Trong Search-o1, CoT là luồng suy luận chính, đóng vai trò ``xương s�
 \section{Retrieval-Augmented Generation}
 \label{section:2.4}
 
-Retrieval-Augmented Generation (RAG) là phương pháp kết hợp mô hình sinh ngôn ngữ với cơ chế truy xuất thông tin từ nguồn dữ liệu bên ngoài \cite{lewis2020rag}. Ý tưởng chính là thay vì chỉ dựa vào tri thức tham số, hệ thống truy xuất các tài liệu liên quan đến câu hỏi và sử dụng chúng làm ngữ cảnh cho quá trình sinh câu trả lời. Nhờ đó, tri thức có thể được cập nhật ở nguồn dữ liệu bên ngoài mà không cần huấn luyện lại mô hình, đồng thời câu trả lời có thể được truy vết về nguồn gốc. Gao và cộng sự \cite{gao2023ragsurvey} phân loại sự phát triển của RAG thành ba giai đoạn: Naive RAG, Advanced RAG và Modular RAG.
+Retrieval-Augmented Generation (RAG) là phương pháp kết hợp mô hình sinh ngôn ngữ với cơ chế truy xuất thông tin từ nguồn dữ liệu bên ngoài \cite{lewis2020rag}. Ý tưởng chính là thay vì chỉ dựa vào tri thức tham số, hệ thống truy xuất các tài liệu liên quan đến câu hỏi và sử dụng chúng làm ngữ cảnh cho quá trình sinh câu trả lời. Nhờ đó, tri thức có thể được cập nhật ở nguồn dữ liệu bên ngoài mà không cần huấn luyện lại mô hình, đồng thời câu trả lời có thể được truy vết về nguồn gốc. Gao và cộng sự phân loại sự phát triển của RAG thành ba giai đoạn: Naive RAG, Advanced RAG và Modular RAG.
 
 \subsection{Nguyên lý hoạt động}
 
-Một hệ thống RAG thông thường gồm hai thành phần chính: bộ truy xuất (retriever) và bộ sinh (generator). Bộ truy xuất có thể là thưa (sparse) như BM25, dựa trên tần suất từ khóa, hoặc dày (dense) như DPR \cite{karpukhin2020dpr}, trong đó câu hỏi $q$ và tài liệu $d$ được mã hóa thành vector bởi hai bộ mã hóa $E_Q$, $E_D$ và độ liên quan được tính bằng tích vô hướng
+Một hệ thống RAG thông thường gồm hai thành phần chính: bộ truy xuất (retriever) và bộ sinh (generator). Bộ truy xuất có thể là thưa (sparse) như BM25, dựa trên tần suất từ khóa, hoặc dày (dense) như DPR, trong đó câu hỏi $q$ và tài liệu $d$ được mã hóa thành vector bởi hai bộ mã hóa $E_Q$, $E_D$ và độ liên quan được tính bằng tích vô hướng
 \begin{equation}
     \mathrm{sim}(q, d) = E_Q(q)^\top E_D(d).
     \label{eq:dpr}
@@ -126,7 +126,7 @@ Trong RAG tiêu chuẩn, quá trình truy xuất thực hiện đúng một lầ
 
 \subsection{Hạn chế của RAG truyền thống trong bài toán suy luận}
 
-Đối với các bài toán suy luận nhiều bước, Standard RAG bộc lộ ba hạn chế chính. Thứ nhất, truy xuất theo hướng vấn đề (problem-oriented): nhu cầu tri thức thay đổi trong quá trình giải, nên một truy vấn ban đầu không thể bao quát mọi thông tin cần cho từng bước \cite{trivedi2023ircot, li2025searcho1}. Thứ hai, nhiễu từ tài liệu không liên quan: Shi và cộng sự \cite{shi2023distracted} chứng minh LLM rất dễ bị phân tâm bởi thông tin không liên quan trong ngữ cảnh, và các nghiên cứu khác cho thấy việc truy xuất kém chất lượng có thể khiến RAG cho kết quả còn tệ hơn không truy xuất; đồng thời cũng ghi nhận rằng các đoạn văn có liên quan bề mặt nhưng sai lệch có thể làm lệch câu trả lời của LLM. Thứ ba, giới hạn khi xử lý ngữ cảnh dài: Liu và cộng sự \cite{liu2024lost} phát hiện hiện tượng ``lạc ở giữa'' (lost in the middle), trong đó mô hình sử dụng thông tin ở đầu và cuối ngữ cảnh tốt hơn hẳn so với thông tin ở giữa. Hạn chế này càng nghiêm trọng với LRM, vốn đã có chuỗi suy luận rất dài.
+Đối với các bài toán suy luận nhiều bước, Standard RAG bộc lộ ba hạn chế chính. Thứ nhất, truy xuất theo hướng vấn đề (problem-oriented): nhu cầu tri thức thay đổi trong quá trình giải, nên một truy vấn ban đầu không thể bao quát mọi thông tin cần cho từng bước \cite{trivedi2023ircot,li2025searcho1}. Thứ hai, nhiễu từ tài liệu không liên quan: Shi và cộng sự \cite{shi2023distracted} chứng minh LLM rất dễ bị phân tâm bởi thông tin không liên quan trong ngữ cảnh, và các nghiên cứu khác cho thấy việc truy xuất kém chất lượng có thể khiến RAG cho kết quả còn tệ hơn không truy xuất; đồng thời cũng ghi nhận rằng các đoạn văn có liên quan bề mặt nhưng sai lệch có thể làm lệch câu trả lời của LLM. Thứ ba, giới hạn khi xử lý ngữ cảnh dài: Liu và cộng sự \cite{liu2024lost} phát hiện hiện tượng ``lạc ở giữa'' (lost in the middle), trong đó mô hình sử dụng thông tin ở đầu và cuối ngữ cảnh tốt hơn hẳn so với thông tin ở giữa. Hạn chế này càng nghiêm trọng với LRM, vốn đã có chuỗi suy luận rất dài.
 
 Để giảm nhiễu và độ dài ngữ cảnh, một nhánh nghiên cứu tập trung vào nén và tinh lọc tài liệu truy xuất. RECOMP \cite{xu2024recomp} huấn luyện các bộ nén trích xuất và tóm tắt để rút gọn tài liệu trước khi đưa vào mô hình, và có thể trả về chuỗi rỗng khi tài liệu không hữu ích. Một số công trình khác đề xuất tinh lọc tài liệu theo cấu trúc phân cấp cho RAG ngữ cảnh dài. Mô-đun Reason-in-Documents của Search-o1 thuộc nhánh này, nhưng khác ở chỗ quá trình tinh lọc được thực hiện bởi chính LRM, có điều kiện trên chuỗi suy luận trước đó và không yêu cầu huấn luyện.
 
@@ -192,7 +192,7 @@ Sau Search-o1, một làn sóng nghiên cứu áp dụng học tăng cường ki
 
 \subsection{Nghiên cứu sâu (deep research)}
 
-Mở rộng hơn nữa, WebThinker, cũng do nhóm tác giả của Search-o1 phát triển, trang bị cho LRM khả năng tự duyệt Web sâu: không chỉ tìm kiếm mà còn tự điều hướng qua các liên kết, thu thập thông tin và viết báo cáo nghiên cứu dài, kết hợp với học tăng cường để tối ưu việc sử dụng công cụ. Hướng nghiên cứu này cho thấy Search-o1 đóng vai trò nền tảng cho thế hệ hệ thống ``nghiên cứu sâu'' dựa trên LRM.
+Mở rộng hơn nữa, WebThinker \cite{li2025webthinker}, cũng do nhóm tác giả của Search-o1 phát triển, trang bị cho LRM khả năng tự duyệt Web sâu: không chỉ tìm kiếm mà còn tự điều hướng qua các liên kết, thu thập thông tin và viết báo cáo nghiên cứu dài, kết hợp với học tăng cường để tối ưu việc sử dụng công cụ. Hướng nghiên cứu này cho thấy Search-o1 đóng vai trò nền tảng cho thế hệ hệ thống ``nghiên cứu sâu'' dựa trên LRM.
 
 \subsection{So sánh tổng hợp}
 

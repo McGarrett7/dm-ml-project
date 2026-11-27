@@ -363,16 +363,13 @@
 
 % ===================================================
 \appendix
-\titleformat{\chapter}[hang]{\centering\bfseries}{PHỤ LỤC \thechapter.\ }{0pt}{}[]
-\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{{\bfseries PHỤ LỤC \thecontentslabel.\ }}{}{\titlerule*[0.3pc]{.}\contentspage}
-\chapter{CÁC PROMPT SỬ DỤNG}
-\label{appendix:Prompts}
-\subfile{Chuong/Phu_luc_A_Prompt}
-
-\chapter{TỔ CHỨC MÃ NGUỒN}
-\label{appendix:Code}
-\subfile{Chuong/Phu_luc_B_Ma_nguon}
-
+% Chỉ có một phụ lục: không đánh chữ cái, mục bên trong đánh số 1, 2
+\titleformat{\chapter}[hang]{\centering\bfseries}{PHỤ LỤC.\ }{0pt}{}[]
+\titlecontents{chapter}[0.0cm]{\bfseries\vspace{0.3cm}}{{\bfseries PHỤ LỤC.\ }}{}{\titlerule*[0.3pc]{.}\contentspage}
+\renewcommand{\thesection}{\arabic{section}}
+\newcommand{\tenphuluc}{PHỤ LỤC}
+\renewcommand{\chaptermark}[1]{\markboth{\protect\tenphuluc.\ #1}{}}
+\titleformat{\section}[hang]{\bfseries}{\arabic{section}\ \ \ \ }{0pt}{}[]
 \chapter{VÍ DỤ MINH HỌA}
 \label{appendix:Examples}
 \subfile{Chuong/Phu_luc_C_Vi_du}

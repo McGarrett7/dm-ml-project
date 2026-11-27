@@ -19,14 +19,14 @@ Bài báo tự nêu ba hạn chế~\cite{li2025searcho1}. Mô hình chỉ có m�
 \toprule
 \textbf{Hướng} & \textbf{Công trình tiêu biểu} & \textbf{Khả thi với nhóm} \\
 \midrule
-RL cho tác tử tìm kiếm & Search-R1~\cite{jin2025searchr1}, s3~\cite{jiang2025s3} & Thấp: cần huấn luyện trên 4 đến 8 GPU A100 \\
-Nhiều công cụ (thêm chạy mã) & START~\cite{li2025start}, Agentic Reasoning~\cite{wu2025agenticreasoning} & Trung bình: điểm mới chỉ ở cách định tuyến \\
-Tinh lọc tài liệu rẻ hơn & RECOMP~\cite{xu2024recomp}, LongRefiner~\cite{jin2025longrefiner} & Cao: chỉ thay bước Reason-in-Documents \\
-Chi phí và tìm kiếm thừa & OTC~\cite{wang2025otc}, nghiên cứu về tìm thừa~\cite{xie2026oversearching} & Cao cho phần đo đạc và cổng chặn \\
-Kiểm chứng nguồn & Astute RAG~\cite{wang2025astuterag} & Trung bình: cần gán nhãn tay \\
-Đa phương thức & MMSearch-R1~\cite{wu2025mmsearchr1} & Thấp: cần LRM đa phương thức \\
-Nghiên cứu sâu nhiều bước & WebThinker~\cite{li2025webthinker}, ASearcher~\cite{gao2026asearcher} & Thấp nếu huấn luyện \\
-Tiếng Việt & VIMQA~\cite{le2022vimqa}, UIT-ViQuAD 2.0~\cite{nguyen2022viquad2} & Trung bình: vướng quyền dùng dữ liệu \\
+RL cho tác tử tìm kiếm & Search-R1~\cite{jin2025searchr1}, s3 & Thấp: cần huấn luyện trên 4 đến 8 GPU A100 \\
+Nhiều công cụ (thêm chạy mã) & START, Agentic Reasoning & Trung bình: điểm mới chỉ ở cách định tuyến \\
+Tinh lọc tài liệu rẻ hơn & RECOMP~\cite{xu2024recomp}, LongRefiner & Cao: chỉ thay bước Reason-in-Documents \\
+Chi phí và tìm kiếm thừa & OTC, nghiên cứu về tìm thừa~\cite{xie2026oversearching} & Cao cho phần đo đạc và cổng chặn \\
+Kiểm chứng nguồn & Astute RAG & Trung bình: cần gán nhãn tay \\
+Đa phương thức & MMSearch-R1 & Thấp: cần LRM đa phương thức \\
+Nghiên cứu sâu nhiều bước & WebThinker, ASearcher & Thấp nếu huấn luyện \\
+Tiếng Việt & VIMQA, UIT-ViQuAD 2.0 & Trung bình: vướng quyền dùng dữ liệu \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -41,9 +41,9 @@ Ngày 25/11/2026, trước khi cài đặt, nhóm rà soát công trình gần n
 
 Nhóm thứ nhất dùng từ do dự để đo độ bất định. SELFDOUBT~\cite{selfdoubt2026} tính tỉ số giữa số từ do dự và số từ kiểm tra (HVR) trên toàn bộ vết suy luận. Tỉ số này đạt AUROC trung bình 0.751 khi dự đoán câu sai. Vì SELFDOUBT chỉ đo trên vết đã hoàn tất, phần kiểm tra tín hiệu của nhóm là phép tái lập.
 
-Nhóm thứ hai dùng từ ngập ngừng để kích hoạt một hành động ngay lúc sinh. UGL~\cite{ugl2026} chèn câu bảo mô hình nhìn lại ảnh, TrigReason~\cite{trigreason2026} chuyển việc cho một LRM lớn hơn, còn START chèn gợi ý dùng Python sau ``Wait''. Về cơ chế, HedgeGate là cách làm này với hành động đổi thành tìm kiếm web.
+Nhóm thứ hai dùng từ ngập ngừng để kích hoạt một hành động ngay lúc sinh. UGL chèn câu bảo mô hình nhìn lại ảnh, TrigReason~\cite{trigreason2026} chuyển việc cho một LRM lớn hơn, còn START chèn gợi ý dùng Python sau ``Wait''. Về cơ chế, HedgeGate là cách làm này với hành động đổi thành tìm kiếm web.
 
-Nhóm thứ ba có cùng mục tiêu là quyết định khi nào truy xuất. ReaLM-Retrieve~\cite{guo2026realmretrieve} học bằng RL một chính sách truy xuất có dùng đặc trưng đếm từ do dự. Cổng hồi quy logistic của HedgeGate là phiên bản hộp đen của ý này. Probe\&Prefill~\cite{probeprefill2026} gắn cổng cho chính Search-o1 bằng bộ dò tuyến tính trên trạng thái ẩn, giảm 48 đến 56\% số lần tìm. BeyondUncertainty~\cite{sah2026beyond} dùng đối chứng ngẫu nhiên khớp số lần truy xuất, là tiền lệ cho đối chứng của nhóm.
+Nhóm thứ ba có cùng mục tiêu là quyết định khi nào truy xuất. ReaLM-Retrieve~\cite{guo2026realmretrieve} học bằng RL một chính sách truy xuất có dùng đặc trưng đếm từ do dự. Cổng hồi quy logistic của HedgeGate là phiên bản hộp đen của ý này. Probe\&Prefill~\cite{probeprefill2026} gắn cổng cho chính Search-o1 bằng bộ dò tuyến tính trên trạng thái ẩn, giảm 48 đến 56\% số lần tìm. BeyondUncertainty dùng đối chứng ngẫu nhiên khớp số lần truy xuất, là tiền lệ cho đối chứng của nhóm.
 
 \begin{table}[htbp]
 \centering
@@ -72,7 +72,7 @@ HedgeGate & mật độ do dự & gợi ý tìm web & \cmark & \cmark & \cmark &
 \end{minipage}
 \end{table}
 
-Một số kết quả lại đi ngược ý tưởng này. SearchHorizonBench~\cite{searchhorizon2026} thấy các bộ ước lượng bất định giải thích chưa tới 2\% phương sai của lợi ích tìm kiếm. VoS~\cite{vos2026} thấy độ bất định không xác định được bước nên can thiệp. Giả thuyết về lợi ích của việc tìm đúng lúc vì vậy chỉ mang tính thăm dò.
+Một số kết quả lại đi ngược ý tưởng này. SearchHorizonBench thấy các bộ ước lượng bất định giải thích chưa tới 2\% phương sai của lợi ích tìm kiếm. VoS thấy độ bất định không xác định được bước nên can thiệp. Giả thuyết về lợi ích của việc tìm đúng lúc vì vậy chỉ mang tính thăm dò.
 
 Điểm mới của HedgeGate ở mức thấp đến vừa, vì gần như mọi thành phần đều có tiền lệ sát. Đến ngày rà soát, nhóm chưa thấy công trình đã công bố nào dùng từ do dự của LRM để kích hoạt tìm kiếm web, không huấn luyện, trong vòng lặp kiểu Search-o1. Đóng góp chính là phép thử có đối chứng ngẫu nhiên cho cơ chế này và thí nghiệm rẽ nhánh E3. Cổng chặn truy vấn gần trùng chỉ là phép tái lập hộp đen ý tưởng của Probe\&Prefill. Đợt rà soát có giới hạn, nên có thể còn bản thảo liên quan chưa được tìm thấy.
 
@@ -127,7 +127,7 @@ Tín hiệu chính là từ vựng của chuỗi suy luận. HedgeGate dùng ba 
 \item \emph{kiểm tra} (11 mẫu, theo SELFDOUBT): ``check'', ``verify'', ``double-check''\ldots;
 \item \emph{phản tư} (7 mẫu): ``wait'', ``hmm'', ``alternatively''\ldots
 \end{itemize}
-Lớp phản tư được tách riêng vì tài liệu chưa thống nhất về vai trò của ``wait''~\cite{kim2026epistemic,trigreason2026}. Cách chia ba lớp vì vậy là một giả thuyết, được kiểm tra ở E2.
+Lớp phản tư được tách riêng vì tài liệu chưa thống nhất về vai trò của ``wait''~\cite{trigreason2026}. Cách chia ba lớp vì vậy là một giả thuyết, được kiểm tra ở E2.
 
 Đoạn dài tự nhiên chứa nhiều từ hơn, nên HedgeGate dùng mật độ, tức số lần khớp trên 1\,000 từ:
 \begin{equation}
@@ -151,7 +151,7 @@ Biến thể đơn giản nhất dùng thẳng $s_t = h_{\text{epi}}(w_t)$ làm 
 \subsection{Chính sách kích hoạt và các đối chứng}
 \label{sec:ch5-policy}
 
-Bộ kích hoạt chỉ bật khi $s_t \geq \tau$ và các điều kiện an toàn đều thỏa. Phải qua ít nhất 600 token kể từ lần tìm gần nhất (thời gian chờ). Mỗi câu có tối đa 3 lần kích hoạt. Mô hình chưa viết đáp án và không đang viết dở truy vấn. Thời gian chờ và việc không kích hoạt trong phần trả lời được mượn từ UGL. Khi kích hoạt tại đoạn $t$, phần văn bản sau đoạn $t$ bị bỏ. Bộ điều phối nối câu gợi ý cố định \emph{``Hmm, I am not fully certain about this. Let me verify it with a quick search.''} (Mục~\ref{sec:plA-hint}) cùng thẻ \bsq{}. Mô hình được gọi thêm một lần ngắn, tối đa 64 token, để viết truy vấn. Nếu truy vấn rỗng, chuỗi được khôi phục về trước câu gợi ý.
+Bộ kích hoạt chỉ bật khi $s_t \geq \tau$ và các điều kiện an toàn đều thỏa. Phải qua ít nhất 600 token kể từ lần tìm gần nhất (thời gian chờ). Mỗi câu có tối đa 3 lần kích hoạt. Mô hình chưa viết đáp án và không đang viết dở truy vấn. Thời gian chờ và việc không kích hoạt trong phần trả lời được mượn từ UGL. Khi kích hoạt tại đoạn $t$, phần văn bản sau đoạn $t$ bị bỏ. Bộ điều phối nối câu gợi ý cố định \emph{``Hmm, I am not fully certain about this. Let me verify it with a quick search.''} cùng thẻ \bsq{}. Mô hình được gọi thêm một lần ngắn, tối đa 64 token, để viết truy vấn. Nếu truy vấn rỗng, chuỗi được khôi phục về trước câu gợi ý.
 
 Để tách lợi ích của \emph{thời điểm} tìm khỏi lợi ích của việc tìm \emph{nhiều hơn}, HedgeGate được so với các bộ kích hoạt đối chứng có cùng điều kiện an toàn. Đối chứng chính là bộ \emph{ngẫu nhiên}, kích hoạt ở mỗi ranh giới với xác suất $p$ cố định. Ba đối chứng mô tả kích hoạt theo chu kỳ như IRCoT~\cite{trivedi2023ircot}, sau ``wait'' như START, hoặc khi từ do dự lặp lại qua nhiều đoạn như TrigReason.
 
@@ -321,12 +321,12 @@ Kết quả cần được đọc cùng bốn hạn chế. Thứ nhất, cỡ m�
 
 Việc gần nhất là chạy nốt phần E4 còn thiếu (bốn bộ hỏi đáp, ba đối chứng mô tả, biến thể chỉ bật cổng) và tăng số câu của E3. Bốn hướng khác cũng dùng lại được bản cài đặt hiện có.
 
-\textbf{Học tăng cường thu nhỏ.} Một mô hình cỡ 1.5B được huấn luyện bằng GRPO (Mục~\ref{section:2.2}) với LoRA, phần thưởng F1 và môi trường BM25~\cite{robertson2009bm25} chạy trên CPU. Theo s3, khoảng 2\,400 mẫu đã đủ để huấn luyện phần tìm kiếm~\cite{jiang2025s3}. Câu hỏi cần trả lời là huấn luyện có giúp mô hình tìm đúng lúc hơn chỉ dẫn hay không.
+\textbf{Học tăng cường thu nhỏ.} Một mô hình cỡ 1.5B được huấn luyện bằng GRPO (Mục~\ref{section:2.2}) với LoRA, phần thưởng F1 và môi trường BM25 chạy trên CPU. Theo s3, khoảng 2\,400 mẫu đã đủ để huấn luyện phần tìm kiếm. Câu hỏi cần trả lời là huấn luyện có giúp mô hình tìm đúng lúc hơn chỉ dẫn hay không.
 
-\textbf{Search-o1-Lite.} Reason-in-Documents là phần chi phí tăng nhiều nhất của HedgeGate (Bảng~\ref{tab:ch5-cost}). Hướng này thay bước đó bằng một bộ chọn câu hoặc một mô hình nhỏ như LongRefiner~\cite{jin2025longrefiner}.
+\textbf{Search-o1-Lite.} Reason-in-Documents là phần chi phí tăng nhiều nhất của HedgeGate (Bảng~\ref{tab:ch5-cost}). Hướng này thay bước đó bằng một bộ chọn câu hoặc một mô hình nhỏ như LongRefiner.
 
 \textbf{Tiếng Việt.} Với VIMQA và UIT-ViQuAD 2.0, các biến cần kiểm soát là ngôn ngữ truy vấn, nguồn tìm kiếm và ngôn ngữ của phần suy nghĩ. Hàm chuẩn hóa EM/F1 của mã gốc bỏ mạo từ tiếng Anh, nên cần thay bằng chuẩn hóa Unicode và F1 theo âm tiết.
 
-\textbf{Công cụ chạy mã Python.} Phần đáng nghiên cứu là định tuyến theo lớp từ. Từ thuộc lớp kiểm tra (``recompute'') gợi ý mô hình muốn tính lại, nên phù hợp với chạy mã. Từ do dự nhận thức gợi ý mô hình thiếu một sự kiện, nên phù hợp với tìm kiếm. Có thể đánh giá trên AIME24, AMC23 và MATH500~\cite{lightman2024verify}.
+\textbf{Công cụ chạy mã Python.} Phần đáng nghiên cứu là định tuyến theo lớp từ. Từ thuộc lớp kiểm tra (``recompute'') gợi ý mô hình muốn tính lại, nên phù hợp với chạy mã. Từ do dự nhận thức gợi ý mô hình thiếu một sự kiện, nên phù hợp với tìm kiếm. Có thể đánh giá trên AIME24, AMC23 và MATH500.
 
 \end{document}
