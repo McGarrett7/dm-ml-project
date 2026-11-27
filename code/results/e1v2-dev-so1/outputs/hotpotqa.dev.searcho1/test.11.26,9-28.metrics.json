@@ -1,0 +1,10 @@
+{
+    "overall": {
+        "em": 0.5,
+        "acc": 0.5,
+        "f1": 0.5666666666666667,
+        "math_equal": 0.0,
+        "num_valid_answer": "16 of 20",
+        "query_latency": "237938 ms"
+    }
+}

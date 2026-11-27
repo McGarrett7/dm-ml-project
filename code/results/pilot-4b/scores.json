@@ -1,0 +1,50 @@
+[
+ {
+  "run": "bamboogle.dev.searcho1",
+  "n": 12,
+  "acc": 0.1667,
+  "f1": 0.2083,
+  "tag_rate": 0.667,
+  "searches": 1.58,
+  "n_trig": 0.0,
+  "gen_tokens": 597,
+  "refine_tokens": 884,
+  "valid": 1.0
+ },
+ {
+  "run": "gpqa.dev.direct",
+  "n": 12,
+  "acc": 0.75,
+  "f1": 0.75,
+  "tag_rate": 0.0,
+  "searches": 0.0,
+  "n_trig": 0.0,
+  "gen_tokens": 5492,
+  "refine_tokens": 0,
+  "valid": 1.0
+ },
+ {
+  "run": "gpqa.dev.hedge",
+  "n": 12,
+  "acc": 0.5833,
+  "f1": 0.5833,
+  "tag_rate": 1.0,
+  "searches": 2.25,
+  "n_trig": 2.67,
+  "gen_tokens": 5842,
+  "refine_tokens": 2438,
+  "valid": 1.0
+ },
+ {
+  "run": "gpqa.dev.searcho1",
+  "n": 12,
+  "acc": 0.8333,
+  "f1": 0.8333,
+  "tag_rate": 0.0,
+  "searches": 0.0,
+  "n_trig": 0.0,
+  "gen_tokens": 4216,
+  "refine_tokens": 0,
+  "valid": 1.0
+ }
+]

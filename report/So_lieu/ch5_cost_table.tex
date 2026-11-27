@@ -1,0 +1,24 @@
+% Tệp sinh tự động bởi analysis/make_tex_ch5.py. Không sửa tay.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Chi phí trung bình mỗi câu trên 50 câu đầu của tập kiểm tra GPQA (E4)}
+\label{tab:ch5-cost}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{2.4cm}}
+\toprule
+\textbf{Chỉ số} & \textbf{Search-o1} & \textbf{HedgeGate} & \makecell{\textbf{Ngẫu nhiên}\\\textbf{khớp số lần}} \\
+\midrule
+Lần tìm thật sự: tự phát / kích hoạt & 0.30 / 0.00 & 0.44 / 0.60 & 0.14 / 1.04 \\
+Truy vấn bị chặn: trùng / vượt giới hạn & 0.00 / 0.10 & 0.16 / 0.10 & 0.14 / 0.00 \\
+Token sinh của chuỗi chính & 5\,096 & 5\,067 & 5\,493 \\
+Token vào Reason-in-Documents & 2\,014 & 6\,723 & 7\,139 \\
+Token ra Reason-in-Documents & 333 & 1\,058 & 1\,289 \\
+Token bị bỏ khi cắt & -- & 231 & 450 \\
+Số lời gọi LLM & 1.4 & 8.2 & 8.8 \\
+TPC theo~\eqref{eq:ch5-tpc} & 7\,983 & 8\,506 & 10\,597 \\
+Năng suất công cụ & 2.267 & 0.692 & 0.542 \\
+Thời gian trung vị (giây) & 897 & 1879 & 1914 \\
+\bottomrule
+\end{tabular}
+\end{table}

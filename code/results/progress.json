@@ -1,0 +1,601 @@
+{
+ "updated": "2026-11-27T06:16:04",
+ "jobs": [
+  {
+   "job": "pilot-8b",
+   "user": "tungnguyenson77",
+   "model": "Qwen/Qwen3-8B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 56.89999999999999,
+   "stage": "hoàn tất",
+   "runs_total": 4,
+   "runs_done": {
+    "gpqa.dev.direct": [
+     "0",
+     12.8
+    ],
+    "gpqa.dev.searcho1": [
+     "0",
+     9.1
+    ],
+    "bamboogle.dev.searcho1": [
+     "0",
+     10.7
+    ],
+    "gpqa.dev.hedge": [
+     "0",
+     24.3
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tungnguyenson77/searcho1-pilot-8b"
+  },
+  {
+   "job": "pilot-14b",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 67.69999999999999,
+   "stage": "hoàn tất",
+   "runs_total": 4,
+   "runs_done": {
+    "gpqa.dev.direct": [
+     "0",
+     11.7
+    ],
+    "gpqa.dev.searcho1": [
+     "0",
+     12.2
+    ],
+    "bamboogle.dev.searcho1": [
+     "0",
+     8.4
+    ],
+    "gpqa.dev.hedge": [
+     "0",
+     35.4
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-pilot-14b"
+  },
+  {
+   "job": "pilot-4b",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-4B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 48.8,
+   "stage": "hoàn tất",
+   "runs_total": 4,
+   "runs_done": {
+    "gpqa.dev.direct": [
+     "0",
+     8.7
+    ],
+    "gpqa.dev.searcho1": [
+     "0",
+     6.1
+    ],
+    "bamboogle.dev.searcho1": [
+     "0",
+     7.4
+    ],
+    "gpqa.dev.hedge": [
+     "0",
+     26.6
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-pilot-4b"
+  },
+  {
+   "job": "e1-gpqa-test",
+   "user": "tungnguyenson77",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy ",
+   "runs_total": 3,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "tungnguyenson77/searcho1-e1-gpqa-test"
+  },
+  {
+   "job": "e1-dev",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 12:40: lỗi <|im_end|> trong khối kết quả tìm kiếm",
+   "runs_total": 11,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e1-dev"
+  },
+  {
+   "job": "e1-qa-test",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 12:40: lỗi <|im_end|> trong khối kết quả tìm kiếm",
+   "runs_total": 9,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-e1-qa-test"
+  },
+  {
+   "job": "e1v2-dev-so1",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 293.1,
+   "stage": "hoàn tất",
+   "runs_total": 5,
+   "runs_done": {
+    "gpqa.dev.searcho1": [
+     "0",
+     49.0
+    ],
+    "bamboogle.dev.searcho1": [
+     "0",
+     41.3
+    ],
+    "musique.dev.searcho1": [
+     "0",
+     52.1
+    ],
+    "hotpotqa.dev.searcho1": [
+     "0",
+     79.5
+    ],
+    "2wiki.dev.searcho1": [
+     "0",
+     71.2
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e1v2-dev-so1"
+  },
+  {
+   "job": "e1v2-qa-test",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy ",
+   "runs_total": 9,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-e1v2-qa-test"
+  },
+  {
+   "job": "e1v2-gpqa-so1",
+   "user": "tungnguyenson77",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 168.2,
+   "stage": "hoàn tất",
+   "runs_total": 1,
+   "runs_done": {
+    "gpqa.test.searcho1": [
+     "0",
+     168.2
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tungnguyenson77/searcho1-e1v2-gpqa-so1"
+  },
+  {
+   "job": "e1v2-2wiki40",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 116.9,
+   "stage": "hoàn tất",
+   "runs_total": 2,
+   "runs_done": {
+    "2wiki.test.searcho1": [
+     "0",
+     112.9
+    ],
+    "2wiki.test.direct": [
+     "0",
+     4.0
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-e1v2-2wiki40"
+  },
+  {
+   "job": "e1v2-dev-base",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 165.1,
+   "stage": "hoàn tất",
+   "runs_total": 6,
+   "runs_done": {
+    "gpqa.dev.direct": [
+     "0",
+     53.9
+    ],
+    "gpqa.dev.stdrag": [
+     "0",
+     103.1
+    ],
+    "bamboogle.dev.direct": [
+     "0",
+     1.8
+    ],
+    "musique.dev.direct": [
+     "0",
+     1.9
+    ],
+    "hotpotqa.dev.direct": [
+     "0",
+     1.7
+    ],
+    "2wiki.dev.direct": [
+     "0",
+     2.7
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e1v2-dev-base"
+  },
+  {
+   "job": "e4r-gpqa-hedge",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy ",
+   "runs_total": 1,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e4r-gpqa-hedge"
+  },
+  {
+   "job": "e4r-gpqa-random",
+   "user": "tungnguyenson77",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy ",
+   "runs_total": 1,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "tungnguyenson77/searcho1-e4r-gpqa-random"
+  },
+  {
+   "job": "e3r-gpqa",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy ",
+   "runs_total": 1,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e3r-gpqa"
+  },
+  {
+   "job": "e3r-gpqa",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "ĐÃ HỦY",
+   "elapsed_min": 0.0,
+   "stage": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy ",
+   "runs_total": 1,
+   "runs_done": {},
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-e3r-gpqa"
+  },
+  {
+   "job": "e4s-gpqa-hedge",
+   "user": "tungnguyenson77",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 85.3,
+   "stage": "hoàn tất",
+   "runs_total": 1,
+   "runs_done": {
+    "gpqa.test.hedge": [
+     "0",
+     85.3
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tungnguyenson77/searcho1-e4s-gpqa-hedge"
+  },
+  {
+   "job": "e4s-gpqa-random",
+   "user": "tungnguyenson77",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 102.2,
+   "stage": "hoàn tất",
+   "runs_total": 1,
+   "runs_done": {
+    "gpqa.test.random": [
+     "0",
+     102.2
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tungnguyenson77/searcho1-e4s-gpqa-random"
+  },
+  {
+   "job": "e3s-gpqa-base",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 207.4,
+   "stage": "hoàn tất",
+   "runs_total": 3,
+   "runs_done": {
+    "gpqa.dev.e3": [
+     "0",
+     67.4
+    ],
+    "gpqa.test.direct": [
+     "0",
+     49.5
+    ],
+    "gpqa.test.stdrag": [
+     "0",
+     90.5
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e3s-gpqa-base"
+  },
+  {
+   "job": "e1s-qa-bamboogle",
+   "user": "tommylang",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 52.0,
+   "stage": "hoàn tất",
+   "runs_total": 2,
+   "runs_done": {
+    "bamboogle.test.searcho1": [
+     "0",
+     49.4
+    ],
+    "bamboogle.test.direct": [
+     "0",
+     2.6
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "tommylang/searcho1-e1s-qa-bamboogle"
+  },
+  {
+   "job": "e1s-qa-musique",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 46.9,
+   "stage": "hoàn tất",
+   "runs_total": 2,
+   "runs_done": {
+    "musique.test.searcho1": [
+     "0",
+     44.4
+    ],
+    "musique.test.direct": [
+     "0",
+     2.5
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-e1s-qa-musique"
+  },
+  {
+   "job": "e1s-qa-hotpotqa",
+   "user": "nhungtrangleesa",
+   "model": "Qwen/Qwen3-14B-AWQ",
+   "status": "COMPLETE",
+   "elapsed_min": 52.400000000000006,
+   "stage": "hoàn tất",
+   "runs_total": 2,
+   "runs_done": {
+    "hotpotqa.test.searcho1": [
+     "0",
+     49.7
+    ],
+    "hotpotqa.test.direct": [
+     "0",
+     2.7
+    ]
+   },
+   "current": null,
+   "progress": "",
+   "ref": "nhungtrangleesa/searcho1-e1s-qa-hotpotqa"
+  }
+ ],
+ "scores": {
+  "pilot-8b": [
+   {
+    "run": "bamboogle.dev.searcho1",
+    "n": 12,
+    "acc": 0.25,
+    "f1": 0.4306,
+    "tag_rate": 0.833,
+    "searches": 2.5,
+    "n_trig": 0.0,
+    "gen_tokens": 1061,
+    "refine_tokens": 1690,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.direct",
+    "n": 12,
+    "acc": 0.75,
+    "f1": 0.75,
+    "tag_rate": 0.0,
+    "searches": 0.0,
+    "n_trig": 0.0,
+    "gen_tokens": 6542,
+    "refine_tokens": 0,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.hedge",
+    "n": 12,
+    "acc": 0.6667,
+    "f1": 0.6667,
+    "tag_rate": 1.0,
+    "searches": 2.75,
+    "n_trig": 2.75,
+    "gen_tokens": 5189,
+    "refine_tokens": 2709,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.searcho1",
+    "n": 12,
+    "acc": 0.5833,
+    "f1": 0.5833,
+    "tag_rate": 0.167,
+    "searches": 0.17,
+    "n_trig": 0.0,
+    "gen_tokens": 4482,
+    "refine_tokens": 139,
+    "valid": 1.0
+   }
+  ],
+  "pilot-14b": [
+   {
+    "run": "bamboogle.dev.searcho1",
+    "n": 12,
+    "acc": 0.5,
+    "f1": 0.5417,
+    "tag_rate": 0.833,
+    "searches": 1.58,
+    "n_trig": 0.0,
+    "gen_tokens": 735,
+    "refine_tokens": 682,
+    "valid": 0.917
+   },
+   {
+    "run": "gpqa.dev.direct",
+    "n": 12,
+    "acc": 0.8333,
+    "f1": 0.8333,
+    "tag_rate": 0.0,
+    "searches": 0.0,
+    "n_trig": 0.0,
+    "gen_tokens": 5326,
+    "refine_tokens": 0,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.hedge",
+    "n": 12,
+    "acc": 0.8333,
+    "f1": 0.8333,
+    "tag_rate": 1.0,
+    "searches": 2.92,
+    "n_trig": 2.83,
+    "gen_tokens": 5410,
+    "refine_tokens": 2833,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.searcho1",
+    "n": 12,
+    "acc": 0.8333,
+    "f1": 0.8333,
+    "tag_rate": 0.25,
+    "searches": 0.25,
+    "n_trig": 0.0,
+    "gen_tokens": 4204,
+    "refine_tokens": 323,
+    "valid": 1.0
+   }
+  ],
+  "pilot-4b": [
+   {
+    "run": "bamboogle.dev.searcho1",
+    "n": 12,
+    "acc": 0.1667,
+    "f1": 0.2083,
+    "tag_rate": 0.667,
+    "searches": 1.58,
+    "n_trig": 0.0,
+    "gen_tokens": 597,
+    "refine_tokens": 884,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.direct",
+    "n": 12,
+    "acc": 0.75,
+    "f1": 0.75,
+    "tag_rate": 0.0,
+    "searches": 0.0,
+    "n_trig": 0.0,
+    "gen_tokens": 5492,
+    "refine_tokens": 0,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.hedge",
+    "n": 12,
+    "acc": 0.5833,
+    "f1": 0.5833,
+    "tag_rate": 1.0,
+    "searches": 2.25,
+    "n_trig": 2.67,
+    "gen_tokens": 5842,
+    "refine_tokens": 2438,
+    "valid": 1.0
+   },
+   {
+    "run": "gpqa.dev.searcho1",
+    "n": 12,
+    "acc": 0.8333,
+    "f1": 0.8333,
+    "tag_rate": 0.0,
+    "searches": 0.0,
+    "n_trig": 0.0,
+    "gen_tokens": 4216,
+    "refine_tokens": 0,
+    "valid": 1.0
+   }
+  ],
+  "e1v2-dev-so1": [],
+  "e1v2-gpqa-so1": [],
+  "e1v2-2wiki40": [],
+  "e1v2-dev-base": [],
+  "e4s-gpqa-hedge": [],
+  "e4s-gpqa-random": [],
+  "e3s-gpqa-base": [],
+  "e1s-qa-bamboogle": [],
+  "e1s-qa-musique": [],
+  "e1s-qa-hotpotqa": []
+ }
+}

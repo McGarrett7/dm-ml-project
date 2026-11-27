@@ -1,0 +1,56 @@
+{
+  "gpqa": {
+    "n_questions": 49,
+    "n_boundaries_eligible_mean": 57.48979591836735,
+    "target_triggers": 1.0,
+    "hedge": {
+      "score": "h_epi",
+      "tau": 36.3636,
+      "percentile": 95.0,
+      "sim_triggers_mean": 1.0
+    },
+    "lr": {
+      "tau": 0.5694770846492239,
+      "sim_triggers_mean": 1.4489795918367347,
+      "gate_file": "gate_lr_gpqa.joblib"
+    },
+    "random_p": 0.023238,
+    "random_sim_triggers_mean": 1.0000110922454204,
+    "interval_k": 36,
+    "interval_sim_triggers_mean": 1.0,
+    "start_sim_triggers_mean": 2.6122448979591835,
+    "trigreason_sim_triggers_mean": 2.020408163265306,
+    "chosen": "hedge"
+  },
+  "qa": {
+    "n_questions": 80,
+    "n_boundaries_eligible_mean": 7.4625,
+    "target_triggers": 1.0,
+    "hedge": {
+      "score": "h_epi",
+      "tau": 26.3158,
+      "percentile": 70.0,
+      "sim_triggers_mean": 0.1375
+    },
+    "lr": {
+      "tau": 0.8584364356281968,
+      "sim_triggers_mean": 0.0125,
+      "gate_file": "gate_lr_qa.joblib"
+    },
+    "random_p": 0.008933,
+    "random_sim_triggers_mean": 0.012499467483099313,
+    "interval_k": 15,
+    "interval_sim_triggers_mean": 0.0125,
+    "start_sim_triggers_mean": 0.175,
+    "trigreason_sim_triggers_mean": 0.15,
+    "chosen": "lr"
+  },
+  "meta": {
+    "cooldown": 600,
+    "max_triggers": 3,
+    "window": 2,
+    "source_jobs": [
+      "e1v2-dev-so1"
+    ]
+  }
+}

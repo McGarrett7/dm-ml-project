@@ -1,0 +1,527 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Chương này gồm hai phần. Phần đầu (Mục~\ref{sec:ch4p-setup} đến Mục~\ref{sec:ch4p-discussion}) phân tích các kết quả thực nghiệm mà bài báo công bố~\cite{li2025searcho1}. Mọi số liệu trong phần này được trích từ bài báo; các phép tính trung bình, chênh lệch và nhận xét là của nhóm. Phần sau (Mục~\ref{sec:ch4-obstacles} đến Mục~\ref{sec:ch4-discussion}) trình bày thực nghiệm tái hiện Search-o1 của nhóm với tài nguyên hạn chế, nên mục tiêu là tái hiện xu hướng chứ không phải từng con số. Tiêu chí thành công được đặt trước khi có kết quả, và mọi bảng kết quả của phần này được sinh tự động từ bản ghi của các lượt chạy. Mục~\ref{sec:ch2-metrics} định nghĩa các độ đo và kiểm định dùng chung cho cả hai phần và cho Chương~\ref{chapter:Development}.
+
+% ======================================================================
+\section{Bộ dữ liệu và thiết lập của bài báo}\label{sec:ch4p-setup}
+
+\subsection{Bộ dữ liệu}
+
+Search-o1 được đánh giá trên hai nhóm nhiệm vụ (Bảng~\ref{tab:paper-datasets}). Nhóm suy luận khó gồm khoa học, toán và lập trình, chấm bằng Pass@1. Nhóm hỏi đáp miền mở gồm hai bộ một bước và bốn bộ nhiều bước, chấm bằng EM và F1 trên 500 câu đầu của bản FlashRAG.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Các bộ dữ liệu đánh giá của bài báo]{Các bộ dữ liệu đánh giá của bài báo (theo \cite{li2025searcho1}).}
+\label{tab:paper-datasets}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.35cm}@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Bộ dữ liệu} & \textbf{Mô tả} & \textbf{Độ đo} \\
+\midrule
+Suy luận khó & GPQA diamond~\cite{rein2024gpqa} & 198 câu trắc nghiệm khoa học trình độ tiến sĩ (vật lý, hóa học, sinh học); bản extended có 546 câu & Pass@1 \\
+ & MATH500 & 500 bài từ tập kiểm tra MATH & Pass@1 \\
+ & AMC23, AIME24 & 40 và 30 bài thi toán năm 2023 và 2024; AIME khó hơn hẳn & Pass@1 \\
+ & LiveCodeBench & 112 bài lập trình (08--11/2024), chia mức dễ, trung bình, khó & Pass@1 \\
+\midrule
+Hỏi đáp một bước & NQ, TriviaQA & Câu hỏi tra cứu sự kiện & EM, F1 \\
+\midrule
+Hỏi đáp nhiều bước & HotpotQA~\cite{yang2018hotpotqa} & Suy luận qua nhiều đoạn Wikipedia & EM, F1 \\
+ & 2WikiMultihopQA~\cite{ho2020twowiki} & Có đường suy luận tường minh & EM, F1 \\
+ & MuSiQue & Câu hỏi 2 đến 4 bước ghép từ câu một bước & EM, F1 \\
+ & Bamboogle~\cite{press2023selfask} & 125 câu mà Google trả lời sai & EM, F1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+GPQA được thiết kế để ``chống tra Google'': câu hỏi do chuyên gia soạn, người ngoài ngành khó tìm ra đáp án dù được dùng Internet~\cite{rein2024gpqa}. Vì vậy GPQA là phép thử phù hợp cho việc kết hợp tìm kiếm với suy luận chuyên sâu. Các bộ hỏi đáp nhiều bước đòi hỏi mô hình truy xuất rồi ghép nhiều mẩu thông tin.
+
+\subsection{Các phương pháp so sánh}
+
+Nhóm suy luận trực tiếp gồm năm mô hình mở và ba mô hình đóng. Các mô hình mở là QwQ-32B-Preview~\cite{qwen2024qwq}, Llama3.3-70B-Instruct và ba mô hình Qwen2.5: bản 32B, bản 72B và bản lập trình Coder-32B, đều ở dạng Instruct. Các mô hình đóng là DeepSeek-R1-Lite-Preview, GPT-4o và o1-preview~\cite{openai2024o1card}. Kết quả của mô hình đóng lấy từ công bố chính thức. Nhóm có truy xuất gồm RAG tiêu chuẩn, lấy 10 tài liệu cho câu hỏi gốc, và RAgent. RAgent để mô hình tự quyết định khi nào tìm; theo kiểu ReAct~\cite{yao2023react}, hệ thống trả về 10 đoạn trích và mô hình tự chọn URL cần tải toàn văn. Trong các bảng, tiền tố ``RAG-'' và ``RAgent-'' chỉ mô hình nền dùng với hai phương pháp này. Mọi mô hình dùng chung tham số sinh: tối đa 32\,768 token, nhiệt độ 0.7, top-$p$ 0.8, top-$k$ 20, hệ số phạt lặp 1.05. Tìm kiếm dùng Bing (khu vực US-EN, $k=10$) và Jina Reader. Thực nghiệm chạy trên tám GPU NVIDIA A800-80GB. Mục~\ref{section:3.7} đã chỉ ra rằng ngân sách token thực tế trong mã khác với mô tả này.
+
+% ======================================================================
+\section{Độ đo và kiểm định thống kê}\label{sec:ch2-metrics}
+
+\subsection{Độ đo chất lượng câu trả lời}
+
+Với các bộ hỏi đáp, báo cáo dùng khớp chính xác (exact match, EM) và F1 mức token như bài báo. Đáp án $\hat y$ được so với tập đáp án đúng $Y$ sau phép chuẩn hóa $\mathrm{norm}(\cdot)$. Phép này chuyển về chữ thường, bỏ dấu câu, bỏ mạo từ và gộp khoảng trắng. Gọi $P_y$ và $R_y$ là độ chính xác (precision) và độ phủ (recall) mức token của $\hat y$ so với $y$. Khi đó
+\begin{equation}\label{eq:ch2-emf1}
+\mathrm{EM}(\hat y,Y)=\max_{y\in Y}\mathbb{I}\big[\mathrm{norm}(\hat y)=\mathrm{norm}(y)\big],\qquad
+\mathrm{F1}(\hat y,Y)=\max_{y\in Y}\frac{2P_yR_y}{P_y+R_y}.
+\end{equation}
+EM rất khắt khe, chẳng hạn ``Barack Obama'' và ``Obama'' bị coi là khác nhau. F1 cho điểm một phần theo số token trùng.
+
+Với GPQA, độ đo là tỉ lệ trả lời đúng (accuracy) $\mathrm{Acc}=\frac1n\sum_{i=1}^{n}c_i$, với $c_i=1$ khi câu $i$ được trả lời đúng và $c_i=0$ nếu sai. Bài báo gọi đây là Pass@1 vì mỗi câu chỉ sinh một lần ở nhiệt độ 0.7~\cite{li2025searcho1}. Chiến lược dự phòng (back-off) của bài báo dùng đáp án của suy luận trực tiếp khi phương pháp có truy xuất không đưa ra đáp án cuối.
+
+\subsection{Entropy dự đoán và xấp xỉ top-$k$}
+
+Entropy dự đoán đo độ bất định của mô hình về token kế tiếp tại vị trí $t$:
+\begin{equation}\label{eq:ch2-entropy}
+H_t=-\sum_{v\in\mathcal{V}}p_\theta(v\mid x_{<t})\log p_\theta(v\mid x_{<t}),
+\end{equation}
+với $\mathcal{V}$ là bộ từ vựng. Máy chủ vLLM chỉ trả log-xác suất của năm token đứng đầu theo cấu hình của báo cáo. Phần xác suất còn lại được gộp thành một ô:
+\begin{equation}\label{eq:ch2-entropy-topk}
+\hat H_t=-\sum_{v\in\mathcal{T}_t}p_v\log p_v-p_{\text{rest}}\log p_{\text{rest}},\qquad p_{\text{rest}}=1-\sum_{v\in\mathcal{T}_t}p_v ,
+\end{equation}
+với $\mathcal{T}_t$ là tập token được trả về tại vị trí $t$. Vì mọi token ngoài $\mathcal{T}_t$ bị gộp làm một, $\hat H_t$ là một cận dưới của $H_t$.
+
+\subsection{Hồi quy logistic và AUROC}
+
+Khi điểm $u$ được học từ một véc-tơ đặc trưng $\mathbf{x}$, báo cáo dùng hồi quy logistic $P(y=1\mid\mathbf{x})=\sigma(\mathbf{w}^{\top}\mathbf{x}+b)$, với $\sigma$ là hàm sigmoid. AUROC (diện tích dưới đường cong ROC) đo khả năng một điểm $u$ tách hai lớp. Với $n_{+}$ mẫu dương có điểm $u_i$ và $n_{-}$ mẫu âm có điểm $u_j$,
+\begin{equation}\label{eq:ch2-auroc}
+\mathrm{AUROC}=\frac{1}{n_{+}n_{-}}\sum_{i=1}^{n_{+}}\sum_{j=1}^{n_{-}}\Big(\mathbb{I}[u_i>u_j]+\tfrac12\,\mathbb{I}[u_i=u_j]\Big).
+\end{equation}
+AUROC là xác suất một mẫu dương ngẫu nhiên có điểm cao hơn một mẫu âm ngẫu nhiên. Giá trị 0.5 ứng với điểm không mang thông tin, giá trị 1 ứng với tách hoàn toàn. AUROC không phụ thuộc ngưỡng $\tau$ và không đổi khi tỉ lệ hai lớp thay đổi. Khoảng tin cậy 95\% của AUROC lấy bằng bootstrap phân tầng 2\,000 lần, tức lấy mẫu lại riêng trong từng lớp.
+
+\subsection{Khoảng tin cậy bootstrap ghép cặp}
+
+Để so hai phương pháp $A$ và $B$ trên cùng $n$ câu, báo cáo dùng bootstrap ghép cặp~\cite{efron1994bootstrap}. Đặt $d_i=c_i^{B}-c_i^{A}\in\{-1,0,1\}$. Ở lượt thứ $b$, $n$ câu được lấy có hoàn lại và $\bar d^{*}_b$ là trung bình các $d_i$ tương ứng. Sau $n_{\text{boot}}=10\,000$ lượt, khoảng tin cậy 95\% của chênh lệch là
+\begin{equation}\label{eq:ch2-boot}
+\mathrm{CI}_{95\%}=\big[\,\bar d^{*}_{(0.025)},\;\bar d^{*}_{(0.975)}\,\big],
+\end{equation}
+với hai đầu mút là phân vị 2.5\% và 97.5\% của các giá trị bootstrap. Lấy mẫu theo cặp giữ nguyên tương quan giữa hai phương pháp trên cùng câu hỏi, nên khoảng~\eqref{eq:ch2-boot} thường hẹp hơn bootstrap riêng từng phương pháp.
+
+\subsection{Kiểm định McNemar chính xác và hiệu chỉnh Holm}
+
+Kiểm định McNemar~\cite{mcnemar1947} kiểm tra giả thuyết không ``hai phương pháp có cùng xác suất trả lời đúng''. Gọi $n_{01}$ là số câu $A$ đúng còn $B$ sai, $n_{10}$ là số câu ngược lại và $N=n_{01}+n_{10}$. Dưới giả thuyết không, $n_{10}\sim\mathrm{Binomial}(N,\tfrac12)$. Giá trị $p$ hai phía của dạng chính xác là
+\begin{equation}\label{eq:ch2-mcnemar}
+p=\min\Big(1,\;2\sum_{k=0}^{\min(n_{01},n_{10})}\binom{N}{k}2^{-N}\Big).
+\end{equation}
+Dạng chính xác phù hợp khi $N$ nhỏ. Ví dụ, trên GPQA diamond, Search-o1 hơn RAgent-QwQ-32B 2.0 điểm, tức khoảng 4 trên 198 câu~\cite{li2025searcho1}. Kể cả khi $n_{10}=4$ và $n_{01}=0$, giá trị $p$ vẫn bằng $2\cdot2^{-4}=0.125$. Riêng con số này vì thế chưa đủ để khẳng định thứ tự giữa hai phương pháp.
+
+Khi so nhiều cặp cùng lúc, giá trị $p$ được hiệu chỉnh bằng thủ tục Holm~\cite{holm1979}. Sắp $m$ giá trị $p$ tăng dần $p_{(1)}\le\dots\le p_{(m)}$ rồi tính
+\begin{equation}\label{eq:ch2-holm}
+\tilde p_{(j)}=\min\Big(1,\;\max_{l\le j}\,(m-l+1)\,p_{(l)}\Big).
+\end{equation}
+Giả thuyết thứ $(j)$ bị bác bỏ khi $\tilde p_{(j)}\le\alpha=0.05$. Thủ tục này giữ xác suất mắc ít nhất một lỗi loại I trong cả họ kiểm định (family-wise error rate) không quá $\alpha$ mà không cần giả định các kiểm định độc lập.
+
+% ======================================================================
+\section{Kết quả trên các bài toán suy luận khó}\label{sec:ch4p-reasoning}
+
+\subsection{Kết quả chính}
+
+Bảng~\ref{tab:paper-reasoning} là kết quả chính. Số in đậm là tốt nhất trong nhóm mô hình 32B. Các dòng mô hình lớn hơn và mô hình đóng chỉ để tham khảo.
+
+\begin{table}[htbp]
+\centering
+\caption[Pass@1 trên các bài toán suy luận khó (bài báo)]{Pass@1 (\%) trên các bài toán suy luận khó (nguồn: \cite{li2025searcho1}, Bảng~1). $^\dagger$: số từ công bố chính thức. LCB: LiveCodeBench; TB: trung bình.}
+\label{tab:paper-reasoning}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{GPQA}} & \multicolumn{3}{c}{\textbf{Toán}} & \multicolumn{4}{c}{\textbf{LiveCodeBench}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(l){9-12}
+\textbf{Phương pháp} & Lý & Hóa & Sinh & Tổng & MATH500 & AMC23 & AIME24 & Dễ & TB & Khó & Tổng \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{Suy luận trực tiếp (không truy xuất)}} \\
+Qwen2.5-32B & 57.0 & 33.3 & 52.6 & 45.5 & 75.8 & 57.5 & 23.3 & 42.3 & 18.9 & 14.3 & 22.3 \\
+Qwen2.5-Coder-32B & 37.2 & 25.8 & 57.9 & 33.8 & 71.2 & 67.5 & 20.0 & 61.5 & 16.2 & 12.2 & 25.0 \\
+QwQ-32B & 75.6 & 39.8 & 68.4 & 58.1 & 83.2 & 82.5 & 53.3 & 61.5 & 29.7 & \textbf{20.4} & \textbf{33.0} \\
+Qwen2.5-72B & 57.0 & 37.6 & 68.4 & 49.0 & 79.4 & 67.5 & 20.0 & 53.8 & 29.7 & 24.5 & 33.0 \\
+Llama3.3-70B & 54.7 & 31.2 & 52.6 & 43.4 & 70.8 & 47.5 & 36.7 & 57.7 & 32.4 & 24.5 & 34.8 \\
+DeepSeek-R1-Lite$^\dagger$ & -- & -- & -- & 58.5 & 91.6 & -- & 52.5 & -- & -- & -- & 51.6 \\
+GPT-4o$^\dagger$ & 59.5 & 40.2 & 61.6 & 50.6 & 60.3 & -- & 9.3 & -- & -- & -- & 33.4 \\
+o1-preview$^\dagger$ & 89.4 & 59.9 & 65.9 & 73.3 & 85.5 & -- & 44.6 & -- & -- & -- & 53.6 \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{Suy luận tăng cường truy xuất}} \\
+RAG-Qwen2.5-32B & 57.0 & 37.6 & 52.6 & 47.5 & 82.6 & 72.5 & 30.0 & 61.5 & 24.3 & 8.2 & 25.9 \\
+RAG-QwQ-32B & 76.7 & 38.7 & 73.7 & 58.6 & 84.8 & 82.5 & 50.0 & 57.7 & 16.2 & 12.2 & 24.1 \\
+RAgent-Qwen2.5-32B & 58.1 & 33.3 & 63.2 & 47.0 & 74.8 & 65.0 & 20.0 & 57.7 & 24.3 & 6.1 & 24.1 \\
+RAgent-QwQ-32B & 76.7 & 46.2 & 68.4 & 61.6 & 85.0 & \textbf{85.0} & \textbf{56.7} & \textbf{65.4} & 18.9 & 12.2 & 26.8 \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{Suy luận tăng cường truy xuất với Reason-in-Documents}} \\
+\textbf{Search-o1} & \textbf{77.9} & \textbf{47.3} & \textbf{78.9} & \textbf{63.6} & \textbf{86.4} & \textbf{85.0} & \textbf{56.7} & 57.7 & \textbf{32.4} & \textbf{20.4} & \textbf{33.0} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Bảng~\ref{tab:paper-reasoning} cho ba nhận xét, khớp với phân tích của bài báo. Thứ nhất, QwQ-32B vượt các LLM thông thường cùng cỡ ở cả hai thiết lập có và không có truy xuất. Khi suy luận trực tiếp, mô hình còn vượt cả Qwen2.5-72B và Llama3.3-70B (GPQA 58.1 so với 49.0 và 43.4). Thứ hai, RAgent-QwQ-32B tốt hơn RAG tiêu chuẩn và suy luận trực tiếp trên phần lớn nhiệm vụ. Ngược lại, với Qwen2.5-32B vốn không chuyên suy luận, RAgent chỉ ngang RAG tiêu chuẩn trên GPQA và kém hơn trên toán và lập trình. LLM thông thường vì thế khó tự điều phối việc tìm kiếm trong bài toán phức tạp. Thứ ba, Search-o1 vượt RAgent-QwQ-32B trên hầu hết nhiệm vụ.
+
+Trên GPQA, Search-o1 hơn suy luận trực tiếp 5.5 điểm, còn RAG tiêu chuẩn gần như không cải thiện (+0.5). Trên toán, mức tăng chỉ từ 2.5 đến 3.4 điểm. Trên LiveCodeBench, Search-o1 bằng suy luận trực tiếp (33.0); vì vậy phần tái hiện bỏ bộ này (Mục~\ref{sec:ch4-obstacles}).
+
+\subsection{Đóng góp riêng của từng thành phần}
+
+Bảng~\ref{tab:paper-ablation} tính chênh lệch Pass@1 giữa các cấu hình cùng dùng QwQ-32B. RAgent-QwQ-32B gần với Search-o1 bỏ Reason-in-Documents, nên hàng ``Search-o1 so với RAgent'' gần như một thí nghiệm loại bỏ (ablation) mô-đun tinh lọc. Hai phương pháp này vẫn khác nhau ở cách lấy tài liệu (Mục~\ref{sec:ch4p-setup}), nên đây chỉ là ước lượng gián tiếp.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption[Chênh lệch Pass@1 giữa các cấu hình dùng QwQ-32B]{Chênh lệch Pass@1 (điểm phần trăm) giữa các cấu hình dùng QwQ-32B, tính từ Bảng~\ref{tab:paper-reasoning}. LCB: LiveCodeBench; TB: trung bình năm bộ.}
+\label{tab:paper-ablation}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{So sánh} & \textbf{GPQA} & \textbf{MATH500} & \textbf{AMC23} & \textbf{AIME24} & \textbf{LCB} & \textbf{TB} \\
+\midrule
+RAG so với trực tiếp & +0.5 & +1.6 & 0.0 & $-$3.3 & $-$8.9 & $-$2.0 \\
+RAgent so với trực tiếp & +3.5 & +1.8 & +2.5 & +3.4 & $-$6.2 & +1.0 \\
+Search-o1 so với RAgent & +2.0 & +1.4 & 0.0 & 0.0 & +6.2 & +1.9 \\
+Search-o1 so với trực tiếp & +5.5 & +3.2 & +2.5 & +3.4 & 0.0 & +2.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:paper-ablation} cho thấy ba điểm bài báo chưa phân tích kỹ. Thứ nhất, RAG tiêu chuẩn có thể gây hại: RAG-QwQ-32B giảm 3.3 điểm trên AIME24 và 8.9 điểm trên LiveCodeBench so với suy luận trực tiếp. Điều này phù hợp với kết quả về tác hại của ngữ cảnh không liên quan~\cite{shi2023distracted}: tài liệu tìm theo đề bài của một bài thi đấu thường không chứa tri thức hữu ích mà chỉ gây nhiễu. Thứ hai, trên LiveCodeBench, cả RAG lẫn RAgent đều kém suy luận trực tiếp, còn Search-o1 chỉ đưa kết quả về lại mức của suy luận trực tiếp. Trong lập trình, Reason-in-Documents chủ yếu loại bỏ tác hại của tài liệu nhiễu chứ chưa bổ sung được tri thức mới. Thứ ba, trên AMC23 và AIME24, Search-o1 và RAgent-QwQ-32B bằng nhau. Mỗi câu ở hai bộ này ứng với 2.5 và 3.3 điểm, nên các chênh lệch nhỏ cần được đọc thận trọng. Đóng góp rõ nhất của Reason-in-Documents nằm ở GPQA (+2.0) và LiveCodeBench (+6.2).
+
+Tính lại trung bình Pass@1 trên năm bộ từ Bảng~\ref{tab:paper-reasoning}, nhóm thu được 64.94 cho Search-o1, 63.02 cho RAgent-QwQ-32B và 62.02 cho QwQ-32B. Mức cải thiện tương đối của Search-o1 vì thế khoảng 3.0\% so với RAgent-QwQ-32B và 4.7\% so với QwQ-32B. Lời văn bài báo ghi ngược thứ tự hai con số này (4.7\% so với RAgent và 3.1\% so với suy luận trực tiếp)~\cite{li2025searcho1}. Các mức cải thiện 44.7\% so với Qwen2.5-32B và 39.3\% so với Llama3.3-70B khớp với bảng. Theo Mục~\ref{sec:ch2-metrics}, chênh lệch 2.0 điểm giữa Search-o1 và RAgent trên GPQA diamond chỉ ứng với khoảng 4 trên 198 câu, chưa đủ để xếp hạng hai phương pháp.
+
+\subsection{Ảnh hưởng của số tài liệu truy xuất}
+
+Hình~\ref{fig:paper-topk} là kết quả trên GPQA khi số tài liệu mỗi lần truy xuất $k$ thay đổi trong $\{1, 2, 3, 5, 10\}$. Độ chính xác tổng thể của Search-o1 tăng dần theo $k$ và cao nhất tại $k=10$. Chỉ với $k=1$, Search-o1 (59.6) đã vượt cả suy luận trực tiếp (58.1) và RAG tiêu chuẩn với 10 tài liệu (58.6). Như vậy, nhờ Reason-in-Documents, Search-o1 tận dụng được nhiều tài liệu hơn, trong khi RAG thông thường dễ bị nhiễu khi ngữ cảnh dài ra.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Hinhve/fig3_topk.png}
+\caption[Pass@1 trên GPQA theo số tài liệu truy xuất]{Pass@1 của Search-o1 trên GPQA diamond theo số tài liệu $k$ mỗi lần truy xuất, so với suy luận trực tiếp và RAG tiêu chuẩn ($k=10$). Nguồn: \cite{li2025searcho1}.}
+\label{fig:paper-topk}
+\end{figure}
+
+Đường cong theo từng lĩnh vực thì không đơn điệu. Ở sinh học, Search-o1 với $k=1$ thấp hơn cả hai đường cơ sở, rồi tăng vọt ở $k=2$. Ở hóa học, độ chính xác giảm từ $k=1$ sang $k=2$. Với 19 câu sinh học trong GPQA diamond, mỗi câu tương ứng khoảng 5 điểm, nên các dao động này phần lớn phản ánh phương sai do cỡ mẫu nhỏ.
+
+\subsection{Tính tổng quát với các mô hình nền khác}
+
+Bảng~\ref{tab:paper-backbone} là kết quả khi thay QwQ-32B bằng Sky-T1-32B-Preview và DeepSeek-R1-Distill-Qwen-32B~\cite{guo2025deepseekr1}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[Pass@1 với các mô hình suy luận nền khác]{Pass@1 (\%) với các mô hình suy luận nền khác (nguồn: \cite{li2025searcho1}).}
+\label{tab:paper-backbone}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Phương pháp} & \textbf{GPQA} & \textbf{MATH500} & \textbf{AIME24} & \textbf{LiveCodeBench} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Sky-T1-32B-Preview}} \\
+Suy luận trực tiếp & 57.6 & 83.2 & 43.3 & 26.8 \\
+RAgent & 59.1 & 83.8 & 46.7 & 25.0 \\
+Search-o1 & \textbf{60.6} & \textbf{84.4} & \textbf{50.0} & \textbf{27.7} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{DeepSeek-R1-Distill-Qwen-32B}} \\
+Suy luận trực tiếp & 65.7 & 88.2 & \textbf{73.3} & 42.9 \\
+RAgent & 66.2 & 88.4 & 70.0 & 42.0 \\
+Search-o1 & \textbf{67.2} & \textbf{89.0} & \textbf{73.3} & \textbf{43.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Với cả hai mô hình nền, Search-o1 tốt nhất hoặc ngang tốt nhất trên mọi nhiệm vụ, nên phương pháp không gắn với một LRM cụ thể. Tuy vậy, mức cải thiện với DeepSeek-R1-Distill-Qwen-32B nhỏ hơn: tối đa +1.5 điểm trên GPQA, so với +5.5 điểm của QwQ-32B. Theo nhóm, giải thích hợp lý là mô hình nền càng mạnh thì tri thức nội tại càng đầy đủ, nên lợi ích biên của việc tìm kiếm càng giảm. RAgent còn làm giảm điểm của DeepSeek-R1-Distill trên AIME24 và LiveCodeBench, thêm một ví dụ cho thấy tài liệu chèn nguyên văn có thể gây hại với bài toán thiên về suy luận thuần túy.
+
+\subsection{So sánh với chuyên gia con người}
+
+Bảng~\ref{tab:paper-human} so sánh Search-o1 với chuyên gia trên GPQA extended (546 câu)~\cite{rein2024gpqa}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[So sánh với chuyên gia trên GPQA extended]{Độ chính xác (\%) của chuyên gia và mô hình trên GPQA extended (nguồn: \cite{li2025searcho1}).}
+\label{tab:paper-human}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Phương pháp} & \textbf{Vật lý} & \textbf{Hóa học} & \textbf{Sinh học} & \textbf{Tổng} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Chuyên gia}} \\
+Nhà vật lý & 57.9 & 31.6 & 42.0 & 39.9 \\
+Nhà hóa học & 34.5 & \textbf{72.6} & 45.6 & 48.9 \\
+Nhà sinh học & 30.4 & 28.8 & 68.9 & 37.2 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Mô hình suy luận}} \\
+QwQ-32B & 61.7 & 36.9 & 61.0 & 51.8 \\
+RAG-QwQ-32B & 64.3 & 38.3 & 66.7 & 54.6 \\
+Search-o1 & \textbf{68.7} & 40.7 & \textbf{69.5} & \textbf{57.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Search-o1 vượt chuyên gia về điểm tổng (57.9 so với cao nhất 48.9), nhất là ở vật lý và sinh học. Ở hóa học, Search-o1 vẫn kém xa nhà hóa học (40.7 so với 72.6). Mỗi nhóm chuyên gia chỉ giỏi lĩnh vực của mình, nên điểm tổng của họ bị kéo xuống bởi các lĩnh vực ngoài chuyên môn. So theo từng lĩnh vực thì công bằng hơn, và khi đó Search-o1 chỉ vượt chuyên gia ở vật lý và sinh học. Hóa học là lĩnh vực khó nhất với cả ba cấu hình của QwQ-32B. Theo nhóm, có thể các bài hóa đòi hỏi suy luận về cấu trúc phân tử mà tìm kiếm văn bản chưa hỗ trợ tốt.
+
+% ======================================================================
+\section{Kết quả trên các bài toán hỏi đáp miền mở}\label{sec:ch4p-qa}
+
+\begin{table}[htbp]
+\centering
+\caption[EM và F1 trên các bài toán hỏi đáp miền mở (bài báo)]{EM và F1 (\%) trên các bài toán hỏi đáp miền mở (nguồn: \cite{li2025searcho1}, Bảng~4). 2Wiki: 2WikiMultihopQA.}
+\label{tab:paper-qa}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Một bước}} & \multicolumn{8}{c}{\textbf{Nhiều bước}} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-13}
+ & \multicolumn{2}{c}{NQ} & \multicolumn{2}{c}{TriviaQA} & \multicolumn{2}{c}{HotpotQA} & \multicolumn{2}{c}{2Wiki} & \multicolumn{2}{c}{MuSiQue} & \multicolumn{2}{c}{Bamboogle} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+\textbf{Phương pháp} & EM & F1 & EM & F1 & EM & F1 & EM & F1 & EM & F1 & EM & F1 \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Suy luận trực tiếp (không truy xuất)}} \\
+Qwen2.5-32B & 22.8 & 33.9 & 52.0 & 60.3 & 25.4 & 34.7 & 29.8 & 36.3 & 8.4 & 18.0 & 49.6 & 63.2 \\
+QwQ-32B & 23.0 & 33.1 & 53.8 & 60.7 & 25.4 & 33.3 & 34.4 & 40.9 & 9.0 & 18.9 & 38.4 & 53.7 \\
+Qwen2.5-72B & 27.6 & 41.2 & 56.8 & 65.8 & 29.2 & 38.8 & 34.4 & 42.7 & 11.4 & 20.4 & 47.2 & 61.7 \\
+Llama3.3-70B & 36.0 & 48.7 & 68.8 & 76.8 & 37.8 & 49.1 & 46.0 & 54.2 & 14.8 & 23.6 & 54.4 & 67.8 \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Suy luận tăng cường truy xuất}} \\
+RAG-Qwen2.5-32B & 33.4 & 49.3 & \textbf{65.8} & \textbf{79.2} & 38.6 & 50.4 & 31.6 & 40.6 & 10.4 & 19.8 & 52.0 & 66.0 \\
+RAG-QwQ-32B & 29.6 & 44.4 & 65.6 & 77.6 & 34.2 & 46.4 & 35.6 & 46.2 & 10.6 & 20.2 & 55.2 & 67.4 \\
+RAgent-Qwen2.5-32B & 32.4 & 47.8 & 63.0 & 72.6 & 44.6 & 56.8 & 55.4 & 69.7 & 13.0 & 25.4 & 54.4 & 66.4 \\
+RAgent-QwQ-32B & 33.6 & 48.4 & 62.0 & 74.0 & 43.0 & 55.2 & \textbf{58.4} & 71.2 & 13.6 & 25.5 & 52.0 & 64.7 \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Suy luận tăng cường truy xuất với Reason-in-Documents}} \\
+\textbf{Search-o1} & \textbf{34.0} & \textbf{49.7} & 63.4 & 74.1 & \textbf{45.2} & \textbf{57.3} & 58.0 & \textbf{71.4} & \textbf{16.6} & \textbf{28.2} & \textbf{56.0} & \textbf{67.8} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Bảng~\ref{tab:paper-qa} cho ba nhận xét. Thứ nhất, khi không truy xuất, QwQ-32B chỉ ngang Qwen2.5-32B (EM trung bình 30.7 so với 31.3). LRM vì thế không có lợi thế ở nhiệm vụ thiên về tri thức như ở nhiệm vụ suy luận. Thứ hai, truy xuất giúp rõ rệt cho cả hai loại mô hình. Với QwQ-32B, RAgent nâng EM trung bình trên bốn bộ nhiều bước từ 33.9 (RAG tiêu chuẩn) lên 41.75, tức khoảng 23.2\% tương đối, nhưng gần như không đổi trên hai bộ một bước (47.8 so với 47.6). Tìm kiếm tác tử vì vậy chủ yếu có ích với câu hỏi cần nhiều mẩu thông tin. Thứ ba, Search-o1 đạt EM trung bình 43.95 trên bốn bộ nhiều bước, cao hơn RAG-QwQ-32B khoảng 29.6\% và RAgent-QwQ-32B khoảng 5.3\% theo mức tăng tương đối. So với suy luận trực tiếp, mức tăng EM trên các bộ nhiều bước từ 7.6 đến 23.6 điểm.
+
+Kết quả cũng có mặt hạn chế. Trên TriviaQA, Search-o1 (EM 63.4) kém cả RAG-Qwen2.5-32B (65.8) và RAG-QwQ-32B (65.6). Trên 2WikiMultihopQA, Search-o1 thấp hơn RAgent-QwQ-32B một chút (58.0 so với 58.4). Với câu hỏi một bước mà đáp án thường nằm sẵn trong đoạn trích, bước tinh lọc có thể làm mất chi tiết hoặc diễn đạt lại thông tin, trong khi RAG tiêu chuẩn đưa thẳng đoạn văn chứa đáp án vào ngữ cảnh. Ngoài ra, Llama3.3-70B suy luận trực tiếp vẫn đạt EM 68.8 trên TriviaQA, cao hơn mọi cấu hình 32B có truy xuất. Với tri thức phổ thông, quy mô mô hình vẫn là yếu tố quan trọng.
+
+% ======================================================================
+\section{Phân tích trường hợp cụ thể}\label{sec:ch4p-cases}
+
+Bài báo đưa ra các ví dụ đầu ra trên GPQA, AMC23 và HotpotQA~\cite{li2025searcho1}. Mục này phân tích hai ví dụ tiêu biểu. Phần \hyperref[appendix:Examples]{Phụ lục} có thêm hai ví dụ lấy từ các lượt chạy của nhóm.
+
+\subsection{Ví dụ trên GPQA}
+
+Câu hỏi yêu cầu đếm số nguyên tử carbon trong sản phẩm 3 của chuỗi phản ứng: trans-cinnamaldehyde với methylmagnesium bromide (sản phẩm 1), oxi hóa bằng pyridinium chlorochromate (sản phẩm 2), rồi phản ứng với (dimethyl(oxo)-$\lambda^6$-sulfaneylidene)methane (sản phẩm 3). Đáp án đúng là 11. Mô hình tự nhận ra sự không chắc chắn (``Wait, maybe I should look up exactly what happens when a Grignard reagent reacts with an aldehyde'') và tìm ``reaction of grignard reagent with aldehyde''. Reason-in-Documents trả về một đoạn ngắn: phản ứng Grignard với aldehyde tạo ancol bậc hai và thêm một nguyên tử carbon. Mô hình tiếp tục nghi ngờ số carbon ban đầu, tìm ``structure of trans-cinnamaldehyde'' và nhận về công thức C$_9$H$_8$O với 9 nguyên tử carbon. Từ hai mẩu tri thức này, mô hình suy ra đúng: 9 + 1 (Grignard) + 1 (cyclopropan hóa) = 11.
+
+Ví dụ cho thấy hai điểm. Thứ nhất, quyết định tìm kiếm xuất phát tự nhiên từ các biểu hiện do dự trong chuỗi suy luận, đúng động cơ của phương pháp và cũng là điểm xuất phát của HedgeGate (Chương~\ref{chapter:Development}). Thứ hai, đoạn tri thức tinh lọc đầu tiên chứa một suy diễn sai (``product 3 should have 10 carbon atoms'', do giả định bước 3 không thêm carbon). Reason-in-Documents vì thế không chỉ trích xuất mà còn tự suy luận, và có thể sai. Ở ví dụ này, mô hình chính không bị dẫn dắt bởi suy diễn sai, nhưng lỗi của mô-đun tinh lọc hoàn toàn có thể lan vào chuỗi suy luận chính.
+
+\subsection{Ví dụ trên HotpotQA}
+
+Câu hỏi là ``Goo Goo Dolls và Echosmith có được thành lập ở cùng một thành phố không?''. Mô hình lần lượt tìm nơi thành lập của từng ban nhạc, thấy thông tin mâu thuẫn về Echosmith (Chino hay Toluca Lake, California) rồi tự tìm thêm để xác minh. Sau năm lần tìm, hệ thống báo đã vượt giới hạn, và mô hình đưa ra đáp án đúng ``no'' từ thông tin đã có. Ví dụ cho thấy khả năng tự kiểm chứng khi gặp thông tin mâu thuẫn. Đồng thời, nó bộc lộ xu hướng tìm kiếm thừa: hai truy vấn đầu đã đủ để trả lời, các truy vấn sau chủ yếu để ``cẩn thận'' quá mức. Hiện tượng này giống suy nghĩ quá mức (overthinking)~\cite{chen2025overthinking} và làm tăng chi phí gọi API cùng thời gian suy luận.
+
+% ======================================================================
+\section{Thảo luận về kết quả của bài báo}\label{sec:ch4p-discussion}
+
+Có thể đánh giá các kết quả công bố ở ba khía cạnh. Về hiệu quả, Search-o1 cải thiện nhất quán so với suy luận trực tiếp và RAG truyền thống trên các bài khoa học chuyên sâu và hỏi đáp nhiều bước, và hoạt động với nhiều mô hình nền. Reason-in-Documents quan trọng nhất ở các nhiệm vụ mà tài liệu thô dễ gây nhiễu (GPQA, LiveCodeBench, MuSiQue).
+
+Về hạn chế, mức cải thiện trên toán và lập trình khiêm tốn. Trên AMC23 và AIME24, Search-o1 không khác RAgent, và trên câu hỏi một bước Search-o1 có thể kém RAG tiêu chuẩn. Các bộ suy luận khó có ít câu. Bài báo chỉ báo cáo một lần chạy ở nhiệt độ 0.7, không có khoảng tin cậy hay độ lệch chuẩn, nên một phần các chênh lệch nhỏ có thể nằm trong dao động ngẫu nhiên.
+
+Về chi phí, bài báo không báo cáo số lần tìm kiếm, số token hay thời gian suy luận. Mỗi lần tìm phát sinh thêm một lần gọi API tìm kiếm, một lần tải trang và một lượt Reason-in-Documents của mô hình 32B (Mục~\ref{section:3.7}). Ba điểm này, cùng câu hỏi liệu các xu hướng còn đúng với mô hình nền và công cụ tìm kiếm khác, được kiểm tra ở phần tái hiện dưới đây.
+
+% ======================================================================
+\section{Những trở ngại khi tái hiện}\label{sec:ch4-obstacles}
+
+Phần còn lại của chương là thực nghiệm tái hiện. Nhóm lấy các con số của QwQ-32B-Preview~\cite{qwen2024qwq} trong Bảng~\ref{tab:paper-reasoning} và Bảng~\ref{tab:paper-qa} làm mốc. Phạm vi được thu về GPQA diamond và bốn bộ hỏi đáp nhiều bước HotpotQA, 2WikiMultihopQA, MuSiQue, Bamboogle, là những nơi bài báo báo cáo lợi ích rõ nhất: +5.5 điểm trên GPQA và từ 7.6 đến 23.6 điểm EM trên các bộ nhiều bước so với suy luận trực tiếp. Bộ toán chỉ tăng từ 2.5 đến 3.4 điểm, còn trên LiveCodeBench Search-o1 bằng suy luận trực tiếp, nên nhóm bỏ các bộ này.
+
+\subsection{Công cụ tìm kiếm và phần cứng}
+
+Cả ba phương pháp có tìm kiếm trong kho mã chính thức đều cần Bing Web Search API. Microsoft đã ngừng API này từ ngày 11/08/2025~\cite{microsoft2025bingretire}. Google Custom Search JSON API cũng không còn nhận khách hàng mới. Tác giả không công bố bộ nhớ đệm kết quả tìm kiếm, nên không thể dựng lại các trang mà mô hình đã đọc.
+
+Kho mã cần vLLM~\cite{kwon2023vllm} 0.6.4 trên GPU NVIDIA, còn máy của nhóm chỉ có GPU tích hợp AMD. Phần chạy mô hình vì thế được chuyển sang Kaggle, với hai GPU T4 mỗi phiên. Theo ước tính của nhóm, trên hai T4, mô hình 32B lượng tử hóa AWQ chỉ chạy song song được khoảng hai chuỗi suy luận dài. Nhóm vì thế chọn mô hình nhỏ hơn (Mục~\ref{sec:ch4-model}).
+
+\subsection{Các lỗi trong mã nguồn chính thức}
+
+Rà soát mã chính thức trước khi chạy phát hiện ba loại lỗi không làm chương trình dừng mà âm thầm làm sai số liệu.
+\begin{itemize}
+\item \textbf{Hỏng nội dung tài liệu.} Tùy chọn bật Jina Reader bị khai báo sai kiểu nên luôn bật. Khi không có khóa, thông báo lỗi xác thực bị lưu vào bộ nhớ đệm như nội dung trang. Reason-in-Documents vì thế chỉ đọc được thông báo lỗi và đoạn trích (snippet). Thiếu gói tách câu của NLTK cũng làm mọi trang bị cắt về 6\,000 ký tự đầu.
+\item \textbf{Khó tái lập.} Phương án GPQA được xáo không seed. Back-off (Mục~\ref{sec:ch2-metrics}) ghép đáp án của suy luận trực tiếp theo số thứ tự câu, nên lấy nhầm câu khi chạy trên tập con.
+\item \textbf{So sánh thiếu công bằng.} Trái với mô tả của bài báo, Search-o1 ở phần lớn bộ dữ liệu được ít token hơn hai phương pháp còn lại (20\,480 so với 32\,768). Khi prompt vượt ngữ cảnh, vLLM trả về đầu ra rỗng mà không báo lỗi. Back-off sau đó lặng lẽ điền đáp án của suy luận trực tiếp.
+\end{itemize}
+Nhóm sửa các lỗi này trong mã gốc hoặc trong bộ điều phối mới (Mục~\ref{sec:ch4-controller}). Trên trang issue của kho mã, ít nhất tám người dùng khác báo cáo không đạt được số liệu như bài báo.
+
+% ======================================================================
+\section{Thiết lập của nhóm}\label{sec:ch4-setup}
+
+\subsection{Phần cứng và cách điều phối}\label{sec:ch4-hw}
+
+Các lượt chạy được điều khiển từ máy cá nhân qua Kaggle API, dùng ba tài khoản thành viên. Mỗi phiên chạy một máy chủ vLLM~\cite{kwon2023vllm} trên hai T4, ở fp16 với ngữ cảnh 32\,768 token. Máy chủ bật cơ chế dùng lại bộ nhớ KV của phần tiền tố chung (prefix caching). Cơ chế này hợp với Search-o1, vốn gửi lại toàn bộ văn bản đã sinh ở mỗi lượt.
+
+\subsection{Mô hình nền và tham số sinh}\label{sec:ch4-model}
+
+Mô hình nền là Qwen3~\cite{qwen2025qwen3} ở chế độ suy nghĩ (thinking mode). Qwen3 cùng họ với QwQ và có bản lượng tử hóa AWQ chính thức. Nhóm chạy thử (pilot) ba cỡ 4B, 8B và 14B trên 12 câu GPQA và 12 câu Bamboogle của tập dev (Mục~\ref{sec:ch5-res-pilot}). Qwen3-14B-AWQ được chọn. Đây là cỡ gần QwQ-32B-Preview nhất mà hai T4 còn chạy được ở ngữ cảnh đầy đủ. Tiêu chí quyết định là hành vi tìm kiếm. Trên GPQA, bản 14B tự sinh truy vấn ở 3 trong 12 câu, bản 8B ở 2 câu, bản 4B không lần nào. Độ chính xác trên 12 câu không được dùng để chọn, vì lệch một câu đã là 8.3 điểm.
+
+Tham số lấy mẫu giữ như bài báo (nhiệt độ 0.7, top\_p 0.8, top\_k 20, hệ số phạt lặp 1.05), dù Qwen3 khuyến nghị cấu hình khác. Mỗi lời gọi sinh có seed riêng. Prompt dùng đúng biến thể dành cho QwQ trong kho mã (Mục~\ref{section:3.6}).
+
+\subsection{Công cụ tìm kiếm và đọc trang}\label{sec:ch4-search}
+
+Bing được thay bằng Google qua dịch vụ Serper cho GPQA và API tìm kiếm của Wikipedia tiếng Anh cho bốn bộ hỏi đáp. Wikipedia miễn phí và là nguồn đáp án của HotpotQA và 2WikiMultihopQA~\cite{yang2018hotpotqa,ho2020twowiki}, nhưng xếp hạng kết quả khác hẳn Bing. Một lớp chuyển đổi đưa kết quả về đúng định dạng phản hồi của Bing, nhờ đó phần đọc kết quả của mã gốc được giữ nguyên. Trang web được tải bằng bộ trích xuất cục bộ của kho mã thay cho Jina. Các trang có thể chứa nguyên bộ dữ liệu đánh giá bị chặn để giảm nguy cơ lộ đáp án.
+
+\subsection{Dữ liệu}\label{sec:ch4-data}
+
+GPQA diamond được chia phân tầng theo lĩnh vực thành tập dev 49 câu và tập kiểm tra 149 câu. Phương án được xáo với seed cố định. Mỗi bộ hỏi đáp nhiều bước có 20 câu dev và 80 câu kiểm tra, rút ngẫu nhiên từ tập đánh giá của bài báo. Tập dev dùng cho pilot và cho Chương~\ref{chapter:Development}. Mọi so sánh với bài báo lấy trên tập kiểm tra. Vì hạn nộp, phần kiểm tra được thu gọn còn khoảng một phần ba: 50 câu đầu của GPQA (24 vật lý, 23 hóa học, 3 sinh học) và 27 câu đầu của mỗi bộ hỏi đáp.
+
+\subsection{Các phương pháp so sánh và bộ điều phối}\label{sec:ch4-controller}
+
+Ba phương pháp được so sánh là suy luận trực tiếp, RAG tiêu chuẩn và Search-o1 (Chương~\ref{chapter:Method}). RAG tiêu chuẩn tìm kiếm một lần bằng chính câu hỏi rồi đưa 10 tài liệu đầu vào prompt. Phương pháp này chỉ chạy trên GPQA để tái hiện Hình 1 của bài báo. Nhóm không chạy RAgent để tiết kiệm hạn mức GPU. Vì vậy, kết quả không tách được đóng góp riêng của việc tự tìm kiếm và của Reason-in-Documents.
+
+Mã gốc sinh theo lô ở chế độ ngoại tuyến, mỗi lượt phải chờ chuỗi chậm nhất. Nhóm viết lại vòng điều khiển thành một bộ điều phối bất đồng bộ, trong đó mỗi câu hỏi là một tác vụ riêng. Khi một câu chờ tìm kiếm, GPU vẫn sinh cho các câu khác. Cách này cũng cho phép can thiệp giữa quá trình sinh ở Chương~\ref{chapter:Development}. Prompt, các thẻ, giới hạn tìm kiếm, định dạng tài liệu và cách chấm điểm được giữ như mã gốc.
+
+\subsection{Khác biệt so với bài báo}\label{sec:ch4-deviations}
+
+Bảng~\ref{tab:ch4-deviations} tóm tắt các điểm khác bài báo hoặc mã gốc. Ngoài mô hình nền, công cụ tìm kiếm và cỡ mẫu, các thay đổi chủ yếu nhằm sửa lỗi hoặc cân bằng điều kiện giữa các phương pháp.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption[Khác biệt giữa thiết lập của nhóm và bài báo]{Khác biệt giữa thiết lập của nhóm và bài báo hoặc mã gốc. R-i-D: Reason-in-Documents.}
+\label{tab:ch4-deviations}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Bài báo, mã gốc} & \textbf{Nhóm} \\
+\midrule
+Mô hình nền & QwQ-32B-Preview, tám A800 & Qwen3-14B-AWQ, hai T4 \\
+Phục vụ mô hình & vLLM 0.6.4, sinh theo lô & Máy chủ vLLM 0.34.0, điều phối bất đồng bộ \\
+Tìm kiếm, đọc trang & Bing, Jina Reader & Serper, Wikipedia; trích xuất cục bộ; chặn trang chứa dữ liệu đánh giá \\
+Dữ liệu & 198 câu GPQA; 500 câu mỗi bộ hỏi đáp & 50 câu GPQA; 27 câu mỗi bộ hỏi đáp \\
+Phương pháp & Thêm RAgent, LLM không chuyên suy luận & Không chạy RAgent; RAG tiêu chuẩn chỉ trên GPQA \\
+Ngân sách token & Khác nhau giữa các phương pháp & 20\,480 cho chuỗi chính; 8\,192 mỗi lần gọi R-i-D \\
+Tràn ngữ cảnh & Bỏ qua âm thầm & Kiểm tra độ dài, ghi lý do dừng \\
+Đầu ra R-i-D & Giữ nguyên & Bỏ khối \tok{<think>} \\
+Prompt RAG tiêu chuẩn & Có dòng trống trước câu hỏi & Thiếu dòng trống này \\
+Tái lập & Không seed; back-off theo số thứ tự & Có seed; back-off theo mã câu hỏi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Lỗi của bản cài đặt lại và lần chạy lại}\label{sec:ch4-rerun}
+
+Bộ điều phối ban đầu yêu cầu máy chủ giữ token đặc biệt khi giải mã. Token kết thúc lượt \tok{<|im\_end|>} vì thế lọt vào cuối đầu ra của Reason-in-Documents, rồi vào khối kết quả tìm kiếm. Ở lượt sau, nó trở thành token kết thúc lượt thật nằm giữa lượt trả lời của mô hình. Lỗi được phát hiện khi rà soát mã trước các thí nghiệm của Chương~\ref{chapter:Development}. Trong vết pilot của bản 14B, 57 trên 67 khối kết quả tìm kiếm chứa token này. Nhóm sửa lỗi và chạy lại mọi lượt Search-o1. Các lượt lỗi không được dùng trong báo cáo. Hai phương pháp còn lại không bị ảnh hưởng vì không chèn gì vào giữa chuỗi.
+
+% ======================================================================
+\section{Kết quả tái hiện}\label{sec:ch4-results}
+
+\subsection{Cách đọc kết quả}\label{sec:ch4-read}
+
+GPQA dùng độ chính xác Pass@1, các bộ hỏi đáp dùng EM và F1 (Mục~\ref{sec:ch2-metrics}). Cột back-off (Mục~\ref{sec:ch2-metrics}) là loại con số bài báo báo cáo cho các phương pháp có truy xuất. Khoảng tin cậy (KTC) 95\% dùng bootstrap phân vị~\cite{efron1994bootstrap} ghép cặp. Giá trị $p$ dùng kiểm định McNemar chính xác~\cite{mcnemar1947} với hiệu chỉnh Holm~\cite{holm1979} cho bảy phép so sánh ở Bảng~\ref{tab:ch4-trend}. Với $n=50$ và $n=27$, nửa độ rộng KTC 95\% của một tỉ lệ quanh 50\% lần lượt khoảng 14 và 19 điểm phần trăm. Hiệu 5.5 điểm của bài báo trên GPQA chưa tới ba câu trong 50 câu.
+
+\subsection{GPQA}
+
+Bảng~\ref{tab:ch4-gpqa} cho thấy thứ tự của bài báo không giữ được với Qwen3, vì Search-o1 thấp nhất. Hiệu Search-o1 trừ suy luận trực tiếp là $-8$ điểm, KTC 95\% từ $-22$ đến $+6$. Khoảng này chứa cả 0 lẫn mức tăng 5.5 điểm của bài báo, nhưng ước lượng điểm ngược chiều. Phần thua nằm ở vật lý, còn ở hóa học ba phương pháp bằng nhau. Theo nhóm, nguyên nhân khả dĩ nhất là Qwen3-14B chỉ tìm kiếm ở 10\% số câu GPQA (Bảng~\ref{tab:ch4-cost}). Ở các câu còn lại, Search-o1 chỉ khác suy luận trực tiếp ở prompt dài hơn và ở kết quả lấy mẫu.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption[Độ chính xác trên tập kiểm tra của GPQA diamond]{Độ chính xác (\%) trên 50 câu đầu của tập kiểm tra GPQA diamond. Cột cuối là con số tổng thể của bài báo với QwQ-32B-Preview trên cả 198 câu. Trực tiếp: suy luận trực tiếp.}
+\label{tab:ch4-gpqa}
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\centering\arraybackslash}X}c@{}}
+\toprule
+\textbf{Phương pháp} & \makecell{\textbf{Vật lý}\\(24 câu)} & \makecell{\textbf{Hóa học}\\(23 câu)} & \makecell{\textbf{Sinh học}\\(3 câu)} & \makecell{\textbf{Tổng thể}\\{[KTC 95\%]}} & \makecell{\textbf{Tổng thể,}\\\textbf{back-off}} & \textbf{Bài báo} \\
+\midrule
+\bangso{So_lieu/ch4_gpqa_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hỏi đáp nhiều bước}
+
+Do công cụ tìm kiếm và kiến thức sẵn có của mô hình nền đều khác bài báo, nhóm so hiệu Search-o1 trừ suy luận trực tiếp thay vì giá trị tuyệt đối. Theo Bảng~\ref{tab:ch4-qa}, Search-o1 có EM cao hơn ở cả bốn bộ, đúng chiều của bài báo. Hiệu ở HotpotQA và 2WikiMultihopQA (cùng 22.2 điểm) gần với bài báo. MuSiQue cho hiệu lớn nhất vì Qwen3 khi không tìm kiếm chỉ đúng một câu trên 27. Ở Bamboogle, hiệu chỉ là 7.4 điểm. Với 27 câu, mỗi câu tương đương 3.7 điểm, nên kết quả chỉ xác nhận được chiều của hiệu.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption[EM và F1 trên tập kiểm tra của bốn bộ hỏi đáp nhiều bước]{EM và F1 (\%) trên 27 câu đầu của tập kiểm tra mỗi bộ hỏi đáp nhiều bước. Hai cột cuối là số của bài báo (QwQ-32B-Preview, 500 câu; Bamboogle 125 câu). Trực tiếp: suy luận trực tiếp; 2Wiki: 2WikiMultihopQA.}
+\label{tab:ch4-qa}
+\begin{tabularx}{\linewidth}{@{}ll*{3}{>{\centering\arraybackslash}X}cc@{}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Phương pháp} & \textbf{EM} & \textbf{F1} & \makecell{\textbf{EM,}\\\textbf{back-off}} & \makecell{\textbf{EM}\\\textbf{bài báo}} & \makecell{\textbf{F1}\\\textbf{bài báo}} \\
+\midrule
+\bangso{So_lieu/ch4_qa_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hành vi tìm kiếm và chi phí}\label{sec:ch4-cost}
+
+Bảng~\ref{tab:ch4-cost} đo hai loại đại lượng bài báo không báo cáo. Loại thứ nhất là mức tuân thủ giao thức thẻ, tức tỉ lệ câu có ít nhất một thẻ \bsq{}. Loại thứ hai là chi phí token và thời gian. Ở hỏi đáp, 70\% đến 100\% số câu có truy vấn, còn ở GPQA chỉ 10\%. Trên hỏi đáp, chuỗi chính của Search-o1 ngắn hơn suy luận trực tiếp. Tuy vậy, khi tính cả Reason-in-Documents, tổng số token gấp khoảng 1.3 đến 2.1 lần. Chỉ 66 trên 318 truy vấn nằm trong khối \tok{<think>}, phần còn lại được Qwen3 viết sau khi đã đóng khối suy nghĩ.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption[Hành vi tìm kiếm và chi phí mỗi câu trên tập kiểm tra]{Hành vi tìm kiếm và chi phí mỗi câu trên tập kiểm tra (trung bình; riêng thời gian lấy trung vị). Token R-i-D: token do Reason-in-Documents sinh. Trực tiếp: suy luận trực tiếp; 2Wiki: 2WikiMultihopQA.}
+\label{tab:ch4-cost}
+\begin{tabularx}{\linewidth}{@{}ll*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Phương pháp} & \makecell{\textbf{Tỉ lệ có}\\\textbf{truy vấn}} & \makecell{\textbf{Số lần}\\\textbf{tìm kiếm}} & \makecell{\textbf{Token}\\\textbf{chuỗi}\\\textbf{chính}} & \makecell{\textbf{Token}\\\textbf{R-i-D}} & \makecell{\textbf{Thời}\\\textbf{gian}\\\textbf{(giây)}} \\
+\midrule
+\bangso{So_lieu/ch4_cost_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{So sánh xu hướng với bài báo}\label{sec:ch4-trend}
+
+Trong Bảng~\ref{tab:ch4-trend}, bốn hiệu cùng chiều với bài báo đều thuộc các bộ hỏi đáp, còn cả ba hiệu trên GPQA ngược chiều. KTC bootstrap ở HotpotQA, 2WikiMultihopQA và MuSiQue không chứa 0. Tuy vậy, sau hiệu chỉnh Holm, không hiệu nào có ý nghĩa ở mức 0.05; gần nhất là MuSiQue với $p = 0.055$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption[Hiệu theo cặp của nhóm so với bài báo]{Hiệu theo cặp trên tập kiểm tra, so với hiệu tương ứng trong bài báo (điểm phần trăm; GPQA dùng độ chính xác, các bộ hỏi đáp dùng EM). Cột ``Cùng chiều'' chỉ xét dấu của hiệu. Trực tiếp: suy luận trực tiếp; RAG: RAG tiêu chuẩn; 2Wiki: 2WikiMultihopQA.}
+\label{tab:ch4-trend}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{So sánh} & \makecell{\textbf{Hiệu}\\\textbf{bài báo}} & \makecell{\textbf{Hiệu}\\\textbf{của nhóm}\\{[KTC 95\%]}} & \makecell{\textbf{$p$}\\\textbf{(Holm)}} & \makecell{\textbf{Cùng}\\\textbf{chiều}} \\
+\midrule
+\bangso{So_lieu/ch4_trend_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ======================================================================
+\section{Tái hiện Hình 1 với mô hình nền mới}\label{sec:ch4-fig1}
+
+Hình 1 của bài báo (in lại ở Hình~\ref{fig:uncertainty}) đếm số lần trung bình của bốn từ do dự \emph{perhaps}, \emph{alternatively}, \emph{wait} và \emph{likely} trong mỗi đầu ra trên GPQA. Theo khối (a) của Bảng~\ref{tab:ch4-fig1}, Search-o1 giảm khoảng một nửa số lần \emph{perhaps} và \emph{alternatively} so với suy luận trực tiếp. Kết quả này là cơ sở cho bộ từ do dự của HedgeGate (Chương~\ref{chapter:Development}).
+
+Bài báo không mô tả cách đếm. Nhóm đếm từ trọn vẹn, không phân biệt hoa thường, sau khi bỏ các khối kết quả tìm kiếm. Phép đếm dùng 50 câu GPQA chung của ba phương pháp. Mật độ trên 1\,000 từ được báo cáo thêm, vì chuỗi ngắn hơn tự nhiên có ít từ do dự hơn.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption[Số lần xuất hiện của bốn từ do dự trong Hình 1]{Số lần xuất hiện của bốn từ do dự. Khối (a): bài báo, QwQ-32B-Preview, 198 câu GPQA (nguồn: \cite{li2025searcho1}). Khối (b), (c): nhóm, Qwen3, 50 câu GPQA. Trực tiếp: suy luận trực tiếp.}
+\label{tab:ch4-fig1}
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Phương pháp} & \emph{perhaps} & \emph{alternatively} & \emph{wait} & \emph{likely} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(a) Bài báo, số lần mỗi đầu ra}} \\
+Trực tiếp & 30.4 & 27.1 & 7.8 & 2.8 \\
+RAG tiêu chuẩn & 26.4 & 21.6 & 9.3 & 3.2 \\
+Search-o1 & 15.8 & 11.9 & 8.2 & 2.6 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(b) Nhóm, số lần mỗi đầu ra}} \\
+\bangso{So_lieu/ch4_fig1_count_rows.tex}
+\midrule
+\multicolumn{5}{@{}l}{\textit{(c) Nhóm, số lần trên 1\,000 từ}} \\
+\bangso{So_lieu/ch4_fig1_density_rows.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Khối (b), (c) và Hình~\ref{fig:ch4-fig1} cho thấy Qwen3 dùng bộ từ do dự khác hẳn QwQ. Từ \emph{perhaps} xuất hiện ít hơn khoảng sáu lần, còn \emph{wait} nhiều hơn 2.5 đến 3 lần. Với số đếm thô, Search-o1 có ít \emph{alternatively} và \emph{wait} hơn suy luận trực tiếp, nhưng \emph{perhaps} không giảm. Khi chia cho độ dài, chiều giảm biến mất. Mức giảm số đếm vì vậy chủ yếu do đầu ra của Search-o1 ngắn hơn, không phải do mô hình bớt do dự.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{ch4_fig1_replication.pdf}
+\caption{Tái hiện Hình 1 của bài báo với Qwen3 trên 50 câu đầu của tập kiểm tra GPQA.}
+\label{fig:ch4-fig1}
+\end{figure}
+
+% ======================================================================
+\section{Thảo luận về kết quả tái hiện}\label{sec:ch4-discussion}
+
+\subsection{Thế nào là tái hiện thành công}
+
+Các tiêu chí sau được đặt trước khi có kết quả. Việc tái hiện được coi là thành công về xu hướng nếu thỏa cả ba điều kiện.
+\begin{enumerate}
+\item Search-o1 có EM cao hơn suy luận trực tiếp ở cả bốn bộ hỏi đáp. Hiệu có ý nghĩa thống kê (mức 0.05, sau hiệu chỉnh Holm) ở ít nhất hai trong ba bộ HotpotQA, 2WikiMultihopQA, Bamboogle.
+\item Trên GPQA, Search-o1 cao hơn cả suy luận trực tiếp lẫn RAG tiêu chuẩn. KTC 95\% của hiệu so với suy luận trực tiếp chứa giá trị 5.5 điểm của bài báo.
+\item Số lần \emph{perhaps} và \emph{alternatively} mỗi đầu ra của Search-o1 thấp hơn suy luận trực tiếp.
+\end{enumerate}
+Không có tiêu chí nào cho giá trị tuyệt đối, vì mô hình nền và công cụ tìm kiếm đều đã khác.
+
+\subsection{Kết luận tái hiện}
+
+Tiêu chí thứ nhất chỉ đạt về chiều của hiệu, không đạt về ý nghĩa thống kê. Tiêu chí thứ hai không đạt, dù KTC của hiệu vẫn chứa 5.5 điểm. Tiêu chí thứ ba chỉ đạt với \emph{alternatively} và mất đi khi chuẩn hóa theo độ dài.
+
+Với Qwen3-14B-AWQ, lợi ích của Search-o1 thể hiện ở các câu hỏi tra cứu sự kiện, nơi mô hình nền chủ động tìm kiếm. Trên GPQA, mô hình hiếm khi tìm kiếm nên Search-o1 gần như trở về suy luận trực tiếp. Kết quả này không bác bỏ bài báo. Nó gợi ý rằng hiệu quả của một phương pháp chỉ dựa vào prompt phụ thuộc nhiều vào mức tuân thủ giao thức thẻ của mô hình nền. Quan sát này liên quan trực tiếp tới HedgeGate ở Chương~\ref{chapter:Development}, phương pháp chủ động kích hoạt tìm kiếm khi chuỗi suy luận có dấu hiệu do dự.
+
+\subsection{Các yếu tố đe dọa tính hợp lệ}\label{sec:ch4-threats}
+
+Thứ nhất, Qwen3-14B-AWQ nhỏ hơn, được lượng tử hóa 4 bit và huấn luyện khác QwQ-32B-Preview~\cite{qwen2025qwen3}, nên mức tuân thủ giao thức thẻ có thể khác. Thứ hai, Serper, Bing và Wikipedia trả về các trang khác nhau cho cùng truy vấn. Nhóm cũng chưa kiểm tra mọi đáp án của MuSiQue và Bamboogle có trên Wikipedia hay không. Thứ ba, cỡ mẫu nhỏ và mỗi câu chỉ sinh một lần, nên KTC bootstrap không phản ánh biến động giữa các lần sinh. Thứ tư, các thay đổi có chủ ý ở Bảng~\ref{tab:ch4-deviations} có thể làm Search-o1 của nhóm tốt hơn hoặc kém hơn bản gốc.
+
+\end{document}

@@ -1,0 +1,1037 @@
+% ===== (e) Paper under study. src: aclanthology.org/2025.emnlp-main.276.bib =====
+@inproceedings{li2025searcho1,
+  title     = {{Search-o1}: Agentic Search-Enhanced Large Reasoning Models},
+  author    = {Li, Xiaoxi and Dong, Guanting and Jin, Jiajie and Zhang, Yuyao and Zhou, Yujia and Zhu, Yutao and Zhang, Peitian and Dou, Zhicheng},
+  editor    = {Christodoulopoulos, Christos and Chakraborty, Tanmoy and Rose, Carolyn and Peng, Violet},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {5420--5438}, year = {2025}, month = nov, address = {Suzhou, China},
+  publisher = {Association for Computational Linguistics}, isbn = {979-8-89176-332-6},
+  doi       = {10.18653/v1/2025.emnlp-main.276}, url = {https://aclanthology.org/2025.emnlp-main.276/},
+  eprint    = {2501.05366}, archivePrefix = {arXiv}, note = {Code: \url{https://github.com/RUC-NLPIR/Search-o1}}
+}
+
+% ===== (a) Textbooks. src: author/publisher pages, Crossref, Open Library =====
+% SLP3: latest release Aug 19, 2026. The title string is copied from the official bib on the book page.
+@book{jurafsky2026slp3,
+  author  = {Jurafsky, Daniel and Martin, James H.},
+  title   = {Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition, with Language Models},
+  edition = {3rd}, year = {2026}, note = {Online manuscript released August 19, 2026},
+  url     = {https://web.stanford.edu/~jurafsky/slp3/}
+}
+
+@book{manning2008iir,
+  author = {Manning, Christopher D. and Raghavan, Prabhakar and Sch{\"u}tze, Hinrich},
+  title = {Introduction to Information Retrieval}, publisher = {Cambridge University Press}, year = {2008},
+  doi = {10.1017/CBO9780511809071}
+}
+
+% The publisher page title ("Vol 3 > Issue 4") and Wikipedia both give 3(4):333-389.
+% The current Crossref/Emerald record says vol. 4(1-2):1-174. That record looks wrong, so I did not use it.
+@article{robertson2009bm25,
+  author = {Robertson, Stephen and Zaragoza, Hugo},
+  title = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal = {Foundations and Trends in Information Retrieval},
+  volume = {3}, number = {4}, pages = {333--389}, year = {2009}, doi = {10.1561/1500000019}
+}
+
+@book{sutton2018rl,
+  author = {Sutton, Richard S. and Barto, Andrew G.}, title = {Reinforcement Learning: An Introduction},
+  edition = {2nd}, publisher = {MIT Press}, address = {Cambridge, MA}, year = {2018},
+  url = {http://incompleteideas.net/book/the-book-2nd.html}
+}
+
+@book{goodfellow2016deep,
+  author = {Goodfellow, Ian and Bengio, Yoshua and Courville, Aaron}, title = {Deep Learning},
+  publisher = {MIT Press}, year = {2016}, url = {https://www.deeplearningbook.org}
+}
+
+@book{murphy2022pml,
+  author = {Murphy, Kevin P.}, title = {Probabilistic Machine Learning: An Introduction},
+  publisher = {MIT Press}, year = {2022}, url = {https://probml.github.io/book1}
+}
+
+@book{kahneman2011thinking,
+  author = {Kahneman, Daniel}, title = {Thinking, Fast and Slow},
+  publisher = {Farrar, Straus and Giroux}, address = {New York}, year = {2011}
+}
+
+% ===== (b) Foundational papers. src: NeurIPS/ICLR/PMLR proceedings .bib, ACL Anthology .bib, arXiv API, Crossref =====
+% Vaswani: the NeurIPS bib leaves pages empty. Pages 5998-6008 come from Semantic Scholar.
+@inproceedings{vaswani2017attention,
+  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title = {Attention Is All You Need}, booktitle = {Advances in Neural Information Processing Systems},
+  volume = {30}, pages = {5998--6008}, year = {2017}
+}
+
+@inproceedings{brown2020gpt3,
+  author = {Brown, Tom and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared D. and Dhariwal, Prafulla and Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and Askell, Amanda and others},
+  title = {Language Models are Few-Shot Learners}, booktitle = {Advances in Neural Information Processing Systems},
+  volume = {33}, pages = {1877--1901}, year = {2020}
+}
+
+@inproceedings{wei2022cot,
+  author = {Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Ichter, Brian and Xia, Fei and Chi, Ed and Le, Quoc V. and Zhou, Denny},
+  title = {Chain-of-Thought Prompting Elicits Reasoning in Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems}, volume = {35}, pages = {24824--24837}, year = {2022}
+}
+
+% ICLR 2023 has no pagination. The venue is confirmed by the arXiv comment ("Published at ICLR 2023") and ICLR 2023 slides.
+@inproceedings{wang2023selfconsistency,
+  author = {Wang, Xuezhi and Wei, Jason and Schuurmans, Dale and Le, Quoc and Chi, Ed and Narang, Sharan and Chowdhery, Aakanksha and Zhou, Denny},
+  title = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR)}, year = {2023},
+  url = {https://openreview.net/forum?id=1PL1NIMMrw}
+}
+
+% The venue is confirmed by the arXiv v3 comment ("ICLR camera ready") and iclr.cc/virtual/2023/11003.
+@inproceedings{yao2023react,
+  author = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},
+  title = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR)}, year = {2023},
+  eprint = {2210.03629}, archivePrefix = {arXiv}
+}
+
+% This paper introduces the Bamboogle dataset.
+@inproceedings{press2023selfask,
+  author = {Press, Ofir and Zhang, Muru and Min, Sewon and Schmidt, Ludwig and Smith, Noah and Lewis, Mike},
+  title = {Measuring and Narrowing the Compositionality Gap in Language Models},
+  booktitle = {Findings of the Association for Computational Linguistics: {EMNLP} 2023},
+  pages = {5687--5711}, year = {2023}, address = {Singapore}, publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2023.findings-emnlp.378}
+}
+
+@inproceedings{trivedi2023ircot,
+  author = {Trivedi, Harsh and Balasubramanian, Niranjan and Khot, Tushar and Sabharwal, Ashish},
+  title = {Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {10014--10037}, year = {2023}, address = {Toronto, Canada}, publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2023.acl-long.557}
+}
+
+% The NeurIPS version has 9 authors and adds Hambro. arXiv v1 lists 8.
+@inproceedings{schick2023toolformer,
+  author = {Schick, Timo and Dwivedi-Yu, Jane and Dess{\`\i}, Roberto and Raileanu, Roberta and Lomeli, Maria and Hambro, Eric and Zettlemoyer, Luke and Cancedda, Nicola and Scialom, Thomas},
+  title = {Toolformer: Language Models Can Teach Themselves to Use Tools},
+  booktitle = {Advances in Neural Information Processing Systems}, volume = {36}, pages = {68539--68551}, year = {2023}
+}
+
+@inproceedings{lewis2020rag,
+  author = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Advances in Neural Information Processing Systems}, volume = {33}, pages = {9459--9474}, year = {2020}
+}
+
+% The PMLR title has no "REALM:" prefix. The arXiv title is "REALM: Retrieval-Augmented Language Model Pre-Training".
+@inproceedings{guu2020realm,
+  author = {Guu, Kelvin and Lee, Kenton and Tung, Zora and Pasupat, Panupong and Chang, Ming-Wei},
+  title = {Retrieval Augmented Language Model Pre-Training},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  series = {Proceedings of Machine Learning Research}, volume = {119}, pages = {3929--3938}, year = {2020}, publisher = {PMLR}
+}
+
+@inproceedings{karpukhin2020dpr,
+  author = {Karpukhin, Vladimir and Oguz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau},
+  title = {Dense Passage Retrieval for Open-Domain Question Answering},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages = {6769--6781}, year = {2020}, publisher = {Association for Computational Linguistics}, doi = {10.18653/v1/2020.emnlp-main.550}
+}
+
+@inproceedings{izacard2021fid,
+  author = {Izacard, Gautier and Grave, Edouard},
+  title = {Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering},
+  booktitle = {Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume},
+  pages = {874--880}, year = {2021}, publisher = {Association for Computational Linguistics}, doi = {10.18653/v1/2021.eacl-main.74}
+}
+
+@inproceedings{ouyang2022instructgpt,
+  author = {Ouyang, Long and Wu, Jeffrey and Jiang, Xu and Almeida, Diogo and Wainwright, Carroll and Mishkin, Pamela and Zhang, Chong and Agarwal, Sandhini and Slama, Katarina and Ray, Alex and Schulman, John and Hilton, Jacob and Kelton, Fraser and Miller, Luke and Simens, Maddie and Askell, Amanda and Welinder, Peter and Christiano, Paul F. and Leike, Jan and Lowe, Ryan},
+  title = {Training Language Models to Follow Instructions with Human Feedback},
+  booktitle = {Advances in Neural Information Processing Systems}, volume = {35}, pages = {27730--27744}, year = {2022}
+}
+
+@misc{schulman2017ppo,
+  author = {Schulman, John and Wolski, Filip and Dhariwal, Prafulla and Radford, Alec and Klimov, Oleg},
+  title = {Proximal Policy Optimization Algorithms}, year = {2017},
+  eprint = {1707.06347}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:1707.06347}
+}
+
+% This paper introduces GRPO.
+@misc{shao2024deepseekmath,
+  author = {Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
+  title = {{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models}, year = {2024},
+  eprint = {2402.03300}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2402.03300}
+}
+
+@misc{deepseek2025r1,
+  author = {{DeepSeek-AI} and Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and others},
+  title = {{DeepSeek-R1}: Incentivizing Reasoning Capability in {LLMs} via Reinforcement Learning}, year = {2025},
+  eprint = {2501.12948}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2501.12948}
+}
+
+% This is the Nature version (Crossref lists 194 authors). The arXiv journal_ref points to it.
+@article{guo2025deepseekr1,
+  author = {Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Zhang, Ruoyu and others},
+  title = {{DeepSeek-R1} Incentivizes Reasoning in {LLMs} through Reinforcement Learning},
+  journal = {Nature}, volume = {645}, number = {8081}, pages = {633--638}, year = {2025}, doi = {10.1038/s41586-025-09422-z}
+}
+
+@misc{openai2024o1card,
+  author = {{OpenAI}}, title = {{OpenAI} o1 System Card}, year = {2024},
+  eprint = {2412.16720}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2412.16720}
+}
+
+% arXiv lists the authors as "Qwen: An Yang, Baosong Yang, ..." (44 entries).
+@misc{yang2024qwen25,
+  author = {Yang, An and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and others},
+  title = {{Qwen2.5} Technical Report}, year = {2024},
+  eprint = {2412.15115}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2412.15115}
+}
+
+@misc{qwen2024qwq,
+  author = {{Qwen Team}}, title = {{QwQ}: Reflect Deeply on the Boundaries of the Unknown},
+  year = {2024}, month = nov, howpublished = {\url{https://qwenlm.github.io/blog/qwq-32b-preview/}},
+  note = {Blog post, published 28 November 2024}
+}
+
+% The ICLR 2025 title differs from the arXiv 2408.03314 title ("...than Scaling Model Parameters").
+@inproceedings{snell2025testtime,
+  author = {Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
+  title = {Scaling {LLM} Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning},
+  booktitle = {International Conference on Learning Representations (ICLR)}, pages = {10131--10165}, year = {2025},
+  eprint = {2408.03314}, archivePrefix = {arXiv}
+}
+
+% The ICML 2025 title says "Long Reasoning Models". The arXiv 2412.21187 title says "o1-Like LLMs".
+@inproceedings{chen2025overthinking,
+  author = {Chen, Xingyu and Xu, Jiahao and Liang, Tian and He, Zhiwei and Pang, Jianhui and Yu, Dian and Song, Linfeng and Liu, Qiuzhi and Zhou, Mengfei and Zhang, Zhuosheng and Wang, Rui and Tu, Zhaopeng and Mi, Haitao and Yu, Dong},
+  title = {Do {NOT} Think That Much for 2+3=? On the Overthinking of Long Reasoning Models},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  series = {Proceedings of Machine Learning Research}, volume = {267}, pages = {9487--9499}, year = {2025}, publisher = {PMLR},
+  eprint = {2412.21187}, archivePrefix = {arXiv}
+}
+
+% ===== (c) Surveys. src: Crossref, ACL Anthology, arXiv API. No published versions were found for the arXiv-only surveys. =====
+% Now published in a journal. Crossref lists 23 authors (adds Yiwen Hu); arXiv 2303.18223 lists 22.
+@article{zhao2026llmsurvey,
+  author = {Zhao, Wayne Xin and Zhou, Kun and Li, Junyi and Tang, Tianyi and Dong, Zican and Hou, Yupeng and Zhang, Beichen and Min, Yingqian and others},
+  title = {A Survey of Large Language Models}, journal = {Frontiers of Computer Science},
+  volume = {20}, number = {12}, pages = {2012627}, year = {2026}, doi = {10.1007/s11704-026-60308-3},
+  note = {Article no. 2012627; arXiv:2303.18223}
+}
+
+@misc{gao2023ragsurvey,
+  author = {Gao, Yunfan and Xiong, Yun and Gao, Xinyu and Jia, Kangxiang and Pan, Jinliu and Bi, Yuxi and Dai, Yi and Sun, Jiawei and Wang, Meng and Wang, Haofen},
+  title = {Retrieval-Augmented Generation for Large Language Models: A Survey}, year = {2023},
+  eprint = {2312.10997}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2312.10997}
+}
+
+@inproceedings{fan2024ragsurvey,
+  author = {Fan, Wenqi and Ding, Yujuan and Ning, Liangbo and Wang, Shijie and Li, Hengyun and Yin, Dawei and Chua, Tat-Seng and Li, Qing},
+  title = {A Survey on {RAG} Meeting {LLMs}: Towards Retrieval-Augmented Large Language Models},
+  booktitle = {Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24)},
+  pages = {6491--6501}, year = {2024}, publisher = {ACM}, doi = {10.1145/3637528.3671470}
+}
+
+% Venue confirmed: Findings of EMNLP 2025, under a shorter title.
+% The arXiv 2507.09477 title is "Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs".
+@inproceedings{li2025ragreasoning,
+  author = {Li, Yangning and Zhang, Weizhi and Yang, Yuyao and Huang, Wei-Chieh and Wu, Yaozu and Luo, Junyu and Bei, Yuanchen and Zou, Henry Peng and others},
+  title = {A Survey of {RAG}-Reasoning Systems in Large Language Models},
+  booktitle = {Findings of the Association for Computational Linguistics: {EMNLP} 2025},
+  pages = {12120--12145}, year = {2025}, address = {Suzhou, China}, publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2025.findings-emnlp.648}, eprint = {2507.09477}, archivePrefix = {arXiv}
+}
+
+@misc{singh2025agenticrag,
+  author = {Singh, Aditi and Ehtesham, Abul and Kumar, Saket and Khoei, Tala Talaei and Vasilakos, Athanasios V.},
+  title = {Agentic Retrieval-Augmented Generation: A Survey on Agentic {RAG}}, year = {2025},
+  eprint = {2501.09136}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2501.09136}
+}
+
+@misc{huang2025deepresearch,
+  author = {Huang, Yuxuan and Chen, Yihang and Zhang, Haozheng and Li, Kang and Zhou, Huichi and Fang, Meng and Yang, Linyi and others},
+  title = {Deep Research Agents: A Systematic Examination And Roadmap}, year = {2025},
+  eprint = {2506.18096}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2506.18096}
+}
+
+@misc{xi2025deepsearch,
+  author = {Xi, Yunjia and Lin, Jianghao and Xiao, Yongzhao and Zhou, Zheli and Shan, Rong and Gao, Te and Zhu, Jiachen and Liu, Weiwen and Yu, Yong and Zhang, Weinan},
+  title = {A Survey of {LLM}-based Deep Search Agents: Paradigm, Optimization, Evaluation, and Challenges}, year = {2025},
+  eprint = {2508.05668}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2508.05668}
+}
+
+@misc{zhang2025agenticdeepresearch,
+  author = {Zhang, Weizhi and Li, Yangning and Bei, Yuanchen and Luo, Junyu and Wan, Guancheng and Yang, Liangwei and others},
+  title = {From Web Search towards Agentic Deep Research: Incentivizing Search with Reasoning Agents}, year = {2025},
+  eprint = {2506.18959}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2506.18959}
+}
+
+@misc{shi2025deepresearch,
+  author = {Shi, Zhengliang and Chen, Yiqun and Li, Haitao and Sun, Weiwei and Ni, Shiyu and others},
+  title = {Deep Research: A Systematic Survey}, year = {2025},
+  eprint = {2512.02038}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2512.02038}
+}
+
+@misc{lin2025rlagenticsearch,
+  author = {Lin, Minhua and Wu, Zongyu and Xu, Zhichao and Liu, Hui and Tang, Xianfeng and others},
+  title = {A Comprehensive Survey on Reinforcement Learning-based Agentic Search: Foundations, Roles, Optimizations, Evaluations, and Applications}, year = {2025},
+  eprint = {2510.16724}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2510.16724}
+}
+
+@misc{li2025system1to2,
+  author = {Li, Zhong-Zhi and Zhang, Duzhen and Zhang, Ming-Liang and Zhang, Jiaxin and Liu, Zengyan and Yao, Yuxuan and Xu, Haotian and Zheng, Junhao and others},
+  title = {From System 1 to System 2: A Survey of Reasoning Large Language Models}, year = {2025},
+  eprint = {2502.17419}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2502.17419}
+}
+
+@misc{xu2025lrmsurvey,
+  author = {Xu, Fengli and Hao, Qianyue and Zong, Zefang and Wang, Jingwei and Zhang, Yunke and others},
+  title = {Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models}, year = {2025},
+  eprint = {2501.09686}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2501.09686}
+}
+
+% ===== (d) Datasets. src: ACL Anthology .bib, NeurIPS D&B .bib, ICLR proceedings .bib, the official GPQA repo README =====
+@inproceedings{rein2024gpqa,
+  author = {Rein, David and Hou, Betty Li and Stickland, Asa Cooper and Petty, Jackson and Pang, Richard Yuanzhe and Dirani, Julien and Michael, Julian and Bowman, Samuel R.},
+  title = {{GPQA}: A Graduate-Level Google-Proof {Q\&A} Benchmark},
+  booktitle = {First Conference on Language Modeling (COLM)}, year = {2024}, url = {https://openreview.net/forum?id=Ti67584b98}
+}
+
+@inproceedings{hendrycks2021math,
+  author = {Hendrycks, Dan and Burns, Collin and Kadavath, Saurav and Arora, Akul and Basart, Steven and Tang, Eric and Song, Dawn and Steinhardt, Jacob},
+  title = {Measuring Mathematical Problem Solving With the {MATH} Dataset},
+  booktitle = {Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks},
+  editor = {Vanschoren, J. and Yeung, S.}, volume = {1}, year = {2021}
+}
+
+% Source of the MATH500 test split.
+@inproceedings{lightman2024verify,
+  author = {Lightman, Hunter and Kosaraju, Vineet and Burda, Yuri and Edwards, Harrison and Baker, Bowen and Lee, Teddy and Leike, Jan and Schulman, John and Sutskever, Ilya and Cobbe, Karl},
+  title = {Let's Verify Step by Step}, booktitle = {International Conference on Learning Representations (ICLR)},
+  pages = {39578--39601}, year = {2024}
+}
+
+% The ICLR bib has a broken author "Han". Corrected to "Han, King" from arXiv 2403.07974.
+@inproceedings{jain2025livecodebench,
+  author = {Jain, Naman and Han, King and Gu, Alex and Li, Wen-Ding and Yan, Fanjia and Zhang, Tianjun and Wang, Sida and Solar-Lezama, Armando and Sen, Koushik and Stoica, Ion},
+  title = {{LiveCodeBench}: Holistic and Contamination Free Evaluation of Large Language Models for Code},
+  booktitle = {International Conference on Learning Representations (ICLR)}, pages = {58791--58831}, year = {2025}
+}
+
+@article{kwiatkowski2019nq,
+  author = {Kwiatkowski, Tom and Palomaki, Jennimaria and Redfield, Olivia and Collins, Michael and Parikh, Ankur and Alberti, Chris and Epstein, Danielle and Polosukhin, Illia and Devlin, Jacob and Lee, Kenton and Toutanova, Kristina and Jones, Llion and Kelcey, Matthew and Chang, Ming-Wei and Dai, Andrew M. and Uszkoreit, Jakob and Le, Quoc and Petrov, Slav},
+  title = {Natural Questions: A Benchmark for Question Answering Research},
+  journal = {Transactions of the Association for Computational Linguistics}, volume = {7}, pages = {452--466}, year = {2019},
+  doi = {10.1162/tacl_a_00276}
+}
+
+@inproceedings{joshi2017triviaqa,
+  author = {Joshi, Mandar and Choi, Eunsol and Weld, Daniel and Zettlemoyer, Luke},
+  title = {{TriviaQA}: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension},
+  booktitle = {Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {1601--1611}, year = {2017}, address = {Vancouver, Canada}, doi = {10.18653/v1/P17-1147}
+}
+
+@inproceedings{yang2018hotpotqa,
+  author = {Yang, Zhilin and Qi, Peng and Zhang, Saizheng and Bengio, Yoshua and Cohen, William and Salakhutdinov, Ruslan and Manning, Christopher D.},
+  title = {{HotpotQA}: A Dataset for Diverse, Explainable Multi-hop Question Answering},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing},
+  pages = {2369--2380}, year = {2018}, address = {Brussels, Belgium}, doi = {10.18653/v1/D18-1259}
+}
+
+@inproceedings{ho2020twowiki,
+  author = {Ho, Xanh and Sugawara, Saku and Aizawa, Akiko},
+  title = {Constructing A Multi-hop {QA} Dataset for Comprehensive Evaluation of Reasoning Steps},
+  booktitle = {Proceedings of the 28th International Conference on Computational Linguistics (COLING)},
+  pages = {6609--6625}, year = {2020}, publisher = {International Committee on Computational Linguistics},
+  doi = {10.18653/v1/2020.coling-main.580}
+}
+
+@article{trivedi2022musique,
+  author = {Trivedi, Harsh and Balasubramanian, Niranjan and Khot, Tushar and Sabharwal, Ashish},
+  title = {{MuSiQue}: Multihop Questions via Single-hop Question Composition},
+  journal = {Transactions of the Association for Computational Linguistics}, volume = {10}, pages = {539--554}, year = {2022},
+  doi = {10.1162/tacl_a_00475}
+}
+
+% ===== (f) Follow-up work, tools and infrastructure. src: ACL Anthology, ICLR proceedings, colmweb.org/2025, neurips.cc 2025 data, Crossref, arXiv, Microsoft Learn =====
+% Listed in colmweb.org/2025/AcceptedPapers.html. The official README still cites the arXiv version.
+@inproceedings{jin2025searchr1,
+  author = {Jin, Bowen and Zeng, Hansi and Yue, Zhenrui and Yoon, Jinsung and Arik, Sercan and Wang, Dong and Zamani, Hamed and Han, Jiawei},
+  title = {{Search-R1}: Training {LLMs} to Reason and Leverage Search Engines with Reinforcement Learning},
+  booktitle = {Second Conference on Language Modeling (COLM)}, year = {2025},
+  url = {https://openreview.net/forum?id=Rwhi91ideu}, eprint = {2503.09516}, archivePrefix = {arXiv}
+}
+
+@misc{song2025r1searcher,
+  author = {Song, Huatong and Jiang, Jinhao and Min, Yingqian and Chen, Jie and Chen, Zhipeng and Zhao, Wayne Xin and Fang, Lei and Wen, Ji-Rong},
+  title = {{R1-Searcher}: Incentivizing the Search Capability in {LLMs} via Reinforcement Learning}, year = {2025},
+  eprint = {2503.05592}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2503.05592}
+}
+
+% Listed in the NeurIPS 2025 virtual-site data. Final page numbers are not yet in the proceedings.
+@inproceedings{chen2025research,
+  author = {Chen, Mingyang and Sun, Linzhuang and Li, Tianpeng and Sun, Haoze and Zhou, Yijie and Zhu, Chenzheng and Wang, Haofen and Pan, Jeff Z. and Zhang, Wen and Chen, Huajun and Yang, Fan and Zhou, Zenan and Chen, Weipeng},
+  title = {{ReSearch}: Learning to Reason with Search for {LLMs} via Reinforcement Learning},
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025)}, year = {2025},
+  eprint = {2503.19470}, archivePrefix = {arXiv}
+}
+
+% NeurIPS 2025 poster page: neurips.cc/virtual/2025/poster/119715. Same RUC group as Search-o1.
+@inproceedings{li2025webthinker,
+  author = {Li, Xiaoxi and Jin, Jiajie and Dong, Guanting and Qian, Hongjin and Wu, Yongkang and Wen, Ji-Rong and Zhu, Yutao and Dou, Zhicheng},
+  title = {{WebThinker}: Empowering Large Reasoning Models with Deep Research Capability},
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025)}, year = {2025},
+  eprint = {2504.21776}, archivePrefix = {arXiv}
+}
+
+@inproceedings{zheng2025deepresearcher,
+  author = {Zheng, Yuxiang and Fu, Dayuan and Hu, Xiangkun and Cai, Xiaojie and Ye, Lyumanshan and Lu, Pengrui and Liu, Pengfei},
+  title = {{DeepResearcher}: Scaling Deep Research via Reinforcement Learning in Real-world Environments},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages = {414--431}, year = {2025}, address = {Suzhou, China}, doi = {10.18653/v1/2025.emnlp-main.22}
+}
+
+@misc{sun2025zerosearch,
+  author = {Sun, Hao and Qiao, Zile and Guo, Jiayan and Fan, Xuanbo and Hou, Yingyan and Jiang, Yong and Xie, Pengjun and Zhang, Yan and Huang, Fei and Zhou, Jingren},
+  title = {{ZeroSearch}: Incentivize the Search Capability of {LLMs} without Searching}, year = {2025},
+  eprint = {2505.04588}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2505.04588}
+}
+
+@misc{dong2025toolstar,
+  author = {Dong, Guanting and Chen, Yifei and Li, Xiaoxi and Jin, Jiajie and Qian, Hongjin and Zhu, Yutao and Mao, Hangyu and Zhou, Guorui and Dou, Zhicheng and Wen, Ji-Rong},
+  title = {{Tool-Star}: Empowering {LLM}-Brained Multi-Tool Reasoner via Reinforcement Learning}, year = {2025},
+  eprint = {2505.16410}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2505.16410}
+}
+
+@inproceedings{dong2026arpo,
+  author = {Dong, Guanting and Mao, Hangyu and Ma, Kai and Bao, Licheng and Chen, Yifei and Wang, Zhongyuan and Chen, Zhongxia and Du, Jiazhen and Wang, Huiyang and Zhang, Fuzheng and Zhou, Guorui and Zhu, Yutao and Wen, Ji-Rong and Dou, Zhicheng},
+  title = {Agentic Reinforced Policy Optimization}, booktitle = {International Conference on Learning Representations (ICLR)},
+  pages = {16981--17017}, year = {2026}, eprint = {2507.19849}, archivePrefix = {arXiv}
+}
+
+@inproceedings{gou2024tora,
+  author = {Gou, Zhibin and Shao, Zhihong and Gong, Yeyun and Shen, Yelong and Yang, Yujiu and Huang, Minlie and Duan, Nan and Chen, Weizhu},
+  title = {{ToRA}: A Tool-Integrated Reasoning Agent for Mathematical Problem Solving},
+  booktitle = {International Conference on Learning Representations (ICLR)}, pages = {48362--48395}, year = {2024}
+}
+
+@inproceedings{asai2024selfrag,
+  author = {Asai, Akari and Wu, Zeqiu and Wang, Yizhong and Sil, Avirup and Hajishirzi, Hannaneh},
+  title = {{Self-RAG}: Learning to Retrieve, Generate, and Critique through Self-Reflection},
+  booktitle = {International Conference on Learning Representations (ICLR)}, pages = {9112--9141}, year = {2024}
+}
+
+@inproceedings{jiang2023flare,
+  author = {Jiang, Zhengbao and Xu, Frank and Gao, Luyu and Sun, Zhiqing and Liu, Qian and Dwivedi-Yu, Jane and Yang, Yiming and Callan, Jamie and Neubig, Graham},
+  title = {Active Retrieval Augmented Generation},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages = {7969--7992}, year = {2023}, address = {Singapore}, doi = {10.18653/v1/2023.emnlp-main.495}
+}
+
+@misc{wu2025mmsearchr1,
+  author = {Wu, Jinming and Deng, Zihao and Li, Wei and Liu, Yiding and You, Bo and Li, Bo and Ma, Zejun and Liu, Ziwei},
+  title = {{MMSearch-R1}: Incentivizing {LMMs} to Search}, year = {2025},
+  eprint = {2506.20670}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2506.20670}
+}
+
+@inproceedings{jin2025flashrag,
+  author = {Jin, Jiajie and Zhu, Yutao and Dong, Guanting and Zhang, Yuyao and Yang, Xinyu and Zhang, Chenghao and Zhao, Tong and Yang, Zhao and Dou, Zhicheng and Wen, Ji-Rong},
+  title = {{FlashRAG}: A Modular Toolkit for Efficient Retrieval-Augmented Generation Research},
+  booktitle = {Companion Proceedings of the ACM on Web Conference 2025 (WWW Companion '25)},
+  pages = {737--740}, year = {2025}, publisher = {ACM}, doi = {10.1145/3701716.3715313}
+}
+
+% vLLM, the inference engine used for Algorithm 1 batch inference.
+@inproceedings{kwon2023vllm,
+  author = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph E. and Zhang, Hao and Stoica, Ion},
+  title = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23)},
+  pages = {611--626}, year = {2023}, publisher = {ACM}, doi = {10.1145/3600006.3613165}
+}
+
+% I could not confirm a launch date for Jina Reader, so the entry has no year.
+@misc{jinareader,
+  author = {{Jina AI}}, title = {Reader {API}}, howpublished = {\url{https://jina.ai/reader/}},
+  note = {Converts any URL to Markdown for grounding LLMs. Accessed 2026-11-25}
+}
+
+@misc{microsoft2025bingretire,
+  author = {{Microsoft}}, title = {Bing Search {APIs} Retiring on August 11, 2025},
+  howpublished = {Microsoft Learn, Lifecycle announcement, \url{https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement}},
+  year = {2025}, note = {Posted 2025-05-16; accessed 2026-11-25}
+}
+
+% Supplementary bibliography for the Search-o1 report (bib_bosung.bib). Checked on 2026-11-26.
+% Sources: arXiv API (export.arxiv.org), ACL Anthology full BibTeX export (anthology.bib, 2026-11-25),
+% proceedings.neurips.cc, proceedings.iclr.cc, iclr.cc and neurips.cc virtual-site data,
+% openaccess.thecvf.com, proceedings.colm.cc and colm.cc virtual-site data, the SIGIR 2026 accepted-papers page,
+% Crossref API, zbMATH Open API, jmlr.org.
+% Author lists: full when there are at most 6 authors, otherwise the first 3 authors and "others".
+% Where the published title differs from the arXiv title, the published title is used and the arXiv id is kept in eprint.
+
+% ===== Uncertainty signals and adaptive retrieval inside reasoning =====
+
+% arXiv comment says "Accepted at SIGIR 2026" with DOI 10.1145/3805712.3809722, but on 2026-11-26 that DOI did not
+% resolve at doi.org or Crossref, and the paper is not in the SIGIR 2026 accepted-papers list. Cited as a preprint.
+@misc{guo2026realmretrieve,
+  author = {Guo, Dongxin and Wu, Jikun and Yiu, Siu Ming},
+  title = {When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models},
+  year = {2026},
+  eprint = {2604.26649}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2604.26649}
+}
+
+@misc{guo2026uncertain,
+  author = {Guo, Junyu and Gu, Shangding and Jin, Ming and Spanos, Costas and Lavaei, Javad},
+  title = {{LLMs} Should Express Uncertainty Explicitly},
+  year = {2026},
+  eprint = {2604.05306}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2604.05306}
+}
+
+% arXiv comment: "Submitted to COLM 2026". It is not in the COLM 2026 accepted list, so it is cited as a preprint.
+@misc{selfdoubt2026,
+  author = {Pandey, Satwik and Raghu, Suresh and Pandey, Shashwat},
+  title = {{SELFDOUBT}: Uncertainty Quantification for Reasoning {LLMs} via the Hedge-to-Verify Ratio},
+  year = {2026},
+  eprint = {2604.06389}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2604.06389}
+}
+
+% src: openaccess.thecvf.com (CVPR 2026 BibTeX). 11 authors.
+@inproceedings{ugl2026,
+  author    = {Bi, Jing and Bellos, Filippos and Guo, Junjia and others},
+  title     = {When to Think and When to Look: Uncertainty-Guided Lookback},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {5104--5113}, year = {2026}, month = jun,
+  url       = {https://openaccess.thecvf.com/content/CVPR2026/html/Bi_When_to_Think_and_When_to_Look_Uncertainty-Guided_Lookback_CVPR_2026_paper.html},
+  eprint    = {2511.15613}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2026.findings-acl.333
+@inproceedings{trigreason2026,
+  author    = {Zhao, Yi and Peng, Yajuan and Nguyen, Cam-Tu and others},
+  title     = {{TrigReason}: Trigger-Based Collaboration between Small and Large Reasoning Models},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2026},
+  pages     = {6700--6718}, year = {2026}, month = jul, address = {San Diego, California, United States},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2026.findings-acl.333}, url = {https://aclanthology.org/2026.findings-acl.333/},
+  eprint    = {2604.14847}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.emnlp-main.683
+@inproceedings{li2025start,
+  author    = {Li, Chengpeng and Xue, Mingfeng and Zhang, Zhenru and others},
+  title     = {{START}: Self-taught Reasoner with Tools},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {13512--13553}, year = {2025}, month = nov, address = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.emnlp-main.683}, url = {https://aclanthology.org/2025.emnlp-main.683/},
+  eprint    = {2503.04625}, archivePrefix = {arXiv}
+}
+
+% Probe&Prefill is the method of this paper (arXiv abstract). Accepted as a NeurIPS 2026 poster (neurips.cc
+% virtual-site data, OpenReview xCTlbKHWcR). The conference is in December 2026, so there are no page numbers yet.
+@inproceedings{probeprefill2026,
+  author    = {Sun, Chung-En and Liu, Linbo and Yan, Ge and Wang, Zimo and Weng, Tsui-Wei},
+  title     = {{LLM} Agents Already Know When to Call Tools -- Even Without Reasoning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS 2026)},
+  year      = {2026}, note = {To appear},
+  url       = {https://openreview.net/forum?id=xCTlbKHWcR},
+  eprint    = {2605.09252}, archivePrefix = {arXiv}
+}
+
+% BeyondUncertainty is the method name in the arXiv abstract.
+@misc{sah2026beyond,
+  author = {Sah, Chandan Kumar and Zhang, Li and Lian, Xiaoli},
+  title = {Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning and Retrieval in {LLMs}},
+  year = {2026},
+  eprint = {2607.25600}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2607.25600}
+}
+
+@misc{searchhorizon2026,
+  author = {Ning, Jingjie and Li, Xueqi and Kong, Yibo},
+  title = {{SearchHorizonBench}: A Benchmark for Search Value in {AI} Agents},
+  year = {2026},
+  eprint = {2610.34714}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2610.34714}
+}
+
+% In the arXiv abstract VoS stands for "Value of Steering". 7 authors.
+@misc{vos2026,
+  author = {Li, Hanwen and Duan, Jinhao and Zhu, Guanhua and others},
+  title = {From Uncertainty to Action: Learning to Steer {LLM} Agents},
+  year = {2026},
+  eprint = {2610.09115}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2610.09115}
+}
+
+% src: proceedings.colm.cc (citation metadata) and colm.cc virtual-site data, decision "Accept".
+% The COLM version lists 4 authors; the arXiv version lists a fifth author (Robert Hawkins).
+@inproceedings{amplified2026,
+  author    = {Nyandwi, Jean de Dieu and Mathur, Leena and Bisk, Yonatan and Neubig, Graham},
+  title     = {Amplified Does Not Mean Predictive: Reasoning Behaviors in Thinking Models},
+  booktitle = {Conference on Language Modeling (COLM 2026)},
+  year      = {2026}, month = oct,
+  url       = {https://proceedings.colm.cc/paper_files/paper/2026/hash/7daf60e805e596c3bd1e843e72ea5560-Abstract-Conference.html},
+  eprint    = {2608.13760}, archivePrefix = {arXiv}
+}
+
+@misc{kim2026epistemic,
+  author = {Kim, Jeonghye and Luo, Xufang and Kim, Minbeom and Lee, Sangmook and Li, Dongsheng and Yang, Yuqing},
+  title = {Understanding Reasoning in {LLMs} through Strategic Information Allocation under Uncertainty},
+  year = {2026},
+  eprint = {2603.15500}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2603.15500}
+}
+
+% 10 authors.
+@misc{wang2025hedging,
+  author = {Wang, Junlin and Zhu, Shang and Saad-Falcon, Jon and others},
+  title = {Rethinking Inference-Time Scaling: Efficiency Limits and Linguistic Signals},
+  year = {2025},
+  eprint = {2504.14047}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2504.14047}
+}
+
+% src: proceedings.neurips.cc (NeurIPS 2025 BibTeX)
+@inproceedings{qian2025thinkingtokens,
+  author    = {Qian, Chen and Liu, Dongrui and Wen, Haochen and Bai, Zhen and Liu, Yong and Shao, Jing},
+  title     = {Demystifying Reasoning Dynamics with Mutual Information: Thinking Tokens are Information Peaks in {LLM} Reasoning},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {38}, pages = {12533--12572}, year = {2025}, publisher = {Curran Associates, Inc.},
+  doi       = {10.52202/085713-0421},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/12867c8f1888d97d4e9f95f03c0f3ec9-Abstract-Conference.html},
+  eprint    = {2506.02867}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2024.acl-long.702. The ACL title adds "Real-time" to the arXiv title.
+@inproceedings{su2024dragin,
+  author    = {Su, Weihang and Tang, Yichen and Ai, Qingyao and Wu, Zhijing and Liu, Yiqun},
+  title     = {{DRAGIN}: Dynamic Retrieval Augmented Generation based on the Real-time Information Needs of Large Language Models},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {12991--13013}, year = {2024}, month = aug, address = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2024.acl-long.702}, url = {https://aclanthology.org/2024.acl-long.702/},
+  eprint    = {2403.10081}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.acl-long.1312
+@inproceedings{yao2025seakr,
+  author    = {Yao, Zijun and Qi, Weijian and Pan, Liangming and others},
+  title     = {{SeaKR}: Self-aware Knowledge Retrieval for Adaptive Retrieval Augmented Generation},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {27022--27043}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.1312}, url = {https://aclanthology.org/2025.acl-long.1312/},
+  eprint    = {2406.19215}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2024.naacl-long.389
+@inproceedings{jeong2024adaptiverag,
+  author    = {Jeong, Soyeong and Baek, Jinheon and Cho, Sukmin and Hwang, Sung Ju and Park, Jong C.},
+  title     = {{Adaptive-RAG}: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity},
+  booktitle = {Proceedings of the 2024 Conference of the {N}orth {A}merican Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {7036--7050}, year = {2024}, month = jun, address = {Mexico City, Mexico},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2024.naacl-long.389}, url = {https://aclanthology.org/2024.naacl-long.389/},
+  eprint    = {2403.14403}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.acl-long.319. The Anthology lists the second author as "Marina, Maria"
+% (arXiv: Maria Lysyuk); the Anthology record is kept.
+@inproceedings{moskvoretskii2025adaptive,
+  author    = {Moskvoretskii, Viktor and Marina, Maria and Salnikov, Mikhail and others},
+  title     = {Adaptive Retrieval Without Self-Knowledge? Bringing Uncertainty Back Home},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {6355--6384}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.319}, url = {https://aclanthology.org/2025.acl-long.319/},
+  eprint    = {2501.12835}, archivePrefix = {arXiv}
+}
+
+% ===== Evidence compression and refinement =====
+
+% src: proceedings.iclr.cc (ICLR 2024 BibTeX). The ICLR title adds "Context" to the arXiv title.
+@inproceedings{xu2024recomp,
+  author    = {Xu, Fangyuan and Shi, Weijia and Choi, Eunsol},
+  title     = {{RECOMP}: Improving Retrieval-Augmented {LMs} with Context Compression and Selective Augmentation},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  pages     = {43478--43502}, year = {2024},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2024/hash/bda88ed2892f5e61c9a9bf215c566913-Abstract-Conference.html},
+  eprint    = {2310.04408}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.acl-long.176 (LongRefiner)
+@inproceedings{jin2025longrefiner,
+  author    = {Jin, Jiajie and Li, Xiaoxi and Dong, Guanting and others},
+  title     = {Hierarchical Document Refinement for Long-context Retrieval-augmented Generation},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {3502--3520}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.176}, url = {https://aclanthology.org/2025.acl-long.176/},
+  eprint    = {2505.10413}, archivePrefix = {arXiv}
+}
+
+% src: proceedings.neurips.cc (NeurIPS 2025 BibTeX). AutoRefine is the method name in the abstract. 8 authors.
+@inproceedings{shi2025autorefine,
+  author    = {Shi, Yaorui and Li, Sihang and Wu, Chang and others},
+  title     = {Search and Refine During Think: Facilitating Knowledge Refinement for Improved Retrieval-Augmented Reasoning},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {38}, pages = {155930--155958}, year = {2025}, publisher = {Curran Associates, Inc.},
+  doi       = {10.52202/085713-5211},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/e4a7f5019f06d997e7e8936fcc948c85-Abstract-Conference.html},
+  eprint    = {2505.11277}, archivePrefix = {arXiv}
+}
+
+% ===== RL-trained search agents and search-cost control =====
+
+% src: aclanthology.org/2025.findings-emnlp.731. The Findings title is "Smart-Searcher"; arXiv title is
+% "R1-Searcher++: Incentivizing the Dynamic Knowledge Acquisition of LLMs via Reinforcement Learning".
+@inproceedings{song2025smartsearcher,
+  author    = {Song, Huatong and Jiang, Jinhao and Tian, Wenqing and others},
+  title     = {{Smart-Searcher}: Incentivizing the Dynamic Knowledge Acquisition of {LLMs} via Reinforcement Learning},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2025},
+  pages     = {13572--13586}, year = {2025}, month = nov, address = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.findings-emnlp.731}, url = {https://aclanthology.org/2025.findings-emnlp.731/},
+  eprint    = {2505.17005}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.emnlp-main.1106. Author order follows the EMNLP version (arXiv lists Ziliang Wang first).
+@inproceedings{zheng2025stepsearch,
+  author    = {Zheng, Xuhui and An, Kang and Wang, Ziliang and Wang, Yuhang and Wu, Yichao},
+  title     = {{StepSearch}: Igniting {LLMs} Search Ability via Step-Wise Proximal Policy Optimization},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {21805--21830}, year = {2025}, month = nov, address = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.emnlp-main.1106}, url = {https://aclanthology.org/2025.emnlp-main.1106/},
+  eprint    = {2505.15107}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.emnlp-main.1095
+@inproceedings{jiang2025s3,
+  author    = {Jiang, Pengcheng and Xu, Xueqiang and Lin, Jiacheng and others},
+  title     = {{s3}: You Don't Need That Much Data to Train a Search Agent via {RL}},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {21599--21617}, year = {2025}, month = nov, address = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.emnlp-main.1095}, url = {https://aclanthology.org/2025.emnlp-main.1095/},
+  eprint    = {2505.14146}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2026.findings-emnlp.2184. IKEA was published in Findings of EMNLP 2026
+% (arXiv 2505.07596, 2025); the key keeps the year 2025 as requested. The DOI is copied as the Anthology gives it.
+@inproceedings{huang2025ikea,
+  author    = {Huang, Ziyang and Yuan, Xiaowei and Ju, Yiming and Cai, Haoran and Zhao, Jun and Liu, Kang},
+  title     = {Reinforced Internal-External Knowledge Synergistic Reasoning for Efficient Adaptive Search Agent},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026},
+  pages     = {46768--46785}, year = {2026}, month = oct, address = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/2026.findings-emnlp.2184}, url = {https://aclanthology.org/2026.findings-emnlp.2184/},
+  eprint    = {2505.07596}, archivePrefix = {arXiv}
+}
+
+% OTC-PO is the method name in the arXiv abstract. 10 authors.
+@misc{wang2025otc,
+  author = {Wang, Hongru and Qian, Cheng and Zhong, Wanjun and others},
+  title = {Acting Less is Reasoning More! {T}eaching Model to Act Efficiently},
+  year = {2025},
+  eprint = {2504.14870}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2504.14870}
+}
+
+% src: aclanthology.org/2026.eacl-long.361
+@inproceedings{xie2026oversearching,
+  author    = {Xie, Roy and Gopinath, Deepak and Qiu, David and others},
+  title     = {Over-Searching in Search-Augmented Large Language Models},
+  booktitle = {Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {7714--7739}, year = {2026}, month = mar, address = {Rabat, Morocco},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2026.eacl-long.361}, url = {https://aclanthology.org/2026.eacl-long.361/},
+  eprint    = {2601.05503}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.emnlp-main.998
+@inproceedings{wu2025searchwisely,
+  author    = {Wu, Peilin and Zhang, Mian and Zhang, Xinlu and Du, Xinya and Chen, Zhiyu},
+  title     = {Search Wisely: Mitigating Sub-optimal Agentic Searches By Reducing Uncertainty},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {19723--19734}, year = {2025}, month = nov, address = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.emnlp-main.998}, url = {https://aclanthology.org/2025.emnlp-main.998/},
+  eprint    = {2505.17281}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.findings-acl.239
+@inproceedings{qian2025smart,
+  author    = {Qian, Cheng and Acikgoz, Emre Can and Wang, Hongru and others},
+  title     = {{SMART}: Self-Aware Agent for Tool Overuse Mitigation},
+  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2025},
+  pages     = {4604--4621}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.findings-acl.239}, url = {https://aclanthology.org/2025.findings-acl.239/},
+  eprint    = {2502.11435}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.acl-long.1476
+@inproceedings{wang2025astuterag,
+  author    = {Wang, Fei and Wan, Xingchen and Sun, Ruoxi and Chen, Jiefeng and Arik, Sercan O.},
+  title     = {Astute {RAG}: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {30553--30571}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.1476}, url = {https://aclanthology.org/2025.acl-long.1476/},
+  eprint    = {2410.07176}, archivePrefix = {arXiv}
+}
+
+% ===== Deep-research agents and tool-integrated reasoning =====
+
+% src: proceedings.neurips.cc (NeurIPS 2025 BibTeX). 14 authors.
+@inproceedings{wu2025webdancer,
+  author    = {Wu, Jialong and Li, Baixuan and Fang, Runnan and others},
+  title     = {{WebDancer}: Towards Autonomous Information Seeking Agency},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {38}, pages = {120957--120985}, year = {2025}, publisher = {Curran Associates, Inc.},
+  doi       = {10.52202/085713-4035},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/af043aee9cb137785d93195c6cf4cd96-Abstract-Conference.html},
+  eprint    = {2505.22648}, archivePrefix = {arXiv}
+}
+
+% 19 authors.
+@misc{li2025websailor,
+  author = {Li, Kuan and Zhang, Zhongwang and Yin, Huifeng and others},
+  title = {{WebSailor}: Navigating Super-human Reasoning for Web Agent},
+  year = {2025},
+  eprint = {2507.02592}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2507.02592}
+}
+
+% src: proceedings.iclr.cc (ICLR 2026 BibTeX) and iclr.cc data (Accept (Poster), code github.com/inclusionAI/ASearcher).
+% The ICLR title differs from the arXiv title
+% "Beyond Ten Turns: Unlocking Long-Horizon Agentic Search with Large-Scale Asynchronous RL".
+@inproceedings{gao2026asearcher,
+  author    = {Gao, Jiaxuan and Fu, Wei and Xie, Minyang and others},
+  title     = {Unlocking Long-Horizon Agentic Search with Large-Scale End-to-End {RL}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  pages     = {107331--107352}, year = {2026},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/hash/af125cae03cf4c7198f93060a7edec1f-Abstract-Conference.html},
+  eprint    = {2508.07976}, archivePrefix = {arXiv},
+  note      = {ASearcher, \url{https://github.com/inclusionAI/ASearcher}}
+}
+
+% arXiv lists "Tongyi DeepResearch Team" first, followed by 56 named authors.
+@misc{tongyi2025deepresearch,
+  author = {{Tongyi DeepResearch Team} and Li, Baixuan and Zhang, Bo and others},
+  title = {Tongyi {DeepResearch} Technical Report},
+  year = {2025},
+  eprint = {2510.24701}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2510.24701}
+}
+
+% src: Crossref 10.1145/3805712.3809666 and the SIGIR 2026 accepted-papers page ([fp] track).
+% The SIGIR version has a new title and 7 authors (arXiv v2: 8 authors).
+@inproceedings{jin2026hira,
+  author    = {Jin, Jiajie and Li, Xiaoxi and Zhang, Yuyao and others},
+  title     = {{HiRA}: Decoupling Planning and Execution with Hierarchical Reasoning in Deep Search},
+  booktitle = {Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  pages     = {657--667}, year = {2026}, month = jul, address = {Melbourne, VIC, Australia},
+  publisher = {ACM},
+  doi       = {10.1145/3805712.3809666},
+  eprint    = {2507.02652}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.acl-long.1383
+@inproceedings{wu2025agenticreasoning,
+  author    = {Wu, Junde and Zhu, Jiayuan and Liu, Yuyuan and Xu, Min and Jin, Yueming},
+  title     = {Agentic Reasoning: A Streamlined Framework for Enhancing {LLM} Reasoning with Agentic Tools},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {28489--28503}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.1383}, url = {https://aclanthology.org/2025.acl-long.1383/},
+  eprint    = {2502.04644}, archivePrefix = {arXiv}
+}
+
+% src: proceedings.iclr.cc (ICLR 2026 BibTeX). 9 authors.
+@inproceedings{feng2026retool,
+  author    = {Feng, Jiazhan and Huang, Shijue and Qu, Xingwei and others},
+  title     = {{ReTool}: Reinforcement Learning for Strategic Tool Use in {LLMs}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  pages     = {37909--37926}, year = {2026},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/hash/4038c9208dfc22644c60ad39c24e5c53-Abstract-Conference.html},
+  eprint    = {2504.11536}, archivePrefix = {arXiv}
+}
+
+% src: aclanthology.org/2025.acl-long.180
+@inproceedings{dong2025progressive,
+  author    = {Dong, Guanting and Zhang, Chenghao and Deng, Mengjie and Zhu, Yutao and Dou, Zhicheng and Wen, Ji-Rong},
+  title     = {Progressive Multimodal Reasoning via Active Retrieval},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {3579--3602}, year = {2025}, month = jul, address = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.180}, url = {https://aclanthology.org/2025.acl-long.180/},
+  eprint    = {2412.14835}, archivePrefix = {arXiv}
+}
+
+% ===== Benchmarks =====
+
+% 10 authors.
+@misc{wei2025browsecomp,
+  author = {Wei, Jason and Sun, Zhiqing and Papay, Spencer and others},
+  title = {{BrowseComp}: A Simple Yet Challenging Benchmark for Browsing Agents},
+  year = {2025},
+  eprint = {2504.12516}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2504.12516}
+}
+
+% src: aclanthology.org/2026.acl-long.1023. Published at ACL 2026 under a new title; the arXiv title is
+% "BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent". 21 authors.
+@inproceedings{chen2025browsecompplus,
+  author    = {Chen, Zijian and Ma, Xueguang and Zhuang, Shengyao and others},
+  title     = {{BrowseComp-Plus}: A Fair and Disentangled Evaluation Benchmark for Deep Search Agents},
+  booktitle = {Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {22349--22370}, year = {2026}, month = jul, address = {San Diego, California, United States},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2026.acl-long.1023}, url = {https://aclanthology.org/2026.acl-long.1023/},
+  eprint    = {2508.06600}, archivePrefix = {arXiv}
+}
+
+% src: proceedings.iclr.cc (ICLR 2024 BibTeX). The ICLR version lists 5 authors (arXiv v1 lists 6).
+@inproceedings{mialon2024gaia,
+  author    = {Mialon, Gr{\'e}goire and Fourrier, Cl{\'e}mentine and Wolf, Thomas and LeCun, Yann and Scialom, Thomas},
+  title     = {{GAIA}: a benchmark for General {AI} Assistants},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  pages     = {9025--9049}, year = {2024},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2024/hash/25ae35b5b1738d80f1f03a8713e405ec-Abstract-Conference.html},
+  eprint    = {2311.12983}, archivePrefix = {arXiv}
+}
+
+% src: Crossref 10.1038/s41586-025-09962-4; the DOI field of arXiv 2501.14249 ("Humanity's Last Exam") points to it.
+% Over 1,000 authors (Center for AI Safety, Scale AI and the HLE Contributors Consortium).
+@article{phan2026hle,
+  author  = {Phan, Long and Gatti, Alice and Li, Nathaniel and others},
+  title   = {A benchmark of expert-level academic questions to assess {AI} capabilities},
+  journal = {Nature},
+  volume  = {649}, number = {8099}, pages = {1139--1146}, year = {2026},
+  doi     = {10.1038/s41586-025-09962-4},
+  eprint  = {2501.14249}, archivePrefix = {arXiv},
+  note    = {Published version of ``Humanity's Last Exam'' (HLE)}
+}
+
+% src: aclanthology.org/2025.naacl-long.243 (FRAMES dataset)
+@inproceedings{krishna2025frames,
+  author    = {Krishna, Satyapriya and Krishna, Kalpesh and Mohananey, Anhad and others},
+  title     = {Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation},
+  booktitle = {Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {4745--4759}, year = {2025}, month = apr, address = {Albuquerque, New Mexico},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.naacl-long.243}, url = {https://aclanthology.org/2025.naacl-long.243/},
+  eprint    = {2409.12941}, archivePrefix = {arXiv}
+}
+
+% ===== Model =====
+
+% 60 authors on arXiv.
+@misc{qwen2025qwen3,
+  author = {Yang, An and Li, Anfeng and Yang, Baosong and others},
+  title = {{Qwen3} Technical Report},
+  year = {2025},
+  eprint = {2505.09388}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2505.09388}
+}
+
+% ===== Statistics and tools for the analysis =====
+
+% src: Crossref 10.1093/pan/mpn018
+@article{monroe2008fightin,
+  author  = {Monroe, Burt L. and Colaresi, Michael P. and Quinn, Kevin M.},
+  title   = {Fightin' Words: Lexical Feature Selection and Evaluation for Identifying the Content of Political Conflict},
+  journal = {Political Analysis},
+  volume  = {16}, number = {4}, pages = {372--403}, year = {2008},
+  doi     = {10.1093/pan/mpn018}
+}
+
+% src: Crossref 10.1201/9780429246593 (Chapman and Hall/CRC, published 1994-05-15).
+@book{efron1994bootstrap,
+  author    = {Efron, Bradley and Tibshirani, R. J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman and Hall/CRC},
+  year      = {1994},
+  doi       = {10.1201/9780429246593}
+}
+
+% src: Crossref 10.1007/BF02295996
+@article{mcnemar1947,
+  author  = {McNemar, Quinn},
+  title   = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  volume  = {12}, number = {2}, pages = {153--157}, year = {1947}, month = jun,
+  doi     = {10.1007/BF02295996}
+}
+
+% src: zbMATH Open (Zbl 0402.62058: vol. 6, pp. 65-70, 1979); issue 2 and JSTOR 4615733 from the
+% Holm-Bonferroni article on Wikipedia. No DOI is registered at Crossref.
+@article{holm1979,
+  author  = {Holm, Sture},
+  title   = {A simple sequentially rejective multiple test procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6}, number = {2}, pages = {65--70}, year = {1979},
+  url     = {https://www.jstor.org/stable/4615733}
+}
+
+% src: Crossref 10.1148/radiology.143.1.7063747 (given names are initials in the record).
+@article{hanley1982auc,
+  author  = {Hanley, J. A. and McNeil, B. J.},
+  title   = {The meaning and use of the area under a receiver operating characteristic ({ROC}) curve},
+  journal = {Radiology},
+  volume  = {143}, number = {1}, pages = {29--36}, year = {1982}, month = apr,
+  doi     = {10.1148/radiology.143.1.7063747}
+}
+
+% src: jmlr.org/papers/v12/pedregosa11a.html, 12(85):2825-2830, 2011. 16 authors.
+@article{pedregosa2011sklearn,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and others},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12}, number = {85}, pages = {2825--2830}, year = {2011},
+  url     = {https://jmlr.org/papers/v12/pedregosa11a.html}
+}
+
+% ===== Vietnamese QA datasets =====
+
+% src: aclanthology.org/2022.lrec-1.700
+@inproceedings{le2022vimqa,
+  author    = {Le, Nguyen-Khang and Nguyen, Dieu-Hien and Le, Tung and Nguyen, Minh},
+  title     = {{VIMQA}: A {V}ietnamese Dataset for Advanced Reasoning and Explainable Multi-hop Question Answering},
+  booktitle = {Proceedings of the Thirteenth Language Resources and Evaluation Conference},
+  pages     = {6521--6529}, year = {2022}, month = jun, address = {Marseille, France},
+  publisher = {European Language Resources Association},
+  url       = {https://aclanthology.org/2022.lrec-1.700/}
+}
+
+% src: Crossref 10.25073/2588-1086/vnucsce.340 (no page numbers in the record) and arXiv 2203.11400,
+% whose abstract introduces the UIT-ViQuAD 2.0 dataset.
+@article{nguyen2022viquad2,
+  author  = {Nguyen, Kiet Van and Tran, Son Quoc and Nguyen, Luan Thanh and Huynh, Tin Van and Luu, Son T. and Nguyen, Ngan Luu-Thuy},
+  title   = {{VLSP} 2021 -- {ViMRC} Challenge: {V}ietnamese Machine Reading Comprehension},
+  journal = {VNU Journal of Science: Computer Science and Communication Engineering},
+  volume  = {38}, number = {2}, year = {2022},
+  doi     = {10.25073/2588-1086/vnucsce.340},
+  eprint  = {2203.11400}, archivePrefix = {arXiv}
+}
+
+% ===== Added when merging the analysis chapter of the main-branch report =====
+@misc{kaplan2020scaling,
+  author = {Kaplan, Jared and McCandlish, Sam and Henighan, Tom and Brown, Tom B. and Chess, Benjamin and Child, Rewon and Gray, Scott and Radford, Alec and Wu, Jeffrey and Amodei, Dario},
+  title = {Scaling Laws for Neural Language Models}, year = {2020},
+  eprint = {2001.08361}, archivePrefix = {arXiv}, howpublished = {arXiv preprint arXiv:2001.08361}
+}
+
+
+@inproceedings{shi2023distracted,
+  author = {Shi, Freda and Chen, Xinyun and Misra, Kanishka and Scales, Nathan and Dohan, David and Chi, Ed H. and Sch{\"a}rli, Nathanael and Zhou, Denny},
+  title = {Large Language Models Can Be Easily Distracted by Irrelevant Context},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)}, pages = {31210--31227}, year = {2023}
+}
+
+@article{liu2024lost,
+  author = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal = {Transactions of the Association for Computational Linguistics}, volume = {12}, pages = {157--173}, year = {2024}
+}
+
+@inproceedings{kojima2022zeroshot,
+  author = {Kojima, Takeshi and Gu, Shixiang Shane and Reid, Machel and Matsuo, Yutaka and Iwasawa, Yusuke},
+  title = {Large Language Models are Zero-Shot Reasoners},
+  booktitle = {Advances in Neural Information Processing Systems}, volume = {35}, pages = {22199--22213}, year = {2022}
+}
+

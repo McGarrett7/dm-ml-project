@@ -1,0 +1,83 @@
+[{"stream_name":"stderr","time":1.081280651,"data":"/kaggle/src/script.py:294: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.081323951,"data":"  t.extractall(out)\n"}
+,{"stream_name":"stdout","time":1.135047822,"data":"[   0.0 min] bundle: /tmp/bundle -\u003e /kaggle/working/searcho1\n"}
+,{"stream_name":"stdout","time":1.14620312,"data":"[   0.0 min] mã nguồn: scripts 3f2e74566961, data 21a9a4db2b55, git ad2fa55a4fe3eeef1138ec9cb6f8fd12fdc1a9dc\n"}
+,{"stream_name":"stdout","time":1.403009198,"data":"[   0.0 min] keys.json: đã nạp\n"}
+,{"stream_name":"stdout","time":1.404604079,"data":"[   0.0 min] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv\n"}
+,{"stream_name":"stdout","time":1.481419166,"data":"name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":1.481442977,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.481447281,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.493485789,"data":"[   0.0 min] $ pip install -q vllm==0.34.0 aiohttp nltk pdfplumber beautifulsoup4 lxml 2\u003e\u00261 | tail -3\n"}
+,{"stream_name":"stdout","time":233.714734223,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":233.714807161,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.45.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":233.714816045,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.45.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":233.715410687,"data":"[   3.9 min] $ /usr/bin/python3 -c import vllm, torch; print(vllm.__version__, torch.__version__, torch.cuda.is_available())\n"}
+,{"stream_name":"stdout","time":240.805452757,"data":"[   4.0 min] 0.34.0 2.14.0+cu130 True \n"}
+,{"stream_name":"stdout","time":240.80557995,"data":"[   4.0 min] khởi động vLLM: /usr/bin/python3 -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-14B-AWQ --served-model-name m --tensor-parallel-size 2 --dtype float16 --max-model-len 32768 --gpu-memory-utilization 0.92 --enable-prefix-caching --max-num-seqs 24 --port 8000\n"}
+,{"stream_name":"stdout","time":480.85938264,"data":"[   8.0 min] vLLM sẵn sàng\n"}
+,{"stream_name":"stdout","time":492.208830072,"data":"[run] hotpotqa.test.searcho1: 27 câu, đã xong 0, còn 27\n"}
+,{"stream_name":"stdout","time":833.234318904,"data":"[run] 1/27 xong | đúng 0.000 | tìm 0.00 | 5.7 phút\n"}
+,{"stream_name":"stdout","time":908.727501625,"data":"[run] 2/27 xong | đúng 0.500 | tìm 0.00 | 6.9 phút\n"}
+,{"stream_name":"stdout","time":1130.073247348,"data":"[run] 3/27 xong | đúng 0.667 | tìm 0.33 | 10.6 phút\n"}
+,{"stream_name":"stdout","time":1792.904371948,"data":"[run] 6/27 xong | đúng 0.667 | tìm 0.50 | 21.7 phút\n"}
+,{"stream_name":"stdout","time":1794.598600772,"data":"[run] 7/27 xong | đúng 0.571 | tìm 0.43 | 21.7 phút\n"}
+,{"stream_name":"stdout","time":1797.14158676,"data":"[run] 8/27 xong | đúng 0.500 | tìm 0.50 | 21.7 phút\n"}
+,{"stream_name":"stdout","time":1808.397093186,"data":"[run] 9/27 xong | đúng 0.444 | tìm 0.56 | 21.9 phút\n"}
+,{"stream_name":"stdout","time":1978.688994077,"data":"[run] 10/27 xong | đúng 0.400 | tìm 0.60 | 24.8 phút\n"}
+,{"stream_name":"stdout","time":1982.909501727,"data":"[run] 11/27 xong | đúng 0.455 | tìm 0.73 | 24.8 phút\n"}
+,{"stream_name":"stdout","time":1987.541191778,"data":"[run] 12/27 xong | đúng 0.500 | tìm 0.75 | 24.9 phút\n"}
+,{"stream_name":"stdout","time":2024.379470775,"data":"[run] 13/27 xong | đúng 0.462 | tìm 0.85 | 25.5 phút\n"}
+,{"stream_name":"stdout","time":2074.343585341,"data":"[run] 14/27 xong | đúng 0.429 | tìm 0.86 | 26.4 phút\n"}
+,{"stream_name":"stdout","time":2076.229871894,"data":"[run] 15/27 xong | đúng 0.467 | tìm 0.93 | 26.4 phút\n"}
+,{"stream_name":"stdout","time":2078.843132185,"data":"[run] 16/27 xong | đúng 0.500 | tìm 1.00 | 26.4 phút\n"}
+,{"stream_name":"stdout","time":2096.736076965,"data":"[run] 17/27 xong | đúng 0.529 | tìm 1.06 | 26.7 phút\n"}
+,{"stream_name":"stdout","time":2168.280280527,"data":"[run] 18/27 xong | đúng 0.500 | tìm 1.06 | 27.9 phút\n"}
+,{"stream_name":"stdout","time":2362.961256108,"data":"[run] 19/27 xong | đúng 0.474 | tìm 1.11 | 31.2 phút\n"}
+,{"stream_name":"stdout","time":2394.217148508,"data":"[run] 20/27 xong | đúng 0.500 | tìm 1.15 | 31.7 phút\n"}
+,{"stream_name":"stdout","time":2509.158179544,"data":"[run] 21/27 xong | đúng 0.476 | tìm 1.24 | 33.6 phút\n"}
+,{"stream_name":"stdout","time":2704.165136378,"data":"[run] 22/27 xong | đúng 0.455 | tìm 1.32 | 36.9 phút\n"}
+,{"stream_name":"stdout","time":2784.188691983,"data":"[run] 23/27 xong | đúng 0.435 | tìm 1.43 | 38.2 phút\n"}
+,{"stream_name":"stdout","time":2821.158522715,"data":"[run] 24/27 xong | đúng 0.417 | tìm 1.50 | 38.8 phút\n"}
+,{"stream_name":"stdout","time":2993.635900613,"data":"[run] 25/27 xong | đúng 0.440 | tìm 1.64 | 41.7 phút\n"}
+,{"stream_name":"stdout","time":3360.718342551,"data":"[run] 26/27 xong | đúng 0.462 | tìm 1.81 | 47.8 phút\n"}
+,{"stream_name":"stdout","time":3458.607432467,"data":"[run] 27/27 xong | đúng 0.444 | tìm 2.11 | 49.4 phút\n"}
+,{"stream_name":"stdout","time":3458.677914078,"data":"[run] xong hotpotqa.test.searcho1 trong 49.4 phút\n"}
+,{"stream_name":"stdout","time":3460.269117026,"data":"[  57.7 min] run hotpotqa.test.searcho1: rc=0 (49.7 phút)\n"}
+,{"stream_name":"stdout","time":3470.716908788,"data":"[run] hotpotqa.test.direct: 27 câu, đã xong 0, còn 27\n"}
+,{"stream_name":"stdout","time":3492.931322503,"data":"[run] 1/27 xong | đúng 1.000 | tìm 0.00 | 0.4 phút\n"}
+,{"stream_name":"stdout","time":3496.705349816,"data":"[run] 2/27 xong | đúng 0.500 | tìm 0.00 | 0.4 phút\n"}
+,{"stream_name":"stdout","time":3499.208209878,"data":"[run] 3/27 xong | đúng 0.333 | tìm 0.00 | 0.5 phút\n"}
+,{"stream_name":"stdout","time":3503.368080986,"data":"[run] 4/27 xong | đúng 0.500 | tìm 0.00 | 0.5 phút\n"}
+,{"stream_name":"stdout","time":3503.43735354,"data":"[run] 5/27 xong | đúng 0.400 | tìm 0.00 | 0.5 phút\n"}
+,{"stream_name":"stdout","time":3513.28295683,"data":"[run] 6/27 xong | đúng 0.333 | tìm 0.00 | 0.7 phút\n"}
+,{"stream_name":"stdout","time":3516.607708278,"data":"[run] 7/27 xong | đúng 0.286 | tìm 0.00 | 0.8 phút\n"}
+,{"stream_name":"stdout","time":3520.076871388,"data":"[run] 8/27 xong | đúng 0.250 | tìm 0.00 | 0.8 phút\n"}
+,{"stream_name":"stdout","time":3521.45456869,"data":"[run] 9/27 xong | đúng 0.333 | tìm 0.00 | 0.8 phút\n"}
+,{"stream_name":"stdout","time":3524.91765187,"data":"[run] 10/27 xong | đúng 0.400 | tìm 0.00 | 0.9 phút\n"}
+,{"stream_name":"stdout","time":3543.683126321,"data":"[run] 11/27 xong | đúng 0.364 | tìm 0.00 | 1.2 phút\n"}
+,{"stream_name":"stdout","time":3544.43072836,"data":"[run] 12/27 xong | đúng 0.333 | tìm 0.00 | 1.2 phút\n"}
+,{"stream_name":"stdout","time":3547.300401492,"data":"[run] 13/27 xong | đúng 0.385 | tìm 0.00 | 1.3 phút\n"}
+,{"stream_name":"stdout","time":3556.573691115,"data":"[run] 14/27 xong | đúng 0.357 | tìm 0.00 | 1.4 phút\n"}
+,{"stream_name":"stdout","time":3563.89223648,"data":"[run] 15/27 xong | đúng 0.333 | tìm 0.00 | 1.6 phút\n"}
+,{"stream_name":"stdout","time":3569.095123808,"data":"[run] 16/27 xong | đúng 0.312 | tìm 0.00 | 1.6 phút\n"}
+,{"stream_name":"stdout","time":3576.336384794,"data":"[run] 17/27 xong | đúng 0.294 | tìm 0.00 | 1.8 phút\n"}
+,{"stream_name":"stdout","time":3579.067295593,"data":"[run] 18/27 xong | đúng 0.333 | tìm 0.00 | 1.8 phút\n"}
+,{"stream_name":"stdout","time":3580.10092577,"data":"[run] 19/27 xong | đúng 0.316 | tìm 0.00 | 1.8 phút\n"}
+,{"stream_name":"stdout","time":3584.31031038,"data":"[run] 20/27 xong | đúng 0.300 | tìm 0.00 | 1.9 phút\n"}
+,{"stream_name":"stdout","time":3584.86580639,"data":"[run] 21/27 xong | đúng 0.286 | tìm 0.00 | 1.9 phút\n"}
+,{"stream_name":"stdout","time":3601.110135714,"data":"[run] 22/27 xong | đúng 0.273 | tìm 0.00 | 2.2 phút\n"}
+,{"stream_name":"stdout","time":3604.159022205,"data":"[run] 23/27 xong | đúng 0.261 | tìm 0.00 | 2.2 phút\n"}
+,{"stream_name":"stdout","time":3605.580445637,"data":"[run] 24/27 xong | đúng 0.250 | tìm 0.00 | 2.2 phút\n"}
+,{"stream_name":"stdout","time":3606.383376732,"data":"[run] 25/27 xong | đúng 0.240 | tìm 0.00 | 2.3 phút\n"}
+,{"stream_name":"stdout","time":3618.606945263,"data":"[run] 26/27 xong | đúng 0.231 | tìm 0.00 | 2.5 phút\n"}
+,{"stream_name":"stdout","time":3623.409827484,"data":"[run] 27/27 xong | đúng 0.222 | tìm 0.00 | 2.5 phút\n"}
+,{"stream_name":"stdout","time":3623.414940677,"data":"[run] xong hotpotqa.test.direct trong 2.5 phút\n"}
+,{"stream_name":"stdout","time":3624.688941498,"data":"[  60.4 min] run hotpotqa.test.direct: rc=0 (2.7 phút)\n"}
+,{"stream_name":"stdout","time":3624.689618353,"data":"[  60.4 min] hoàn tất job\n"}
+,{"stream_name":"stderr","time":3626.886039626,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3626.886128238,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3627.062625972,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3627.062655281,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3627.981771652,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3628.986371628,"data":"[NbConvertApp] Writing 1364310 bytes to __results__.html\n"}
+]

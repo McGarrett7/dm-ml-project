@@ -1,0 +1,19 @@
+# Máy cá nhân (Python >= 3.9): chạy thử với backend mock, điều khiển Kaggle, phân tích kết quả.
+# vLLM KHÔNG cần ở máy cá nhân; kernel Kaggle tự cài vllm==0.34.0 (xem kaggle/plans.py, VLLM_SPECS).
+transformers
+aiohttp
+requests
+beautifulsoup4
+lxml
+pdfplumber
+nltk
+tqdm
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+joblib
+kaggle
+# Tùy chọn: backend tìm kiếm ddgs (chỉ dùng lúc phát triển)
+# ddgs

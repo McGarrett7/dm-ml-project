@@ -1,0 +1,9 @@
+scope,boundary,condition,n_branches,acc,acc_bo,valid,branch_tokens,branch_searches,hint_compliance
+all,high,cont,16,0.5,0.5,0.9375,2853.25,0.6875,
+all,high,force,16,0.625,0.625,1.0,2917.4375,1.125,1.0
+all,low,cont,16,0.5,0.5,0.9375,3385.8125,0.375,
+all,low,force,16,0.5625,0.5625,1.0,2789.5,1.0625,1.0
+gpqa,high,cont,16,0.5,0.5,0.9375,2853.25,0.6875,
+gpqa,high,force,16,0.625,0.625,1.0,2917.4375,1.125,1.0
+gpqa,low,cont,16,0.5,0.5,0.9375,3385.8125,0.375,
+gpqa,low,force,16,0.5625,0.5625,1.0,2789.5,1.0625,1.0

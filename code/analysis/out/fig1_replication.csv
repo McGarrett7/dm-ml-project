@@ -1,0 +1,7 @@
+part,tag,n,perhaps,alternatively,wait,likely
+dev,direct,49,5.41,13.08,22.18,2.24
+dev,searcho1,49,6.04,10.53,17.96,1.63
+dev,stdrag,49,5.82,10.63,19.59,1.84
+test,direct,50,4.96,11.84,23.1,1.86
+test,searcho1,149,5.32,10.79,18.69,1.52
+test,stdrag,50,5.3,10.16,19.7,1.98

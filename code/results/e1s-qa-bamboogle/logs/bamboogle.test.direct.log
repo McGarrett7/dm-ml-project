@@ -1,0 +1,29 @@
+[run] bamboogle.test.direct: 27 câu, đã xong 0, còn 27
+[run] 1/27 xong | đúng 0.000 | tìm 0.00 | 0.3 phút
+[run] 2/27 xong | đúng 0.500 | tìm 0.00 | 0.3 phút
+[run] 3/27 xong | đúng 0.333 | tìm 0.00 | 0.4 phút
+[run] 4/27 xong | đúng 0.500 | tìm 0.00 | 0.5 phút
+[run] 5/27 xong | đúng 0.600 | tìm 0.00 | 0.5 phút
+[run] 6/27 xong | đúng 0.500 | tìm 0.00 | 0.6 phút
+[run] 7/27 xong | đúng 0.429 | tìm 0.00 | 0.6 phút
+[run] 8/27 xong | đúng 0.375 | tìm 0.00 | 0.7 phút
+[run] 9/27 xong | đúng 0.444 | tìm 0.00 | 0.7 phút
+[run] 10/27 xong | đúng 0.400 | tìm 0.00 | 0.7 phút
+[run] 11/27 xong | đúng 0.455 | tìm 0.00 | 0.7 phút
+[run] 12/27 xong | đúng 0.417 | tìm 0.00 | 0.8 phút
+[run] 13/27 xong | đúng 0.462 | tìm 0.00 | 0.8 phút
+[run] 14/27 xong | đúng 0.429 | tìm 0.00 | 0.9 phút
+[run] 15/27 xong | đúng 0.467 | tìm 0.00 | 0.9 phút
+[run] 16/27 xong | đúng 0.438 | tìm 0.00 | 1.0 phút
+[run] 17/27 xong | đúng 0.471 | tìm 0.00 | 1.0 phút
+[run] 18/27 xong | đúng 0.444 | tìm 0.00 | 1.1 phút
+[run] 19/27 xong | đúng 0.421 | tìm 0.00 | 1.1 phút
+[run] 20/27 xong | đúng 0.400 | tìm 0.00 | 1.2 phút
+[run] 21/27 xong | đúng 0.381 | tìm 0.00 | 1.4 phút
+[run] 22/27 xong | đúng 0.409 | tìm 0.00 | 1.6 phút
+[run] 23/27 xong | đúng 0.391 | tìm 0.00 | 1.7 phút
+[run] 24/27 xong | đúng 0.375 | tìm 0.00 | 1.7 phút
+[run] 25/27 xong | đúng 0.360 | tìm 0.00 | 1.9 phút
+[run] 26/27 xong | đúng 0.385 | tìm 0.00 | 1.9 phút
+[run] 27/27 xong | đúng 0.370 | tìm 0.00 | 2.4 phút
+[run] xong bamboogle.test.direct trong 2.4 phút

@@ -1,0 +1,5 @@
+group,arm,ref,n,n_expected,n_arm,n_ref,complete,acc_ref,acc_arm,diff,ci_lo,ci_hi,mcnemar_p,lost,gained,acc_ref_bo,acc_arm_bo,diff_bo,ci_lo_bo,ci_hi_bo,mcnemar_p_bo,lost_bo,gained_bo,f1_ref,f1_arm,f1_diff,f1_ci_lo,f1_ci_hi,searches_arm,searches_ref,wilcoxon_searches_p,tokens_arm,tokens_ref,wilcoxon_tokens_p,refine_total_arm,refine_total_ref,wilcoxon_refine_total_p,n_trig_arm,n_trig_ref,wilcoxon_n_trig_p,mcnemar_p_holm,mcnemar_p_bo_holm
+gpqa,hedge,searcho1,50,149,50,149,False,0.68,0.72,0.04,-0.1,0.18,0.79052734375,6.0,8.0,0.68,0.72,0.04,-0.1,0.18,0.79052734375,6.0,8.0,0.68,0.72,0.04,-0.1,0.18,1.04,0.3,0.001823002026929324,6124.18,5428.66,0.10953049393459402,7780.96,2346.76,0.002279477705762251,0.74,0.0,2.692232620856308e-05,1.0,1.0
+qa,hedge,searcho1,0,320,0,0,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+gpqa,hedge,random,50,149,50,50,False,0.64,0.72,0.08,0.0,0.18,0.21875,1.0,5.0,0.64,0.72,0.08,0.0,0.18,0.21875,1.0,5.0,0.64,0.72,0.08,0.0,0.18,1.04,1.18,0.484753787506901,6124.18,6781.96,0.20116927196300027,7780.96,8428.32,0.5128559895093828,0.74,1.14,0.07002586894531627,0.875,0.875
+qa,hedge,random,0,320,0,0,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

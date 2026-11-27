@@ -1,0 +1,94 @@
+{
+  "plan": {
+    "server": {
+      "model": "Qwen/Qwen3-14B-AWQ",
+      "tokenizer": "Qwen/Qwen3-14B",
+      "tp": 2,
+      "max_model_len": 32768,
+      "gpu_mem": 0.92,
+      "max_num_seqs": 24
+    },
+    "vllm_specs": [
+      "vllm==0.34.0",
+      "vllm",
+      "vllm==0.11.0"
+    ],
+    "runs": [
+      {
+        "name": "2wiki.test.searcho1",
+        "args": [
+          "--method",
+          "searcho1",
+          "--dataset",
+          "2wiki",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/2wiki_test.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--subset_num",
+          "40"
+        ]
+      },
+      {
+        "name": "2wiki.test.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "2wiki",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/2wiki_test.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--subset_num",
+          "40"
+        ]
+      }
+    ],
+    "time_budget_min": 680,
+    "job": "e1v2-2wiki40",
+    "bundle": {
+      "git_head": "cc24192f2beac3db3b698169969006ce2e828bb2",
+      "git_dirty": false
+    },
+    "vllm_installed": "vllm==0.34.0",
+    "vllm_version": "0.34.0",
+    "torch_version": "2.14.0+cu130"
+  },
+  "status": [
+    {
+      "name": "2wiki.test.searcho1",
+      "status": 0,
+      "minutes": 112.9
+    },
+    {
+      "name": "2wiki.test.direct",
+      "status": 0,
+      "minutes": 4.0
+    }
+  ]
+}

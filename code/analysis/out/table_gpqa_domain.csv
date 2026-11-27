@@ -1,0 +1,7 @@
+part,tag,Biology,Chemistry,Physics
+dev,direct,0.8,0.478,0.905
+dev,searcho1,0.8,0.609,0.857
+dev,stdrag,0.8,0.435,0.81
+test,direct,1.0,0.565,0.917
+test,searcho1,0.5,0.457,0.815
+test,stdrag,1.0,0.565,0.875

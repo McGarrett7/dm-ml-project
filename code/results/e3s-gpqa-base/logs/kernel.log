@@ -1,0 +1,14 @@
+[   0.0 min] bundle: /tmp/bundle -> /kaggle/working/searcho1
+[   0.0 min] mã nguồn: scripts 3f2e74566961, data 21a9a4db2b55, git ad2fa55a4fe3eeef1138ec9cb6f8fd12fdc1a9dc
+[   0.0 min] keys.json: đã nạp
+[   0.1 min] đã nạp 3 file từ các job trước
+[   0.1 min] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+[   0.1 min] $ pip install -q vllm==0.34.0 aiohttp nltk pdfplumber beautifulsoup4 lxml 2>&1 | tail -3
+[   4.6 min] $ /usr/bin/python3 -c import vllm, torch; print(vllm.__version__, torch.__version__, torch.cuda.is_available())
+[   4.8 min] 0.34.0 2.14.0+cu130 True 
+[   4.8 min] khởi động vLLM: /usr/bin/python3 -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-14B-AWQ --served-model-name m --tensor-parallel-size 2 --dtype float16 --max-model-len 32768 --gpu-memory-utilization 0.92 --enable-prefix-caching --max-num-seqs 24 --port 8000
+[   9.1 min] vLLM sẵn sàng
+[  76.6 min] run gpqa.dev.e3: rc=0 (67.4 phút)
+[ 126.1 min] run gpqa.test.direct: rc=0 (49.5 phút)
+[ 216.6 min] run gpqa.test.stdrag: rc=0 (90.5 phút)
+[ 216.6 min] hoàn tất job

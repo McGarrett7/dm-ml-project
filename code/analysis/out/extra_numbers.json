@@ -1,0 +1,341 @@
+{
+ "test": {
+  "2wiki.direct": {
+   "n": 27,
+   "acc": 0.222,
+   "acc_bo": 0.222,
+   "valid": 1.0,
+   "finish": {
+    "eos": 27
+   },
+   "gen_tokens": 1159.778
+  },
+  "2wiki.searcho1": {
+   "n": 27,
+   "acc": 0.444,
+   "acc_bo": 0.444,
+   "valid": 1.0,
+   "finish": {
+    "eos": 27
+   },
+   "gen_tokens": 622.222,
+   "tag_rate": 1.0,
+   "searches": 3.333,
+   "refine_tokens": 1790.963,
+   "refine_prompt_per_search": 9904.944,
+   "boq_in_think": 26,
+   "boq_total": 95,
+   "dup": 5,
+   "limit": 0,
+   "refine_truncated": 0
+  },
+  "bamboogle.direct": {
+   "n": 27,
+   "acc": 0.37,
+   "acc_bo": 0.37,
+   "valid": 1.0,
+   "finish": {
+    "eos": 27
+   },
+   "gen_tokens": 1039.111
+  },
+  "bamboogle.searcho1": {
+   "n": 27,
+   "acc": 0.444,
+   "acc_bo": 0.444,
+   "valid": 0.963,
+   "finish": {
+    "eos": 26,
+    "max_turn": 1
+   },
+   "gen_tokens": 681.0,
+   "tag_rate": 0.704,
+   "searches": 1.963,
+   "refine_tokens": 1131.963,
+   "refine_prompt_per_search": 9379.642,
+   "boq_in_think": 15,
+   "boq_total": 61,
+   "dup": 4,
+   "limit": 2,
+   "refine_truncated": 0
+  },
+  "gpqa.direct": {
+   "n": 50,
+   "acc": 0.76,
+   "acc_bo": 0.76,
+   "valid": 1.0,
+   "finish": {
+    "eos": 50
+   },
+   "gen_tokens": 5884.14
+  },
+  "gpqa.searcho1": {
+   "n": 50,
+   "acc": 0.68,
+   "acc_bo": 0.7,
+   "valid": 0.98,
+   "finish": {
+    "eos": 49,
+    "max_turn": 1
+   },
+   "gen_tokens": 5096.12,
+   "tag_rate": 0.1,
+   "searches": 0.3,
+   "refine_tokens": 332.54,
+   "refine_prompt_per_search": 6714.067,
+   "boq_in_think": 4,
+   "boq_total": 20,
+   "dup": 0,
+   "limit": 5,
+   "refine_truncated": 0
+  },
+  "gpqa.stdrag": {
+   "n": 50,
+   "acc": 0.74,
+   "acc_bo": 0.74,
+   "valid": 1.0,
+   "finish": {
+    "eos": 50
+   },
+   "gen_tokens": 5412.56
+  },
+  "hotpotqa.direct": {
+   "n": 27,
+   "acc": 0.222,
+   "acc_bo": 0.222,
+   "valid": 1.0,
+   "finish": {
+    "eos": 27
+   },
+   "gen_tokens": 1319.926
+  },
+  "hotpotqa.searcho1": {
+   "n": 27,
+   "acc": 0.444,
+   "acc_bo": 0.444,
+   "valid": 0.926,
+   "finish": {
+    "eos": 26,
+    "max_turn": 1
+   },
+   "gen_tokens": 795.148,
+   "tag_rate": 0.852,
+   "searches": 2.111,
+   "refine_tokens": 1139.519,
+   "refine_prompt_per_search": 9237.719,
+   "boq_in_think": 13,
+   "boq_total": 63,
+   "dup": 1,
+   "limit": 4,
+   "refine_truncated": 0
+  },
+  "musique.direct": {
+   "n": 27,
+   "acc": 0.037,
+   "acc_bo": 0.037,
+   "valid": 1.0,
+   "finish": {
+    "eos": 27
+   },
+   "gen_tokens": 1223.704
+  },
+  "musique.searcho1": {
+   "n": 27,
+   "acc": 0.333,
+   "acc_bo": 0.333,
+   "valid": 0.926,
+   "finish": {
+    "eos": 25,
+    "max_turn": 2
+   },
+   "gen_tokens": 680.222,
+   "tag_rate": 0.889,
+   "searches": 1.741,
+   "refine_tokens": 923.148,
+   "refine_prompt_per_search": 9894.0,
+   "boq_in_think": 8,
+   "boq_total": 79,
+   "dup": 25,
+   "limit": 0,
+   "refine_truncated": 0
+  }
+ },
+ "dev": {
+  "2wiki.direct": {
+   "n": 20,
+   "acc": 0.25,
+   "acc_bo": 0.25,
+   "valid": 1.0,
+   "finish": {
+    "eos": 20
+   },
+   "gen_tokens": 1210.45
+  },
+  "2wiki.searcho1": {
+   "n": 20,
+   "acc": 0.4,
+   "acc_bo": 0.45,
+   "valid": 0.8,
+   "finish": {
+    "eos": 16,
+    "max_turn": 4
+   },
+   "gen_tokens": 838.2,
+   "tag_rate": 0.95,
+   "searches": 3.85,
+   "refine_tokens": 1975.7,
+   "refine_prompt_per_search": 9556.857,
+   "boq_in_think": 42,
+   "boq_total": 124,
+   "dup": 42,
+   "limit": 1,
+   "refine_truncated": 0
+  },
+  "bamboogle.direct": {
+   "n": 20,
+   "acc": 0.3,
+   "acc_bo": 0.3,
+   "valid": 1.0,
+   "finish": {
+    "eos": 20
+   },
+   "gen_tokens": 872.8
+  },
+  "bamboogle.searcho1": {
+   "n": 20,
+   "acc": 0.65,
+   "acc_bo": 0.65,
+   "valid": 1.0,
+   "finish": {
+    "eos": 20
+   },
+   "gen_tokens": 785.2,
+   "tag_rate": 0.9,
+   "searches": 2.05,
+   "refine_tokens": 1243.4,
+   "refine_prompt_per_search": 9910.024,
+   "boq_in_think": 21,
+   "boq_total": 41,
+   "dup": 0,
+   "limit": 0,
+   "refine_truncated": 0
+  },
+  "gpqa.direct": {
+   "n": 49,
+   "acc": 0.694,
+   "acc_bo": 0.694,
+   "valid": 1.0,
+   "finish": {
+    "eos": 49
+   },
+   "gen_tokens": 6074.286
+  },
+  "gpqa.searcho1": {
+   "n": 49,
+   "acc": 0.735,
+   "acc_bo": 0.735,
+   "valid": 1.0,
+   "finish": {
+    "eos": 49
+   },
+   "gen_tokens": 4911.327,
+   "tag_rate": 0.184,
+   "searches": 0.306,
+   "refine_tokens": 253.204,
+   "refine_prompt_per_search": 6511.6,
+   "boq_in_think": 9,
+   "boq_total": 16,
+   "dup": 0,
+   "limit": 0,
+   "refine_truncated": 0
+  },
+  "gpqa.stdrag": {
+   "n": 49,
+   "acc": 0.633,
+   "acc_bo": 0.633,
+   "valid": 1.0,
+   "finish": {
+    "eos": 49
+   },
+   "gen_tokens": 5540.51
+  },
+  "hotpotqa.direct": {
+   "n": 20,
+   "acc": 0.4,
+   "acc_bo": 0.4,
+   "valid": 1.0,
+   "finish": {
+    "eos": 20
+   },
+   "gen_tokens": 937.3
+  },
+  "hotpotqa.searcho1": {
+   "n": 20,
+   "acc": 0.5,
+   "acc_bo": 0.55,
+   "valid": 0.8,
+   "finish": {
+    "eos": 16,
+    "empty_query": 2,
+    "max_turn": 2
+   },
+   "gen_tokens": 717.7,
+   "tag_rate": 0.9,
+   "searches": 4.5,
+   "refine_tokens": 2324.2,
+   "refine_prompt_per_search": 9193.0,
+   "boq_in_think": 18,
+   "boq_total": 106,
+   "dup": 8,
+   "limit": 6,
+   "refine_truncated": 0
+  },
+  "musique.direct": {
+   "n": 20,
+   "acc": 0.15,
+   "acc_bo": 0.15,
+   "valid": 1.0,
+   "finish": {
+    "eos": 20
+   },
+   "gen_tokens": 1015.75
+  },
+  "musique.searcho1": {
+   "n": 20,
+   "acc": 0.25,
+   "acc_bo": 0.25,
+   "valid": 0.95,
+   "finish": {
+    "eos": 19,
+    "max_turn": 1
+   },
+   "gen_tokens": 693.25,
+   "tag_rate": 0.95,
+   "searches": 2.65,
+   "refine_tokens": 1446.4,
+   "refine_prompt_per_search": 10257.679,
+   "boq_in_think": 6,
+   "boq_total": 68,
+   "dup": 13,
+   "limit": 0,
+   "refine_truncated": 0
+  }
+ },
+ "job_minutes": {
+  "e1s-qa-bamboogle": 62.3,
+  "e1s-qa-hotpotqa": 60.4,
+  "e1s-qa-musique": 55.3,
+  "e1v2-2wiki40": 126.3,
+  "e1v2-dev-base": 177.0,
+  "e1v2-dev-so1": 301.4,
+  "e1v2-gpqa-so1": 176.4,
+  "e3s-gpqa-base": 216.6,
+  "e4s-gpqa-hedge": 93.2,
+  "e4s-gpqa-random": 111.0,
+  "pilot-14b": 76.4,
+  "pilot-4b": 56.6,
+  "pilot-8b": 65.8
+ },
+ "gpu_hours_measured": 26.3,
+ "serper_unique_queries": 348
+}

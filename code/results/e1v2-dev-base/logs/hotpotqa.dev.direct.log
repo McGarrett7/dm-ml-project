@@ -1,0 +1,22 @@
+[run] hotpotqa.dev.direct: 20 câu, đã xong 0, còn 20
+[run] 1/20 xong | đúng 1.000 | tìm 0.00 | 0.3 phút
+[run] 2/20 xong | đúng 1.000 | tìm 0.00 | 0.4 phút
+[run] 3/20 xong | đúng 0.667 | tìm 0.00 | 0.5 phút
+[run] 4/20 xong | đúng 0.750 | tìm 0.00 | 0.5 phút
+[run] 5/20 xong | đúng 0.800 | tìm 0.00 | 0.6 phút
+[run] 6/20 xong | đúng 0.667 | tìm 0.00 | 0.6 phút
+[run] 7/20 xong | đúng 0.714 | tìm 0.00 | 0.6 phút
+[run] 8/20 xong | đúng 0.625 | tìm 0.00 | 0.6 phút
+[run] 9/20 xong | đúng 0.556 | tìm 0.00 | 0.6 phút
+[run] 10/20 xong | đúng 0.500 | tìm 0.00 | 0.6 phút
+[run] 11/20 xong | đúng 0.545 | tìm 0.00 | 0.7 phút
+[run] 12/20 xong | đúng 0.583 | tìm 0.00 | 0.7 phút
+[run] 13/20 xong | đúng 0.538 | tìm 0.00 | 0.8 phút
+[run] 14/20 xong | đúng 0.500 | tìm 0.00 | 1.0 phút
+[run] 15/20 xong | đúng 0.467 | tìm 0.00 | 1.0 phút
+[run] 16/20 xong | đúng 0.438 | tìm 0.00 | 1.1 phút
+[run] 17/20 xong | đúng 0.471 | tìm 0.00 | 1.2 phút
+[run] 18/20 xong | đúng 0.444 | tìm 0.00 | 1.3 phút
+[run] 19/20 xong | đúng 0.421 | tìm 0.00 | 1.4 phút
+[run] 20/20 xong | đúng 0.400 | tìm 0.00 | 1.5 phút
+[run] xong hotpotqa.dev.direct trong 1.5 phút

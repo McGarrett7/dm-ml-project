@@ -1,0 +1,155 @@
+{
+  "plan": {
+    "server": {
+      "model": "Qwen/Qwen3-8B-AWQ",
+      "tokenizer": "Qwen/Qwen3-8B",
+      "tp": 2,
+      "max_model_len": 32768,
+      "gpu_mem": 0.92,
+      "max_num_seqs": 32
+    },
+    "vllm_specs": [
+      "vllm",
+      "vllm==0.11.0",
+      "vllm==0.10.1.1"
+    ],
+    "runs": [
+      {
+        "name": "gpqa.dev.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "gpqa",
+          "--split",
+          "diamond",
+          "--ids_file",
+          "data/splits/gpqa_dev.json",
+          "--search_engine",
+          "serper",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "16",
+          "--max_inflight",
+          "32",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--subset_num",
+          "12"
+        ]
+      },
+      {
+        "name": "gpqa.dev.searcho1",
+        "args": [
+          "--method",
+          "searcho1",
+          "--dataset",
+          "gpqa",
+          "--split",
+          "diamond",
+          "--ids_file",
+          "data/splits/gpqa_dev.json",
+          "--search_engine",
+          "serper",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "16",
+          "--max_inflight",
+          "32",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--subset_num",
+          "12"
+        ]
+      },
+      {
+        "name": "bamboogle.dev.searcho1",
+        "args": [
+          "--method",
+          "searcho1",
+          "--dataset",
+          "bamboogle",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/bamboogle_dev.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "16",
+          "--max_inflight",
+          "32",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--subset_num",
+          "12"
+        ]
+      },
+      {
+        "name": "gpqa.dev.hedge",
+        "args": [
+          "--method",
+          "searcho1",
+          "--dataset",
+          "gpqa",
+          "--split",
+          "diamond",
+          "--ids_file",
+          "data/splits/gpqa_dev.json",
+          "--search_engine",
+          "serper",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "16",
+          "--max_inflight",
+          "32",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--subset_num",
+          "12",
+          "--trigger",
+          "hedge",
+          "--gate",
+          "dup"
+        ]
+      }
+    ],
+    "time_budget_min": 300,
+    "vllm_installed": "vllm"
+  },
+  "status": [
+    {
+      "name": "gpqa.dev.direct",
+      "status": 0,
+      "minutes": 12.8
+    },
+    {
+      "name": "gpqa.dev.searcho1",
+      "status": 0,
+      "minutes": 9.1
+    },
+    {
+      "name": "bamboogle.dev.searcho1",
+      "status": 0,
+      "minutes": 10.7
+    },
+    {
+      "name": "gpqa.dev.hedge",
+      "status": 0,
+      "minutes": 24.3
+    }
+  ]
+}

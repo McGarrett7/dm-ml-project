@@ -1,0 +1,79 @@
+{
+  "plan": {
+    "server": {
+      "model": "Qwen/Qwen3-14B-AWQ",
+      "tokenizer": "Qwen/Qwen3-14B",
+      "tp": 2,
+      "max_model_len": 32768,
+      "gpu_mem": 0.92,
+      "max_num_seqs": 24
+    },
+    "vllm_specs": [
+      "vllm==0.34.0",
+      "vllm",
+      "vllm==0.11.0"
+    ],
+    "runs": [
+      {
+        "name": "gpqa.test.hedge",
+        "args": [
+          "--method",
+          "searcho1",
+          "--dataset",
+          "gpqa",
+          "--split",
+          "diamond",
+          "--ids_file",
+          "data/splits/gpqa_test.json",
+          "--search_engine",
+          "serper",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0",
+          "--trigger",
+          "hedge",
+          "--tau",
+          "36.3636",
+          "--gate",
+          "dup",
+          "--window",
+          "2",
+          "--cooldown",
+          "600",
+          "--max_triggers",
+          "3",
+          "--subset_num",
+          "50"
+        ]
+      }
+    ],
+    "time_budget_min": 680,
+    "requires": [
+      "cache__serper__search_cache.json",
+      "cache__serper__url_cache.json"
+    ],
+    "est_hours": 3.0,
+    "job": "e4s-gpqa-hedge",
+    "bundle": {
+      "git_head": "ad2fa55a4fe3eeef1138ec9cb6f8fd12fdc1a9dc",
+      "git_dirty": false
+    },
+    "vllm_installed": "vllm==0.34.0",
+    "vllm_version": "0.34.0",
+    "torch_version": "2.14.0+cu130"
+  },
+  "status": [
+    {
+      "name": "gpqa.test.hedge",
+      "status": 0,
+      "minutes": 85.3
+    }
+  ]
+}

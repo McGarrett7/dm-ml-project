@@ -1,3 +1,26 @@
+# Editor
 .vscode/
-latex/build/
-*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+/outputs/
+
+# LaTeX build artifacts (only report/DoAn.pdf is tracked)
+report/*.aux
+report/*.bbl
+report/*.bcf
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.lof
+report/*.log
+report/*.lot
+report/*.out
+report/*.run.xml
+report/*.toc
+report/*.synctex.gz
+report/*.synctex(busy)
+report/*-blx.bib
+report/*.bibtex.out
+report/build/

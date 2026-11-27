@@ -1,0 +1,327 @@
+[
+ {
+  "account": "tung",
+  "user": "tungnguyenson77",
+  "job": "pilot-8b",
+  "ref": "tungnguyenson77/searcho1-pilot-8b",
+  "pushed_at": "2026-11-26T09:35:00",
+  "model": "Qwen/Qwen3-8B-AWQ",
+  "runs": [
+   "gpqa.dev.direct",
+   "gpqa.dev.searcho1",
+   "bamboogle.dev.searcho1",
+   "gpqa.dev.hedge"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "pilot-14b",
+  "ref": "tommylang/searcho1-pilot-14b",
+  "pushed_at": "2026-11-26T09:35:00",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.direct",
+   "gpqa.dev.searcho1",
+   "bamboogle.dev.searcho1",
+   "gpqa.dev.hedge"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "pilot-4b",
+  "ref": "nhungtrangleesa/searcho1-pilot-4b",
+  "pushed_at": "2026-11-26T10:03:37",
+  "model": "Qwen/Qwen3-4B-AWQ",
+  "runs": [
+   "gpqa.dev.direct",
+   "gpqa.dev.searcho1",
+   "bamboogle.dev.searcho1",
+   "gpqa.dev.hedge"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "tung",
+  "user": "tungnguyenson77",
+  "job": "e1-gpqa-test",
+  "ref": "tungnguyenson77/searcho1-e1-gpqa-test",
+  "pushed_at": "2026-11-26T11:11:46",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.test.searcho1",
+   "gpqa.test.direct",
+   "gpqa.test.stdrag"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy lại bằng job e1s/e3s/e4s"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e1-dev",
+  "ref": "tommylang/searcho1-e1-dev",
+  "pushed_at": "2026-11-26T11:11:54",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.searcho1",
+   "gpqa.dev.direct",
+   "gpqa.dev.stdrag",
+   "bamboogle.dev.searcho1",
+   "bamboogle.dev.direct",
+   "musique.dev.searcho1",
+   "musique.dev.direct",
+   "hotpotqa.dev.searcho1",
+   "hotpotqa.dev.direct",
+   "2wiki.dev.searcho1",
+   "2wiki.dev.direct"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 12:40: lỗi <|im_end|> trong khối kết quả tìm kiếm (skip_special_tokens=False); chạy lại bằng job e1v2-*"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "e1-qa-test",
+  "ref": "nhungtrangleesa/searcho1-e1-qa-test",
+  "pushed_at": "2026-11-26T11:12:03",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "bamboogle.test.searcho1",
+   "bamboogle.test.direct",
+   "musique.test.searcho1",
+   "musique.test.direct",
+   "hotpotqa.test.searcho1",
+   "hotpotqa.test.direct",
+   "2wiki.test.searcho1",
+   "2wiki.test.direct",
+   "bamboogle.test.stdrag"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 12:40: lỗi <|im_end|> trong khối kết quả tìm kiếm (skip_special_tokens=False); chạy lại bằng job e1v2-*"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e1v2-dev-so1",
+  "ref": "tommylang/searcho1-e1v2-dev-so1",
+  "pushed_at": "2026-11-26T12:38:32",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.searcho1",
+   "bamboogle.dev.searcho1",
+   "musique.dev.searcho1",
+   "hotpotqa.dev.searcho1",
+   "2wiki.dev.searcho1"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "e1v2-qa-test",
+  "ref": "nhungtrangleesa/searcho1-e1v2-qa-test",
+  "pushed_at": "2026-11-26T12:38:37",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "bamboogle.test.searcho1",
+   "bamboogle.test.direct",
+   "musique.test.searcho1",
+   "musique.test.direct",
+   "hotpotqa.test.searcho1",
+   "hotpotqa.test.direct",
+   "2wiki.test.searcho1",
+   "2wiki.test.direct",
+   "bamboogle.test.stdrag"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy lại bằng job e1s/e3s/e4s"
+ },
+ {
+  "account": "tung",
+  "user": "tungnguyenson77",
+  "job": "e1v2-gpqa-so1",
+  "ref": "tungnguyenson77/searcho1-e1v2-gpqa-so1",
+  "pushed_at": "2026-11-26T15:13:50",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.test.searcho1"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "e1v2-2wiki40",
+  "ref": "nhungtrangleesa/searcho1-e1v2-2wiki40",
+  "pushed_at": "2026-11-26T16:08:15",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "2wiki.test.searcho1",
+   "2wiki.test.direct"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e1v2-dev-base",
+  "ref": "tommylang/searcho1-e1v2-dev-base",
+  "pushed_at": "2026-11-26T16:08:23",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.direct",
+   "gpqa.dev.stdrag",
+   "bamboogle.dev.direct",
+   "musique.dev.direct",
+   "hotpotqa.dev.direct",
+   "2wiki.dev.direct"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e4r-gpqa-hedge",
+  "ref": "tommylang/searcho1-e4r-gpqa-hedge",
+  "pushed_at": "2026-11-26T18:49:51",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.test.hedge"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy lại bằng job e1s/e3s/e4s"
+ },
+ {
+  "account": "tung",
+  "user": "tungnguyenson77",
+  "job": "e4r-gpqa-random",
+  "ref": "tungnguyenson77/searcho1-e4r-gpqa-random",
+  "pushed_at": "2026-11-26T18:49:57",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.test.random"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy lại bằng job e1s/e3s/e4s"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e3r-gpqa",
+  "ref": "tommylang/searcho1-e3r-gpqa",
+  "pushed_at": "2026-11-26T18:50:05",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.e3"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy lại bằng job e1s/e3s/e4s"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "e3r-gpqa",
+  "ref": "nhungtrangleesa/searcho1-e3r-gpqa",
+  "pushed_at": "2026-11-26T18:50:50",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.e3"
+  ],
+  "state": "cancelled",
+  "note": "Dừng 26/11 19:45: thu gọn còn 1/3 số câu theo yêu cầu; chạy lại bằng job e1s/e3s/e4s"
+ },
+ {
+  "account": "tung",
+  "user": "tungnguyenson77",
+  "job": "e4s-gpqa-hedge",
+  "ref": "tungnguyenson77/searcho1-e4s-gpqa-hedge",
+  "pushed_at": "2026-11-26T19:40:48",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.test.hedge"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "tung",
+  "user": "tungnguyenson77",
+  "job": "e4s-gpqa-random",
+  "ref": "tungnguyenson77/searcho1-e4s-gpqa-random",
+  "pushed_at": "2026-11-26T19:40:57",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.test.random"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e3s-gpqa-base",
+  "ref": "tommylang/searcho1-e3s-gpqa-base",
+  "pushed_at": "2026-11-26T19:41:04",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "gpqa.dev.e3",
+   "gpqa.test.direct",
+   "gpqa.test.stdrag"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "ngan",
+  "user": "tommylang",
+  "job": "e1s-qa-bamboogle",
+  "ref": "tommylang/searcho1-e1s-qa-bamboogle",
+  "pushed_at": "2026-11-26T19:41:12",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "bamboogle.test.searcho1",
+   "bamboogle.test.direct"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "e1s-qa-musique",
+  "ref": "nhungtrangleesa/searcho1-e1s-qa-musique",
+  "pushed_at": "2026-11-26T19:41:20",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "musique.test.searcho1",
+   "musique.test.direct"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ },
+ {
+  "account": "nhung",
+  "user": "nhungtrangleesa",
+  "job": "e1s-qa-hotpotqa",
+  "ref": "nhungtrangleesa/searcho1-e1s-qa-hotpotqa",
+  "pushed_at": "2026-11-26T19:41:28",
+  "model": "Qwen/Qwen3-14B-AWQ",
+  "runs": [
+   "hotpotqa.test.searcho1",
+   "hotpotqa.test.direct"
+  ],
+  "state": "done",
+  "last_status": "COMPLETE"
+ }
+]

@@ -1,0 +1,215 @@
+[run] bamboogle.dev.searcho1: 12 câu, đã xong 0, còn 12
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.24it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.91it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.38it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.38it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.75it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.78it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.48it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.96it/s][run] 1/12 xong | đúng 0.000 | tìm 0.00 | 0.2 phút
+[run] 2/12 xong | đúng 0.000 | tìm 0.00 | 0.2 phút
+[run] 3/12 xong | đúng 0.000 | tìm 0.00 | 0.2 phút
+[run] 4/12 xong | đúng 0.000 | tìm 0.00 | 0.3 phút
+[run] 5/12 xong | đúng 0.000 | tìm 0.00 | 0.3 phút
+
+
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A[A
+
+
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.24it/s][A[A
+
+
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A[A[A
+
+
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.61it/s][A[A
+
+
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.73it/s][A[A
+
+
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.79it/s][A[A
+
+
+Fetching URLs:  50%|█████     | 5/10 [00:01<00:01,  2.75it/s][A[A
+
+
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.34it/s][A[A
+
+
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.83it/s][A[A
+
+
+Fetching URLs:  80%|████████  | 8/10 [00:02<00:00,  3.04it/s][A[A
+
+Fetching URLs:  10%|█         | 1/10 [00:34<05:10, 34.54s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:34<01:55, 14.43s/it][A
+
+Fetching URLs:  30%|███       | 3/10 [00:35<00:56,  8.00s/it][A
+
+Fetching URLs:  40%|████      | 4/10 [00:35<00:30,  5.11s/it][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:36<00:16,  3.39s/it][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:36<00:09,  2.36s/it][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:37<00:05,  1.81s/it][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:37<00:02,  1.36s/it][A
+Fetching URLs:  90%|█████████ | 9/10 [00:38<00:11, 11.24s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:39<00:00,  7.98s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:39<00:00,  3.91s/it]
+[search] lỗi 'most populous national capital city': Wikipedia API thất bại: None
+[search] lỗi 'first prime minister of the Russian Empire and when they cam': Wikipedia API thất bại: None
+[search] lỗi 'largest aircraft carrier in the world name and after whom it': Wikipedia API thất bại: None
+
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:34<00:10, 10.14s/it][A[A
+
+
+
+Fetching URLs:  10%|█         | 1/10 [00:34<05:12, 34.67s/it][A[A[A
+
+
+
+Fetching URLs:  20%|██        | 2/10 [00:35<01:57, 14.69s/it][A[A[A
+
+
+
+Fetching URLs:  30%|███       | 3/10 [00:35<00:56,  8.14s/it][A[A[A
+
+
+
+Fetching URLs:  40%|████      | 4/10 [00:36<00:30,  5.07s/it][A[A[A
+
+
+
+Fetching URLs:  50%|█████     | 5/10 [00:36<00:16,  3.38s/it][A[A[A
+
+
+
+Fetching URLs:  60%|██████    | 6/10 [00:36<00:09,  2.35s/it][A[A[A
+
+
+
+Fetching URLs:  70%|███████   | 7/10 [00:37<00:05,  1.70s/it][A[A[A
+
+
+
+Fetching URLs:  80%|████████  | 8/10 [00:37<00:02,  1.27s/it][A[A[A
+
+
+Fetching URLs: 100%|██████████| 10/10 [00:38<00:00,  8.20s/it][A[A
+Fetching URLs: 100%|██████████| 10/10 [00:38<00:00,  3.85s/it]
+
+
+Fetching URLs:  90%|█████████ | 9/10 [01:06<00:09,  9.96s/it][A
+
+Fetching URLs: 100%|██████████| 10/10 [01:06<00:00,  6.99s/it][A
+Fetching URLs: 100%|██████████| 10/10 [01:06<00:00,  6.69s/it]
+
+
+
+
+Fetching URLs:  90%|█████████ | 9/10 [01:05<00:09,  9.50s/it][A[A[A
+
+
+
+Fetching URLs: 100%|██████████| 10/10 [01:05<00:00,  6.77s/it][A[A[A
+Fetching URLs: 100%|██████████| 10/10 [01:05<00:00,  6.58s/it]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.56it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.15it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:04,  1.72it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.32it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.28it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.80it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.59it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  3.06it/s][run] 6/12 xong | đúng 0.167 | tìm 0.17 | 1.8 phút
+
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  1.72it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:34<00:00,  9.65s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:34<00:00,  3.42s/it]
+[search] lỗi 'When did Richard Nixon die?': Wikipedia API thất bại: None
+[search] lỗi 'population of new delhi vs tokyo': Wikipedia API thất bại: None
+[search] lỗi 'Great Sphinx of Giza composition details': Wikipedia API thất bại: None
+[search] lỗi 'first steam locomotive public rail line company founded': Wikipedia API thất bại: None
+[run] 7/12 xong | đúng 0.143 | tìm 0.29 | 2.7 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.71it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.60it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.49it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.77it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.14it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.10it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.52it/s][run] 8/12 xong | đúng 0.250 | tìm 0.50 | 2.9 phút
+
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.73it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.97it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:34<00:00,  9.73s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:34<00:00,  3.42s/it]
+[search] lỗi 'mineral composition of Great Sphinx of Giza': Wikipedia API thất bại: None
+[search] lỗi 'when was new delhi established': Wikipedia API thất bại: None
+[search] lỗi 'history of the prime minister of the Russian Empire': Wikipedia API thất bại: None
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.16it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.79it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.17it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.28it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.26it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.66it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.76it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:01,  1.78it/s][run] 9/12 xong | đúng 0.222 | tìm 0.78 | 4.3 phút
+
+
+Fetching URLs:  10%|█         | 1/10 [00:21<03:16, 21.82s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:22<01:12,  9.11s/it][A
+
+Fetching URLs:  30%|███       | 3/10 [00:22<00:36,  5.20s/it][A
+
+Fetching URLs:  40%|████      | 4/10 [00:22<00:19,  3.28s/it][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:23<00:10,  2.17s/it][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:23<00:06,  1.55s/it][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:23<00:03,  1.18s/it][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:24<00:01,  1.15it/s][A
+
+Fetching URLs:  90%|█████████ | 9/10 [00:24<00:00,  1.41it/s][A
+
+Fetching URLs: 100%|██████████| 10/10 [00:24<00:00,  1.62it/s][A
+Fetching URLs: 100%|██████████| 10/10 [00:24<00:00,  2.48s/it]
+
+Fetching URLs:  90%|█████████ | 9/10 [00:37<00:10, 10.88s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:37<00:00,  7.63s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:37<00:00,  3.79s/it]
+[run] 10/12 xong | đúng 0.200 | tìm 1.00 | 5.4 phút
+[run] 11/12 xong | đúng 0.182 | tìm 1.27 | 5.8 phút
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:02,  2.28it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:01,  2.74it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  3.11it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.70it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:01<00:00,  2.90it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:03<00:00,  1.49it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  1.87it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  2.11it/s]
+[run] 12/12 xong | đúng 0.167 | tìm 1.58 | 7.2 phút
+[run] xong bamboogle.dev.searcho1 trong 7.2 phút

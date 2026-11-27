@@ -1,0 +1,6 @@
+/kaggle/working/searcho1/scripts/utils/math_equivalence.py:104: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[run] gpqa.dev.direct: 12 câu, đã xong 0, còn 12
+[run] 10/12 xong, 10.0 phút, usage={'calls': 10, 'prompt_tokens': 2440, 'completion_tokens': 46523}
+[run] xong gpqa.dev.direct trong 11.5 phút

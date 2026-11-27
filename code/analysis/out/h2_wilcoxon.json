@@ -1,0 +1,96 @@
+{
+  "dev": {
+    "n_pairs": 49,
+    "n_direct": 49,
+    "n_searcho1": 49,
+    "words": {
+      "perhaps": {
+        "mean_direct": 5.408163265306122,
+        "mean_searcho1": 6.040816326530612,
+        "median_diff": 0.0,
+        "n_direct_higher": 19,
+        "n_searcho1_higher": 22,
+        "p_greater": 0.8288230312544494,
+        "p_two_sided": 0.3423539374911011,
+        "p_greater_holm": 0.8288230312544494
+      },
+      "alternatively": {
+        "mean_direct": 13.081632653061224,
+        "mean_searcho1": 10.53061224489796,
+        "median_diff": 1.0,
+        "n_direct_higher": 34,
+        "n_searcho1_higher": 14,
+        "p_greater": 0.009211821479440808,
+        "p_two_sided": 0.018423642958881617,
+        "p_greater_holm": 0.036847285917763234
+      },
+      "wait": {
+        "mean_direct": 22.183673469387756,
+        "mean_searcho1": 17.959183673469386,
+        "median_diff": 2.0,
+        "n_direct_higher": 31,
+        "n_searcho1_higher": 15,
+        "p_greater": 0.010676105576376767,
+        "p_two_sided": 0.021352211152753535,
+        "p_greater_holm": 0.036847285917763234
+      },
+      "likely": {
+        "mean_direct": 2.2448979591836733,
+        "mean_searcho1": 1.6326530612244898,
+        "median_diff": 0.0,
+        "n_direct_higher": 21,
+        "n_searcho1_higher": 9,
+        "p_greater": 0.009337055311869014,
+        "p_two_sided": 0.018674110623738027,
+        "p_greater_holm": 0.036847285917763234
+      }
+    }
+  },
+  "test": {
+    "n_pairs": 50,
+    "n_direct": 50,
+    "n_searcho1": 149,
+    "words": {
+      "perhaps": {
+        "mean_direct": 4.96,
+        "mean_searcho1": 5.3,
+        "median_diff": 0.0,
+        "n_direct_higher": 19,
+        "n_searcho1_higher": 22,
+        "p_greater": 0.4505841383657295,
+        "p_two_sided": 0.901168276731459,
+        "p_greater_holm": 0.49609068265924416
+      },
+      "alternatively": {
+        "mean_direct": 11.84,
+        "mean_searcho1": 10.54,
+        "median_diff": 1.0,
+        "n_direct_higher": 30,
+        "n_searcho1_higher": 16,
+        "p_greater": 0.04111482133255763,
+        "p_two_sided": 0.08222964266511526,
+        "p_greater_holm": 0.12334446399767289
+      },
+      "wait": {
+        "mean_direct": 23.1,
+        "mean_searcho1": 19.4,
+        "median_diff": 2.5,
+        "n_direct_higher": 32,
+        "n_searcho1_higher": 12,
+        "p_greater": 0.004074631573469728,
+        "p_two_sided": 0.008149263146939456,
+        "p_greater_holm": 0.01629852629387891
+      },
+      "likely": {
+        "mean_direct": 1.86,
+        "mean_searcho1": 1.4,
+        "median_diff": 0.0,
+        "n_direct_higher": 15,
+        "n_searcho1_higher": 15,
+        "p_greater": 0.24804534132962208,
+        "p_two_sided": 0.49609068265924416,
+        "p_greater_holm": 0.49609068265924416
+      }
+    }
+  }
+}

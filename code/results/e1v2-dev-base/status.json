@@ -1,0 +1,210 @@
+{
+  "plan": {
+    "server": {
+      "model": "Qwen/Qwen3-14B-AWQ",
+      "tokenizer": "Qwen/Qwen3-14B",
+      "tp": 2,
+      "max_model_len": 32768,
+      "gpu_mem": 0.92,
+      "max_num_seqs": 24
+    },
+    "vllm_specs": [
+      "vllm==0.34.0",
+      "vllm",
+      "vllm==0.11.0"
+    ],
+    "runs": [
+      {
+        "name": "gpqa.dev.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "gpqa",
+          "--split",
+          "diamond",
+          "--ids_file",
+          "data/splits/gpqa_dev.json",
+          "--search_engine",
+          "serper",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0"
+        ]
+      },
+      {
+        "name": "gpqa.dev.stdrag",
+        "args": [
+          "--method",
+          "stdrag",
+          "--dataset",
+          "gpqa",
+          "--split",
+          "diamond",
+          "--ids_file",
+          "data/splits/gpqa_dev.json",
+          "--search_engine",
+          "serper",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0"
+        ]
+      },
+      {
+        "name": "bamboogle.dev.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "bamboogle",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/bamboogle_dev.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0"
+        ]
+      },
+      {
+        "name": "musique.dev.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "musique",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/musique_dev.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0"
+        ]
+      },
+      {
+        "name": "hotpotqa.dev.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "hotpotqa",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/hotpotqa_dev.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0"
+        ]
+      },
+      {
+        "name": "2wiki.dev.direct",
+        "args": [
+          "--method",
+          "direct",
+          "--dataset",
+          "2wiki",
+          "--split",
+          "test",
+          "--ids_file",
+          "data/splits/2wiki_dev.json",
+          "--search_engine",
+          "wikipedia",
+          "--model_family",
+          "qwen3",
+          "--concurrency",
+          "24",
+          "--max_inflight",
+          "48",
+          "--collect_logprobs",
+          "5",
+          "--seed",
+          "0"
+        ]
+      }
+    ],
+    "time_budget_min": 680,
+    "job": "e1v2-dev-base",
+    "bundle": {
+      "git_head": "cc24192f2beac3db3b698169969006ce2e828bb2",
+      "git_dirty": false
+    },
+    "vllm_installed": "vllm==0.34.0",
+    "vllm_version": "0.34.0",
+    "torch_version": "2.14.0+cu130"
+  },
+  "status": [
+    {
+      "name": "gpqa.dev.direct",
+      "status": 0,
+      "minutes": 53.9
+    },
+    {
+      "name": "gpqa.dev.stdrag",
+      "status": 0,
+      "minutes": 103.1
+    },
+    {
+      "name": "bamboogle.dev.direct",
+      "status": 0,
+      "minutes": 1.8
+    },
+    {
+      "name": "musique.dev.direct",
+      "status": 0,
+      "minutes": 1.9
+    },
+    {
+      "name": "hotpotqa.dev.direct",
+      "status": 0,
+      "minutes": 1.7
+    },
+    {
+      "name": "2wiki.dev.direct",
+      "status": 0,
+      "minutes": 2.7
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "run_name": "gpqa.dev.e3",
+  "source_records": "prev/gpqa.dev.searcho1/records.jsonl",
+  "score_key": "h_epi",
+  "samples": 1,
+  "n_source": 49,
+  "source_skipped": {},
+  "n_picked": 49,
+  "not_picked": {},
+  "n_selected": 16,
+  "n_rows": 64,
+  "n_rows_file": 64,
+  "n_new": 64,
+  "n_errors": 0,
+  "n_stale_moved": 0,
+  "n_bad_lines": 0,
+  "n_prefix_count_mismatch": 0,
+  "n_prompt_diff": 0,
+  "raw": {
+    "n_questions": 16,
+    "acc_high_cont": 0.5,
+    "acc_high_force": 0.625,
+    "acc_low_cont": 0.5,
+    "acc_low_force": 0.5625,
+    "delta": 0.0625
+  },
+  "picks": {
+    "10": {
+      "n_cands": 5,
+      "median": 19.4805,
+      "high": {
+        "i": 2,
+        "abs_end": 1295,
+        "score": 24.3902
+      },
+      "low": {
+        "i": 1,
+        "abs_end": 825,
+        "score": 16.0
+      }
+    },
+    "13": {
+      "n_cands": 16,
+      "median": 32.10065,
+      "high": {
+        "i": 5,
+        "abs_end": 1404,
+        "score": 78.125
+      },
+      "low": {
+        "i": 2,
+        "abs_end": 918,
+        "score": 30.303
+      }
+    },
+    "70": {
+      "n_cands": 40,
+      "median": 0.0,
+      "high": {
+        "i": 33,
+        "abs_end": 6767,
+        "score": 20.0
+      },
+      "low": {
+        "i": 8,
+        "abs_end": 2580,
+        "score": 0.0
+      }
+    },
+    "106": {
+      "n_cands": 9,
+      "median": 12.8205,
+      "high": {
+        "i": 8,
+        "abs_end": 3157,
+        "score": 32.2581
+      },
+      "low": {
+        "i": 6,
+        "abs_end": 2356,
+        "score": 9.901
+      }
+    },
+    "59": {
+      "n_cands": 25,
+      "median": 6.0976,
+      "high": {
+        "i": 14,
+        "abs_end": 5388,
+        "score": 20.0
+      },
+      "low": {
+        "i": 20,
+        "abs_end": 5959,
+        "score": 0.0
+      }
+    },
+    "71": {
+      "n_cands": 33,
+      "median": 25.4777,
+      "high": {
+        "i": 30,
+        "abs_end": 14460,
+        "score": 40.724
+      },
+      "low": {
+        "i": 0,
+        "abs_end": 274,
+        "score": 0.0
+      }
+    },
+    "36": {
+      "n_cands": 50,
+      "median": 16.261200000000002,
+      "high": {
+        "i": 20,
+        "abs_end": 7709,
+        "score": 72.4638
+      },
+      "low": {
+        "i": 18,
+        "abs_end": 7265,
+        "score": 0.0
+      }
+    },
+    "88": {
+      "n_cands": 50,
+      "median": 20.0,
+      "high": {
+        "i": 5,
+        "abs_end": 2505,
+        "score": 65.3595
+      },
+      "low": {
+        "i": 46,
+        "abs_end": 13043,
+        "score": 15.3846
+      }
+    },
+    "68": {
+      "n_cands": 74,
+      "median": 0.0,
+      "high": {
+        "i": 23,
+        "abs_end": 5861,
+        "score": 38.4615
+      },
+      "low": {
+        "i": 74,
+        "abs_end": 14268,
+        "score": 0.0
+      }
+    },
+    "12": {
+      "n_cands": 67,
+      "median": 25.3165,
+      "high": {
+        "i": 25,
+        "abs_end": 10584,
+        "score": 61.5385
+      },
+      "low": {
+        "i": 39,
+        "abs_end": 13716,
+        "score": 0.0
+      }
+    },
+    "102": {
+      "n_cands": 56,
+      "median": 11.91685,
+      "high": {
+        "i": 33,
+        "abs_end": 11357,
+        "score": 43.0108
+      },
+      "low": {
+        "i": 3,
+        "abs_end": 1991,
+        "score": 5.102
+      }
+    },
+    "45": {
+      "n_cands": 74,
+      "median": 10.5275,
+      "high": {
+        "i": 52,
+        "abs_end": 15094,
+        "score": 63.4921
+      },
+      "low": {
+        "i": 46,
+        "abs_end": 13658,
+        "score": 8.6207
+      }
+    },
+    "47": {
+      "n_cands": 71,
+      "median": 15.873,
+      "high": {
+        "i": 10,
+        "abs_end": 5194,
+        "score": 48.0
+      },
+      "low": {
+        "i": 25,
+        "abs_end": 13349,
+        "score": 5.4945
+      }
+    },
+    "126": {
+      "n_cands": 51,
+      "median": 18.1818,
+      "high": {
+        "i": 30,
+        "abs_end": 5500,
+        "score": 84.7458
+      },
+      "low": {
+        "i": 55,
+        "abs_end": 11739,
+        "score": 0.0
+      }
+    },
+    "104": {
+      "n_cands": 80,
+      "median": 0.0,
+      "high": {
+        "i": 72,
+        "abs_end": 17970,
+        "score": 31.746
+      },
+      "low": {
+        "i": 41,
+        "abs_end": 9688,
+        "score": 0.0
+      }
+    },
+    "109": {
+      "n_cands": 92,
+      "median": 0.0,
+      "high": {
+        "i": 61,
+        "abs_end": 18697,
+        "score": 20.0
+      },
+      "low": {
+        "i": 72,
+        "abs_end": 19591,
+        "score": 0.0
+      }
+    }
+  },
+  "args": {
+    "method": "searcho1",
+    "dataset": "gpqa",
+    "split": "diamond",
+    "data_dir": "./data",
+    "ids_file": "data/splits/gpqa_dev.json",
+    "subset_num": -1,
+    "backend": "vllm",
+    "api_base": "http://127.0.0.1:8000/v1",
+    "model": "m",
+    "tokenizer": "Qwen/Qwen3-14B",
+    "model_family": "qwen3",
+    "enable_thinking": true,
+    "max_model_len": 32768,
+    "max_tokens": 20480,
+    "refiner_max_tokens": 8192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k_sampling": 20,
+    "repetition_penalty": 1.05,
+    "seed": 0,
+    "concurrency": 24,
+    "max_inflight": 48,
+    "collect_logprobs": 0,
+    "search_engine": "serper",
+    "keys_file": "/root/.searcho1/keys.json",
+    "use_jina": false,
+    "jina_api_key": null,
+    "max_search_limit": 5,
+    "max_turn": 10,
+    "top_k": 10,
+    "max_doc_len": 3000,
+    "cache_dir": "/kaggle/working/cache",
+    "trigger": "none",
+    "tau": 8.0,
+    "window": 2,
+    "cooldown": 600,
+    "max_triggers": 3,
+    "random_p": 0.02,
+    "interval_k": 25,
+    "lr_model": null,
+    "gate": "none",
+    "dup_delta": 0.8,
+    "chunk_tokens": 768,
+    "max_llm_calls": 150,
+    "out_dir": "/kaggle/working/outputs/gpqa.dev.e3",
+    "run_name": "gpqa.dev.e3"
+  },
+  "extra": {
+    "source_records": "prev/gpqa.dev.searcho1/records.jsonl",
+    "score_key": "h_epi",
+    "samples": 1,
+    "qids_file": null,
+    "max_questions": 16,
+    "notes": [
+      "--collect_logprobs 5 -> 0 (E3: nhánh chạy như Search-o1)"
+    ]
+  },
+  "llm_usage": {
+    "calls": 172,
+    "prompt_tokens": 682388,
+    "completion_tokens": 235408
+  },
+  "search": {
+    "n_new_search": 38,
+    "n_cache_hit": 14,
+    "n_new_fetch": 321
+  },
+  "wall_time_sec": 4041.3
+}

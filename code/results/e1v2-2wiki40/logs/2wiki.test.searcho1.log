@@ -1,0 +1,1526 @@
+/kaggle/working/searcho1/scripts/utils/math_equivalence.py:104: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[run] 2wiki.test.searcho1: 40 câu, đã xong 0, còn 40
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:05,  1.60it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:05,  1.43it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.12it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.74it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.44it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.58it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.39it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.87it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.49it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.37it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A[A
+Fetching URLs:  10%|█         | 1/10 [00:01<00:14,  1.66s/it]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:06,  1.25it/s]
+Fetching URLs:  30%|███       | 3/10 [00:02<00:03,  1.89it/s]
+
+
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A[A[A
+Fetching URLs:  40%|████      | 4/10 [00:03<00:04,  1.31it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:03<00:02,  1.79it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:03<00:01,  2.18it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:04<00:01,  1.74it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:04<00:00,  2.19it/s]
+
+
+
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A[A[A[A
+
+Fetching URLs:  10%|█         | 1/10 [00:04<00:43,  4.83s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:05<00:20,  2.52s/it][A
+
+Fetching URLs:  30%|███       | 3/10 [00:05<00:10,  1.46s/it][A
+
+Fetching URLs:  40%|████      | 4/10 [00:06<00:05,  1.04it/s][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:07<00:04,  1.01it/s][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:07<00:02,  1.39it/s][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:07<00:01,  1.81it/s][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:07<00:00,  2.28it/s][A
+
+
+Fetching URLs:  10%|█         | 1/10 [00:07<01:08,  7.61s/it][A[A
+
+
+Fetching URLs:  20%|██        | 2/10 [00:07<00:26,  3.35s/it][A[A
+
+
+Fetching URLs:  30%|███       | 3/10 [00:08<00:14,  2.03s/it][A[A
+
+
+Fetching URLs:  40%|████      | 4/10 [00:08<00:08,  1.38s/it][A[A
+
+
+Fetching URLs:  50%|█████     | 5/10 [00:09<00:05,  1.03s/it][A[A
+
+
+Fetching URLs:  60%|██████    | 6/10 [00:09<00:03,  1.22it/s][A[A
+
+
+Fetching URLs:  70%|███████   | 7/10 [00:10<00:02,  1.24it/s][A[A
+Fetching URLs:  90%|█████████ | 9/10 [00:11<00:02,  2.50s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:12<00:00,  1.85s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:12<00:00,  1.21s/it]
+
+
+
+Fetching URLs:  80%|████████  | 8/10 [00:11<00:01,  1.15it/s][A[A
+
+
+
+Fetching URLs:  10%|█         | 1/10 [00:10<01:30, 10.07s/it][A[A[A
+
+
+
+Fetching URLs:  20%|██        | 2/10 [00:10<00:34,  4.26s/it][A[A[A
+
+
+
+Fetching URLs:  30%|███       | 3/10 [00:10<00:17,  2.43s/it][A[A[A
+
+
+
+Fetching URLs:  40%|████      | 4/10 [00:10<00:09,  1.61s/it][A[A[A
+
+
+
+Fetching URLs:  50%|█████     | 5/10 [00:11<00:05,  1.16s/it][A[A[A
+
+
+
+Fetching URLs:  60%|██████    | 6/10 [00:11<00:03,  1.10it/s][A[A[A
+
+
+
+Fetching URLs:  70%|███████   | 7/10 [00:12<00:02,  1.34it/s][A[A[A
+
+
+
+Fetching URLs:  80%|████████  | 8/10 [00:12<00:01,  1.56it/s][A[A[A
+
+
+
+
+Fetching URLs:  10%|█         | 1/10 [00:10<01:35, 10.65s/it][A[A[A[A
+
+
+
+
+Fetching URLs:  20%|██        | 2/10 [00:11<00:37,  4.63s/it][A[A[A[A
+
+
+
+
+Fetching URLs:  30%|███       | 3/10 [00:11<00:20,  2.92s/it][A[A[A[A
+
+
+
+
+Fetching URLs:  40%|████      | 4/10 [00:12<00:11,  1.85s/it][A[A[A[A
+
+
+
+
+Fetching URLs:  50%|█████     | 5/10 [00:12<00:06,  1.40s/it][A[A[A[A
+
+
+
+
+Fetching URLs:  60%|██████    | 6/10 [00:13<00:04,  1.09s/it][A[A[A[A
+
+
+
+
+Fetching URLs:  70%|███████   | 7/10 [00:13<00:02,  1.23it/s][A[A[A[A
+
+Fetching URLs:  90%|█████████ | 9/10 [00:18<00:03,  3.64s/it][A
+
+
+
+
+Fetching URLs:  80%|████████  | 8/10 [00:13<00:01,  1.44it/s][A[A[A[A
+
+Fetching URLs: 100%|██████████| 10/10 [00:18<00:00,  2.64s/it][A
+Fetching URLs: 100%|██████████| 10/10 [00:18<00:00,  1.89s/it]
+
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:18<00:02,  2.92s/it][A[A
+
+
+Fetching URLs: 100%|██████████| 10/10 [00:19<00:00,  2.13s/it][A[A
+Fetching URLs: 100%|██████████| 10/10 [00:19<00:00,  1.92s/it]
+
+
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:17<00:02,  2.08s/it][A[A[A
+
+
+
+Fetching URLs: 100%|██████████| 10/10 [00:18<00:00,  1.56s/it][A[A[A
+Fetching URLs: 100%|██████████| 10/10 [00:18<00:00,  1.81s/it]
+
+
+
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:16<00:01,  1.22s/it][A[A[A[A
+
+
+
+
+Fetching URLs: 100%|██████████| 10/10 [00:16<00:00,  1.04it/s][A[A[A[A
+Fetching URLs: 100%|██████████| 10/10 [00:16<00:00,  1.67s/it]
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:01,  2.25it/s]
+Fetching URLs:  50%|█████     | 2/4 [00:00<00:00,  2.31it/s]
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  2.39it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.42it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.39it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.85it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.45it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.46it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.29it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.46it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.62it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.32it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.44it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.57it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.56it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.46it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A[A
+Fetching URLs:  10%|█         | 1/10 [00:01<00:14,  1.63s/it]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:06,  1.27it/s]
+Fetching URLs:  30%|███       | 3/10 [00:02<00:03,  1.91it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:02,  2.07it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.16it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:03<00:01,  2.29it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.35it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:04<00:00,  2.50it/s]
+
+Fetching URLs:  10%|█         | 1/10 [00:04<00:38,  4.27s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:04<00:15,  1.91s/it][A
+
+Fetching URLs:  30%|███       | 3/10 [00:04<00:08,  1.21s/it][A
+
+Fetching URLs:  40%|████      | 4/10 [00:05<00:05,  1.07it/s][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:05<00:03,  1.41it/s][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:06<00:02,  1.65it/s][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:06<00:01,  1.77it/s][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:06<00:01,  1.99it/s][A
+
+
+Fetching URLs:  10%|█         | 1/10 [00:06<01:01,  6.85s/it][A[A
+
+
+Fetching URLs:  20%|██        | 2/10 [00:07<00:24,  3.05s/it][A[A
+
+
+Fetching URLs:  30%|███       | 3/10 [00:08<00:15,  2.20s/it][A[A
+
+
+Fetching URLs:  40%|████      | 4/10 [00:08<00:09,  1.55s/it][A[A
+
+
+Fetching URLs:  50%|█████     | 5/10 [00:09<00:05,  1.06s/it][A[A
+
+
+Fetching URLs:  60%|██████    | 6/10 [00:09<00:03,  1.30it/s][A[A
+
+
+Fetching URLs:  70%|███████   | 7/10 [00:09<00:01,  1.61it/s][A[A
+Fetching URLs:  90%|█████████ | 9/10 [00:10<00:02,  2.42s/it]
+
+
+Fetching URLs:  80%|████████  | 8/10 [00:10<00:01,  1.68it/s][A[A
+Fetching URLs: 100%|██████████| 10/10 [00:11<00:00,  1.80s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:11<00:00,  1.13s/it]
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:11<00:01,  1.71s/it][A
+
+Fetching URLs: 100%|██████████| 10/10 [00:12<00:00,  1.39s/it][A
+Fetching URLs: 100%|██████████| 10/10 [00:12<00:00,  1.20s/it]
+
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:11<00:00,  1.14it/s][A[A
+
+
+Fetching URLs: 100%|██████████| 10/10 [00:12<00:00,  1.42it/s][A[A
+Fetching URLs: 100%|██████████| 10/10 [00:12<00:00,  1.21s/it]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.12it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.35it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.52it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.51it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.51it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.35it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.51it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.57it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.51it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  1.99it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.29it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.30it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.42it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.29it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.38it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.58it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.41it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.58it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.54it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.50it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.47it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.20it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.37it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.39it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.15it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.65it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:02,  1.92it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.07it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.54it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.58it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  3.01it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.49it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.21it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.02it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.65it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.46it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  1.79it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.29it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.78it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.66it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  2.04it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.17it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.25it/s]
+
+
+Fetching URLs:  10%|█         | 1/10 [00:01<00:14,  1.64s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:01<00:06,  1.26it/s][A
+
+Fetching URLs:  30%|███       | 3/10 [00:02<00:03,  1.91it/s][A
+
+Fetching URLs:  40%|████      | 4/10 [00:02<00:02,  2.10it/s][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.19it/s][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:03<00:01,  2.37it/s][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.53it/s][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:04<00:00,  2.43it/s][A
+
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  2.35it/s][A
+
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.40it/s][A
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.06it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s][A
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.16it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.83it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:04,  1.70it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:02,  2.30it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.44it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.41it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.53it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.44it/s]
+
+Fetching URLs:  11%|█         | 1/9 [00:03<00:28,  3.57s/it][A
+
+Fetching URLs:  22%|██▏       | 2/9 [00:03<00:12,  1.72s/it][A
+
+Fetching URLs:  33%|███▎      | 3/9 [00:04<00:07,  1.28s/it][A
+
+Fetching URLs:  44%|████▍     | 4/9 [00:04<00:04,  1.16it/s][A
+
+Fetching URLs:  56%|█████▌    | 5/9 [00:05<00:02,  1.58it/s][A
+
+Fetching URLs:  67%|██████▋   | 6/9 [00:05<00:01,  1.84it/s][A
+
+Fetching URLs:  78%|███████▊  | 7/9 [00:06<00:01,  1.97it/s][A
+
+Fetching URLs:  89%|████████▉ | 8/9 [00:06<00:00,  2.16it/s][A
+Fetching URLs:  90%|█████████ | 9/10 [00:07<00:01,  1.39s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:07<00:00,  1.09s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:07<00:00,  1.32it/s]
+
+
+Fetching URLs: 100%|██████████| 9/9 [00:07<00:00,  1.40it/s][A
+Fetching URLs: 100%|██████████| 9/9 [00:07<00:00,  1.18it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.36it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.10it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.56it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.51it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.37it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.09it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.55it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.62it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.03it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.38it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.16it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.64it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.05it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.98it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  1.69it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:03<00:01,  2.04it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.53it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.84it/s]
+
+Fetching URLs:  10%|█         | 1/10 [00:03<00:33,  3.70s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:04<00:13,  1.70s/it][A
+
+Fetching URLs:  30%|███       | 3/10 [00:04<00:08,  1.14s/it][A
+
+Fetching URLs:  40%|████      | 4/10 [00:04<00:05,  1.17it/s][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:05<00:03,  1.52it/s][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:05<00:02,  1.67it/s][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:06<00:01,  1.79it/s][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:06<00:01,  1.86it/s][A
+Fetching URLs:  90%|█████████ | 9/10 [00:07<00:01,  1.38s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:07<00:00,  1.07s/it]
+Fetching URLs: 100%|██████████| 10/10 [00:07<00:00,  1.30it/s]
+
+
+Fetching URLs:  90%|█████████ | 9/10 [00:07<00:00,  1.50it/s][A
+
+Fetching URLs: 100%|██████████| 10/10 [00:07<00:00,  1.74it/s][A
+Fetching URLs: 100%|██████████| 10/10 [00:07<00:00,  1.25it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.24it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:05,  1.59it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.16it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.99it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.54it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.90it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.80it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.59it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.73it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.62it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.47it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:05,  1.62it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:06,  1.33it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  1.96it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.83it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.37it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.89it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:00,  3.34it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.93it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.88it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.58it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.40it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.86it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.57it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.23it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.37it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.49it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.36it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.69it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.55it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.27it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.67it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.48it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.34it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:01<00:04,  1.48it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.18it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:01,  2.53it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.88it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.56it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.52it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.44it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.64it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.45it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:01<00:12,  1.35s/it]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:05,  1.48it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.18it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.74it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.28it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.73it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.60it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.48it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  1.92it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.37it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.10it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.81it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.37it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:04,  1.70it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.30it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.56it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.97it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.31it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.62it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.77it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.42it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:04,  1.79it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:01<00:04,  1.58it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:03,  1.87it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:02<00:02,  2.06it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.62it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:00,  3.08it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:03<00:00,  2.57it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.72it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.74it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.23it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:03,  2.20it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.57it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.50it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.73it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.64it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.35it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.53it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.71it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s][A
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  1.67it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.11it/s]
+[run] 1/40 xong | đúng 0.000 | tìm 1.00 | 20.4 phút
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+
+Fetching URLs:  14%|█▍        | 1/7 [00:01<00:07,  1.24s/it][A
+
+Fetching URLs:  29%|██▊       | 2/7 [00:01<00:03,  1.40it/s][A
+
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:02,  1.74it/s][A
+
+Fetching URLs:  57%|█████▋    | 4/7 [00:02<00:01,  1.94it/s][A
+
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.16it/s][A
+
+Fetching URLs:  86%|████████▌ | 6/7 [00:03<00:00,  2.26it/s][A
+
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  1.92it/s][A
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  1.81it/s]
+
+Fetching URLs:  12%|█▎        | 1/8 [00:03<00:22,  3.22s/it]
+Fetching URLs:  25%|██▌       | 2/8 [00:03<00:09,  1.59s/it]
+Fetching URLs:  38%|███▊      | 3/8 [00:03<00:05,  1.01s/it]
+Fetching URLs:  50%|█████     | 4/8 [00:04<00:03,  1.29it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:04<00:01,  1.57it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:05<00:01,  1.77it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:05<00:00,  2.05it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:05<00:00,  2.14it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:05<00:00,  1.34it/s]
+[run] 2/40 xong | đúng 0.500 | tìm 1.00 | 20.5 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.17it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:03,  2.10it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.85it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.62it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.14it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.39it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.88it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.87it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  3.03it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.78it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.45it/s]
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:03,  1.19it/s]
+Fetching URLs:  40%|████      | 2/5 [00:01<00:01,  2.16it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.68it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:02<00:00,  1.88it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.42it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.19it/s]
+[run] 3/40 xong | đúng 0.333 | tìm 1.00 | 21.6 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.30it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.18it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.30it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.50it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.42it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.07it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.56it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.37it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  1.95it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.50it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.95it/s]
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  1.91it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:00<00:01,  2.24it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.51it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.37it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  1.89it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.34it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.25it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.95it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.05it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.38it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.68it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  1.87it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.37it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.72it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.72it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.66it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.55it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:06,  1.29it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.62it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.34it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.64it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.86it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:02,  1.99it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.09it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.57it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.93it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.33it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:05,  1.65it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.84it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.58it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.43it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.57it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.77it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.54it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.32it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  1.95it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  1.67it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.05it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  2.41it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.81it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.88it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.32it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:03,  2.14it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.61it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.37it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.39it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.43it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.63it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.38it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.33it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.38it/s]
+[run] 4/40 xong | đúng 0.250 | tìm 1.25 | 32.3 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.91it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.05it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.21it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.45it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.49it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.07it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.56it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.53it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.39it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.77it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.46it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.11it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.36it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.22it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.37it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.40it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.51it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.45it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.41it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.57it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.49it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.43it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:05,  1.76it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.53it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  1.77it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.37it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.58it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.53it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.76it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.59it/s][run] 5/40 xong | đúng 0.400 | tìm 1.40 | 35.0 phút
+
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.67it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.20it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.35it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s][A
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.21it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.75it/s]
+Fetching URLs:  30%|███       | 3/10 [00:02<00:05,  1.31it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.53it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.04it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:03<00:01,  2.55it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:00,  3.04it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  3.10it/s]
+
+Fetching URLs:  50%|█████     | 1/2 [00:03<00:03,  3.54s/it][A
+
+Fetching URLs: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it][A
+Fetching URLs: 100%|██████████| 2/2 [00:03<00:00,  2.00s/it]
+
+Fetching URLs:  90%|█████████ | 9/10 [00:05<00:00,  1.38it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s][A
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.40it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.69it/s]
+
+
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:02,  2.12it/s][A
+
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:02,  2.37it/s][A
+
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  2.37it/s][A
+
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.32it/s][A
+
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.37it/s][A
+
+Fetching URLs:  86%|████████▌ | 6/7 [00:02<00:00,  2.10it/s][A
+
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.59it/s][A
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.40it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  1.70it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:00<00:00,  2.40it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:00<00:00,  2.26it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:05,  1.34it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.36it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:01,  2.70it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.43it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.39it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.38it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:02<00:00,  2.71it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  1.99it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.20it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.20it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:03,  2.16it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.92it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.73it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.62it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:02,  1.94it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.43it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.85it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  2.05it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.50it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.36it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:04,  1.94it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:03,  2.21it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.32it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.42it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.44it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.27it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.62it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.56it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.37it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.38it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  2.37it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.42it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.51it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:04,  1.92it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:03,  2.02it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.58it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.42it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.41it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.55it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.45it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.56it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:04<00:00,  1.54it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:04<00:00,  2.01it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:06,  1.31it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.30it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.67it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.36it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.54it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.63it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.28it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.64it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.54it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.29it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.39it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.29it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.59it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.46it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.44it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.38it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.49it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.44it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.59it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.48it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.26it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:03,  2.28it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:03,  1.69it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:02<00:02,  1.92it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.47it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.98it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.84it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.78it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.45it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.40it/s]
+[run] 6/40 xong | đúng 0.500 | tìm 1.50 | 45.1 phút
+[run] 7/40 xong | đúng 0.571 | tìm 1.57 | 45.3 phút
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:03,  1.08it/s]
+Fetching URLs:  40%|████      | 2/5 [00:01<00:01,  2.00it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.36it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  2.51it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.66it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.32it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:03,  2.30it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.44it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:01,  2.53it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:02<00:02,  1.80it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.33it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.03it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:03<00:00,  2.52it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:04<00:00,  1.69it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:04<00:00,  1.98it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:03,  2.24it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:01<00:03,  1.57it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:02,  2.15it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.77it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.81it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.68it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:02<00:00,  2.70it/s]
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s][A
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  1.79it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.13it/s]
+
+
+Fetching URLs:  20%|██        | 1/5 [00:00<00:02,  1.90it/s][A
+
+Fetching URLs:  40%|████      | 2/5 [00:01<00:01,  1.84it/s][A
+
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.09it/s][A
+
+Fetching URLs:  80%|████████  | 4/5 [00:02<00:00,  1.82it/s][A
+
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.36it/s][A
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.14it/s]
+[run] 8/40 xong | đúng 0.500 | tìm 1.62 | 50.8 phút
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:04,  1.88it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:01<00:03,  1.89it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.64it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.49it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.66it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.48it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:03<00:00,  2.06it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.03it/s]
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s][A
+Fetching URLs: 100%|██████████| 9/9 [00:04<00:00,  1.84it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:04<00:00,  2.09it/s]
+
+
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:01,  2.02it/s][A
+
+Fetching URLs:  50%|█████     | 2/4 [00:00<00:00,  2.22it/s][A
+
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  2.21it/s][A
+
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.62it/s][A
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.35it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.51it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.51it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.41it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.40it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.44it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.49it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:01,  1.85it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  2.04it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.50it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.35it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.22it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.29it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.59it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.11it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.46it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.53it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.40it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.42it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.63it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.49it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:02,  2.47it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:02,  2.36it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  2.30it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.50it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.50it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:02<00:00,  2.52it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.51it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.47it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.08it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.34it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.57it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.10it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.64it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.17it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.19it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.66it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.87it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.55it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.45it/s]
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  1.98it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:00<00:01,  2.08it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.46it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.57it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.21it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.40it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.34it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.11it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:02,  2.33it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.37it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.49it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.46it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.48it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.40it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.61it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.37it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.41it/s]
+[run] 9/40 xong | đúng 0.444 | tìm 1.67 | 56.7 phút
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  1.87it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:00<00:00,  2.24it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:00<00:00,  2.18it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.24it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.48it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.37it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.78it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.32it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.75it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.78it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.63it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  1.94it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.52it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.99it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:05,  1.71it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.98it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  1.80it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.98it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  1.82it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.32it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.82it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.35it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.81it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  3.25it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.45it/s]
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:01,  2.28it/s]
+Fetching URLs:  40%|████      | 2/5 [00:00<00:01,  2.52it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.46it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  2.28it/s][run] 10/40 xong | đúng 0.500 | tìm 1.50 | 58.0 phút
+
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.46it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.42it/s]
+[run] 11/40 xong | đúng 0.545 | tìm 1.64 | 60.5 phút
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.03it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:02,  2.42it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.32it/s][run] 12/40 xong | đúng 0.500 | tìm 1.75 | 61.5 phút
+
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.24it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.58it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.53it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:03<00:01,  1.80it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.26it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.73it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.40it/s]
+[run] 13/40 xong | đúng 0.462 | tìm 1.69 | 61.6 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.16it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.39it/s][run] 14/40 xong | đúng 0.429 | tìm 1.79 | 64.1 phút
+
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.26it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.62it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.37it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.51it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.39it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:01,  1.95it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.41it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.37it/s]
+[run] 15/40 xong | đúng 0.400 | tìm 1.87 | 64.1 phút
+[run] 16/40 xong | đúng 0.375 | tìm 1.94 | 64.1 phút
+[run] 17/40 xong | đúng 0.412 | tìm 2.00 | 64.1 phút
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  1.96it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:00<00:01,  2.09it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.38it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.36it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.31it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:03<00:00,  1.68it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:03<00:00,  1.93it/s]
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:01,  2.11it/s]
+Fetching URLs:  40%|████      | 2/5 [00:00<00:01,  2.52it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.49it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  2.26it/s]
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s][A
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  1.78it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.00it/s]
+
+
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  2.03it/s][A
+
+Fetching URLs:  33%|███▎      | 2/6 [00:00<00:01,  2.27it/s][A
+
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.38it/s][A
+
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.41it/s][A
+
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.61it/s][A
+
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.47it/s][A
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.43it/s]
+[run] 18/40 xong | đúng 0.444 | tìm 2.00 | 65.3 phút
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:03,  2.27it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.28it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:02,  2.47it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.52it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.44it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:01,  1.85it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:03<00:00,  2.14it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.62it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.37it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.35it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.18it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.28it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.42it/s][run] 19/40 xong | đúng 0.421 | tìm 2.05 | 66.4 phút
+
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.65it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.54it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.46it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.53it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.35it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.24it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.36it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  2.04it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.25it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.43it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.27it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.08it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.45it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.37it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.76it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.67it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.42it/s]
+[run] 20/40 xong | đúng 0.450 | tìm 2.05 | 69.9 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][run] 21/40 xong | đúng 0.429 | tìm 2.10 | 70.5 phút
+
+Fetching URLs:  10%|█         | 1/10 [00:00<00:07,  1.16it/s]
+Fetching URLs:  20%|██        | 2/10 [00:01<00:04,  1.74it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.48it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.57it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.95it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.82it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.67it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.61it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.53it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.57it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.47it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  1.84it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+[run] 22/40 xong | đúng 0.455 | tìm 2.00 | 70.7 phút
+[run] 23/40 xong | đúng 0.478 | tìm 2.09 | 71.5 phút
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.34it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:03,  2.08it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.46it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:02,  2.37it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.50it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  1.88it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:03<00:00,  2.36it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.83it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.65it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.33it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.45it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:04,  1.57it/s]
+Fetching URLs:  40%|████      | 4/10 [00:02<00:03,  1.96it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.00it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.20it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.46it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.28it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  2.08it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.39it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.19it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  1.85it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.47it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.52it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:03,  2.15it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.44it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:01,  2.55it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.38it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.51it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.53it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:02<00:00,  2.54it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.47it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.01it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:00<00:03,  2.12it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.44it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:01<00:01,  2.62it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.50it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.51it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  2.54it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.57it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.49it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:05,  1.78it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.43it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:03,  2.14it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.28it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.62it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.69it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.46it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.75it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.61it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.55it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.49it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:04,  1.44it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.15it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:02,  2.49it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.58it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.25it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.49it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:02<00:00,  2.55it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.32it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.32it/s]
+
+Fetching URLs:   0%|          | 0/1 [00:00<?, ?it/s]
+Fetching URLs: 100%|██████████| 1/1 [00:00<00:00,  2.24it/s]
+Fetching URLs: 100%|██████████| 1/1 [00:00<00:00,  2.24it/s]
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s][A
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:02,  1.28it/s]
+Fetching URLs:  50%|█████     | 2/4 [00:01<00:01,  1.96it/s]
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  2.14it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.31it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.11it/s]
+
+
+Fetching URLs:  10%|█         | 1/10 [00:02<00:18,  2.07s/it][A
+
+Fetching URLs:  20%|██        | 2/10 [00:02<00:08,  1.07s/it][A
+
+Fetching URLs:  30%|███       | 3/10 [00:02<00:05,  1.29it/s][A
+
+Fetching URLs:  40%|████      | 4/10 [00:03<00:03,  1.62it/s][A
+
+Fetching URLs:  50%|█████     | 5/10 [00:03<00:02,  1.84it/s][A
+
+Fetching URLs:  60%|██████    | 6/10 [00:04<00:01,  2.09it/s][A
+
+Fetching URLs:  70%|███████   | 7/10 [00:04<00:01,  2.05it/s][A
+
+Fetching URLs:  80%|████████  | 8/10 [00:04<00:00,  2.32it/s][A
+
+Fetching URLs:  90%|█████████ | 9/10 [00:05<00:00,  2.29it/s][A
+
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  2.26it/s][A
+Fetching URLs: 100%|██████████| 10/10 [00:05<00:00,  1.75it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.94it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.13it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.43it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.45it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.45it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.34it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.54it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.55it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.41it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.41it/s]
+[run] 24/40 xong | đúng 0.458 | tìm 2.21 | 81.6 phút
+[run] 25/40 xong | đúng 0.440 | tìm 2.12 | 81.8 phút
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:01,  2.29it/s]
+Fetching URLs:  40%|████      | 2/5 [00:00<00:01,  2.46it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.32it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  1.41it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  1.73it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.37it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.12it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:04,  1.71it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.08it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:01,  2.64it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.68it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  2.06it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.28it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.75it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.86it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.44it/s]
+[run] 26/40 xong | đúng 0.462 | tìm 2.08 | 85.0 phút
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:03,  1.89it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:02,  2.14it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  2.08it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.31it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.66it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:02<00:00,  2.56it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.49it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.39it/s]
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:03,  2.46it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.34it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.39it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.51it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.48it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:03<00:02,  1.48it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:03<00:01,  1.93it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:00,  2.37it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:04<00:00,  2.45it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.77it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.34it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:02,  2.04it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:01,  2.51it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  2.44it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.54it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.42it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:02<00:00,  2.46it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.33it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.39it/s]
+
+Fetching URLs:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching URLs:  11%|█         | 1/9 [00:00<00:03,  2.16it/s]
+Fetching URLs:  22%|██▏       | 2/9 [00:01<00:04,  1.44it/s]
+Fetching URLs:  33%|███▎      | 3/9 [00:01<00:02,  2.14it/s]
+Fetching URLs:  44%|████▍     | 4/9 [00:02<00:02,  1.86it/s]
+Fetching URLs:  56%|█████▌    | 5/9 [00:02<00:01,  2.16it/s]
+Fetching URLs:  67%|██████▋   | 6/9 [00:02<00:01,  2.68it/s]
+Fetching URLs:  78%|███████▊  | 7/9 [00:02<00:00,  3.16it/s]
+Fetching URLs:  89%|████████▉ | 8/9 [00:03<00:00,  2.98it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.93it/s]
+Fetching URLs: 100%|██████████| 9/9 [00:03<00:00,  2.49it/s]
+[run] 27/40 xong | đúng 0.481 | tìm 2.19 | 88.6 phút
+[run] 28/40 xong | đúng 0.500 | tìm 2.18 | 89.7 phút
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  2.35it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:01<00:02,  1.53it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.24it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.86it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.05it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.57it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.33it/s]
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:01,  2.43it/s]
+Fetching URLs:  50%|█████     | 2/4 [00:00<00:00,  2.21it/s]
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.55it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.48it/s]
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:01,  2.05it/s]
+Fetching URLs:  40%|████      | 2/5 [00:01<00:02,  1.43it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:01,  1.74it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  2.34it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.89it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.31it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:03,  2.28it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.32it/s]
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:02,  2.34it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.41it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.53it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.49it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:02<00:00,  2.48it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.42it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.42it/s]
+[run] 29/40 xong | đúng 0.483 | tìm 2.31 | 93.4 phút
+
+Fetching URLs:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching URLs:  10%|█         | 1/10 [00:00<00:04,  1.99it/s]
+Fetching URLs:  20%|██        | 2/10 [00:00<00:03,  2.27it/s]
+Fetching URLs:  30%|███       | 3/10 [00:01<00:02,  2.34it/s]
+Fetching URLs:  40%|████      | 4/10 [00:01<00:02,  2.62it/s]
+Fetching URLs:  50%|█████     | 5/10 [00:02<00:02,  2.37it/s]
+Fetching URLs:  60%|██████    | 6/10 [00:02<00:01,  2.56it/s]
+Fetching URLs:  70%|███████   | 7/10 [00:02<00:01,  2.48it/s]
+Fetching URLs:  80%|████████  | 8/10 [00:03<00:01,  1.92it/s]
+Fetching URLs:  90%|█████████ | 9/10 [00:03<00:00,  2.37it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.76it/s]
+Fetching URLs: 100%|██████████| 10/10 [00:04<00:00,  2.45it/s]
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  1.90it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:00<00:01,  2.59it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.16it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.58it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.51it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.47it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.42it/s]
+[run] 30/40 xong | đúng 0.467 | tìm 2.23 | 95.7 phút
+[run] 31/40 xong | đúng 0.452 | tìm 2.29 | 96.2 phút
+[run] 32/40 xong | đúng 0.438 | tìm 2.31 | 96.4 phút
+[run] 33/40 xong | đúng 0.455 | tìm 2.39 | 96.4 phút
+[run] 34/40 xong | đúng 0.471 | tìm 2.50 | 96.5 phút
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:03,  1.53it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:01<00:02,  1.85it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.60it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.51it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.69it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  1.81it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.03it/s]
+
+Fetching URLs:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching URLs:  17%|█▋        | 1/6 [00:00<00:02,  2.46it/s]
+Fetching URLs:  33%|███▎      | 2/6 [00:00<00:01,  2.11it/s]
+Fetching URLs:  50%|█████     | 3/6 [00:01<00:01,  2.23it/s]
+Fetching URLs:  67%|██████▋   | 4/6 [00:01<00:00,  2.53it/s]
+Fetching URLs:  83%|████████▎ | 5/6 [00:02<00:00,  2.49it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.65it/s]
+Fetching URLs: 100%|██████████| 6/6 [00:02<00:00,  2.49it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  1.97it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:00<00:00,  2.31it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:00<00:00,  2.25it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:02,  2.07it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:02,  2.37it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  2.38it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.40it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.48it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:02<00:00,  2.45it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.51it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:02<00:00,  2.44it/s]
+
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching URLs:  20%|██        | 1/5 [00:00<00:01,  2.25it/s]
+Fetching URLs:  40%|████      | 2/5 [00:00<00:01,  2.51it/s]
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  2.49it/s]
+Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  2.44it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.46it/s]
+Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.45it/s]
+
+Fetching URLs:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching URLs:  12%|█▎        | 1/8 [00:00<00:03,  2.09it/s]
+Fetching URLs:  25%|██▌       | 2/8 [00:00<00:02,  2.43it/s][run] 35/40 xong | đúng 0.486 | tìm 2.57 | 101.0 phút
+
+Fetching URLs:  38%|███▊      | 3/8 [00:01<00:02,  1.74it/s]
+Fetching URLs:  50%|█████     | 4/8 [00:01<00:01,  2.34it/s]
+Fetching URLs:  62%|██████▎   | 5/8 [00:02<00:01,  2.77it/s]
+Fetching URLs:  75%|███████▌  | 6/8 [00:02<00:00,  2.66it/s]
+Fetching URLs:  88%|████████▊ | 7/8 [00:02<00:00,  2.60it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.45it/s]
+Fetching URLs: 100%|██████████| 8/8 [00:03<00:00,  2.41it/s]
+[run] 36/40 xong | đúng 0.472 | tìm 2.64 | 102.0 phút
+[run] 37/40 xong | đúng 0.486 | tìm 2.68 | 102.1 phút
+[run] 38/40 xong | đúng 0.500 | tìm 2.74 | 102.5 phút
+[run] 39/40 xong | đúng 0.487 | tìm 2.85 | 102.8 phút
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:01,  2.03it/s]
+Fetching URLs:  50%|█████     | 2/4 [00:00<00:00,  2.29it/s]
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  2.50it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.37it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.35it/s]
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:01,  2.27it/s]
+Fetching URLs:  50%|█████     | 2/4 [00:00<00:00,  2.46it/s]
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  2.38it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.46it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.43it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:03,  1.94it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:01<00:03,  1.52it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:02,  1.89it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.46it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:00,  2.73it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:02<00:00,  2.88it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  1.75it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  2.00it/s]
+
+Fetching URLs:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching URLs:  50%|█████     | 1/2 [00:00<00:00,  2.09it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.27it/s]
+Fetching URLs: 100%|██████████| 2/2 [00:01<00:00,  1.35it/s]
+
+Fetching URLs:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching URLs:  25%|██▌       | 1/4 [00:00<00:01,  2.17it/s]
+Fetching URLs:  50%|█████     | 2/4 [00:00<00:00,  2.24it/s]
+Fetching URLs:  75%|███████▌  | 3/4 [00:01<00:00,  1.72it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.32it/s]
+Fetching URLs: 100%|██████████| 4/4 [00:01<00:00,  2.17it/s]
+
+Fetching URLs:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching URLs:  14%|█▍        | 1/7 [00:00<00:03,  1.96it/s]
+Fetching URLs:  29%|██▊       | 2/7 [00:00<00:02,  2.23it/s]
+Fetching URLs:  43%|████▎     | 3/7 [00:01<00:01,  2.34it/s]
+Fetching URLs:  57%|█████▋    | 4/7 [00:01<00:01,  2.43it/s]
+Fetching URLs:  71%|███████▏  | 5/7 [00:02<00:01,  1.51it/s]
+Fetching URLs:  86%|████████▌ | 6/7 [00:03<00:00,  1.98it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  2.31it/s]
+Fetching URLs: 100%|██████████| 7/7 [00:03<00:00,  2.12it/s]
+[run] 40/40 xong | đúng 0.475 | tìm 3.00 | 112.7 phút
+[run] xong 2wiki.test.searcho1 trong 112.7 phút

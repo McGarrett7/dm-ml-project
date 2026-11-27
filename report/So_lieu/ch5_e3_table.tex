@@ -1,0 +1,17 @@
+% Tệp sinh tự động bởi analysis/make_tex_ch5.py. Không sửa tay.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption[Thí nghiệm can thiệp E3]{Thí nghiệm can thiệp E3 trên 16 câu GPQA dev: độ đúng (\%) của từng nhánh, một mẫu mỗi nhánh; hiệu và $\Delta$ tính theo điểm phần trăm, khoảng tin cậy bootstrap theo câu hỏi, $p$ của kiểm định hoán vị đổi dấu. Có back-off về đáp án suy luận trực tiếp: $\Delta$ = +6.2 [$-$12.5, +25.0] điểm.}
+\label{tab:ch5-e3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{3.4cm}}
+\toprule
+\textbf{Ranh giới} & \textbf{cont} & \textbf{force} & \textbf{force $-$ cont [KTC 95\%]} \\
+\midrule
+Cao ($h_{\text{epi}}$ lớn nhất) & 50.0 & 62.5 & \makecell{+12.5\\{[$-$12.5, +37.5]}} \\
+Thấp (dưới trung vị) & 50.0 & 56.2 & \makecell{+6.2\\{[$-$12.5, +25.0]}} \\
+\midrule
+\multicolumn{3}{@{}l}{Tương tác $\Delta$ theo~\eqref{eq:ch5-interaction} [KTC 95\%]} & +6.2 [$-$12.5, +25.0]; $p$ = 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

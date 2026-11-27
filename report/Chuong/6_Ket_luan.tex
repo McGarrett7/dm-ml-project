@@ -1,0 +1,41 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\section{Kết quả chính}
+
+Báo cáo có bốn sản phẩm. Thứ nhất là bản dịch toàn văn bài báo Search-o1 thành tài liệu riêng. Thứ hai là phần phân tích phương pháp đối chiếu với mã nguồn và phân tích lại các kết quả công bố (Chương~\ref{chapter:Method} và Chương~\ref{chapter:Experiment}). Phân tích này cho thấy lợi ích của Search-o1 tập trung ở GPQA và hỏi đáp nhiều bước. Reason-in-Documents hữu ích nhất khi tài liệu thô dễ gây nhiễu: trên LiveCodeBench, chèn nguyên văn tài liệu làm giảm 6.2 đến 8.9 điểm, còn Search-o1 đưa kết quả về lại mức suy luận trực tiếp. Phân tích cũng chỉ ra rằng bài báo không báo cáo chi phí, chỉ chạy một lần và không có khoảng tin cậy. Thứ ba là một lần tái hiện thu nhỏ. Phần tái hiện thay QwQ-32B-Preview trên tám GPU A800 bằng Qwen3-14B-AWQ trên hai GPU T4 của Kaggle. Bing được thay bằng Serper cho GPQA và Wikipedia cho bốn bộ hỏi đáp nhiều bước (Chương~\ref{chapter:Experiment}). Thứ tư là HedgeGate, bộ kích hoạt tìm kiếm dựa trên từ do dự mà mô hình tự viết ra, không cần huấn luyện mô hình nền (Chương~\ref{chapter:Development}).
+
+Các tiêu chí tái hiện được đặt theo xu hướng trước khi có số liệu (Mục~\ref{sec:ch4-discussion}). Search-o1 hơn suy luận trực tiếp ở cả bốn bộ hỏi đáp, với hiệu EM từ 7.4 đến 29.6 điểm. EM trung bình là 41.6 so với 21.3, cùng chiều bài báo. Trên GPQA, kết quả ngược chiều: Search-o1 đạt 68\%, thấp hơn suy luận trực tiếp (76\%) và RAG tiêu chuẩn (74\%). Khoảng tin cậy của các hiệu này vẫn chứa 0. Với 50 câu GPQA và 27 câu mỗi bộ hỏi đáp, không hiệu nào có ý nghĩa thống kê sau hiệu chỉnh Holm. Theo tiêu chí đặt trước, việc tái hiện chỉ thành công về chiều ở các bộ hỏi đáp.
+
+Nhóm giải thích khác biệt giữa hai loại dữ liệu bằng hành vi tìm kiếm. Trên GPQA, chỉ khoảng một phần mười số câu có truy vấn (0.30 lần tìm mỗi câu). Ở các bộ hỏi đáp, gần như câu nào cũng có tìm kiếm. Phép đếm từ do dự của Hình~\ref{fig:uncertainty} chỉ tái hiện được một phần. Search-o1 có ít ``alternatively'' và ``wait'' hơn suy luận trực tiếp nhưng không ít ``perhaps'' hơn. Khi tính theo mật độ trên 1\,000 từ, khác biệt gần như biến mất.
+
+Phần tái hiện cũng cho một bài học về phương pháp. Ngoài các lỗi của mã chính thức (Mục~\ref{sec:ch4-obstacles}), bản cài đặt lại của nhóm từng để token kết thúc lượt lọt vào gần như mọi khối kết quả tìm kiếm (Mục~\ref{sec:ch4-rerun}). Lỗi này buộc mọi lượt Search-o1 phải chạy lại. Với một hệ tác tử, một chi tiết phục vụ mô hình tưởng như vô hại, như việc giải mã có bỏ token đặc biệt hay không, cũng đủ làm lệch phép tái hiện.
+
+Với HedgeGate, tín hiệu do dự có thật nhưng hẹp. Trên GPQA, mật độ từ do dự nhận thức dự đoán được câu trả lời sai (AUROC 0.74) và báo trước lần mô hình tự tìm kiếm (AUROC 0.80, chỉ có 8 đoạn dương). Trên hỏi đáp, tín hiệu gần như không báo trước lần tìm (AUROC 0.54). Thí nghiệm can thiệp E3 so sánh lợi ích của việc ép tìm kiếm tại chỗ do dự nhiều nhất với lợi ích tại một chỗ do dự ít. Trên 16 câu GPQA dev, chênh lệch $\Delta$ là $+6.2$ điểm, khoảng tin cậy 95\% từ $-12.5$ đến $+25.0$, $p = 1.0$. Trong thử nghiệm trực tuyến E4 trên 50 câu GPQA, HedgeGate đạt 72\%, Search-o1 đạt 68\% và đối chứng ngẫu nhiên đạt 64\%. Sau hiệu chỉnh Holm, $p$ của HedgeGate so với Search-o1 và so với đối chứng ngẫu nhiên lần lượt là 0.79 và 0.44. Đổi lại, so với Search-o1, mỗi câu cần thêm khoảng 0.7 lần tìm và 4\,700 token đầu vào cho Reason-in-Documents.
+
+Điểm mới của HedgeGate vốn chỉ ở mức thấp đến trung bình (Mục~\ref{sec:ch5-prior}). Kết quả chưa có ý nghĩa thống kê ở E3 và E4 cũng là một phát hiện. Với cỡ mẫu hiện tại, chưa có bằng chứng rằng riêng từ do dự của LRM đủ để quyết định thời điểm tìm kiếm.
+
+\section{Hạn chế}
+
+Các kết quả trên có bốn hạn chế.
+\begin{itemize}
+    \item Cỡ mẫu nhỏ và mỗi cấu hình chỉ chạy một lần. Tập kiểm tra chỉ còn khoảng một phần ba tập đã chia, nên chỉ các hiệu lớn mới phân biệt được với nhiễu.
+    \item Mô hình nền và công cụ tìm kiếm đều khác bài báo. Báo cáo chỉ so xu hướng, không so giá trị tuyệt đối.
+    \item Thí nghiệm HedgeGate chưa đầy đủ do hạn nộp và hạn mức GPU. E3 chỉ chạy trên 16 câu GPQA dev. E4 chỉ chạy trên GPQA với hai nhánh của phép so sánh xác nhận là HedgeGate và đối chứng ngẫu nhiên. Ba đối chứng theo chu kỳ, kiểu START và kiểu TrigReason đã được cài đặt nhưng chưa chạy.
+    \item Bộ từ do dự chỉ có tiếng Anh và được chọn thủ công. Kết luận về HedgeGate chưa áp dụng được cho mô hình hay ngôn ngữ khác.
+\end{itemize}
+
+\section{Hướng phát triển}
+
+Việc gần nhất là hoàn thành E4. HedgeGate cần được chạy trên bốn bộ hỏi đáp cùng ba đối chứng mô tả, với cùng bộ mã và tham số đã hiệu chỉnh.
+
+Mục~\ref{sec:ch5-next} đề xuất thêm bốn hướng xa hơn:
+\begin{itemize}
+    \item huấn luyện một phiên bản học tăng cường thu nhỏ;
+    \item thay Reason-in-Documents bằng một mô hình nhỏ hơn để giảm chi phí;
+    \item đưa Search-o1 sang tiếng Việt;
+    \item thêm công cụ chạy mã Python.
+\end{itemize}
+Với tài nguyên của một nhóm học viên, hướng thứ hai và thứ ba thực tế nhất vì không đòi hỏi huấn luyện mô hình suy luận lớn.
+
+\end{document}

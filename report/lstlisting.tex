@@ -1,0 +1,14 @@
+% Cấu hình listings cho mã Python trong báo cáo
+\lstdefinestyle{pystyle}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!50!black},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  frame=single, rulecolor=\color{gray!50}, backgroundcolor=\color{gray!4},
+  breaklines=true, breakatwhitespace=false, showstringspaces=false,
+  tabsize=4, columns=fullflexible, keepspaces=true,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {ạ}{{a}}1 {ư}{{u}}1 {ơ}{{o}}1 {đ}{{d}}1
+}
+\lstset{style=pystyle}

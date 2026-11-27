@@ -1,0 +1,88 @@
+[{"stream_name":"stderr","time":1.59963134,"data":"/kaggle/src/script.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.599672833,"data":"  t.extractall(out)\n"}
+,{"stream_name":"stdout","time":1.66080613,"data":"[   0.0 min] bundle: /tmp/bundle -\u003e /kaggle/working/searcho1\n"}
+,{"stream_name":"stdout","time":1.865976839,"data":"[   0.0 min] keys.json: đã nạp\n"}
+,{"stream_name":"stdout","time":1.867307659,"data":"[   0.0 min] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv\n"}
+,{"stream_name":"stdout","time":1.8981543140000001,"data":"name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":1.898175671,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.8981909639999999,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.90435621,"data":"[   0.0 min] $ pip install -q vllm aiohttp nltk pdfplumber beautifulsoup4 lxml 2\u003e\u00261 | tail -3\n"}
+,{"stream_name":"stdout","time":269.16038059,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":269.160431314,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.45.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":269.160438782,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.45.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":269.16094727,"data":"[   4.5 min] $ /usr/bin/python3 -c import vllm, torch; print(vllm.__version__, torch.__version__, torch.cuda.is_available())\n"}
+,{"stream_name":"stdout","time":279.760914019,"data":"[   4.6 min] 0.34.0 2.14.0+cu130 True \n"}
+,{"stream_name":"stdout","time":279.761002148,"data":"[   4.6 min] khởi động vLLM: /usr/bin/python3 -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-AWQ --served-model-name m --tensor-parallel-size 2 --dtype float16 --max-model-len 32768 --gpu-memory-utilization 0.92 --enable-prefix-caching --max-num-seqs 48 --port 8000\n"}
+,{"stream_name":"stdout","time":469.821894855,"data":"[   7.8 min] vLLM sẵn sàng\n"}
+,{"stream_name":"stdout","time":480.868313704,"data":"[run] gpqa.dev.direct: 12 câu, đã xong 0, còn 12\n"}
+,{"stream_name":"stdout","time":556.505719286,"data":"[run] 1/12 xong | đúng 1.000 | tìm 0.00 | 1.3 phút\n"}
+,{"stream_name":"stdout","time":594.509824411,"data":"[run] 2/12 xong | đúng 1.000 | tìm 0.00 | 1.9 phút\n"}
+,{"stream_name":"stdout","time":618.731726976,"data":"[run] 3/12 xong | đúng 1.000 | tìm 0.00 | 2.3 phút\n"}
+,{"stream_name":"stdout","time":761.5271723,"data":"[run] 4/12 xong | đúng 1.000 | tìm 0.00 | 4.7 phút\n"}
+,{"stream_name":"stdout","time":804.059859901,"data":"[run] 5/12 xong | đúng 1.000 | tìm 0.00 | 5.4 phút\n"}
+,{"stream_name":"stdout","time":812.020339322,"data":"[run] 6/12 xong | đúng 1.000 | tìm 0.00 | 5.5 phút\n"}
+,{"stream_name":"stdout","time":822.091896576,"data":"[run] 7/12 xong | đúng 0.857 | tìm 0.00 | 5.7 phút\n"}
+,{"stream_name":"stdout","time":843.939533735,"data":"[run] 8/12 xong | đúng 0.875 | tìm 0.00 | 6.1 phút\n"}
+,{"stream_name":"stdout","time":897.453248596,"data":"[run] 9/12 xong | đúng 0.889 | tìm 0.00 | 6.9 phút\n"}
+,{"stream_name":"stdout","time":960.790327928,"data":"[run] 10/12 xong | đúng 0.900 | tìm 0.00 | 8.0 phút\n"}
+,{"stream_name":"stdout","time":989.050444148,"data":"[run] 11/12 xong | đúng 0.818 | tìm 0.00 | 8.5 phút\n"}
+,{"stream_name":"stdout","time":991.545778986,"data":"[run] 12/12 xong | đúng 0.750 | tìm 0.00 | 8.5 phút\n"}
+,{"stream_name":"stdout","time":991.55783773,"data":"[run] xong gpqa.dev.direct trong 8.5 phút\n"}
+,{"stream_name":"stdout","time":992.908405673,"data":"[  16.5 min] run gpqa.dev.direct: rc=0 (8.7 phút)\n"}
+,{"stream_name":"stdout","time":1002.889289475,"data":"[run] gpqa.dev.searcho1: 12 câu, đã xong 0, còn 12\n"}
+,{"stream_name":"stdout","time":1038.891008501,"data":"[run] 1/12 xong | đúng 1.000 | tìm 0.00 | 0.6 phút\n"}
+,{"stream_name":"stdout","time":1073.736196796,"data":"[run] 2/12 xong | đúng 1.000 | tìm 0.00 | 1.2 phút\n"}
+,{"stream_name":"stdout","time":1098.818410059,"data":"[run] 3/12 xong | đúng 1.000 | tìm 0.00 | 1.6 phút\n"}
+,{"stream_name":"stdout","time":1138.523751215,"data":"[run] 4/12 xong | đúng 1.000 | tìm 0.00 | 2.3 phút\n"}
+,{"stream_name":"stdout","time":1211.707996694,"data":"[run] 5/12 xong | đúng 1.000 | tìm 0.00 | 3.5 phút\n"}
+,{"stream_name":"stdout","time":1224.168334362,"data":"[run] 6/12 xong | đúng 1.000 | tìm 0.00 | 3.7 phút\n"}
+,{"stream_name":"stdout","time":1234.340084195,"data":"[run] 7/12 xong | đúng 1.000 | tìm 0.00 | 3.9 phút\n"}
+,{"stream_name":"stdout","time":1301.829473406,"data":"[run] 8/12 xong | đúng 0.875 | tìm 0.00 | 5.0 phút\n"}
+,{"stream_name":"stdout","time":1310.3496115,"data":"[run] 9/12 xong | đúng 0.889 | tìm 0.00 | 5.1 phút\n"}
+,{"stream_name":"stdout","time":1334.106417692,"data":"[run] 10/12 xong | đúng 0.800 | tìm 0.00 | 5.5 phút\n"}
+,{"stream_name":"stdout","time":1357.304508793,"data":"[run] 11/12 xong | đúng 0.818 | tìm 0.00 | 5.9 phút\n"}
+,{"stream_name":"stdout","time":1358.545335053,"data":"[run] 12/12 xong | đúng 0.833 | tìm 0.00 | 5.9 phút\n"}
+,{"stream_name":"stdout","time":1358.549880287,"data":"[run] xong gpqa.dev.searcho1 trong 5.9 phút\n"}
+,{"stream_name":"stdout","time":1359.682243555,"data":"[  22.6 min] run gpqa.dev.searcho1: rc=0 (6.1 phút)\n"}
+,{"stream_name":"stdout","time":1369.65071494,"data":"[run] bamboogle.dev.searcho1: 12 câu, đã xong 0, còn 12\n"}
+,{"stream_name":"stdout","time":1381.573011001,"data":"[run] 2/12 xong | đúng 0.000 | tìm 0.00 | 0.2 phút\n"}
+,{"stream_name":"stdout","time":1381.986219418,"data":"[run] 3/12 xong | đúng 0.000 | tìm 0.00 | 0.2 phút\n"}
+,{"stream_name":"stdout","time":1385.614658188,"data":"[run] 4/12 xong | đúng 0.000 | tìm 0.00 | 0.3 phút\n"}
+,{"stream_name":"stdout","time":1386.407340842,"data":"[run] 5/12 xong | đúng 0.000 | tìm 0.00 | 0.3 phút\n"}
+,{"stream_name":"stdout","time":1412.867698562,"data":"[search] lỗi 'most populous national capital city': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1416.711566239,"data":"[search] lỗi 'first prime minister of the Russian Empire and when they cam': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1420.570247995,"data":"[search] lỗi 'largest aircraft carrier in the world name and after whom it': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1510.589042261,"data":"[search] lỗi 'When did Richard Nixon die?': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1510.946033921,"data":"[search] lỗi 'population of new delhi vs tokyo': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1512.707212439,"data":"[search] lỗi 'Great Sphinx of Giza composition details': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1526.865181684,"data":"[search] lỗi 'first steam locomotive public rail line company founded': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1534.285276225,"data":"[run] 7/12 xong | đúng 0.143 | tìm 0.29 | 2.7 phút\n"}
+,{"stream_name":"stdout","time":1576.046250476,"data":"[search] lỗi 'mineral composition of Great Sphinx of Giza': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1581.691161521,"data":"[search] lỗi 'when was new delhi established': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1582.763679132,"data":"[search] lỗi 'history of the prime minister of the Russian Empire': Wikipedia API thất bại: None\n"}
+,{"stream_name":"stdout","time":1693.238967851,"data":"[run] 10/12 xong | đúng 0.200 | tìm 1.00 | 5.4 phút\n"}
+,{"stream_name":"stdout","time":1720.123571411,"data":"[run] 11/12 xong | đúng 0.182 | tìm 1.27 | 5.8 phút\n"}
+,{"stream_name":"stdout","time":1799.44801705,"data":"[run] 12/12 xong | đúng 0.167 | tìm 1.58 | 7.2 phút\n"}
+,{"stream_name":"stdout","time":1799.463554431,"data":"[run] xong bamboogle.dev.searcho1 trong 7.2 phút\n"}
+,{"stream_name":"stdout","time":1801.037242018,"data":"[  30.0 min] run bamboogle.dev.searcho1: rc=0 (7.4 phút)\n"}
+,{"stream_name":"stdout","time":1811.221275027,"data":"[run] gpqa.dev.hedge: 12 câu, đã xong 0, còn 12\n"}
+,{"stream_name":"stdout","time":2370.940661728,"data":"[run] 1/12 xong | đúng 1.000 | tìm 1.00 | 9.3 phút\n"}
+,{"stream_name":"stdout","time":2534.92354634,"data":"[run] 2/12 xong | đúng 1.000 | tìm 1.50 | 12.1 phút\n"}
+,{"stream_name":"stdout","time":2640.435775903,"data":"[run] 3/12 xong | đúng 0.667 | tìm 1.33 | 13.8 phút\n"}
+,{"stream_name":"stdout","time":2988.446241388,"data":"[run] 6/12 xong | đúng 0.667 | tìm 1.67 | 19.6 phút\n"}
+,{"stream_name":"stdout","time":3012.221934655,"data":"[run] 7/12 xong | đúng 0.714 | tìm 1.86 | 20.0 phút\n"}
+,{"stream_name":"stdout","time":3051.293974488,"data":"[run] 8/12 xong | đúng 0.750 | tìm 2.00 | 20.7 phút\n"}
+,{"stream_name":"stdout","time":3066.594639644,"data":"[run] 9/12 xong | đúng 0.667 | tìm 1.89 | 20.9 phút\n"}
+,{"stream_name":"stdout","time":3196.957490301,"data":"[run] 10/12 xong | đúng 0.600 | tìm 2.00 | 23.1 phút\n"}
+,{"stream_name":"stdout","time":3263.786146616,"data":"[run] 11/12 xong | đúng 0.545 | tìm 2.18 | 24.2 phút\n"}
+,{"stream_name":"stdout","time":3393.641762297,"data":"[run] 12/12 xong | đúng 0.583 | tìm 2.25 | 26.4 phút\n"}
+,{"stream_name":"stdout","time":3393.668981566,"data":"[run] xong gpqa.dev.hedge trong 26.4 phút\n"}
+,{"stream_name":"stdout","time":3395.831086861,"data":"[  56.6 min] run gpqa.dev.hedge: rc=0 (26.6 phút)\n"}
+,{"stream_name":"stdout","time":3395.832521564,"data":"[  56.6 min] hoàn tất job\n"}
+,{"stream_name":"stderr","time":3398.012173957,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3398.012227151,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3398.232030711,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3398.232070179,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3399.215981979,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3400.329643706,"data":"[NbConvertApp] Writing 1306028 bytes to __results__.html\n"}
+]

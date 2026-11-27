@@ -1,0 +1,28 @@
+[{"stream_name":"stderr","time":1.191769484,"data":"/kaggle/src/script.py:173: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.191806943,"data":"  t.extractall(out)\n"}
+,{"stream_name":"stdout","time":1.242895361,"data":"[   0.0 min] bundle: /tmp/bundle -\u003e /kaggle/working/searcho1\n"}
+,{"stream_name":"stdout","time":1.719908516,"data":"[   0.0 min] keys.json: đã nạp\n"}
+,{"stream_name":"stdout","time":1.720141812,"data":"[   0.0 min] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv\n"}
+,{"stream_name":"stdout","time":1.75074536,"data":"name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":1.75077131,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.750781674,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.757082448,"data":"[   0.0 min] $ pip install -q vllm aiohttp nltk pdfplumber beautifulsoup4 lxml 2\u003e\u00261 | tail -3\n"}
+,{"stream_name":"stdout","time":317.669416623,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":317.669474626,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.45.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":317.669480917,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.45.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":317.670006101,"data":"[   5.3 min] $ /usr/bin/python3 -c import vllm, torch; print(vllm.__version__, torch.__version__, torch.cuda.is_available())\n"}
+,{"stream_name":"stdout","time":325.669463848,"data":"[   5.4 min] 0.34.0 2.14.0+cu130 True \n"}
+,{"stream_name":"stdout","time":325.669568885,"data":"[   5.4 min] khởi động vLLM: /usr/bin/python3 -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-8B-AWQ --served-model-name m --tensor-parallel-size 2 --dtype float16 --max-model-len 32768 --gpu-memory-utilization 0.92 --enable-prefix-caching --max-num-seqs 32 --port 8000\n"}
+,{"stream_name":"stdout","time":535.715486524,"data":"[   8.9 min] vLLM sẵn sàng\n"}
+,{"stream_name":"stdout","time":1301.370204128,"data":"[  21.7 min] run gpqa.dev.direct: rc=0 (12.8 phút)\n"}
+,{"stream_name":"stdout","time":1849.588064034,"data":"[  30.8 min] run gpqa.dev.searcho1: rc=0 (9.1 phút)\n"}
+,{"stream_name":"stdout","time":2491.917121956,"data":"[  41.5 min] run bamboogle.dev.searcho1: rc=0 (10.7 phút)\n"}
+,{"stream_name":"stdout","time":3949.885350831,"data":"[  65.8 min] run gpqa.dev.hedge: rc=0 (24.3 phút)\n"}
+,{"stream_name":"stdout","time":3949.886072597,"data":"[  65.8 min] hoàn tất job\n"}
+,{"stream_name":"stderr","time":3952.218106916,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3952.218184155,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3952.450072236,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3952.450120488,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3953.451325022,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3954.465033634,"data":"[NbConvertApp] Writing 1294402 bytes to __results__.html\n"}
+]

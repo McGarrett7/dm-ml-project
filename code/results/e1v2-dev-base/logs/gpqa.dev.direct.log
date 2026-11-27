@@ -1,0 +1,54 @@
+/kaggle/working/searcho1/scripts/utils/math_equivalence.py:104: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[run] gpqa.dev.direct: 49 câu, đã xong 0, còn 49
+[run] 1/49 xong | đúng 1.000 | tìm 0.00 | 1.5 phút
+[run] 2/49 xong | đúng 1.000 | tìm 0.00 | 2.2 phút
+[run] 3/49 xong | đúng 1.000 | tìm 0.00 | 2.4 phút
+[run] 4/49 xong | đúng 1.000 | tìm 0.00 | 4.0 phút
+[run] 5/49 xong | đúng 1.000 | tìm 0.00 | 4.0 phút
+[run] 6/49 xong | đúng 1.000 | tìm 0.00 | 4.5 phút
+[run] 7/49 xong | đúng 1.000 | tìm 0.00 | 5.1 phút
+[run] 8/49 xong | đúng 1.000 | tìm 0.00 | 6.3 phút
+[run] 9/49 xong | đúng 1.000 | tìm 0.00 | 9.7 phút
+[run] 10/49 xong | đúng 0.900 | tìm 0.00 | 10.3 phút
+[run] 11/49 xong | đúng 0.818 | tìm 0.00 | 12.2 phút
+[run] 12/49 xong | đúng 0.833 | tìm 0.00 | 14.0 phút
+[run] 13/49 xong | đúng 0.846 | tìm 0.00 | 14.2 phút
+[run] 14/49 xong | đúng 0.857 | tìm 0.00 | 15.5 phút
+[run] 15/49 xong | đúng 0.867 | tìm 0.00 | 16.5 phút
+[run] 16/49 xong | đúng 0.812 | tìm 0.00 | 18.2 phút
+[run] 17/49 xong | đúng 0.824 | tìm 0.00 | 18.8 phút
+[run] 18/49 xong | đúng 0.778 | tìm 0.00 | 19.7 phút
+[run] 19/49 xong | đúng 0.789 | tìm 0.00 | 20.8 phút
+[run] 20/49 xong | đúng 0.800 | tìm 0.00 | 21.0 phút
+[run] 21/49 xong | đúng 0.810 | tìm 0.00 | 21.3 phút
+[run] 22/49 xong | đúng 0.818 | tìm 0.00 | 22.4 phút
+[run] 23/49 xong | đúng 0.783 | tìm 0.00 | 24.8 phút
+[run] 24/49 xong | đúng 0.792 | tìm 0.00 | 27.8 phút
+[run] 25/49 xong | đúng 0.800 | tìm 0.00 | 28.2 phút
+[run] 26/49 xong | đúng 0.769 | tìm 0.00 | 30.2 phút
+[run] 27/49 xong | đúng 0.741 | tìm 0.00 | 31.4 phút
+[run] 28/49 xong | đúng 0.750 | tìm 0.00 | 33.6 phút
+[run] 29/49 xong | đúng 0.724 | tìm 0.00 | 35.1 phút
+[run] 30/49 xong | đúng 0.700 | tìm 0.00 | 35.4 phút
+[run] 31/49 xong | đúng 0.677 | tìm 0.00 | 35.9 phút
+[run] 32/49 xong | đúng 0.688 | tìm 0.00 | 36.2 phút
+[run] 33/49 xong | đúng 0.697 | tìm 0.00 | 36.7 phút
+[run] 34/49 xong | đúng 0.676 | tìm 0.00 | 38.5 phút
+[run] 35/49 xong | đúng 0.657 | tìm 0.00 | 38.9 phút
+[run] 36/49 xong | đúng 0.667 | tìm 0.00 | 39.4 phút
+[run] 37/49 xong | đúng 0.676 | tìm 0.00 | 41.3 phút
+[run] 38/49 xong | đúng 0.684 | tìm 0.00 | 41.5 phút
+[run] 39/49 xong | đúng 0.692 | tìm 0.00 | 42.1 phút
+[run] 40/49 xong | đúng 0.700 | tìm 0.00 | 42.1 phút
+[run] 41/49 xong | đúng 0.707 | tìm 0.00 | 42.1 phút
+[run] 42/49 xong | đúng 0.690 | tìm 0.00 | 43.3 phút
+[run] 43/49 xong | đúng 0.698 | tìm 0.00 | 45.7 phút
+[run] 44/49 xong | đúng 0.682 | tìm 0.00 | 47.5 phút
+[run] 45/49 xong | đúng 0.689 | tìm 0.00 | 47.6 phút
+[run] 46/49 xong | đúng 0.674 | tìm 0.00 | 50.6 phút
+[run] 47/49 xong | đúng 0.681 | tìm 0.00 | 52.1 phút
+[run] 48/49 xong | đúng 0.688 | tìm 0.00 | 52.9 phút
+[run] 49/49 xong | đúng 0.694 | tìm 0.00 | 53.6 phút
+[run] xong gpqa.dev.direct trong 53.6 phút

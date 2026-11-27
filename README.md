@@ -1,231 +1,73 @@
+# Search-o1: phân tích, tái hiện và hướng phát triển HedgeGate
 
-<h1 align="center"> 🔍 Search-o1: Agentic Search-Enhanced</br> Large Reasoning Models</a></h1>
+Đồ án cuối kỳ môn **Học máy và Khai phá dữ liệu**, Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội.
 
+Nhóm thực hiện: Nguyễn Sơn Tùng, Võ Thị Thúy Ngân, Nguyễn Trang Nhung.
 
+Bài báo nghiên cứu: X. Li và cộng sự, *Search-o1: Agentic Search-Enhanced Large Reasoning Models*, EMNLP 2025, tr. 5420–5438 ([mã gốc](https://github.com/RUC-NLPIR/Search-o1)).
 
+Đồ án gồm ba phần:
 
-<div align="center"> 
+1. Phân tích phương pháp Search-o1 đối chiếu với mã nguồn công bố, và phân tích lại các kết quả thực nghiệm của bài báo.
+2. Tái hiện Search-o1 ở quy mô thu nhỏ với Qwen3-14B-AWQ trên hai GPU T4 miễn phí của Kaggle. Do Bing Search API đã ngừng hoạt động, phần tìm kiếm dùng Serper (Google) cho GPQA và Wikipedia cho bốn bộ hỏi đáp nhiều bước.
+3. Đề xuất, cài đặt và kiểm chứng **HedgeGate**: chủ động kích hoạt tìm kiếm khi mật độ từ do dự trong chuỗi suy luận vượt một ngưỡng, không cần huấn luyện mô hình nền.
 
-[![Homepage](https://img.shields.io/badge/Homepage-Search--o1-red)](https://search-o1.github.io/) 
-[![Paper](https://img.shields.io/badge/Paper-arXiv-b5212f.svg?logo=arxiv)](https://arxiv.org/abs/2501.05366) 
-[![License](https://img.shields.io/badge/LICENSE-MIT-green.svg)](https://opensource.org/licenses/MIT) 
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/release/python-390/) 
-[![X (formerly Twitter) URL](https://img.shields.io/twitter/url?url=https%3A%2F%2Fx.com%2FKevin_GuoweiXu%2Fstatus%2F1858338565463421244)](https://x.com/_akhaliq/status/1877584951840764166?t=fnbTblnqhiPtAyYr1PHbbw&s=19)
-</div>
+## Cấu trúc thư mục
 
-
-<!-- <div align="center">
-    <span style="display:inline-block; margin-right: 10px;">
-        <a href="https://paperswithcode.com/sota/mathematical-reasoning-on-aime24?p=search-o1-agentic-search-enhanced-large">
-            <img src="https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/search-o1-agentic-search-enhanced-large/mathematical-reasoning-on-aime24" alt="AIME24 Badge">
-        </a>
-    </span>
-    <span style="display:inline-block; margin-right: 10px;">
-        <a href="https://paperswithcode.com/sota/mathematical-reasoning-on-amc23?p=search-o1-agentic-search-enhanced-large">
-            <img src="https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/search-o1-agentic-search-enhanced-large/mathematical-reasoning-on-amc23" alt="AMC23 Badge">
-        </a>
-    </span>
-  <span style="display:inline-block; margin-right: 10px;">
-        <a href="https://paperswithcode.com/sota/on-gpqa?p=search-o1-agentic-search-enhanced-large">
-            <img src="https://img.shields.io/endpoint.svg?url=https://paperswithcode.com/badge/search-o1-agentic-search-enhanced-large/on-gpqa" alt="GPQA Badge">
-        </a>
-    </span>
-</div> -->
-
-
-
-<h5 align="center"> If you like our project, please give us a star ⭐ on GitHub for the latest update.</h5>
-
-## 📣 Latest News
-- **08/21/2025**: 🎉 Search-o1 is accepted by EMNLP 2025 main conference!
-- **05/01/2025**: 🎉 **Our new framework WebThinker is available**, which empowers reasoning models with **deep research** capability. You can access the [Github Repo](https://github.com/RUC-NLPIR/WebThinker) and the [Paper](https://arxiv.org/abs/2504.21776).
-- **01/10/2025**: The brief introduction of our Search-o1 can be found on platforms like [X](https://x.com/_akhaliq/status/1877584951840764166?t=fnbTblnqhiPtAyYr1PHbbw&s=19), [Zhihu](https://zhuanlan.zhihu.com/p/17527068532), and [WeChat](https://mp.weixin.qq.com/s/J_n5cn_Zp4lRs8ESqFEFmg).
-- **01/10/2025**: The paper for Search-o1 is available. You can access it on [arXiv](https://arxiv.org/abs/2501.05366), [alphaXiv](https://www.alphaxiv.org/abs/2501.05366) and [HF-paper](https://huggingface.co/papers/2501.05366).
-- **01/06/2025**: The homepage for Search-o1 is available. You can access it [here](https://search-o1.github.io/).
-- **01/05/2025**: The code for Search-o1 has been released. You can now apply Search-o1 to enhance your large reasoning models.
-
-## ✏️ To Do List
-- [ ] Add results of Search-o1 with different backbone reasoning models like [Sky-T1](https://novasky-ai.github.io/posts/sky-t1) and [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1).
-- [ ] Train the reasoning models to better utilize search tool.
-- [ ] Add more tools (e.g., calculators, code interpreters, ...) to further improve the capabilities of reasoning models.
-
-## 💡 Overview
-
-Large Reasoning Models (LRMs) like OpenAI's o1 have showcased remarkable long stepwise reasoning capabilities through large-scale reinforcement learning. Despite their strengths, these models often encounter knowledge insufficiencies during prolonged reasoning processes, resulting in frequent uncertainties and potential errors, as shown in the following figure.
-
-<p align="center">
-  <img src="figures/uncertainty.jpg" width="95%" />
-</p>
-
-### ✨ Method
-
-To overcome these challenges, we present **Search-o1**, a framework that augments LRMs with an **agentic Retrieval-Augmented Generation (RAG)** mechanism and a **Reason-in-Documents** module for deep analysis and integration of retrieved documents into the reasoning chain.
-- **Agentic Search Workflow**: Integrates an agentic search process into the reasoning workflow, allowing models itself to dynamically retrieve external knowledge whenever they encounter uncertain information.
-- **Reason-in-Documents Module**: Seamlessly integrates the retrieved information, reducing noise and maintaining a coherent reasoning chain.
-
-![Model Comparison](figures/compare.png)
-
-
-### ✨ Inference Process
-
-Search-o1 incorporates a batch generation mechanism with interleaved search. We initialize reasoning sequences by combining task instructions with input questions. It simultaneously generates tokens for all sequences, detecting search queries to retrieve relevant documents in batches. These documents are then refined and seamlessly integrated back into the reasoning chains, iterating this process until all sequences are completed and final answers are produced.
-
-![Inference](figures/algorithm.png)
-
-This approach enhances the reliability and accuracy of LRMs, enabling them to handle complex reasoning tasks more effectively by addressing knowledge gaps in real-time.
-
-
-## 🔧 Installation
-
-### 1. Environment Setup
-```bash
-# Create conda environment
-conda create -n search_o1 python=3.9
-conda activate search_o1
-
-# Install requirements
-cd Search-o1
-pip install -r requirements.txt
+```text
+.
+├── report/                      báo cáo LaTeX theo mẫu của HUS
+│   ├── DoAn.tex                 tệp chính
+│   ├── DoAn.pdf                 bản PDF đã biên dịch
+│   ├── Bia.tex                  trang bìa
+│   ├── Chuong/                  tóm tắt, danh mục viết tắt, 6 chương và phụ lục
+│   ├── So_lieu/                 bảng số liệu sinh tự động từ code/analysis
+│   ├── Hinhve/                  hình vẽ
+│   └── Danh_sach_tai_lieu_tham_khao.bib
+├── code/                        mã nguồn tái hiện Search-o1 và HedgeGate
+│   ├── scripts/                 mã chạy: mã gốc của Search-o1 và phần nhóm viết (run_agent.py, hedge.py, ...)
+│   ├── kaggle/                  điều phối các lượt chạy trên Kaggle
+│   ├── analysis/                phân tích kết quả, sinh bảng cho report/So_lieu
+│   ├── data/                    dữ liệu đã chuẩn bị và tập dev/test cố định
+│   ├── results/                 kết quả tải về từ Kaggle (records.jsonl, log, trạng thái)
+│   ├── tests/                   kiểm thử chạy không cần GPU
+│   └── README.md                hướng dẫn chi tiết cho phần mã
+└── docs/
+    └── 2025.emnlp-main.276.pdf  bài báo gốc
 ```
 
-## 🏃 Quick Start
+## Báo cáo
 
-### Data Preparation
+| Chương | Nội dung |
+|---|---|
+| 1 | Giới thiệu đề tài |
+| 2 | Cơ sở lý thuyết và các nghiên cứu liên quan |
+| 3 | Phương pháp Search-o1 và các chi tiết cài đặt |
+| 4 | Thực nghiệm và đánh giá: phân tích kết quả của bài báo, độ đo và kiểm định, thực nghiệm tái hiện của nhóm |
+| 5 | Hướng phát triển và thực nghiệm HedgeGate |
+| 6 | Kết luận |
+| Phụ lục | Ví dụ minh họa từ các lượt chạy của nhóm |
 
-Use the code provided in `data/data_pre_process.ipynb` to preprocess each dataset into our standardized JSON format. The datasets we utilize are categorized into two types:
-
-- **Challenging Reasoning Tasks:** 
-    - **PhD-level Science QA:** GPQA
-    - **Math Benchmarks:** MATH500, AMC2023, AIME2024
-    - **Code Benchmark:** LiveCodeBench
-- **Open-domain QA Tasks:**
-    - **Single-hop QA:** NQ, TriviaQA
-    - **Multi-hop QA:** HotpotQA, 2WikiMultihopQA, MuSiQue, Bamboogle
-
-To preprocess the datasets, follow these steps:
-
-1. Open the Jupyter notebook `data/data_pre_process.ipynb`.
-2. For each dataset, run the corresponding preprocessing cells to convert the raw data into a unified JSON format.
-3. The processed datasets will be saved in the `data/` directory.
-
-If your task does not belong to any of the datasets mentioned above, for generation tasks such as QA, math, or code, etc., format the data as `{'Question': str, 'answer': str}`. For multi-choice tasks, format the data as `{'Question': str, 'Correct Choice': str}`. Additionally, modify `scripts/evaluate.py`, `scripts/prompts.py`, and `scripts/run_xxx_xxx.py` to match your task.
-
-### Model Inference
-
-You can run different inference modes using the provided scripts. Below are examples of how to execute each mode:
-
-1. **Direct Reasoning (Direct Generation)**
-```bash
-python scripts/run_direct_gen.py \
-    --dataset_name gpqa \
-    --split diamond \
-    --model_path "YOUR_MODEL_PATH"
-```
-
-2. **Naive Retrieval-Augmented Generation (RAG)**
-```bash
-python scripts/run_naive_rag.py \
-    --dataset_name gpqa \
-    --split diamond \
-    --use_jina True \
-    --model_path "YOUR_MODEL_PATH" \
-    --jina_api_key "YOUR_JINA_API_KEY" \
-    --bing_subscription_key "YOUR_BING_SUBSCRIPTION_KEY"
-```
-
-3. **RAG with Agentic Search**
-```bash
-python scripts/run_rag_agent.py \
-    --dataset_name gpqa \
-    --split diamond \
-    --max_search_limit 5 \
-    --max_url_fetch 5 \
-    --max_turn 10 \
-    --top_k 10 \
-    --use_jina True \
-    --model_path "YOUR_MODEL_PATH" \
-    --jina_api_key "YOUR_JINA_API_KEY" \
-    --bing_subscription_key "YOUR_BING_SUBSCRIPTION_KEY"
-```
-
-4. **Search-o1 (Ours)**
-```bash
-python scripts/run_search_o1.py \
-    --dataset_name aime \
-    --split test \
-    --max_search_limit 5 \
-    --max_turn 10 \
-    --top_k 10 \
-    --max_doc_len 3000 \
-    --use_jina True \
-    --model_path "YOUR_MODEL_PATH" \
-    --jina_api_key "YOUR_JINA_API_KEY" \
-    --bing_subscription_key "YOUR_BING_SUBSCRIPTION_KEY"
-```
-
-**Parameters Explanation:**
-- `--dataset_name`: Name of the dataset to use (e.g., gpqa, aime).
-- `--split`: Data split to run (e.g., train, test, diamond).
-- `--model_path`: Path to the pre-trained LRM model.
-- `--bing_subscription_key`: Your Bing Search API subscription key.
-- `--max_search_limit`: Maximum number of search queries per reasoning session.
-- `--max_url_fetch`: Maximum number of URLs to fetch per search.
-- `--max_turn`: Maximum number of reasoning turns.
-- `--top_k`: Number of top documents to retrieve.
-- `--max_doc_len`: Maximum length of each retrieved document.
-- `--use_jina`: Whether to use Jina for document processing.
-- `--jina_api_key`: Your Jina API subscription key for URL content fetching.
-
-Ensure you replace `"YOUR_MODEL_PATH"` with your actual model path, replace `"YOUR_BING_SUBSCRIPTION_KEY"` and `"YOUR_JINA_API_KEY"` with your Bing Search and Jina API key.
-
-### Evaluation
-
-Our model inference scripts will automatically save the model's input and output texts for evaluation. However, for methods with retrieval, since the model has not been trained to use the retrieved text effectively, it often fails to provide a final answer. We apply a backoff strategy to use the direct generation result when the retrieval-based methods do not provide a final answer for a given data point.
-
-To use this backoff strategy, you need to provide the path to the direct generation results in the `scripts/evaluate.py` file, and then use the following command to get the backoff results for retrieval-based methods:
+Biên dịch (cần TeX Live hoặc MiKTeX có gói `vietnam`, `biblatex`, backend `bibtex`):
 
 ```bash
-python scripts/evaluate.py \
-    --output_path outputs/... \
-    --apply_backoff
+cd report
+latexmk -pdf DoAn.tex
 ```
 
+## Mã nguồn
 
-## 📄 Citation
+Xem [code/README.md](code/README.md) để biết phần nhóm đã thêm và sửa so với mã gốc, cách cài đặt, chạy thử trên máy cá nhân (không cần GPU) và chạy trên Kaggle.
 
-If you find this work helpful, please cite our paper:
-```bibtex
-@article{Search-o1,
-  author       = {Xiaoxi Li and
-                  Guanting Dong and
-                  Jiajie Jin and
-                  Yuyao Zhang and
-                  Yujia Zhou and
-                  Yutao Zhu and
-                  Peitian Zhang and
-                  Zhicheng Dou},
-  title        = {Search-o1: Agentic Search-Enhanced Large Reasoning Models},
-  journal      = {CoRR},
-  volume       = {abs/2501.05366},
-  year         = {2025},
-  url          = {https://doi.org/10.48550/arXiv.2501.05366},
-  doi          = {10.48550/ARXIV.2501.05366},
-  eprinttype    = {arXiv},
-  eprint       = {2501.05366},
-  timestamp    = {Wed, 19 Feb 2025 21:19:08 +0100},
-  biburl       = {https://dblp.org/rec/journals/corr/abs-2501-05366.bib},
-  bibsource    = {dblp computer science bibliography, https://dblp.org}
-}
+Tính lại toàn bộ bảng số liệu của báo cáo từ kết quả trong `code/results/`:
+
+```bash
+cd code
+bash analysis/finalize.sh      # ghi bảng vào ../report/So_lieu và hình vào ../report/Hinhve
 ```
 
-## 📄 License
+Khóa API (Serper, Kaggle) không có trong kho; cách cấu hình nằm trong `code/README.md`.
 
-This project is released under the [MIT License](LICENSE).
+## Giấy phép
 
-## 📞 Contact
-
-For any questions or feedback, please reach out to us at [xiaoxi_li@ruc.edu.cn](xiaoxi_li@ruc.edu.cn).
-
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=sunnynexus/Search-o1&type=Date)](https://star-history.com/#sunnynexus/Search-o1&Date)
+Các script gốc trong `code/scripts/` lấy từ [RUC-NLPIR/Search-o1](https://github.com/RUC-NLPIR/Search-o1) tại commit `c76a700`, theo giấy phép MIT (`code/LICENSE_SearchO1_MIT`).

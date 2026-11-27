@@ -1,0 +1,13 @@
+[   0.0 min] bundle: /tmp/bundle -> /kaggle/working/searcho1
+[   0.0 min] keys.json: đã nạp
+[   0.0 min] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+[   0.0 min] $ pip install -q vllm aiohttp nltk pdfplumber beautifulsoup4 lxml 2>&1 | tail -3
+[   4.4 min] $ /usr/bin/python3 -c import vllm, torch; print(vllm.__version__, torch.__version__, torch.cuda.is_available())
+[   4.5 min] 0.34.0 2.14.0+cu130 True 
+[   4.5 min] khởi động vLLM: /usr/bin/python3 -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-14B-AWQ --served-model-name m --tensor-parallel-size 2 --dtype float16 --max-model-len 32768 --gpu-memory-utilization 0.92 --enable-prefix-caching --max-num-seqs 24 --port 8000
+[   8.7 min] vLLM sẵn sàng
+[  20.4 min] run gpqa.dev.direct: rc=0 (11.7 phút)
+[  32.6 min] run gpqa.dev.searcho1: rc=0 (12.2 phút)
+[  41.0 min] run bamboogle.dev.searcho1: rc=0 (8.4 phút)
+[  76.4 min] run gpqa.dev.hedge: rc=0 (35.4 phút)
+[  76.4 min] hoàn tất job

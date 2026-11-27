@@ -1,0 +1,33 @@
+{
+    "overall": {
+        "em": 0.76,
+        "acc": 0.76,
+        "f1": 0.76,
+        "math_equal": 0.76,
+        "num_valid_answer": "50 of 50",
+        "query_latency": "59189 ms"
+    },
+    "per_domain": {
+        "Physics": {
+            "em": 0.9166666666666666,
+            "acc": 0.9166666666666666,
+            "f1": 0.9166666666666666,
+            "math_equal": 0.9166666666666666,
+            "num_valid_answer": "24 of 24"
+        },
+        "Chemistry": {
+            "em": 0.5652173913043478,
+            "acc": 0.5652173913043478,
+            "f1": 0.5652173913043478,
+            "math_equal": 0.5652173913043478,
+            "num_valid_answer": "23 of 23"
+        },
+        "Biology": {
+            "em": 1.0,
+            "acc": 1.0,
+            "f1": 1.0,
+            "math_equal": 1.0,
+            "num_valid_answer": "3 of 3"
+        }
+    }
+}
