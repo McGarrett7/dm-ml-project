@@ -1,0 +1,70 @@
+% Preamble dung chung cho ban dich Search-o1 (pdfLaTeX + vntex)
+\usepackage[utf8]{vietnam}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array,tabularx,longtable,makecell}
+\usepackage[table]{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{pifont}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Ban dich Search-o1},pdfauthor={Nhom DMML - HUS}}
+
+\setstretch{1.2}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\appendixname}{Phụ lục}
+\SetAlgorithmName{Thuật toán}{thuật toán}{Danh sách thuật toán}
+\SetKwInput{KwIn}{Đầu vào}
+\SetKwInput{KwOut}{Đầu ra}
+\SetKwInput{KwReq}{Yêu cầu}
+
+% ---- Token dac biet cua Search-o1 ----
+\newcommand{\tok}[1]{\texttt{\small #1}}
+\newcommand{\bsq}{\tok{<|begin\_search\_query|>}}
+\newcommand{\esq}{\tok{<|end\_search\_query|>}}
+\newcommand{\bsr}{\tok{<|begin\_search\_result|>}}
+\newcommand{\esr}{\tok{<|end\_search\_result|>}}
+\newcommand{\burl}{\tok{<|begin\_url|>}}
+\newcommand{\eurl}{\tok{<|end\_url|>}}
+\newcommand{\bfp}{\tok{<|begin\_full\_page|>}}
+\newcommand{\efp}{\tok{<|end\_full\_page|>}}
+% Khung mau cho case study (Phu luc F): xanh la = truy van, xanh duong = ket qua
+\newcommand{\qbox}[1]{\tcbox[on line,colback=green!12,colframe=green!50!black,boxrule=0.4pt,arc=1pt,
+  boxsep=0pt,left=2pt,right=2pt,top=1pt,bottom=1pt]{\texttt{\footnotesize #1}}}
+\newcommand{\rbox}[1]{\tcbox[on line,colback=blue!8,colframe=blue!50!black,boxrule=0.4pt,arc=1pt,
+  boxsep=0pt,left=2pt,right=2pt,top=1pt,bottom=1pt]{\texttt{\footnotesize #1}}}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+% ---- Khung prompt va case study ----
+\newtcolorbox{promptbox}[1]{breakable,enhanced,colback=gray!4,colframe=gray!55,
+  title={#1},fonttitle=\bfseries\small,fontupper=\small,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newtcolorbox{casebox}[1]{breakable,enhanced,colback=white,colframe=black!60,
+  title={#1},fonttitle=\bfseries\small,fontupper=\small,left=5pt,right=5pt}
+
+% Ghi chu cua nguoi dich
+\newcommand{\ndn}[1]{\footnote{\textit{Ghi chú của người dịch:} #1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Bản dịch: Search-o1 (EMNLP 2025)}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14.5pt}

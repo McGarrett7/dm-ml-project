@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Search-o1 và HedgeGate</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">S1</div>
+  <div>
+    <h1>Search-o1 và HedgeGate · Chương trình demo</h1>
+    <div class="sub">Mô hình suy luận lớn tự tìm kiếm khi thiếu tri thức, và tìm kiếm kích hoạt theo tín hiệu do dự</div>
+  </div>
+  <div class="right">Học máy và Khai phá dữ liệu · HUS–VNU<br>Nguyễn Sơn Tùng · Võ Thị Thúy Ngân · Nguyễn Trang Nhung</div>
+</header>
+<nav id="nav">
+  <button data-tab="t1" class="active"><span class="k">1</span>Search-o1 từng bước</button>
+  <button data-tab="t2"><span class="k">2</span>Tín hiệu do dự</button>
+  <button data-tab="t3"><span class="k">3</span>HedgeGate trên GPQA</button>
+  <button data-tab="t4"><span class="k">4</span>Chạy trực tiếp</button>
+  <button data-tab="t5"><span class="k">5</span>Kết quả</button>
+</nav>
+<main>
+  <!-- ============================================================ TAB 1 -->
+  <section class="tab active" id="t1">
+    <p class="lead">Phát lại từng bước các vết suy luận <b>thật</b> của Qwen3-14B-AWQ chạy Search-o1 trên Kaggle (2 × T4).
+      Mỗi truy vấn có thể được tìm lại ngay trên Wikipedia để thấy công cụ tìm kiếm hoạt động thật.
+      Phím tắt: <code>Space</code> phát/tạm dừng, <code>→</code> bước tiếp, <code>R</code> làm lại.</p>
+    <div class="t1">
+      <div class="tracelist" id="traceList"></div>
+      <div>
+        <div class="card qcard" id="qcard"></div>
+        <div class="controls">
+          <button class="btn primary" id="btnPlay">▶ Phát</button>
+          <button class="btn" id="btnNext">Bước tiếp →</button>
+          <button class="btn" id="btnAll">Hiện tất cả</button>
+          <button class="btn" id="btnReset">⟲ Làm lại</button>
+          <label class="small muted">Tốc độ
+            <select id="speed"><option value="0.6">chậm</option><option value="1" selected>vừa</option><option value="2">nhanh</option></select>
+          </label>
+          <span class="prog" id="prog"></span>
+        </div>
+        <div class="steps" id="steps"></div>
+        <div id="verdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TAB 2 -->
+  <section class="tab" id="t2">
+    <p class="lead">HedgeGate đọc chuỗi suy luận theo từng đoạn. Khi mật độ cụm từ <b>do dự về kiến thức</b> trong cửa sổ hai đoạn gần nhất
+      vượt ngưỡng τ, hệ thống chèn một câu gợi ý và mở sẵn thẻ truy vấn để mô hình tự viết truy vấn.
+      Tab này gọi trực tiếp mô-đun HedgeGate của nhóm trên đoạn văn bạn nhập.</p>
+    <div class="t2">
+      <div class="card">
+        <h3>Đoạn suy luận (tiếng Anh, các đoạn cách nhau một dòng trống)</h3>
+        <div class="presets" id="presets"></div>
+        <textarea id="sigText" rows="11"></textarea>
+        <div class="slider"><span>Ngưỡng τ</span><input type="range" id="tau" min="5" max="100" step="0.01" value="36.36"><b id="tauV">36.36</b></div>
+        <div class="slider"><span>Cửa sổ W (đoạn)</span><input type="range" id="win" min="1" max="3" step="1" value="2"><b id="winV">2</b></div>
+        <div class="slider"><span>Thời gian chờ (token)</span><input type="range" id="cool" min="0" max="600" step="50" value="600"><b id="coolV">600</b></div>
+        <div class="row"><button class="btn orange" id="btnSig">Phân tích</button><span class="small muted">τ = 36.36 là giá trị đã hiệu chỉnh trên GPQA dev (phân vị 95).</span></div>
+        <div class="formula">
+          <b>Mật độ do dự nhận thức</b> của cửa sổ <i>w</i>:
+          <span class="mono">h_epi(w) = 1000 × (số cụm từ do dự trong w) / max(50, số từ của w)</span><br>
+          Kích hoạt khi <span class="mono">h_epi ≥ τ</span>, đã cách lần tìm trước đủ số token chờ, chưa quá 3 lần, mô hình chưa đóng <code>&lt;/think&gt;</code>.
+        </div>
+        <div class="legend">
+          <span><span class="mk epi">perhaps</span> do dự nhận thức (dùng để kích hoạt)</span>
+          <span><span class="mk verify">verify</span> kiểm tra</span>
+          <span><span class="mk reflect">wait</span> phản tư</span>
+        </div>
+      </div>
+      <div id="sigOut"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TAB 3 -->
+  <section class="tab" id="t3">
+    <p class="lead">Điểm do dự <span class="mono">h_epi</span> theo từng đoạn trong 50 lượt HedgeGate <b>thật</b> trên tập kiểm tra GPQA diamond
+      (thí nghiệm E4). Chọn một câu để xem HedgeGate kích hoạt ở đâu và mô hình tự tìm ở đâu.</p>
+    <div class="notice" style="margin-bottom:14px">Nội dung câu hỏi và chuỗi suy luận GPQA được ẩn theo đề nghị của tác giả bộ dữ liệu (không công bố câu hỏi dưới dạng văn bản). Tab này chỉ dùng số liệu.</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="t3">
+      <div class="card">
+        <div class="row"><b>Chọn câu GPQA</b><span class="small muted">(sắp theo số lần HedgeGate kích hoạt; chấm màu = HedgeGate đúng/sai)</span></div>
+        <div class="qchips" id="qchips"></div>
+        <div id="tlChart"></div>
+        <div class="chartleg">
+          <span><i style="background:#b8bfce"></i>điểm do dự dưới τ</span>
+          <span><i style="background:#e08a12"></i>điểm do dự từ τ trở lên</span>
+          <span><i style="background:#d64545"></i>HedgeGate kích hoạt</span>
+          <span><i style="background:#4f5bd5"></i>mô hình tự mở truy vấn</span>
+          <span><i style="background:#eef0f5"></i>sau khi đóng &lt;/think&gt;</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 id="tlTitle">Câu</h3>
+        <div class="arms" id="tlArms"></div>
+        <p class="small muted" id="tlNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TAB 4 -->
+  <section class="tab" id="t4">
+    <p class="lead">Chạy trực tiếp trên máy này, không cần GPU. Ô bên trái gọi thật công cụ tìm kiếm. Ô bên phải chạy toàn bộ bộ điều phối của nhóm.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Tìm kiếm Wikipedia trực tiếp</h3>
+        <div class="row"><input type="text" id="sq" style="flex:1" value="A-1 Pictures founded"><button class="btn primary" id="btnSearch">Tìm</button></div>
+        <div class="opt"><label><input type="checkbox" id="sqCtx" checked> Lấy đoạn ngữ cảnh quanh đoạn trích của kết quả đầu (đầu vào của Reason-in-Documents)</label></div>
+        <div class="hits" id="hits"></div>
+      </div>
+      <div class="card">
+        <h3>Chạy vòng lặp Search-o1 / HedgeGate</h3>
+        <div class="opt">
+          <label><input type="radio" name="meth" value="searcho1" checked> Search-o1</label>
+          <label><input type="radio" name="meth" value="hedgegate"> HedgeGate</label>
+          <label>Số câu Bamboogle <select id="runN"><option>1</option><option>2</option><option>3</option></select></label>
+        </div>
+        <div class="opt">
+          <label><input type="radio" name="be" value="mock" checked> Mô hình giả lập (không cần GPU)</label>
+          <label><input type="radio" name="be" value="vllm"> Máy chủ vLLM:</label>
+          <input type="text" id="apiBase" placeholder="http://địa-chỉ:8000/v1" style="width:220px">
+        </div>
+        <details><summary>Tự nhập câu hỏi (dùng với máy chủ vLLM)</summary>
+          <div class="opt"><input type="text" id="cq" placeholder="Câu hỏi tiếng Anh" style="flex:1"><input type="text" id="cg" placeholder="Đáp án đúng (tùy chọn)" style="width:180px"></div>
+        </details>
+        <div class="row" style="margin:8px 0"><button class="btn primary" id="btnRun">▶ Chạy</button><span class="small muted" id="runState"></span></div>
+        <div class="notice info small" id="mockNote">Mô hình giả lập viết theo kịch bản cố định nên đáp án không có ý nghĩa. Mục đích là cho thấy toàn bộ vòng lặp chạy thật: tìm kiếm Wikipedia, tải trang, Reason-in-Documents, chèn kết quả, gợi ý của HedgeGate và chấm điểm.</div>
+        <div class="console" id="console" style="margin-top:10px">Nhấn ▶ Chạy để bắt đầu. Log của bộ điều phối sẽ hiện ở đây theo thời gian thực.</div>
+      </div>
+    </div>
+    <div id="liveTraces" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ============================================================ TAB 5 -->
+  <section class="tab" id="t5">
+    <p class="lead">Số liệu đọc thẳng từ kết quả phân tích của nhóm (cùng bộ lọc với báo cáo: 50 câu đầu của tập kiểm tra GPQA, 27 câu đầu mỗi bộ hỏi đáp).</p>
+    <div class="card" style="margin-bottom:16px">
+      <h3>E1 · Tái hiện: suy luận trực tiếp và Search-o1 (độ chính xác GPQA, EM hỏi đáp, %)</h3>
+      <div id="e1Chart"></div>
+      <p class="small muted">Bài báo dùng QwQ-32B-Preview trên tập đầy đủ; nhóm dùng Qwen3-14B-AWQ trên tập thu gọn. Chỉ so sánh <b>chiều</b> của chênh lệch, không so từng con số.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>E2 · Tín hiệu có thật không? (AUROC trên tập dev, KTC 95%)</h3><div id="e2"></div></div>
+      <div class="card"><h3>E3 · Ép tìm ở chỗ do dự cao có lợi hơn không?</h3><div id="e3"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>E4 · Chạy thật trên 50 câu GPQA</h3><div class="grid2"><div id="e4Chart"></div><div id="e4Tbl"></div></div></div>
+  </section>
+</main>
+<footer>Demo nộp kèm báo cáo môn Học máy và Khai phá dữ liệu · Dữ liệu vết suy luận lấy từ các lượt chạy thật trên Kaggle ngày 26/11/2026</footer>
+<script src="/app.js"></script>
+</body>
+</html>

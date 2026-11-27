@@ -1,0 +1,63 @@
+\documentclass[DoAn.tex]{subfiles}
+\newcommand{\underwrite}[3][]{% \underwrite[<thickness>]{<numerator>}{<denominator>}
+  \genfrac{}{}{#1}{}{\textstyle #2}{\scriptstyle #3}
+}
+\usepackage{graphicx} 
+\usepackage{xcolor} 
+\usepackage{tikz} 
+\usepackage{scrextend} 
+\usetikzlibrary{calc} 
+\begin{document}
+\ifSubfilesClassLoaded{%
+    \newgeometry{top=2cm, bottom=2cm, left=2cm, right=2cm}%
+}{}
+\begin{titlepage}
+\thispagestyle{empty}
+% \thisfancypage{
+% \setlength{\fboxsep}{3pt}
+% \fbox}{} 
+\begin{tikzpicture}[remember picture,overlay] 
+    % Đường viền đôi: Khung dày bên ngoài và khung mảnh bên trong
+    \draw[black, line width=3pt] 
+        ([xshift=1.5cm, yshift=-1.5cm]current page.north west) 
+        rectangle 
+        ([xshift=-1.5cm, yshift=1.5cm]current page.south east);
+    \draw[black, line width=1pt] 
+        ([xshift=1.65cm, yshift=-1.65cm]current page.north west) 
+        rectangle 
+        ([xshift=-1.65cm, yshift=1.65cm]current page.south east);
+\end{tikzpicture}
+
+\begin{center}
+
+{\textbf{\large{ĐẠI HỌC QUỐC GIA HÀ NỘI}}}\\
+{\textbf{\large{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}}}\\[1cm]
+
+\includegraphics[width=4cm]{Hinhve/Logo HUS_Final-01.png}\\[1cm]
+
+{\textbf{\huge{BÁO CÁO MÔN HỌC}}}\\[1cm]
+{\textbf{\Large{SEARCH-o1: MÔ HÌNH LẬP LUẬN LỚN TĂNG CƯỜNG KHẢ NĂNG TÌM KIẾM TỰ TRỊ}}}\\[1cm]
+
+{\textbf{\large{NGUYỄN SƠN TÙNG - 25007925}}}\\
+{\textbf{\large{VÕ THỊ THÚY NGÂN - 25007938 }}}\\
+{\textbf{\large{NGUYỄN TRANG NHUNG - 25007863}}}\\
+
+{\textbf{\large{Chuyên ngành: Khoa học dữ liệu}}}\\
+
+\vfill
+
+\begin{tabular}{@{}ll@{}}
+    \large \textbf{Môn học:} & \large Học máy và Khai phá dữ liệu \\[0.3cm]
+    \large \textbf{Giảng viên:} & \large PGS.TS Trần Trọng Hiếu
+\end{tabular}
+
+\vfill
+
+{\textbf{\large HÀ NỘI, 07/2026}}
+\vspace*{0.5cm}
+\end{center}
+
+\end{titlepage}
+\ifSubfilesClassLoaded{\restoregeometry}{}
+
+\end{document}

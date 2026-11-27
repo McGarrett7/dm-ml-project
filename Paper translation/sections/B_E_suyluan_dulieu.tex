@@ -1,0 +1,76 @@
+% ===================== Phu luc B -- E =====================
+% B: Quy trinh suy luan cua Search-o1 (B.1, B.2, Thuat toan 1)
+% C: Nhiem vu va bo du lieu; D: Cac phuong phap co so; E: Chi tiet trien khai
+
+\section{Quy trình suy luận của Search-o1}\label{app:B}
+
+\subsection{Logic suy luận cho một câu hỏi}\label{app:B1}
+
+Với mỗi câu hỏi, quá trình suy luận của Search-o1 bắt đầu bằng cách khởi tạo chuỗi suy luận từ chỉ dẫn nhiệm vụ $I$ nối với câu hỏi cụ thể $q$. Trong khi mô hình suy luận $\mathcal{M}$ sinh chuỗi suy luận $\mathcal{R}$, mô hình có thể tạo ra các truy vấn tìm kiếm được bao giữa hai ký hiệu đặc biệt \bsq{} và \esq{}. Khi phát hiện ký hiệu \esq{}, truy vấn tìm kiếm tương ứng $q_{\text{search}}$ được trích xuất, từ đó kích hoạt hàm truy xuất \texttt{Search} để thu về các tài liệu bên ngoài có liên quan $\mathcal{D}$. Tiếp theo, mô-đun Reason-in-Documents xử lý các tài liệu truy xuất được này cùng với chỉ dẫn Reason-in-Documents $I_{\text{docs}}$ và chuỗi suy luận hiện tại $\mathcal{R}$. Mô-đun này tinh lọc các tài liệu thô thành thông tin súc tích, đúng trọng tâm $r_{\text{final}}$; thông tin này được tích hợp liền mạch trở lại chuỗi suy luận $\mathcal{R}$, đặt giữa hai ký hiệu \bsr{} và \esr{}. Quá trình lặp này bảo đảm mô hình suy luận tích hợp được tri thức bên ngoài cần thiết mà vẫn duy trì tính mạch lạc và nhất quán logic, từ đó sinh ra một chuỗi suy luận $\mathcal{R}$ toàn diện cùng câu trả lời cuối cùng $a$.
+
+\subsection{Cơ chế suy luận theo lô}\label{app:B2}
+
+Để xử lý hiệu quả nhiều câu hỏi cùng lúc, khung Search-o1 sử dụng cơ chế suy luận theo lô nhằm tối ưu cả quá trình sinh token lẫn quá trình tinh lọc tri thức. Đầu tiên, tập các chuỗi suy luận chưa hoàn tất $\mathcal{S}$ được tạo bằng cách nối chỉ dẫn nhiệm vụ $I$ với từng câu hỏi $q$ trong lô $\mathcal{Q}$. Sau đó, mô hình suy luận $\mathcal{M}$ sinh token song song cho tất cả các chuỗi trong $\mathcal{S}$, tiếp tục phát triển từng chuỗi suy luận cho đến khi chuỗi đó hoàn tất hoặc cần truy xuất tri thức bên ngoài. Khi phát hiện truy vấn tìm kiếm trong bất kỳ chuỗi nào, các truy vấn tương ứng được trích xuất và xử lý theo lô qua hàm \texttt{Search} để truy xuất các tài liệu liên quan $\mathcal{D}$. Tiếp đó, mô-đun Reason-in-Documents tinh lọc đồng loạt các tài liệu này và sinh ra tri thức đã tinh lọc $r_{\text{final}}$ cho từng chuỗi. Sau đó, tri thức đã tinh lọc được chèn trở lại các chuỗi suy luận tương ứng. Các chuỗi đã hoàn thành được chuyển sang tập hoàn tất $\mathcal{F}$, còn các chuỗi đang dở dang vẫn nằm lại trong $\mathcal{S}$ để xử lý tiếp. Nhờ tận dụng xử lý song song cho cả bước sinh lẫn bước tinh lọc, cơ chế suy luận theo lô nâng cao thông lượng của hệ thống khi xử lý đồng thời nhiều đầu vào.
+
+\begin{algorithm}[htbp]
+\caption{Suy luận Search-o1}\label{alg:1}
+\footnotesize
+\renewcommand{\tok}[1]{\texttt{\footnotesize #1}}% chi trong thuat toan: token cung co chu voi than thuat toan
+\DontPrintSemicolon
+\SetAlgoNoLine
+\SetAlgoLongEnd
+\SetInd{0.3em}{0.9em}
+\SetNlSty{textnormal}{}{:}
+\SetArgSty{textnormal}
+\SetCommentSty{textnormal}
+\SetKwComment{Cmt}{$\triangleright$\ }{}
+\KwReq{Mô hình suy luận $\mathcal{M}$, hàm tìm kiếm \texttt{Search}}
+\textbf{Đầu vào:} Các câu hỏi $\mathcal{Q}$, chỉ dẫn nhiệm vụ $I$, chỉ dẫn Reason-in-Documents $I_{\text{docs}}$\;
+Khởi tạo tập các chuỗi chưa hoàn tất $\mathcal{S} \leftarrow \{I \oplus q \mid q \in \mathcal{Q}\}$\;
+Khởi tạo tập các chuỗi đã hoàn tất $\mathcal{F} \leftarrow \{\}$\;
+\While{$\mathcal{S} \neq \emptyset$}{
+  Sinh mọi chuỗi trong $\mathcal{S}$ đến EOS hoặc \esq: $\mathcal{T} \leftarrow \mathcal{M}(\mathcal{S})$\Cmt*[r]{Sinh theo lô}
+  Khởi tạo tập rỗng $\mathcal{S}_r \leftarrow \{\}$\Cmt*[r]{Đầu vào cho Reason-in-Documents}
+  \For{mỗi chuỗi Seq $\in \mathcal{T}$}{
+    \uIf{Seq kết thúc bằng \esq}{
+      Trích xuất truy vấn tìm kiếm: $q_{\text{search}} \leftarrow \text{Extract}(\text{Seq},\allowbreak\ \text{\bsq},\allowbreak\ \text{\esq})$\;
+      Truy xuất tài liệu: $\mathcal{D} \leftarrow \texttt{Search}(q_{\text{search}})$\Cmt*[r]{Truy xuất}
+      Tạo đầu vào cho Reason-in-Documents: $I_{\mathcal{D}} \leftarrow I_{\text{docs}} \oplus \text{Seq} \oplus q_{\text{search}} \oplus \mathcal{D}$\;
+      \textbf{Thêm} bộ $(I_{\mathcal{D}}, \text{Seq})$ vào $\mathcal{S}_r$\;
+    }
+    \ElseIf{Seq kết thúc bằng EOS}{
+      Loại Seq khỏi $\mathcal{S}$, thêm Seq vào $\mathcal{F}$\Cmt*[r]{Chuỗi đã hoàn tất}
+    }
+  }
+  \If{$\mathcal{S}_r \neq \emptyset$}{
+    Chuẩn bị đầu vào theo lô: $\mathcal{I}_r \leftarrow \{I_{\mathcal{D}} \mid (I_{\mathcal{D}}, \text{Seq}) \in \mathcal{S}_r\}$\;
+    Reason-in-Documents: $\mathcal{T}_r \leftarrow \mathcal{M}(\mathcal{I}_r)$\Cmt*[r]{Sinh theo lô}
+    \For{$i \leftarrow \{1, \ldots, |\mathcal{T}_r|\}$}{
+      Đặt $r \leftarrow \mathcal{T}_r[i]$, $\text{Seq} \leftarrow \mathcal{S}_r[i].\text{Seq}$\;
+      Trích xuất bước suy luận đã bổ sung tri thức: $r_{\text{final}} \leftarrow \text{Extract}(r)$\;
+      Cập nhật chuỗi trong $\mathcal{S}$: $\text{Seq} \leftarrow \text{Insert}(\text{\bsr},\allowbreak\ r_{\text{final}},\allowbreak\ \text{\esr})$\;
+    }
+  }
+}
+\textbf{Đầu ra:} Các chuỗi đã hoàn tất $\mathcal{F}$\;
+\end{algorithm}
+
+\section{Nhiệm vụ và bộ dữ liệu}\label{app:C}
+
+Các đánh giá dùng trong thực nghiệm này gồm hai nhóm sau:
+
+\textbf{Các nhiệm vụ suy luận khó:} (1) \textbf{GPQA} (Rein và cộng sự, 2023) là bộ dữ liệu hỏi đáp khoa học dạng trắc nghiệm ở trình độ tiến sĩ. Các câu hỏi do chuyên gia trong các lĩnh vực vật lý, hóa học và sinh học biên soạn. Trong các thực nghiệm chính, chúng tôi sử dụng tập diamond có chất lượng cao nhất, gồm 198 câu hỏi; còn ở Bảng~\ref{tab:3}, chúng tôi dùng tập mở rộng (extended) bao quát hơn, gồm 546 câu hỏi, để so sánh với kết quả của chuyên gia con người. (2) \textbf{Các bộ đánh giá toán học} gồm \textbf{MATH500} (Lightman và cộng sự, 2024), \textbf{AMC2023}\footnote{\url{https://huggingface.co/datasets/AI-MO/aimo-validation-amc}} và \textbf{AIME2024}\footnote{\url{https://huggingface.co/datasets/AI-MO/aimo-validation-aime}}. MATH500 gồm 500 câu hỏi lấy từ tập kiểm tra của MATH (Hendrycks và cộng sự, 2021). AMC2023 và AIME2024 là các cuộc thi toán dành cho học sinh trung học cơ sở, bao quát số học, đại số, hình học, v.v., lần lượt gồm 40 và 30 câu hỏi. Trong ba bộ dữ liệu này, MATH500 và AMC tương đối dễ, còn AIME khó hơn. (3) \textbf{LiveCodeBench} (Jain và cộng sự, 2024) là bộ đánh giá năng lực lập trình của các LLM, gồm các bài toán ở ba mức độ khó: dễ, trung bình và khó. Bộ đánh giá này thu thập các bài toán lập trình được công bố gần đây trên các nền tảng lập trình thi đấu nhằm tránh hiện tượng nhiễm dữ liệu (data contamination). Chúng tôi sử dụng các bài toán từ tháng 8 đến tháng 11 năm 2024, tổng cộng 112 bài.
+
+\textbf{Các nhiệm vụ hỏi đáp miền mở:} (1) \textbf{Bộ dữ liệu hỏi đáp một bước: Natural Questions (NQ)} (Kwiatkowski và cộng sự, 2019) gồm các câu hỏi xuất phát từ truy vấn tìm kiếm thực tế trên Google, với câu trả lời lấy từ các bài viết Wikipedia. \textbf{TriviaQA} (Joshi và cộng sự, 2017) là bộ dữ liệu quy mô lớn với các câu hỏi lấy từ các trang web và cuộc thi đố vui (trivia), có đặc điểm là các quan hệ phức tạp giữa các thực thể. (2) \textbf{Bộ dữ liệu hỏi đáp nhiều bước: HotpotQA} (Yang và cộng sự, 2018) là bộ dữ liệu quy mô lớn đầu tiên đòi hỏi suy luận qua nhiều đoạn văn Wikipedia. \textbf{2WikiMultihopQA (2WIKI)} (Ho và cộng sự, 2020) cung cấp đường suy luận tường minh cho các câu hỏi nhiều bước. \textbf{MuSiQue} (Trivedi và cộng sự, 2022) gồm các câu hỏi 2--4 bước được xây dựng từ năm bộ dữ liệu một bước sẵn có. \textbf{Bamboogle} (Press và cộng sự, 2023) tập hợp các câu hỏi phức tạp mà Google trả lời sai, nhằm đánh giá khả năng suy luận kết hợp (compositional reasoning) của mô hình trên nhiều lĩnh vực khác nhau.
+
+\section{Các phương pháp cơ sở}\label{app:D}
+
+Chúng tôi so sánh phương pháp của mình với các phương pháp cơ sở sau:
+
+\textbf{Suy luận trực tiếp:} Các phương pháp này sử dụng tri thức nội tại của mô hình mà không thực hiện truy xuất. Các mô hình mã nguồn mở gồm Qwen2.5-32B-Instruct (Qwen và cộng sự, 2024), Qwen2.5-Coder-32B-Instruct (Hui và cộng sự, 2024), QwQ-32B-Preview (Team, 2024), Qwen2.5-72B-Instruct (Qwen và cộng sự, 2024) và Llama3.3-70B-Instruct (Dubey và cộng sự, 2024). Các mô hình mã nguồn đóng không độc quyền (closed-source non-proprietary) gồm DeepSeek-R1-Lite-Preview (\textbf{?})\ndn{Bản gốc in ``(\textbf{?})'' tại vị trí trích dẫn này, không có tên tác giả và năm; bản dịch giữ nguyên.}, OpenAI GPT-4o (Hurst và cộng sự, 2024) và o1-preview (Jaech và cộng sự, 2024). Kết quả của các mô hình mã nguồn mở dựa trên phần triển khai của chúng tôi, còn kết quả của các mô hình mã nguồn đóng được lấy từ các công bố chính thức tương ứng.
+
+\textbf{Suy luận tăng cường truy xuất:} Các phương pháp này truy xuất thông tin bên ngoài để tăng cường quá trình suy luận. Chúng tôi xem xét hai cách tăng cường bằng truy xuất: \textbf{(1) RAG tiêu chuẩn:} Truy xuất 10 tài liệu đứng đầu (top-10) cho câu hỏi gốc rồi đưa các tài liệu này cùng câu hỏi vào mô hình để suy luận và sinh câu trả lời. \textbf{(2) Tác tử RAG (RAgent):} Cho phép mô hình tự quyết định khi nào cần sinh truy vấn để truy xuất, như đã trình bày chi tiết ở Mục~\ref{sec:agentic}. Để kiểm soát độ dài của tài liệu truy xuất được, lấy cảm hứng từ ReAct (Yao và cộng sự, 2023), trước tiên chúng tôi truy xuất 10 đoạn trích (snippet) đứng đầu trong quá trình suy luận. Sau đó, khi cần thiết, mô hình sẽ quyết định truy cập những URL nào để lấy toàn văn tài liệu.
+
+\section{Chi tiết triển khai}\label{app:E}
+
+Chúng tôi dùng mô hình suy luận lớn mã nguồn mở QwQ-32B-Preview (Team, 2024) làm mô hình nền (backbone) cho Search-o1. Về thiết lập sinh, với tất cả các mô hình, chúng tôi dùng tối đa 32,768 token, nhiệt độ (temperature) 0.7, top\_p bằng 0.8, top\_k bằng 20 và hệ số phạt lặp (repetition penalty) 1.05. Về truy xuất, chúng tôi sử dụng Bing Web Search API, đặt khu vực là US-EN và số tài liệu đứng đầu được truy xuất (top-$k$) là 10. Chúng tôi dùng Jina Reader API để lấy nội dung trang web từ các URL cho trước. Với mọi phương pháp dựa trên truy xuất, theo (Rein và cộng sự, 2023), chúng tôi áp dụng chiến lược dự phòng (back-off): khi không có câu trả lời cuối cùng, chúng tôi dùng kết quả của suy luận trực tiếp. Với các mô hình cơ sở không được huấn luyện chuyên biệt cho suy luận kiểu o1, chúng tôi áp dụng kỹ thuật prompt chuỗi suy nghĩ (Chain-of-Thought, CoT) (Wei và cộng sự, 2022) để các mô hình này suy luận trước khi sinh câu trả lời. Chỉ dẫn chi tiết cho tất cả các mô hình được trình bày ở Phụ lục~\ref{app:A}. Toàn bộ thực nghiệm được tiến hành trên tám GPU NVIDIA A800-80GB.

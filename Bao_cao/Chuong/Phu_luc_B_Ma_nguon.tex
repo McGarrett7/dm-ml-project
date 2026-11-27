@@ -1,0 +1,42 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Mã nguồn của phần tái hiện và của HedgeGate được xây trên kho mã nguồn mở của tác giả Search-o1, phát hành theo giấy phép MIT~\cite{li2025searcho1}. Bảng~\ref{tab:plB-thanhphan} liệt kê các thành phần theo chức năng và nguồn gốc.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Các thành phần của mã nguồn (Sửa: sửa một phần mã gốc; Mới: nhóm viết)}
+\label{tab:plB-thanhphan}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}X c}
+\toprule
+\textbf{Thành phần} & \textbf{Chức năng} & \textbf{Nguồn} \\
+\midrule
+Prompt & Chỉ dẫn cho các phương pháp & Giữ nguyên \\
+Chấm điểm & Hàm chấm gốc; chỉ nạp bộ chấm LiveCodeBench khi cần & Sửa \\
+Lấy nội dung trang & Tải trang, cắt ngữ cảnh quanh đoạn trích & Sửa \\
+Chuyển đổi tìm kiếm & Serper, MediaWiki API, DuckDuckGo theo định dạng Bing & Mới \\
+Bộ điều phối & Gọi máy chủ vLLM, chạy bốn phương pháp & Mới \\
+HedgeGate & Tách đoạn, đặc trưng, kích hoạt, cổng chặn & Mới \\
+Thí nghiệm E3 & Rẽ nhánh tại ranh giới đoạn & Mới \\
+Chuẩn bị dữ liệu & Tải dữ liệu, chia tập dev/kiểm tra & Mới \\
+Điều phối Kaggle & Đẩy và theo dõi công việc, tải kết quả & Mới \\
+Phân tích & Kiểm định, hiệu chỉnh ngưỡng, sinh bảng số liệu & Mới \\
+Kiểm thử & Chạy không cần GPU & Mới \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Những phần quyết định hành vi của phương pháp được giữ nguyên, gồm prompt, thẻ đặc biệt, các thông điệp cố định và cách chấm điểm.
+
+\textbf{Tìm kiếm và sửa lỗi.} Bing Search API, công cụ tìm kiếm của mã gốc, đã ngừng từ ngày 11/08/2025~\cite{microsoft2025bingretire}. Lớp chuyển đổi của nhóm đổi kết quả của Serper, MediaWiki API và DuckDuckGo về đúng định dạng phản hồi của Bing, nên phần đọc kết quả của mã gốc được giữ nguyên. Lớp này còn luân phiên khóa Serper, giãn nhịp gọi Wikipedia và lọc trang có thể chứa đáp án (Mục~\ref{sec:ch4-search}). Các lỗi của mã gốc được sửa theo phân tích ở Mục~\ref{sec:ch4-obstacles}. Jina Reader~\cite{jinareader} tắt được và khóa xác thực chỉ được gửi khi có khóa. Gói tách câu của NLTK được tải ngay khi khởi động. Trang tải lỗi và kết quả tìm kiếm rỗng không còn được lưu vào bộ nhớ đệm.
+
+\textbf{Bộ điều phối.} Mã gốc chạy vLLM theo lô trong cùng tiến trình~\cite{kwon2023vllm}. Bộ điều phối của nhóm gọi một máy chủ vLLM theo kiểu bất đồng bộ, mỗi câu hỏi là một tác vụ riêng. Nhờ đó, HedgeGate cắt ngang được việc sinh tại ranh giới đoạn. Suy luận trực tiếp, RAG tiêu chuẩn, Search-o1 và HedgeGate dùng chung bộ điều phối và chung ngân sách token. Mỗi câu xong được ghi ngay xuống đĩa, nên lượt chạy bị ngắt có thể chạy tiếp.
+
+\textbf{HedgeGate và E3.} Mô-đun HedgeGate tách chuỗi suy luận thành đoạn tại dòng trống, tính đặc trưng do dự của mỗi đoạn (Mục~\ref{sec:ch5-signal}) rồi hỏi chính sách kích hoạt. Danh sách đầy đủ các mẫu từ do dự nằm trong mô-đun này. Mô-đun có bốn chính sách đối chứng: ngẫu nhiên, theo chu kỳ, kiểu START~\cite{li2025start} và kiểu TrigReason~\cite{trigreason2026}. Cổng chặn loại truy vấn gần trùng theo độ tương tự cosin trên n-gram ký tự. Mô-đun E3 (Mục~\ref{sec:ch5-e3}) sinh hai nhánh, để nguyên và ép tìm kiếm, tại một ranh giới có điểm do dự cao và một ranh giới có điểm thấp.
+
+\textbf{Dữ liệu, điều phối và phân tích.} Mô-đun chuẩn bị dữ liệu tải trực tiếp từ nguồn công khai, vì kho gốc không kèm dữ liệu. Danh sách câu của tập dev và tập kiểm tra được lưu cố định (Mục~\ref{sec:ch4-data}). Mô-đun điều phối Kaggle đẩy công việc với mã nhúng sẵn, theo dõi nhật ký rồi tải kết quả về. Khóa API được giữ ngoài mã nguồn và không lẫn vào đầu ra. Mô-đun phân tích chấm lại bằng hàm chấm gốc, tính các độ đo và kiểm định rồi ghi thẳng bảng số liệu vào báo cáo. Nhờ đó, không con số nào trong các bảng kết quả được chép tay. Bộ kiểm thử chạy với một mô hình giả lập trả lời theo kịch bản. Các lỗi phát hiện khi rà soát mã, trong đó có lỗi token kết thúc lượt (Mục~\ref{sec:ch4-rerun}), đều có kiểm thử đi kèm.
+
+Mã nguồn nộp kèm báo cáo có tệp hướng dẫn (README) mô tả cách cài đặt, chạy lại thí nghiệm và tái tạo số liệu.
+
+\end{document}

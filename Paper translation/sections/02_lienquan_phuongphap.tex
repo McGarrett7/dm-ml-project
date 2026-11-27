@@ -1,0 +1,97 @@
+% =====================================================================
+% Phần 2: Mục 2 (Công trình liên quan) và Mục 3 (Phương pháp, 3.1--3.5)
+% Nguồn: bài báo gốc, trang 2--6 (tr. 5421--5425 trong kỷ yếu EMNLP 2025)
+% =====================================================================
+
+\section{Công trình liên quan}\label{sec:related}
+
+\paragraph{Mô hình suy luận lớn.}
+Các mô hình suy luận lớn tập trung nâng cao hiệu năng ở giai đoạn kiểm thử (test time) bằng cách sử dụng các bước suy luận kéo dài. Điều này khác với các mô hình tiền huấn luyện lớn truyền thống, vốn đạt được khả năng mở rộng quy mô trong giai đoạn huấn luyện bằng cách tăng kích thước mô hình hoặc mở rộng dữ liệu huấn luyện (Henighan và cộng sự, 2020; Zeng và cộng sự, 2024). Gần đây, các mô hình như OpenAI-o1 (Jaech và cộng sự, 2024), Qwen-QwQ (Team, 2024) và DeepSeek-R1 (Guo và cộng sự, 2025) thể hiện một cách tường minh quá trình suy luận theo chuỗi suy nghĩ (chain-of-thought) (Wei và cộng sự, 2022). Nhiều hướng tiếp cận đã được khám phá nhằm đạt được năng lực suy luận kiểu o1. Một số phương pháp kết hợp mô hình chính sách (policy model) và mô hình phần thưởng (reward model) với tìm kiếm cây Monte Carlo (Monte Carlo Tree Search, MCTS) (Jiang và cộng sự, 2024), tuy nhiên cách làm này không nội hóa năng lực suy luận vào bên trong mô hình. Một số nghiên cứu khác chủ ý đưa lỗi vào các đường suy luận trong quá trình huấn luyện để nội hóa một phần những năng lực này (Qin và cộng sự, 2024). Ngoài ra, chưng cất dữ liệu huấn luyện cũng đã được chứng minh là giúp nâng cao kỹ năng suy luận kiểu o1 của mô hình (Min và cộng sự, 2024). Mô thức suy luận kiểu o1 đã đạt hiệu năng cao trên nhiều lĩnh vực khác nhau, bao gồm suy luận thị giác -- ngôn ngữ (Xu và cộng sự, 2024b; Dong và cộng sự, 2025d), sinh mã (Zhang và cộng sự, 2024), y tế (Chen và cộng sự, 2024a) và dịch máy (Wang và cộng sự, 2024). Tuy nhiên, các cách tiếp cận này bị hạn chế vì phụ thuộc vào các mô hình tham số hóa tĩnh, vốn không thể tận dụng tri thức thế giới bên ngoài khi tri thức nội tại không đủ.
+
+\paragraph{Sinh tăng cường truy xuất.}
+Sinh tăng cường truy xuất (RAG) nâng cao năng lực của các mô hình sinh bằng cách tích hợp cơ chế truy xuất, qua đó khắc phục hạn chế của tham số tĩnh và cho phép mô hình tiếp cận tri thức bên ngoài (Lewis và cộng sự, 2020; Li và cộng sự, 2025c). Các nghiên cứu tiên tiến trong lĩnh vực này cải tiến hệ thống RAG trên nhiều phương diện, bao gồm tính cần thiết của việc truy xuất (Tan và cộng sự, 2024), tiền xử lý truy vấn (Wang và cộng sự, 2023), nén tài liệu truy xuất được (Xu và cộng sự, 2024a; Liu và cộng sự, 2025), khử nhiễu (Liu và cộng sự, 2024), tinh lọc (Jin và cộng sự, 2025a), tuân theo chỉ dẫn (Dong và cộng sự, 2025b), v.v. Hơn nữa, một số nghiên cứu đã khám phá hướng huấn luyện mô hình đầu cuối (end-to-end) để xây dựng hệ thống RAG (Li và cộng sự, 2024, 2025b) cũng như các hệ thống RAG dựa trên đồ thị tri thức (Edge và cộng sự, 2024). Gần đây, các hệ thống RAG tác tử cho phép mô hình tự chủ quyết định khi nào cần truy xuất và cần truy xuất tri thức gì tùy theo nhu cầu, qua đó thể hiện năng lực lập kế hoạch và giải quyết vấn đề được nâng cao (Yao và cộng sự, 2023; Dong và cộng sự, 2025a; Li và cộng sự, 2025a; Jin và cộng sự, 2025b; Dong và cộng sự, 2025c). Tuy nhiên, các cách tiếp cận RAG hiện có chưa kết hợp năng lực suy luận mạnh mẽ của các mô hình kiểu o1, điều này hạn chế tiềm năng nâng cao hơn nữa hiệu năng của hệ thống khi giải quyết các nhiệm vụ phức tạp.
+
+\section{Phương pháp}\label{sec:method}
+
+\subsection{Phát biểu bài toán}\label{sec:problem}
+
+Chúng tôi xét một nhiệm vụ suy luận phức tạp đòi hỏi suy luận nhiều bước và truy xuất tri thức bên ngoài để tìm ra lời giải. Mục tiêu là sinh ra một lời giải đầy đủ cho mỗi câu hỏi $q$, bao gồm cả chuỗi suy luận logic $\mathcal{R}$ lẫn câu trả lời cuối cùng $a$. Trong công trình này, chúng tôi cho phép mô hình suy luận sử dụng các nguồn tri thức bên ngoài ngay trong quá trình suy luận. Cụ thể, chúng tôi xét ba đầu vào chính của quá trình giải bài toán: chỉ dẫn nhiệm vụ $I$, câu hỏi $q$ và các tài liệu truy xuất được từ bên ngoài $\mathcal{D}$. Ở đây, $I$ cung cấp mô tả tổng quát về nhiệm vụ suy luận, $q$ là câu hỏi phức tạp cụ thể cần trả lời, còn $\mathcal{D}$ bao gồm tri thức nền được truy xuất động từ một kho ngữ liệu bên ngoài.
+
+Mục tiêu đặt ra là thiết kế một cơ chế suy luận tích hợp hiệu quả $I$, $q$ và $\mathcal{D}$ để tạo ra một chuỗi suy luận mạch lạc $\mathcal{R}$ và câu trả lời cuối cùng $a$. Có thể hình thức hóa điều này thành ánh xạ $(I, q, \mathcal{D}) \rightarrow (\mathcal{R}, a)$. Quá trình sinh chuỗi suy luận và câu trả lời cuối cùng có thể biểu diễn như sau:
+\begin{equation}\label{eq:1}
+P(\mathcal{R}, a \mid I, q, \mathcal{D}) =
+\underbrace{\prod\nolimits_{t=1}^{T_r} P(\mathcal{R}_t \mid \mathcal{R}_{<t}, I, q, \mathcal{D}_{<t})}_{\text{Quá trình suy luận}}
+\cdot
+\underbrace{\prod\nolimits_{t=1}^{T_a} P(a_t \mid a_{<t}, \mathcal{R}, I, q)}_{\text{Sinh câu trả lời}},
+\end{equation}
+trong đó $T_r$ là số token trong chuỗi suy luận $\mathcal{R}$. Token tại vị trí $t$ là $\mathcal{R}_t$, còn $\mathcal{R}_{<t}$ biểu diễn toàn bộ token đã sinh ra trước vị trí $t$. Ký hiệu $\mathcal{D}_{\leq t}$ biểu diễn toàn bộ tài liệu truy xuất được tính đến token $t$ trong chuỗi suy luận.\ndn{Công thức~\eqref{eq:1} trong bản gốc dùng $\mathcal{D}_{<t}$, còn câu giải thích ngay sau đó dùng $\mathcal{D}_{\leq t}$; bản dịch giữ nguyên cả hai ký hiệu như bản gốc.} Tương tự, $T_a$ là độ dài của chuỗi câu trả lời $a$, với $a_t$ là token tại vị trí $t$ và $a_{<t}$ là toàn bộ các token câu trả lời đã sinh ra trước vị trí $t$.
+
+\subsection{Tổng quan về khung Search-o1}\label{sec:overview}
+
+Khung Search-o1 giải quyết tình trạng thiếu hụt tri thức của các mô hình suy luận lớn (LRM) bằng cách tích hợp liền mạch việc truy xuất tri thức bên ngoài vào quá trình suy luận của chúng, đồng thời duy trì tính mạch lạc của chuỗi suy nghĩ. Như minh họa trong Hình~\ref{fig:2}, chúng tôi phân tích so sánh ba cách tiếp cận: suy luận thuần túy (vanilla reasoning), sinh tăng cường truy xuất dạng tác tử (agentic RAG) và khung Search-o1 do chúng tôi đề xuất.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Hinhve/fig2_compare.png}
+\caption{So sánh các cách tiếp cận suy luận: (a) Suy luận trực tiếp không có truy xuất thường dẫn đến kết quả thiếu chính xác do thiếu tri thức. (b) Cách tiếp cận suy luận tăng cường truy xuất dạng tác tử của chúng tôi cải thiện khả năng tiếp cận tri thức, nhưng thường trả về những tài liệu dài và dư thừa, làm gián đoạn tính mạch lạc của suy luận. (c) Search-o1 của chúng tôi tích hợp liền mạch tri thức truy xuất được ở dạng súc tích vào quá trình suy luận, giúp giải quyết vấn đề một cách chính xác và mạch lạc.}
+\label{fig:2}
+\end{figure}
+
+\paragraph{Kiểu suy luận thuần túy.}
+Xét ví dụ trong Hình~\ref{fig:2}(a), trong đó nhiệm vụ là xác định số nguyên tử carbon trong sản phẩm cuối cùng của một chuỗi phản ứng hóa học gồm ba bước. Cách suy luận thuần túy trở nên lúng túng khi gặp khoảng trống tri thức (ví dụ: ``cấu trúc của trans-Cinnamaldehyde''). Khi không tiếp cận được thông tin chính xác, mô hình buộc phải dựa vào các giả định, điều này có thể gây ra lỗi dây chuyền lan khắp các bước suy luận tiếp theo.
+
+\paragraph{RAG tác tử.}
+Để lấp đầy khoảng trống tri thức trong quá trình suy luận, chúng tôi xây dựng cơ chế RAG tác tử (Hình~\ref{fig:2}(b)) cho phép mô hình tự chủ truy xuất tri thức bên ngoài khi cần. Khi nảy sinh sự không chắc chắn -- chẳng hạn về cấu trúc của hợp chất -- mô hình sẽ sinh ra các truy vấn tìm kiếm có mục tiêu (ví dụ: ``structure of trans-Cinnamaldehyde'', tức ``cấu trúc của trans-Cinnamaldehyde''). Tuy nhiên, việc chèn trực tiếp các tài liệu truy xuất được, vốn thường dài dòng và chứa thông tin không liên quan, có thể làm gián đoạn dòng suy luận và làm suy giảm tính mạch lạc.
+
+\paragraph{Search-o1.}
+Khung Search-o1 của chúng tôi (Hình~\ref{fig:2}(c)) mở rộng cơ chế RAG tác tử bằng cách bổ sung mô-đun Reason-in-Documents. Mô-đun này cô đọng các tài liệu truy xuất được thành những bước suy luận tập trung, giúp tích hợp tri thức bên ngoài mà vẫn duy trì mạch logic của chuỗi suy luận. Mô-đun xem xét truy vấn tìm kiếm hiện tại, các tài liệu truy xuất được và chuỗi suy luận hiện có để sinh ra các bước suy luận mạch lạc. Quá trình lặp này tiếp diễn cho đến khi đạt được câu trả lời cuối cùng.
+
+\subsection{Cơ chế sinh tăng cường truy xuất dạng tác tử}\label{sec:agentic}
+
+Cơ chế RAG tác tử là một thành phần then chốt của khung Search-o1, giúp mô hình suy luận tự chủ xác định thời điểm cần truy xuất tri thức bên ngoài trong quá trình suy luận. Cơ chế này cho phép chính mô hình quyết định nên tiếp tục sinh các bước suy luận hay khởi động một bước truy xuất. Phụ lục~\ref{app:A1} trình bày chi tiết các chỉ dẫn dành cho mô hình.
+
+Trong quá trình sinh chuỗi suy luận $\mathcal{R}$, mô hình có thể sinh xen kẽ các truy vấn tìm kiếm $q^{(i)}_{\mathrm{search}}$, đặt giữa hai ký hiệu đặc biệt \bsq{} và \esq{}, trong đó $i$ là chỉ số của bước tìm kiếm thứ $i$. Mỗi truy vấn tìm kiếm được sinh ra dựa trên trạng thái hiện tại của quá trình suy luận và tri thức đã truy xuất trước đó. Quá trình sinh mỗi truy vấn tìm kiếm được biểu diễn như sau:
+\begin{equation*}
+P(q^{(i)}_{\mathrm{search}} \mid I, q, \mathcal{R}^{(i-1)}) =
+\prod\nolimits_{t=1}^{T^{(i)}_q} P\left(q^{(i)}_{\mathrm{search},t} \mid q^{(i)}_{\mathrm{search},<t}, I, q, \mathcal{R}^{(i-1)}\right),
+\end{equation*}
+trong đó $T^{(i)}_q$ là độ dài của truy vấn tìm kiếm thứ $i$, $q^{(i)}_{\mathrm{search},t}$ là token được sinh ra tại bước $t$ của truy vấn tìm kiếm thứ $i$, và $\mathcal{R}^{(i-1)}$ biểu diễn toàn bộ các bước suy luận trước bước tìm kiếm thứ $i$, bao gồm cả truy vấn tìm kiếm lẫn kết quả tìm kiếm.
+
+Ngay khi phát hiện một cặp ký hiệu đặc biệt mới dành cho truy vấn tìm kiếm trong chuỗi suy luận, chúng tôi tạm dừng quá trình suy luận và trích xuất truy vấn tìm kiếm $q^{(i)}_{\mathrm{search}}$. Hàm truy xuất \texttt{Search} được gọi để lấy các tài liệu liên quan:
+\begin{equation}\label{eq:2}
+\mathcal{D}^{(i)} = \mathtt{Search}(q^{(i)}_{\mathrm{search}}),
+\end{equation}
+trong đó $\mathcal{D}^{(i)} = d^{(i)}_1, d^{(i)}_2, \ldots, d^{(i)}_{k_i}$ biểu diễn tập gồm $k_i$ tài liệu liên quan đứng đầu (top-$k_i$) được truy xuất cho truy vấn tìm kiếm thứ $i$. Sau đó, các tài liệu $\mathcal{D}^{(i)}$ này được chèn vào chuỗi suy luận $\mathcal{R}^{(i-1)}$, nằm giữa hai ký hiệu đặc biệt \bsr{} và \esr{}, cho phép mô hình suy luận tận dụng tri thức bên ngoài để tiếp tục quá trình suy luận.
+
+Cơ chế tác tử này cho phép mô hình tích hợp tri thức bên ngoài một cách linh động và hiệu quả, duy trì tính mạch lạc và mức độ liên quan của quá trình suy luận, đồng thời tránh tình trạng quá tải thông tin do kết quả truy xuất quá nhiều hoặc không liên quan.
+
+\subsection{Tinh lọc tri thức thông qua Reason-in-Documents}\label{sec:rid}
+
+Mặc dù cơ chế RAG tác tử giải quyết được các khoảng trống tri thức trong suy luận, việc chèn trực tiếp toàn văn tài liệu có thể phá vỡ tính mạch lạc do độ dài và tính dư thừa của chúng. Để khắc phục vấn đề này, khung Search-o1 có thêm mô-đun tinh lọc tri thức. Mô-đun này chỉ tích hợp có chọn lọc những thông tin liên quan và súc tích vào chuỗi suy luận, thông qua một quá trình sinh riêng biệt dùng chính mô hình suy luận ban đầu. Mô-đun xử lý các tài liệu truy xuất được sao cho phù hợp với nhu cầu suy luận cụ thể của mô hình, chuyển hóa thông tin thô thành tri thức đã tinh lọc và đúng trọng tâm, đồng thời duy trì tính mạch lạc và nhất quán logic của chuỗi suy luận chính.
+
+Các hướng dẫn tinh lọc dành cho Reason-in-Documents được trình bày chi tiết trong Phụ lục~\ref{app:A1}. Những hướng dẫn này yêu cầu mô hình phân tích các trang web truy xuất được dựa trên các bước suy luận trước đó, truy vấn tìm kiếm hiện tại và nội dung của các trang web tìm được. Mục tiêu là trích xuất thông tin liên quan và chính xác, góp phần trực tiếp thúc đẩy quá trình suy luận cho câu hỏi ban đầu, bảo đảm thông tin này được tích hợp liền mạch vào chuỗi suy luận hiện có.
+
+Một cách hình thức, với mỗi bước tìm kiếm $i$, gọi $\mathcal{R}^{(<i)}$ là chuỗi suy luận tích lũy được cho tới ngay trước truy vấn tìm kiếm thứ $i$. Khi cho trước $\mathcal{R}^{(<i)}$, truy vấn tìm kiếm hiện tại $q^{(i)}_{\mathrm{search}}$ và các tài liệu truy xuất được $\mathcal{D}^{(i)}$, quá trình tinh lọc tri thức diễn ra theo hai giai đoạn: trước tiên sinh ra một chuỗi suy luận trung gian $r^{(i)}_{\mathrm{docs}}$ để phân tích các tài liệu truy xuất được, sau đó tạo ra tri thức đã tinh lọc $r^{(i)}_{\mathrm{final}}$ dựa trên phân tích này. Quá trình sinh chuỗi suy luận trung gian $r^{(i)}_{\mathrm{docs}}$ được biểu diễn như sau:
+\begin{equation*}
+P(r^{(i)}_{\mathrm{docs}} \mid \mathcal{R}^{(<i)}, q^{(i)}_{\mathrm{search}}, \mathcal{D}^{(i)}) =
+\prod\nolimits_{t=1}^{T^{(i)}_d} P\left(r^{(i)}_{\mathrm{docs},t} \mid r^{(i)}_{\mathrm{docs},<t}, \mathcal{R}^{(<i)}, q^{(i)}_{\mathrm{search}}, \mathcal{D}^{(i)}\right),
+\end{equation*}
+trong đó $T^{(i)}_d$ là độ dài của chuỗi suy luận trung gian, còn $r^{(i)}_{\mathrm{docs},t}$ là token tại bước $t$. Tiếp đó, tri thức đã tinh lọc $r^{(i)}_{\mathrm{final}}$ được sinh ra dựa trên phân tích này:
+\begin{equation*}
+P(r^{(i)}_{\mathrm{final}} \mid r^{(i)}_{\mathrm{docs}}, \mathcal{R}^{(<i)}, q^{(i)}_{\mathrm{search}}) =
+\prod\nolimits_{t=1}^{T^{(i)}_r} P\left(r^{(i)}_{\mathrm{final},t} \mid r^{(i)}_{\mathrm{final},<t}, r^{(i)}_{\mathrm{docs}}, \mathcal{R}^{(<i)}, q^{(i)}_{\mathrm{search}}\right),
+\end{equation*}
+trong đó $T^{(i)}_r$ là độ dài của chuỗi tri thức đã tinh lọc, còn $r^{(i)}_{\mathrm{final},t}$ là token tại bước $t$.
+
+Sau đó, tri thức đã tinh lọc $r^{(i)}_{\mathrm{final}}$ được đưa vào chuỗi suy luận $\mathcal{R}^{(i)}$, giúp mô hình tiếp tục sinh ra các bước suy luận mạch lạc với khả năng tiếp cận tri thức bên ngoài.
+\begin{equation}\label{eq:3}
+P(\mathcal{R}, a \mid I, q) =
+\prod\nolimits_{t=1}^{T_r} P\left(\mathcal{R}_t \mid \mathcal{R}_{<t}, I, q, \{r^{(j)}_{\mathrm{final}}\}_{j \leq i(t)}\right)
+\cdot
+\prod\nolimits_{t=1}^{T_a} P\left(a_t \mid a_{<t}, \mathcal{R}, I, q\right),
+\end{equation}
+trong đó $\{r^{(j)}_{\mathrm{final}}\}_{j \leq i(t)}$ biểu diễn toàn bộ tri thức đã tinh lọc trước đó, tính đến bước tìm kiếm thứ $i(t)$. Ở đây, $i(t)$ là chỉ số của bước tìm kiếm tương ứng với bước suy luận hiện tại $t$. Cách tích hợp tri thức đã tinh lọc như vậy bảo đảm mỗi bước suy luận đều có thể tiếp cận thông tin bên ngoài liên quan, đồng thời giữ cho quá trình suy luận súc tích và tập trung.
+
+\subsection{Quy trình suy luận của Search-o1}\label{sec:inference}
+
+Quy trình suy luận (inference) của Search-o1 bắt đầu bằng việc kết hợp chỉ dẫn nhiệm vụ $I$ với câu hỏi cụ thể $q$. Trong khi sinh chuỗi suy luận $\mathcal{R}$, mô hình suy luận $\mathcal{M}$ có thể tạo ra các truy vấn tìm kiếm được đánh dấu bằng \bsq{} và \esq{}. Khi phát hiện ký hiệu \esq{}, truy vấn tìm kiếm $q_{\mathrm{search}}$ được trích xuất và dùng để lấy các tài liệu liên quan $\mathcal{D}$ thông qua hàm \texttt{Search}. Các tài liệu này, cùng với chỉ dẫn $I_{\mathrm{docs}}$ và chuỗi suy luận $\mathcal{R}$, được đưa vào mô-đun Reason-in-Documents để xử lý; mô-đun này tinh lọc thông tin thành một dạng súc tích và liên quan hơn, ký hiệu là $r_{\mathrm{final}}$. Sau đó, thông tin đã tinh lọc này được bổ sung trở lại chuỗi suy luận $\mathcal{R}$, đặt giữa hai ký hiệu \bsr{} và \esr{}. Quá trình này lặp lại nhằm bảo đảm mô hình suy luận tích hợp được tri thức bên ngoài trong khi vẫn giữ cho suy luận mạch lạc và nhất quán về mặt logic, từ đó dẫn đến câu trả lời cuối cùng $a$. Xem thêm chi tiết trong Phụ lục~\ref{app:B}.

@@ -1,0 +1,332 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+Yêu cầu thứ hai của học phần là chỉ ra Search-o1 có thể phát triển theo hướng nào và làm thế nào. Chương này tổng hợp các hướng phát triển, định vị HedgeGate (hướng nhóm chọn) so với các công trình gần nhất, rồi trình bày phương pháp, thực nghiệm và kết quả của HedgeGate.
+
+% =====================================================================
+\section{Bản đồ các hướng phát triển}
+\label{sec:ch5-map}
+
+Bài báo tự nêu ba hạn chế~\cite{li2025searcho1}. Mô hình chỉ có một công cụ là tìm kiếm. Việc tìm hoàn toàn dựa vào chỉ dẫn, chưa có tinh chỉnh hay học tăng cường (reinforcement learning, RL). Khung mới chỉ được thử với mô hình văn bản. Bảng~\ref{tab:ch5-map} xếp các công trình công bố từ tháng 1/2025 đến tháng 11/2026 thành tám hướng. Các bài dùng RL, như Search-R1~\cite{jin2025searchr1}, thường so với Search-o1 chạy lại trên mô hình nhỏ không chuyên suy luận. Các so sánh này chưa nói được nhiều về Search-o1 trên mô hình suy luận lớn (LRM).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Tám hướng phát triển sau Search-o1]{Tám hướng phát triển sau Search-o1 và mức khả thi với tài nguyên của nhóm (GPU miễn phí của Kaggle, hai T4 mỗi phiên).}
+\label{tab:ch5-map}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Hướng} & \textbf{Công trình tiêu biểu} & \textbf{Khả thi với nhóm} \\
+\midrule
+RL cho tác tử tìm kiếm & Search-R1~\cite{jin2025searchr1}, s3~\cite{jiang2025s3} & Thấp: cần huấn luyện trên 4 đến 8 GPU A100 \\
+Nhiều công cụ (thêm chạy mã) & START~\cite{li2025start}, Agentic Reasoning~\cite{wu2025agenticreasoning} & Trung bình: điểm mới chỉ ở cách định tuyến \\
+Tinh lọc tài liệu rẻ hơn & RECOMP~\cite{xu2024recomp}, LongRefiner~\cite{jin2025longrefiner} & Cao: chỉ thay bước Reason-in-Documents \\
+Chi phí và tìm kiếm thừa & OTC~\cite{wang2025otc}, nghiên cứu về tìm thừa~\cite{xie2026oversearching} & Cao cho phần đo đạc và cổng chặn \\
+Kiểm chứng nguồn & Astute RAG~\cite{wang2025astuterag} & Trung bình: cần gán nhãn tay \\
+Đa phương thức & MMSearch-R1~\cite{wu2025mmsearchr1} & Thấp: cần LRM đa phương thức \\
+Nghiên cứu sâu nhiều bước & WebThinker~\cite{li2025webthinker}, ASearcher~\cite{gao2026asearcher} & Thấp nếu huấn luyện \\
+Tiếng Việt & VIMQA~\cite{le2022vimqa}, UIT-ViQuAD 2.0~\cite{nguyen2022viquad2} & Trung bình: vướng quyền dùng dữ liệu \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Theo Bảng~\ref{tab:ch5-map}, các hướng cần huấn luyện đều vượt quá tài nguyên của nhóm; riêng ASearcher đã tốn khoảng 16\,000 giờ GPU H800. Bài toán khi nào nên tìm nằm giữa hướng RL và hướng chi phí. Nhóm chọn biến thể không huấn luyện của bài toán này. Cụ thể, sáu ứng viên khả thi được chấm theo năm tiêu chí: điểm mới, giá trị khoa học, mức khả thi, mức gắn với môn học và độ rõ của cách đánh giá. HedgeGate và Search-o1-Lite (thay bộ tinh lọc bằng mô hình nhỏ) có điểm gần như ngang nhau. HedgeGate được chọn vì ý tưởng đến trực tiếp từ Hình 1 của bài báo (Hình~\ref{fig:ch1-uncertainty}), không cần huấn luyện và giàu nội dung khai phá dữ liệu. Search-o1-Lite là phương án dự phòng (Mục~\ref{sec:ch5-hyp}).
+
+% =====================================================================
+\section{Công trình liên quan và vị trí của HedgeGate}
+\label{sec:ch5-prior}
+
+Ngày 25/11/2026, trước khi cài đặt, nhóm rà soát công trình gần nhất trên arXiv, OpenReview, GitHub và Semantic Scholar. Bảng~\ref{tab:ch5-prior} so sánh HedgeGate với các công trình này, chia làm ba nhóm.
+
+Nhóm thứ nhất dùng từ do dự để đo độ bất định. SELFDOUBT~\cite{selfdoubt2026} tính tỉ số giữa số từ do dự và số từ kiểm tra (HVR) trên toàn bộ vết suy luận. Tỉ số này đạt AUROC trung bình 0.751 khi dự đoán câu sai. Vì SELFDOUBT chỉ đo trên vết đã hoàn tất, phần kiểm tra tín hiệu của nhóm là phép tái lập.
+
+Nhóm thứ hai dùng từ ngập ngừng để kích hoạt một hành động ngay lúc sinh. UGL~\cite{ugl2026} chèn câu bảo mô hình nhìn lại ảnh, TrigReason~\cite{trigreason2026} chuyển việc cho một LRM lớn hơn, còn START chèn gợi ý dùng Python sau ``Wait''. Về cơ chế, HedgeGate là cách làm này với hành động đổi thành tìm kiếm web.
+
+Nhóm thứ ba có cùng mục tiêu là quyết định khi nào truy xuất. ReaLM-Retrieve~\cite{guo2026realmretrieve} học bằng RL một chính sách truy xuất có dùng đặc trưng đếm từ do dự. Cổng hồi quy logistic của HedgeGate là phiên bản hộp đen của ý này. Probe\&Prefill~\cite{probeprefill2026} gắn cổng cho chính Search-o1 bằng bộ dò tuyến tính trên trạng thái ẩn, giảm 48 đến 56\% số lần tìm. BeyondUncertainty~\cite{sah2026beyond} dùng đối chứng ngẫu nhiên khớp số lần truy xuất, là tiền lệ cho đối chứng của nhóm.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{So sánh HedgeGate với các công trình gần nhất}
+\label{tab:ch5-prior}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X cccc@{}}
+\toprule
+\textbf{Công trình} & \textbf{Tín hiệu} & \textbf{Hành động} & \makecell{\textbf{Không}\\\textbf{huấn luyện}} & \makecell{\textbf{Hộp}\\\textbf{đen}} & \makecell{\textbf{Tìm}\\\textbf{web}} & \makecell{\textbf{So với}\\\textbf{Search-o1}} \\
+\midrule
+ReaLM-Retrieve & độ tự tin, đếm từ do dự & truy xuất & \xmark & (\cmark) & \xmark & \xmark \\
+UGL & từ ngập ngừng & nhìn lại ảnh & \cmark & \cmark & \xmark & \xmark \\
+TrigReason & từ ngập ngừng & chuyển LRM lớn hơn & (\cmark) & \cmark & \xmark & \xmark \\
+START & ``Wait'' & gợi ý dùng Python & \cmark & \cmark & \xmark & \xmark \\
+SELFDOUBT & HVR trên cả vết & chỉ đo & \cmark & \cmark & \xmark & \xmark \\
+Probe\&Prefill & trạng thái ẩn & quyết định gọi công cụ & \xmark & \xmark & ? & \cmark \\
+\midrule
+HedgeGate & mật độ do dự & gợi ý tìm web & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{0.97\textwidth}
+\scriptsize \cmark: có; \xmark: không; (\cmark): nhóm suy ra từ mô tả trong bài; ?: bài không nêu rõ. Với HedgeGate, ``không huấn luyện'' chỉ áp cho LRM; cổng hồi quy logistic vẫn học một mô hình nhỏ.
+\end{minipage}
+\end{table}
+
+Một số kết quả lại đi ngược ý tưởng này. SearchHorizonBench~\cite{searchhorizon2026} thấy các bộ ước lượng bất định giải thích chưa tới 2\% phương sai của lợi ích tìm kiếm. VoS~\cite{vos2026} thấy độ bất định không xác định được bước nên can thiệp. Giả thuyết về lợi ích của việc tìm đúng lúc vì vậy chỉ mang tính thăm dò.
+
+Điểm mới của HedgeGate ở mức thấp đến vừa, vì gần như mọi thành phần đều có tiền lệ sát. Đến ngày rà soát, nhóm chưa thấy công trình đã công bố nào dùng từ do dự của LRM để kích hoạt tìm kiếm web, không huấn luyện, trong vòng lặp kiểu Search-o1. Đóng góp chính là phép thử có đối chứng ngẫu nhiên cho cơ chế này và thí nghiệm rẽ nhánh E3. Cổng chặn truy vấn gần trùng chỉ là phép tái lập hộp đen ý tưởng của Probe\&Prefill. Đợt rà soát có giới hạn, nên có thể còn bản thảo liên quan chưa được tìm thấy.
+
+% =====================================================================
+\section{Phương pháp HedgeGate}
+\label{sec:ch5-method}
+
+Khi một người giải bài viết ``có lẽ'' hay ``tôi không chắc'', đó thường là lúc nên tra cứu. Hình 1 của bài báo cho thấy LRM cũng dùng nhiều từ như vậy khi thiếu tri thức. Search-o1 để mô hình tự quyết định khi nào tìm, nhưng mô hình nền của nhóm rất ít khi tự tìm trên GPQA (Mục~\ref{sec:ch5-res-pilot}). HedgeGate (cổng tìm kiếm theo tín hiệu do dự) đọc chuỗi suy luận trong lúc mô hình đang viết. Khi mật độ từ do dự trong hai đoạn gần nhất vượt ngưỡng, HedgeGate chèn một câu gợi ý ngắn cùng thẻ \bsq{} còn mở để mô hình viết truy vấn. Thành phần thứ hai là cổng chặn truy vấn gần trùng. Mô hình được giữ nguyên và coi là hộp đen: không huấn luyện thêm, không đọc trọng số hay trạng thái ẩn.
+
+\begin{figure}[htbp]
+\centering
+\definecolor{chfivebox}{RGB}{242,245,252}
+\definecolor{chfivedec}{RGB}{255,238,220}
+\begin{tikzpicture}[>=stealth,
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, fill=chfivebox, text width=3.5cm, align=center, minimum height=0.95cm, inner sep=3pt},
+  dec/.style={draw, rounded corners=7pt, fill=chfivedec, text width=3.5cm, align=center, minimum height=0.95cm, inner sep=3pt},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+\node[box] (A1) at (0,0) {Câu hỏi và chỉ dẫn Search-o1};
+\node[box] (A2) at (0,-2.1) {Sinh tiếp tối đa $K=768$ token; dừng nếu mô hình đóng thẻ truy vấn};
+\node[dec] (A3) at (0,-4.3) {Khối dừng vì lý do gì?};
+\node[box] (A4) at (0,-6.6) {Trích đáp án cuối};
+\node[box] (B1) at (4.7,-6.6) {Tách đoạn tại dòng trống; tính điểm do dự $s_t$ trên cửa sổ hai đoạn};
+\node[dec] (B2) at (4.7,-9.0) {$s_t \geq \tau$ và các điều kiện an toàn đều thỏa?};
+\node[box] (B3) at (9.4,-9.0) {Cắt sau đoạn $t$; chèn câu gợi ý và thẻ mở truy vấn; mô hình viết truy vấn};
+\node[dec] (C1) at (9.4,-4.3) {Cổng gần trùng: $\max_j \cos(q,q_j) \geq 0.8$?};
+\node[box] (C2) at (9.4,-2.1) {Trùng: báo ``đã tìm''. Không trùng: tìm web và Reason-in-Documents};
+\draw[->, thick] (A1) -- (A2);
+\draw[->, thick] (A2) -- (A3);
+\draw[->, thick] (A3) -- node[lab, right, align=left] {kết thúc /\\hết ngân sách} (A4);
+\draw[->, thick] (A3) -- node[lab, above] {mô hình tự viết truy vấn} (C1);
+\draw[->, thick] (A3.south east) -- node[lab, right] {đủ 768 token} (B1.north west);
+\draw[->, thick] (B1) -- (B2);
+\draw[->, thick] (B2) -- node[lab, above] {có} (B3);
+\draw[->, thick] (B2.west) -- node[lab, above, pos=0.12] {không} (-2.45,-9.0) |- (A2.west);
+\draw[->, thick] (B3) -- node[lab, right] {truy vấn $q$} (C1);
+\draw[->, thick] (C1) -- (C2);
+\draw[->, thick] (C2) -- node[lab, above] {chèn khối kết quả} (A2);
+\end{tikzpicture}
+\caption{Vòng lặp HedgeGate cho một câu hỏi. Nút xanh là bước xử lý, nút cam là điểm quyết định. Nhánh ``mô hình tự viết truy vấn'' giữ nguyên như Search-o1; nhánh ``đủ 768 token'' là phần nhóm thêm vào.}
+\label{fig:ch5-hedgegate}
+\end{figure}
+
+Hình~\ref{fig:ch5-hedgegate} mô tả vòng lặp. Mã gốc sinh mỗi lượt liền một mạch cho tới khi mô hình đóng thẻ truy vấn hoặc kết thúc, nên không thể xen vào giữa chuỗi suy luận. Khi bật bộ kích hoạt, bộ điều phối sinh từng khối tối đa 768 token rồi chấm điểm các đoạn hoàn chỉnh trong khối. Nhờ vLLM~\cite{kwon2023vllm} lưu đệm tiền tố, máy chủ không phải xử lý lại toàn bộ văn bản đã gửi trước đó.
+
+\subsection{Tín hiệu do dự}
+\label{sec:ch5-signal}
+
+Tín hiệu chính là từ vựng của chuỗi suy luận. HedgeGate dùng ba lớp từ điển tiếng Anh, so khớp theo ranh giới từ và không phân biệt hoa thường:
+\begin{itemize}
+\item \emph{do dự nhận thức} (25 mẫu): ``perhaps'', ``maybe'', ``I think'', ``not sure''\ldots;
+\item \emph{kiểm tra} (11 mẫu, theo SELFDOUBT): ``check'', ``verify'', ``double-check''\ldots;
+\item \emph{phản tư} (7 mẫu): ``wait'', ``hmm'', ``alternatively''\ldots
+\end{itemize}
+Lớp phản tư được tách riêng vì tài liệu chưa thống nhất về vai trò của ``wait''~\cite{kim2026epistemic,trigreason2026}. Cách chia ba lớp vì vậy là một giả thuyết, được kiểm tra ở E2.
+
+Đoạn dài tự nhiên chứa nhiều từ hơn, nên HedgeGate dùng mật độ, tức số lần khớp trên 1\,000 từ:
+\begin{equation}
+h_c(w) = \frac{1000 \cdot n_c(w)}{\max\bigl(50,\ |w|\bigr)}, \qquad c \in \{\text{epi}, \text{ver}, \text{ref}\},
+\label{eq:ch5-density}
+\end{equation}
+với $n_c(w)$ là số lần khớp của lớp $c$ trong cửa sổ $w$, $|w|$ là số từ của cửa sổ, còn epi, ver và ref lần lượt chỉ ba lớp trên. Mẫu số tối thiểu 50 từ trong~\eqref{eq:ch5-density} tránh việc một đoạn rất ngắn chỉ có một chữ ``maybe'' đạt mật độ quá cao. Cửa sổ $w_t$ tại ranh giới sau đoạn $t$ gồm hai đoạn gần nhất, không tính khối kết quả tìm kiếm. HVR được tính lại trên cửa sổ:
+\begin{equation}
+\mathrm{HVR}(w) = \frac{h_{\text{epi}}(w)}{h_{\text{ver}}(w) + 1}.
+\label{eq:ch5-hvr}
+\end{equation}
+Theo~\eqref{eq:ch5-hvr}, HVR cao khi mô hình do dự nhiều mà ít tự kiểm tra.
+
+Tín hiệu thứ hai là độ bất định của phân phối token, với entropy xấp xỉ theo~\eqref{eq:ch2-entropy-topk} từ log-xác suất của năm token đứng đầu. Cộng thêm log-xác suất âm (NLL) của token được chọn và các đặc trưng ngữ cảnh như độ dài đoạn, mỗi ranh giới có một véc-tơ 20 đặc trưng.
+
+\subsection{Nhãn tự giám sát và cổng hồi quy logistic}
+\label{sec:ch5-lr}
+
+Biến thể đơn giản nhất dùng thẳng $s_t = h_{\text{epi}}(w_t)$ làm điểm. Biến thể thứ hai học hàm điểm từ 20 đặc trưng, với nhãn lấy từ chính hành vi của mô hình. Trong vết Search-o1 trên tập dev, $y_t = 1$ nếu ngay sau đoạn $t$ mô hình tự mở thẻ truy vấn, ngược lại $y_t = 0$. Đây chỉ là nhãn đại diện (proxy), vì lúc mô hình muốn tìm chưa chắc là lúc tìm có ích; E3 kiểm tra điểm này. Điểm $s_t$ là xác suất dự đoán $y_t = 1$ của mô hình hồi quy logistic (Mục~\ref{sec:ch2-metrics}) trên 20 đặc trưng đã chuẩn hóa. Mô hình được huấn luyện bằng scikit-learn với chính quy hóa L2 và trọng số lớp cân bằng, vì nhãn dương là thiểu số. Kiểm định chéo năm phần được chia theo câu hỏi. Các đoạn của cùng một vết rất giống nhau, nên nếu rơi vào cả hai phía sẽ làm AUROC cao giả tạo. Ngưỡng $\tau$ là phân vị 90 của điểm ngoài fold. Nhãn này có rủi ro rò rỉ, vì đoạn trước truy vấn tự phát thường báo trước ý định, ví dụ ``let me look this up''. Các hệ số lớn nhất của cổng vì vậy được kiểm tra lại ở phần kết quả.
+
+\subsection{Chính sách kích hoạt và các đối chứng}
+\label{sec:ch5-policy}
+
+Bộ kích hoạt chỉ bật khi $s_t \geq \tau$ và các điều kiện an toàn đều thỏa. Phải qua ít nhất 600 token kể từ lần tìm gần nhất (thời gian chờ). Mỗi câu có tối đa 3 lần kích hoạt. Mô hình chưa viết đáp án và không đang viết dở truy vấn. Thời gian chờ và việc không kích hoạt trong phần trả lời được mượn từ UGL. Khi kích hoạt tại đoạn $t$, phần văn bản sau đoạn $t$ bị bỏ. Bộ điều phối nối câu gợi ý cố định \emph{``Hmm, I am not fully certain about this. Let me verify it with a quick search.''} (Mục~\ref{sec:plA-hint}) cùng thẻ \bsq{}. Mô hình được gọi thêm một lần ngắn, tối đa 64 token, để viết truy vấn. Nếu truy vấn rỗng, chuỗi được khôi phục về trước câu gợi ý.
+
+Để tách lợi ích của \emph{thời điểm} tìm khỏi lợi ích của việc tìm \emph{nhiều hơn}, HedgeGate được so với các bộ kích hoạt đối chứng có cùng điều kiện an toàn. Đối chứng chính là bộ \emph{ngẫu nhiên}, kích hoạt ở mỗi ranh giới với xác suất $p$ cố định. Ba đối chứng mô tả kích hoạt theo chu kỳ như IRCoT~\cite{trivedi2023ircot}, sau ``wait'' như START, hoặc khi từ do dự lặp lại qua nhiều đoạn như TrigReason.
+
+Tham số được hiệu chỉnh bằng mô phỏng ngoại tuyến trên vết Search-o1 của tập dev, sao cho trung bình có khoảng một lần kích hoạt mỗi câu. Với GPQA, điểm được chọn là $h_{\text{epi}}$ vì có AUROC tốt nhất (Mục~\ref{sec:ch5-res-e2}). Ngưỡng tương ứng là $\tau = 36.4$ từ trên 1\,000 từ (phân vị 95), còn đối chứng ngẫu nhiên có $p = 0.0232$. Trên hỏi đáp, Qwen3 thường kết thúc phần suy nghĩ sớm hoặc tự tìm ngay từ đầu. Trong mô phỏng, HedgeGate chỉ kích hoạt 0.14 lần mỗi câu, kể cả với ngưỡng thấp nhất. Cùng với hạn nộp, đây là lý do E4 chỉ chạy trên GPQA.
+
+\subsection{Cổng chặn truy vấn gần trùng}
+\label{sec:ch5-gate}
+
+Mã gốc chỉ chặn truy vấn trùng khít với một truy vấn đã tìm. Cổng của nhóm chặn cả truy vấn gần trùng. Mỗi truy vấn được chuẩn hóa rồi biểu diễn bằng véc-tơ đếm các chuỗi ký tự con dài 3 đến 5. Truy vấn mới bị chặn nếu độ tương tự cosine với một truy vấn đã tìm đạt từ 0.8 trở lên. Truy vấn bị chặn nhận thông báo ``đã tìm'' như mã gốc, không tốn lượt tìm và lượt tinh lọc. Cách biểu diễn này chịu được đảo trật tự từ, nhưng có thể chặn nhầm hai truy vấn chỉ khác một con số. Ngưỡng 0.8 chưa được tinh chỉnh.
+
+% =====================================================================
+\section{Thiết kế thực nghiệm}
+\label{sec:ch5-design}
+
+Dữ liệu, cách chia tập, công cụ tìm kiếm và tham số sinh giống Chương~\ref{chapter:Reproduction} (Mục~\ref{sec:ch4-setup}). Mô hình nền là Qwen3-14B-AWQ ở chế độ suy nghĩ, chọn sau ba lượt chạy thử (Mục~\ref{sec:ch5-res-pilot}). Tập dev gồm 129 câu (49 câu GPQA và 80 câu hỏi đáp), dùng để khai phá tín hiệu và hiệu chỉnh tham số. Mọi ngưỡng được cố định trước khi chạy tập kiểm tra.
+
+\subsection{E2: độ hợp lệ của tín hiệu}
+\label{sec:ch5-e2}
+
+E2 dùng lại vết suy luận của E1 nên không tốn thêm GPU. Câu hỏi thứ nhất là tín hiệu do dự có báo trước câu trả lời sai hay không. AUROC được tính ở mức câu trên vết suy luận trực tiếp, với độ dài vết làm mốc so sánh. Câu hỏi thứ hai là tín hiệu có báo trước lần mô hình tự tìm hay không. AUROC được tính ở mức đoạn với nhãn $y_t$ trên vết Search-o1. Một nghiên cứu sự kiện (event study) bổ sung bằng cách tính mật độ do dự ở các đoạn quanh mỗi truy vấn tự phát.
+
+\subsection{E3: thí nghiệm can thiệp rẽ nhánh}
+\label{sec:ch5-e3}
+
+Nhãn tự giám sát chỉ cho biết mô hình \emph{muốn} tìm ở đâu, chưa cho biết tìm ở đó có \emph{ích} hay không. E3 kiểm tra điều này bằng can thiệp: áp cùng một thao tác ``ép tìm'' ở nơi mô hình đang do dự và ở nơi nó không do dự. Từ mỗi vết Search-o1 trên tập dev, E3 chọn hai ranh giới đoạn trong 70\% đầu của đầu ra. Ranh giới \emph{cao} là nơi $h_{\text{epi}}$ lớn nhất. Ranh giới \emph{thấp} được chọn ngẫu nhiên trong các đoạn có điểm không vượt trung vị. Từ tiền tố tại mỗi ranh giới, nhánh ``cont'' sinh tiếp bình thường, còn nhánh ``force'' chèn câu gợi ý và thẻ \bsq{} như một lần kích hoạt. Đại lượng cần ước lượng là hiệu ứng tương tác trên độ đúng cuối cùng:
+\begin{equation}
+\Delta = \bigl(\mathrm{Acc}^{\text{cao}}_{\text{force}} - \mathrm{Acc}^{\text{cao}}_{\text{cont}}\bigr) - \bigl(\mathrm{Acc}^{\text{thấp}}_{\text{force}} - \mathrm{Acc}^{\text{thấp}}_{\text{cont}}\bigr).
+\label{eq:ch5-interaction}
+\end{equation}
+Theo~\eqref{eq:ch5-interaction}, $\Delta > 0$ nghĩa là ép tìm ở chỗ do dự có lợi hơn ép tìm ở chỗ không do dự. Vì cùng một thao tác được áp ở cả hai nơi, thí nghiệm tách được ``tìm đúng lúc'' khỏi ``tìm nhiều hơn''. Khoảng tin cậy lấy bằng bootstrap theo câu hỏi, giá trị $p$ lấy bằng kiểm định hoán vị đổi dấu. Do hạn nộp, E3 chỉ chạy trên 16 câu GPQA dev, mỗi nhánh một mẫu, nên chỉ là phân tích thăm dò.
+
+\subsection{E4: thử nghiệm trực tuyến}
+\label{sec:ch5-e4}
+
+E4 so ba nhánh trên tập kiểm tra: Search-o1 (lượt chạy của E1), HedgeGate với biến thể tốt nhất trên dev và đối chứng ngẫu nhiên có cùng số lần kích hoạt kỳ vọng. Hai nhánh sau đều kèm cổng gần trùng. Thiết kế ban đầu có bốn phép so sánh xác nhận, trên GPQA và trên hỏi đáp. Do hạn nộp, E4 chỉ chạy trên 50 câu đầu của tập kiểm tra GPQA, nên họ kiểm định còn hai phép so sánh. Ba đối chứng mô tả chưa được chạy.
+
+\subsection{Chỉ số đánh giá và kiểm định}
+\label{sec:ch5-metrics}
+
+Chất lượng được đo bằng độ chính xác (Pass@1). Chi phí gồm số lần tìm, số token và thời gian. Chỉ số tổng hợp thứ nhất là số token trên mỗi câu đúng (tokens per correct, TPC)~\cite{xie2026oversearching}:
+\begin{equation}
+\mathrm{TPC} = \frac{\overline{T}_{\text{sinh}} + \overline{T}_{\text{tinh lọc}}}{\mathrm{Acc}},
+\label{eq:ch5-tpc}
+\end{equation}
+với $\overline{T}_{\text{sinh}}$ và $\overline{T}_{\text{tinh lọc}}$ là số token trung bình mỗi câu do chuỗi chính và do bộ tinh lọc sinh ra. Chỉ số thứ hai là năng suất công cụ~\cite{wang2025otc}, tức số câu đúng chia cho số lần tìm.
+
+Mọi so sánh đều ghép cặp theo câu hỏi, dùng McNemar chính xác, bootstrap ghép cặp và thủ tục Holm như ở Mục~\ref{sec:ch2-metrics}. Số lần tìm được so bằng kiểm định Wilcoxon dấu-hạng. Do cỡ mẫu nhỏ, nửa độ rộng khoảng tin cậy 95\% của hiệu độ chính xác trên 50 câu vào khoảng 12.4 điểm phần trăm, nếu 20\% số câu là cặp bất đồng. HedgeGate chỉ được coi là ``không kém hơn'' Search-o1 khi cận dưới của khoảng tin cậy lớn hơn $-5$ điểm.
+
+\subsection{Giả thuyết đăng ký trước}
+\label{sec:ch5-hyp}
+
+Các giả thuyết dưới đây được viết ra trước khi có kết quả.
+\begin{enumerate}[label=H\arabic*.]
+\item Mật độ do dự nhận thức trong vết suy luận trực tiếp cao hơn ở câu trả lời sai (AUROC mức câu có khoảng tin cậy nằm trên 0.5).
+\item Trên mô hình nền mới, bốn từ của Hình 1 vẫn xuất hiện ở Search-o1 ít hơn ở suy luận trực tiếp (Wilcoxon ghép cặp).
+\item Mật độ do dự ngay trước một truy vấn tự phát cao hơn ở các vị trí khác.
+\item (Thăm dò) Ép tìm ở ranh giới điểm cao có lợi hơn ở ranh giới điểm thấp, tức $\Delta > 0$.
+\item HedgeGate chính xác ít nhất bằng Search-o1 và chính xác hơn đối chứng ngẫu nhiên.
+\item Cổng gần trùng giảm số lần tìm, trong khi cận dưới khoảng tin cậy của hiệu độ chính xác vẫn trên $-5$ điểm.
+\item (Thăm dò) Trên AIME24 và AMC23, bộ kích hoạt theo từ do dự hiếm khi bật.
+\end{enumerate}
+Quy tắc chuyển hướng cũng được cố định trước. Nếu trên dev, đặc trưng tốt nhất có AUROC không quá 0.55 cho cả hai nhãn, hoặc dưới 50\% lần kích hoạt cho ra truy vấn, nhóm sẽ chuyển sang Search-o1-Lite.
+
+% =====================================================================
+\section{Kết quả}
+\label{sec:ch5-results}
+
+Mọi con số và bảng số liệu trong mục này được tính và sinh tự động từ bản ghi của các lượt chạy.
+
+\subsection{Pilot và chọn mô hình nền}
+\label{sec:ch5-res-pilot}
+
+Ba lượt chạy thử (pilot) dùng Qwen3 bản AWQ cỡ 4B, 8B và 14B trên cùng 12 câu GPQA và 12 câu Bamboogle của tập dev. Bảng~\ref{tab:ch5-pilot} tóm tắt kết quả trên GPQA. Với 12 câu, độ chính xác chỉ dùng để kiểm tra đường ống chạy đúng.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption[Kết quả ba lượt chạy thử (pilot)]{Kết quả ba lượt chạy thử (pilot) trên 12 câu GPQA của tập dev. Độ chính xác ghi dạng số câu đúng trên 12. Số trong ngoặc ở cột Search-o1 là số câu có truy vấn tự phát, ở cột HedgeGate là số lần kích hoạt.}
+\label{tab:ch5-pilot}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Mô hình} & \makecell{\textbf{Bộ nhớ}\\\textbf{KV}\\\textbf{(token)}} & \makecell{\textbf{Chuỗi}\\\textbf{32k}\\\textbf{đồng thời}} & \makecell{\textbf{Thông}\\\textbf{lượng}\\\textbf{(token/s)}} & \makecell{\textbf{Trực}\\\textbf{tiếp}} & \makecell{\textbf{Search-o1}\\\textbf{(có truy}\\\textbf{vấn)}} & \makecell{\textbf{HedgeGate}\\\textbf{(kích}\\\textbf{hoạt)}} & \makecell{\textbf{Phút chạy}\\\textbf{Search-o1/}\\\textbf{HedgeGate}} \\
+\midrule
+Qwen3-4B & 158\,720 & 4.84 & 87.5 & 9/12 & 10/12 (0) & 7/12 (32) & 6.1 / 26.6 \\
+Qwen3-8B & 135\,168 & 4.12 & 81.7 & 9/12 & 7/12 (2) & 8/12 (33) & 9.1 / 24.3 \\
+Qwen3-14B & 96\,256 & 2.94 & 64.8 & 10/12 & 10/12 (3) & 10/12 (34) & 12.2 / 35.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mục đích chính của pilot là quan sát hành vi. Trên GPQA, Qwen3 rất ít khi tự tìm, trong khi trên Bamboogle có 8 đến 10 trên 12 câu có truy vấn. Mô hình biết tìm khi câu hỏi là tra cứu sự kiện, nhưng gần như bỏ qua công cụ với câu hỏi chuyên môn. HedgeGate nhắm vào đúng khoảng trống này. Mọi lần kích hoạt đều cho ra truy vấn không rỗng. Đổi lại, lượt HedgeGate chạy lâu gấp 2.7 đến 4.4 lần Search-o1 cùng cỡ. Qwen3-14B-AWQ được chọn với lý do nêu ở Mục~\ref{sec:ch4-model}. Pilot cũng phát hiện lỗi MediaWiki API từ chối các yêu cầu gửi quá dày; lỗi này được sửa trước E1 (Mục~\ref{sec:ch4-search}).
+
+\subsection{Độ hợp lệ của tín hiệu (E2)}
+\label{sec:ch5-res-e2}
+
+Bảng~\ref{tab:ch5-signal} cho AUROC của từng đặc trưng với hai nhãn, tính riêng cho GPQA và cho bốn bộ hỏi đáp gộp.
+
+\input{So_lieu/ch5_signal_table}
+
+H1 được ủng hộ, nhưng yếu hơn con số thô gợi ý. Trên cả GPQA và hỏi đáp, $h_{\text{epi}}$ phân biệt câu sai tốt hơn ngẫu nhiên, với AUROC trên GPQA gần con số 0.751 của SELFDOUBT. Tuy vậy, riêng độ dài vết đã đạt gần mức đó. Phần từ do dự thêm vào so với độ dài chỉ cỡ 0.05 AUROC, chưa đủ để khẳng định khác 0.
+
+H3 cho hai kết quả trái ngược. Trên GPQA chỉ có 8 đoạn dương trong 2\,825 đoạn; $h_{\text{epi}}$ đạt AUROC cao nhất nhưng khoảng tin cậy rất rộng. Trên hỏi đáp có 86 đoạn dương. Ở đó $h_{\text{epi}}$ gần như không mang tín hiệu, còn entropy làm tốt hơn. Cổng hồi quy logistic đạt 0.91 trên hỏi đáp, nhưng hai hệ số lớn nhất là số token kể từ lần tìm gần nhất và độ dài đoạn. Nói cách khác, trên hỏi đáp mô hình tự tìm ở những vị trí đoán được theo cấu trúc, không phải sau khi do dự. Trên GPQA, ba hệ số lớn nhất của cổng là entropy, độ dài đoạn và $h_{\text{epi}}$.
+
+Nghiên cứu sự kiện cho kết luận tương tự. Trên GPQA, mật độ do dự nhận thức tăng từ khoảng 10 lên 15.4 từ trên 1\,000 từ ở đoạn liền trước truy vấn, rồi giảm còn 2.2 sau khi có kết quả. Trên hỏi đáp không có đỉnh nào trước truy vấn. Với H2, Search-o1 có ít ``wait'' ($p = 0.004$) và ``alternatively'' ($p = 0.041$) hơn suy luận trực tiếp, nhưng phần giảm này chủ yếu do đầu ra ngắn hơn (Mục~\ref{sec:ch4-fig1}). Quy tắc chuyển hướng không bị kích hoạt.
+
+\subsection{Thí nghiệm can thiệp (E3)}
+\label{sec:ch5-res-e3}
+
+Theo Bảng~\ref{tab:ch5-e3}, ép tìm có lợi ở cả hai loại ranh giới, nhiều hơn ở ranh giới do dự cao. Hiệu ứng tương tác $\Delta = +6.2$ điểm cùng chiều với H4. Tuy nhiên, với 16 câu, khoảng tin cậy rất rộng và $p = 1.0$. H4 vì vậy không được xác nhận.
+
+\input{So_lieu/ch5_e3_table}
+
+\subsection{Thử nghiệm trực tuyến (E4)}
+\label{sec:ch5-res-e4}
+
+Theo Bảng~\ref{tab:ch5-e4}, HedgeGate hơn Search-o1 4 điểm, gồm 8 câu chỉ HedgeGate đúng và 6 câu chỉ Search-o1 đúng. Khoảng tin cậy chứa 0 và cận dưới $-10$ thấp hơn biên $-5$ điểm, nên H5 không được xác nhận. So với đối chứng ngẫu nhiên, HedgeGate hơn 8 điểm, nhưng $p$ sau hiệu chỉnh Holm là 0.44.
+
+\input{So_lieu/ch5_e4_table}
+
+Nhánh ngẫu nhiên tìm nhiều hơn HedgeGate nhưng có độ chính xác thấp hơn cả Search-o1. Xu hướng này phù hợp với giả thuyết rằng tìm thêm ở chỗ tùy ý không giúp ích, còn tìm thêm ở chỗ mô hình do dự thì không gây hại. Với 50 câu, đây chỉ là xu hướng cần kiểm chứng thêm.
+
+Kết quả có một điểm lệch so với thiết kế: khi chạy thật, HedgeGate kích hoạt ít hơn hẳn nhánh ngẫu nhiên, dù mô phỏng nhắm cùng một lần mỗi câu. Lời giải thích hợp lý nhất là sau khi có kết quả tìm kiếm, chuỗi suy luận ít do dự hơn, đúng như mức giảm mật độ sau truy vấn ở E2. Phép so với đối chứng ngẫu nhiên vì thế không cân bằng hoàn toàn về số lần tìm.
+
+\subsection{Chi phí}
+\label{sec:ch5-res-cost}
+
+Theo Bảng~\ref{tab:ch5-cost}, chuỗi chính của HedgeGate dài gần bằng Search-o1. Chi phí tăng chủ yếu ở token đầu vào của Reason-in-Documents (khoảng 3.3 lần) và ở số lời gọi mô hình, do sinh theo khối và do có thêm lần tìm. Tính trên mỗi câu đúng, TPC của HedgeGate chỉ cao hơn Search-o1 khoảng 6.6\%, vì độ chính xác cao hơn bù một phần chi phí.
+
+\input{So_lieu/ch5_cost_table}
+
+H6 chưa kiểm định được, vì biến thể chỉ bật cổng chưa được chạy. Do đó chưa thể tách phần tiết kiệm do cổng khỏi phần chi phí tăng do kích hoạt. Các lượt chạy hoàn tất dùng tổng cộng 26.3 giờ phiên GPU (hai T4).
+
+% =====================================================================
+\section{Thảo luận}
+\label{sec:ch5-discussion}
+
+Bảng~\ref{tab:ch5-verdict} đối chiếu kết quả với các giả thuyết đăng ký trước. Các giả thuyết về tín hiệu được ủng hộ có điều kiện. Các giả thuyết về can thiệp có kết quả cùng chiều nhưng không có ý nghĩa thống kê.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Đối chiếu kết quả với các giả thuyết đăng ký trước}
+\label{tab:ch5-verdict}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Giả thuyết} & \textbf{Kết quả chính} & \textbf{Đánh giá} \\
+\midrule
+H1 & AUROC 0.74 và 0.72; độ dài vết 0.69 và 0.67 & Ủng hộ yếu \\
+H2 & Giảm với ``wait'', ``alternatively'' & Ủng hộ một phần \\
+H3 & AUROC 0.80 (GPQA), 0.54 (hỏi đáp) & Ủng hộ trên GPQA \\
+H4 & $\Delta = +6.2$ điểm, $p = 1.0$ & Cùng chiều, chưa xác nhận \\
+H5 & +4 và +8 điểm; $p$ Holm 0.79 và 0.44 & Cùng chiều, chưa xác nhận \\
+H6, H7 & Chưa chạy các nhánh cần thiết & Chưa kiểm định \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trên GPQA, ước lượng điểm của ba thí nghiệm chỉ về cùng một hướng. Tín hiệu do dự báo trước những lần hiếm hoi mô hình tự tìm (E2). Ép tìm ở chỗ do dự cao có lợi hơn ở chỗ do dự thấp (E3). HedgeGate hơn cả Search-o1 lẫn đối chứng ngẫu nhiên vốn tìm nhiều hơn nó (E4). Một cách giải thích hợp lý là với câu hỏi chuyên môn, Qwen3 thiếu tri thức nhưng ít khi tự tìm. Từ do dự khi đó đánh dấu được một phần những chỗ thiếu tri thức. Trên hỏi đáp nhiều bước, mô hình đã tự tìm từ sớm nên tín hiệu do dự không còn chỗ phát huy.
+
+Kết quả cần được đọc cùng bốn hạn chế. Thứ nhất, cỡ mẫu nhỏ nên mọi hiệu đều có khoảng tin cậy chứa 0 và chưa có ý nghĩa thống kê; chỉ nói được về chiều của hiệu. Thứ hai, nhãn tự giám sát chỉ là nhãn đại diện với 8 nhãn dương trên GPQA. Thứ ba, bộ từ do dự phụ thuộc mô hình; Qwen3 dùng ``perhaps'' ít hơn nhiều so với QwQ-32B-Preview (Mục~\ref{sec:ch4-fig1}). Thứ tư, HedgeGate cần máy chủ cho phép nối văn bản vào giữa phần suy nghĩ, điều mà các API giấu phần suy nghĩ không cho phép. Cuối cùng, trên GPQA, suy luận trực tiếp vẫn tốt hơn mọi nhánh có tìm kiếm (Bảng~\ref{tab:ch5-e4}). Với Qwen3-14B, việc có nên tìm kiếm cho loại câu hỏi này vẫn chưa có câu trả lời chắc chắn.
+
+% =====================================================================
+\section{Hướng tiếp theo}
+\label{sec:ch5-next}
+
+Việc gần nhất là chạy nốt phần E4 còn thiếu (bốn bộ hỏi đáp, ba đối chứng mô tả, biến thể chỉ bật cổng) và tăng số câu của E3. Bốn hướng khác cũng dùng lại được bản cài đặt hiện có.
+
+\textbf{Học tăng cường thu nhỏ.} Một mô hình cỡ 1.5B được huấn luyện bằng GRPO (Mục~\ref{sec:ch2-rl}) với LoRA, phần thưởng F1 và môi trường BM25~\cite{robertson2009bm25} chạy trên CPU. Theo s3, khoảng 2\,400 mẫu đã đủ để huấn luyện phần tìm kiếm~\cite{jiang2025s3}. Câu hỏi cần trả lời là huấn luyện có giúp mô hình tìm đúng lúc hơn chỉ dẫn hay không.
+
+\textbf{Search-o1-Lite.} Reason-in-Documents là phần chi phí tăng nhiều nhất của HedgeGate (Bảng~\ref{tab:ch5-cost}). Hướng này thay bước đó bằng một bộ chọn câu hoặc một mô hình nhỏ như LongRefiner~\cite{jin2025longrefiner}.
+
+\textbf{Tiếng Việt.} Với VIMQA và UIT-ViQuAD 2.0, các biến cần kiểm soát là ngôn ngữ truy vấn, nguồn tìm kiếm và ngôn ngữ của phần suy nghĩ. Hàm chuẩn hóa EM/F1 của mã gốc bỏ mạo từ tiếng Anh, nên cần thay bằng chuẩn hóa Unicode và F1 theo âm tiết.
+
+\textbf{Công cụ chạy mã Python.} Phần đáng nghiên cứu là định tuyến theo lớp từ. Từ thuộc lớp kiểm tra (``recompute'') gợi ý mô hình muốn tính lại, nên phù hợp với chạy mã. Từ do dự nhận thức gợi ý mô hình thiếu một sự kiện, nên phù hợp với tìm kiếm. Có thể đánh giá trên AIME24, AMC23 và MATH500~\cite{lightman2024verify}.
+
+\end{document}

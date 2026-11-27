@@ -1,0 +1,236 @@
+% =====================================================================
+% Phu luc F: Nghien cuu tinh huong (Case Study) -- trang 16-19 ban goc
+% Bang 5 (GPQA), Bang 6 (AMC2023), Bang 7 (HotpotQA)
+% =====================================================================
+\section{Nghiên cứu tình huống}\label{app:F}
+
+Bảng~\ref{tab:5}, \ref{tab:6} và~\ref{tab:7} lần lượt trình bày ví dụ về đầu ra mà mô hình Search-o1 của chúng tôi sinh ra trên các bộ dữ liệu GPQA, AMC2023 và HotpotQA. Truy vấn tìm kiếm do mô hình sinh ra được đặt giữa \qbox{<|begin\_search\_query|>} và \qbox{<|end\_search\_query|>}, còn kết quả tìm kiếm đã tinh lọc được đặt giữa \rbox{<|begin\_search\_result|>} và \rbox{<|end\_search\_result|>}. Chúng tôi nhận thấy cơ chế Reason-in-Documents của mình cung cấp thông tin mạch lạc, đáp ứng hiệu quả nhu cầu thông tin ở bước suy luận hiện tại của mô hình, đồng thời tích hợp liền mạch với quá trình suy luận trước đó.
+
+% Giu dung so hieu Bang 5--7 nhu ban goc (Bang 1--4 nam o Muc 4).
+\setcounter{table}{4}
+
+% ---------------------------------------------------------------------
+% Bang 5: GPQA
+% ---------------------------------------------------------------------
+\refstepcounter{table}\phantomsection\label{tab:5}
+\begin{casebox}{Bảng~\thetable: Một ví dụ của Search-o1 trên bộ dữ liệu GPQA, trong đó các ký hiệu đặc biệt dùng trong truy vấn tìm kiếm và kết quả tìm kiếm lần lượt được đánh dấu bằng \qbox{khung xanh lá} và \rbox{khung xanh dương}.}
+\tcbsubtitle[colback=gray!15,colupper=black,colframe=black!60,boxrule=0.4pt,fontupper=\bfseries\small]{Ví dụ \#1 từ bộ dữ liệu GPQA}
+
+\textbf{Câu hỏi:}
+
+trans-cinnamaldehyde được xử lý bằng methylmagnesium bromide, tạo thành sản phẩm 1.
+
+1 được xử lý bằng pyridinium chlorochromate, tạo thành sản phẩm 2.
+
+3 được xử lý bằng (dimethyl(oxo)-l6-sulfaneylidene)methane trong DMSO ở nhiệt độ cao, tạo thành sản phẩm 3.\ndn{Câu hỏi được giữ nguyên văn như trong bài báo gốc, kể cả số ``3'' ở đầu dòng này và cách viết ``l6'' (tức $\lambda^6$) trong tên hợp chất.}
+
+có bao nhiêu nguyên tử carbon trong sản phẩm 3? Các lựa chọn:
+
+(A) 10
+
+(B) 11
+
+(C) 14
+
+(D) 12
+
+\textbf{Đáp án gán nhãn:}
+
+B
+
+\tcbsubtitle[colback=gray!15,colupper=black,colframe=black!60,boxrule=0.4pt,fontupper=\bfseries\small]{Đầu ra của mô hình Search-o1}
+
+Được rồi, vậy là tôi có một bài toán về một số phản ứng hóa học, và tôi cần xác định xem sản phẩm cuối cùng, tức sản phẩm 3, có bao nhiêu nguyên tử carbon. Hãy phân tích từng bước một.
+
+Đầu tiên, ta có trans-cinnamaldehyde, và chất này được xử lý bằng methylmagnesium bromide để tạo thành sản phẩm 1. Tôi biết methylmagnesium bromide là một thuốc thử Grignard, có tính ái nhân (nucleophilic) và thường cộng vào các hợp chất carbonyl. Vậy thì trans-cinnamaldehyde có nhóm carbonyl, đúng không? Đây là một aldehyde, nên có liên kết C=O. Thuốc thử Grignard hẳn sẽ tấn công vào nguyên tử carbon của nhóm carbonyl, gắn thêm nhóm methyl và biến aldehyde thành alcohol, tôi nghĩ vậy. Nhưng để tôi kiểm tra cho chắc.
+
+Khoan đã, có lẽ tôi nên tra cứu xem chính xác điều gì xảy ra khi thuốc thử Grignard phản ứng với aldehyde. Để tôi thử tìm kiếm điều này.
+
+{\raggedright \qbox{<|begin\_search\_query|>}phản ứng của thuốc thử grignard với aldehyde\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Cho thuốc thử Grignard phản ứng với aldehyde sẽ tạo thành alcohol bậc hai, đồng thời gắn thêm một nguyên tử carbon từ thuốc thử Grignard. Do đó, nếu trans-cinnamaldehyde (9 nguyên tử carbon) phản ứng với methylmagnesium bromide (1 nguyên tử carbon), sản phẩm thu được (sản phẩm 1) sẽ có 10 nguyên tử carbon. Bước proton hóa tiếp theo để tạo sản phẩm 2 và các phản ứng sau đó để tạo sản phẩm 3 không làm thay đổi số nguyên tử carbon, với giả định không có nguyên tử carbon nào được thêm vào hay bị loại bỏ trong các bước này. Vì vậy, sản phẩm 3 hẳn có 10 nguyên tử carbon.\rbox{<|end\_search\_result|>}
+
+Hừm, theo thông tin này, sản phẩm 1 hẳn có 10 nguyên tử carbon: xuất phát từ trans-cinnamaldehyde có 9 nguyên tử carbon, cộng thêm nhóm methyl từ thuốc thử Grignard, tức là thêm một nguyên tử carbon nữa. Điều đó hợp lý.
+
+Tiếp theo, sản phẩm 1 được xử lý bằng pyridinium chlorochromate để tạo thành sản phẩm 2. Pyridinium chlorochromate (PCC) được dùng cho các phản ứng oxi hóa, đặc biệt là oxi hóa alcohol bậc một thành aldehyde hoặc alcohol bậc hai thành ketone. Vì sản phẩm 1 là một alcohol bậc hai (từ bước trước), PCC hẳn sẽ oxi hóa nó thành ketone. Một lần nữa, bước này hẳn không làm thay đổi số nguyên tử carbon mà chỉ thay đổi nhóm chức.
+
+\ldots
+
+Hoặc cũng có thể trans-cinnamaldehyde ban đầu có nhiều hoặc ít nguyên tử carbon hơn tôi nghĩ. Để tôi xác nhận lại cấu trúc của nó.
+
+{\raggedright \qbox{<|begin\_search\_query|>}cấu trúc của trans-cinnamaldehyde\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Trans-cinnamaldehyde, còn gọi là (E)-cinnamaldehyde, có công thức phân tử C9H8O. Hợp chất này gồm một vòng phenyl nối với một nhóm propenal thông qua một liên kết đôi, tạo thành một hệ liên hợp khiến phân tử có cấu trúc phẳng. Cấu trúc này gồm 9 nguyên tử carbon, 8 nguyên tử hydrogen và 1 nguyên tử oxygen, trong đó các nhóm chức cho thấy khả năng phản ứng của hợp chất trong các biến đổi hóa học.\rbox{<|end\_search\_result|>}
+
+Đúng vậy, đã xác nhận: trans-cinnamaldehyde có 9 nguyên tử carbon.
+
+Bây giờ, phản ứng với methylmagnesium bromide, chất cung cấp một nhóm methyl (-CH3), sẽ thêm một nguyên tử carbon, khiến sản phẩm 1 có 10 nguyên tử carbon.
+
+Sau đó, phản ứng oxi hóa bằng PCC để chuyển alcohol thành ketone không làm thay đổi khung carbon, nên sản phẩm 2 vẫn có 10 nguyên tử carbon.
+
+\ldots
+
+Do đó, xuất phát từ 9 nguyên tử carbon trong trans-cinnamaldehyde, thêm một nguyên tử carbon từ thuốc thử Grignard thành 10, rồi thêm một nguyên tử carbon nữa trong phản ứng cyclopropan hóa thành 11.
+
+Vậy, đáp án cuối cùng là $\boxed{B}$
+\end{casebox}
+
+% ---------------------------------------------------------------------
+% Bang 6: AMC2023
+% ---------------------------------------------------------------------
+\refstepcounter{table}\phantomsection\label{tab:6}
+\begin{casebox}{Bảng~\thetable: Một ví dụ của Search-o1 trên bộ dữ liệu AMC2023, trong đó các ký hiệu đặc biệt dùng trong truy vấn tìm kiếm và kết quả tìm kiếm lần lượt được đánh dấu bằng \qbox{khung xanh lá} và \rbox{khung xanh dương}.}
+\tcbsubtitle[colback=gray!15,colupper=black,colframe=black!60,boxrule=0.4pt,fontupper=\bfseries\small]{Ví dụ \#2 từ bộ dữ liệu AMC2023}
+
+\textbf{Câu hỏi:}
+
+Tồn tại duy nhất một dãy số nguyên $a_1, a_2, \cdots a_{2023}$ sao cho
+\[
+\tan 2023x = \frac{a_1 \tan x + a_3 \tan^3 x + a_5 \tan^5 x + \cdots + a_{2023} \tan^{2023} x}{1 + a_2 \tan^2 x + a_4 \tan^4 x \cdots + a_{2022} \tan^{2022} x}
+\]
+bất cứ khi nào $\tan 2023x$ xác định. Hỏi $a_{2023}$ bằng bao nhiêu?
+
+\textbf{Đáp án gán nhãn:}
+
+-1
+
+\tcbsubtitle[colback=gray!15,colupper=black,colframe=black!60,boxrule=0.4pt,fontupper=\bfseries\small]{Đầu ra của mô hình Search-o1}
+
+Được rồi, vậy là tôi có bài toán này liên quan đến các đẳng thức lượng giác, cụ thể là hàm tang. Phương trình đã cho là:
+
+\ldots
+
+Và tôi cần tìm giá trị của $a_{2023}$.
+
+Trước hết, tôi biết có các công thức góc bội cho hàm tang, nhưng tôi không chắc có công thức trực tiếp nào cho một bội số lớn như 2023 hay không. Có thể có một công thức tổng quát biểu diễn $\tan nx$ theo $\tan x$, và có lẽ bài toán này đang hỏi về các hệ số trong khai triển đó.
+
+\ldots
+
+Khoan đã, tôi nhớ rằng tang của góc bội có thể được biểu diễn bằng các đa thức Bernoulli hoặc thứ gì đó tương tự, nhưng tôi không chắc. Có lẽ tôi cần tìm kiếm một công thức tổng quát cho $\tan nx$.
+
+Để tôi thử tìm kiếm ``công thức góc bội của hàm tang'' xem có biểu thức tổng quát nào không.
+
+{\raggedright \qbox{<|begin\_search\_query|>}công thức góc bội của hàm tang\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Công thức truy hồi cho $\tan(n\theta)$ là:
+\[
+\tan(n\theta) = \frac{\tan[(n-1)\theta] + \tan\theta}{1 - \tan[(n-1)\theta]\tan\theta}
+\]
+Công thức này có thể được dùng lặp lại để tính $\tan(n\theta)$ với mọi số nguyên $n$, nhờ đó đặc biệt hữu ích với các giá trị $n$ lớn, chẳng hạn $n=2023$ như gặp trong bài toán. Cách tiếp cận này tránh phải trực tiếp suy ra các biểu thức đa thức bậc cao vốn phức tạp, đồng thời tận dụng công thức cộng của hàm tang theo từng bước.\rbox{<|end\_search\_result|>}
+
+Được rồi, vậy là có một công thức truy hồi cho $\tan(n\theta)$:
+\[
+\tan(n\theta) = \frac{\tan[(n-1)\theta] + \tan\theta}{1 - \tan[(n-1)\theta]\tan\theta}
+\]
+Công thức này có vẻ hữu ích, đặc biệt với $n$ lớn như 2023. Nhưng tôi không chắc làm thế nào để áp dụng truy hồi đến tận 2023 mà không phải đi qua từng bước, điều vốn không khả thi trong thực tế.
+
+Có lẽ có một biểu thức tổng quát cho $\tan(nx)$ theo $\tan(x)$ dưới dạng một hàm hữu tỉ.
+
+\ldots
+
+Xét $n = 1$:
+\[
+\tan x = \frac{a_1 \tan x}{1} \implies a_1 = 1
+\]
+Với $n = 3$, $a_3 = -1$
+
+Với $n = 5$, $a_5 = 1$
+
+Vậy có vẻ $a_n = (-1)^{(n-1)/2}$ với $n$ lẻ.
+
+Khoan, hãy kiểm tra lại:
+
+Với $n = 1$, $(-1)^{(1-1)/2} = (-1)^0 = 1$, khớp với $a_1 = 1$
+
+Với $n = 3$, $(-1)^{(3-1)/2} = (-1)^1 = -1$, khớp với $a_3 = -1$
+
+Với $n = 5$, $(-1)^{(5-1)/2} = (-1)^2 = 1$, khớp với $a_5 = 1$
+
+Vậy, tổng quát hóa, với $n$ lẻ, $a_n = (-1)^{(n-1)/2}$
+
+Bây giờ, 2023 là số lẻ, nên $a_{2023} = (-1)^{(2023-1)/2} = (-1)^{1011} = -1$
+
+Do đó, $a_{2023} = -1$
+
+Tôi nghĩ đó là đáp án.
+
+*Đáp án cuối cùng**
+\[
+\boxed{-1}
+\]
+\end{casebox}
+
+% ---------------------------------------------------------------------
+% Bang 7: HotpotQA
+% ---------------------------------------------------------------------
+\refstepcounter{table}\phantomsection\label{tab:7}
+\begin{casebox}{Bảng~\thetable: Một ví dụ của Search-o1 trên bộ dữ liệu HotpotQA, trong đó các ký hiệu đặc biệt dùng trong truy vấn tìm kiếm và kết quả tìm kiếm lần lượt được đánh dấu bằng \qbox{khung xanh lá} và \rbox{khung xanh dương}.}
+\tcbsubtitle[colback=gray!15,colupper=black,colframe=black!60,boxrule=0.4pt,fontupper=\bfseries\small]{Ví dụ \#3 từ bộ dữ liệu HotpotQA}
+
+\textbf{Câu hỏi:}
+
+Goo Goo Dolls và Echosmith có được thành lập tại cùng một thành phố không?
+
+\textbf{Đáp án gán nhãn:}
+
+không (no)
+
+\tcbsubtitle[colback=gray!15,colupper=black,colframe=black!60,boxrule=0.4pt,fontupper=\bfseries\small]{Đầu ra của mô hình Search-o1}
+
+Được rồi, tôi có câu hỏi này: ``Goo Goo Dolls và Echosmith có được thành lập tại cùng một thành phố không?'' Hừm, tôi không biết nhiều về các ban nhạc này, nên tôi sẽ cần tra cứu.
+
+Trước tiên, tôi nên tìm hiểu xem mỗi ban nhạc được thành lập ở đâu. Có lẽ nên bắt đầu với Goo Goo Dolls. Tôi nghĩ đây là một ban nhạc lâu đời hơn, nhưng tôi không chắc. Để tôi tìm kiếm nơi thành lập của họ.
+
+{\raggedright \qbox{<|begin\_search\_query|>}Goo Goo Dolls được thành lập ở đâu?\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Goo Goo Dolls được thành lập tại Buffalo, New York, vào năm 1986. Ban đầu nhóm biểu diễn dưới tên Sex Maggots, nhưng đã đổi thành Goo Goo Dolls vào năm 1986 cho một buổi diễn, chọn cái tên này từ một quảng cáo trên tạp chí True Detective.\rbox{<|end\_search\_result|>}
+
+Được rồi, vậy Goo Goo Dolls được thành lập tại Buffalo, New York. Bây giờ, tôi cần tìm xem Echosmith được thành lập ở đâu.
+
+{\raggedright \qbox{<|begin\_search\_query|>}Echosmith được thành lập ở đâu?\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Echosmith được thành lập tại Chino, California, vào tháng 2 năm 2009.\rbox{<|end\_search\_result|>}
+
+Chino, California à? Nghe có vẻ khác với Buffalo, New York. Nhưng có lẽ tôi nên kiểm tra lại để chắc chắn mình có thông tin đúng.
+
+Để tôi tra cứu lại Echosmith để xác nhận thành phố nơi họ được thành lập.
+
+{\raggedright \qbox{<|begin\_search\_query|>}địa điểm thành lập Echosmith\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Echosmith được thành lập tại Toluca Lake, Los Angeles, California, vào tháng 2 năm 2009. Sự nhầm lẫn ban đầu về việc địa điểm thành lập là Chino, California hay Buffalo, New York đã được giải quyết nhờ nhiều nguồn gần đây xác nhận rằng nhóm được thành lập tại Los Angeles. Chino có thể là quê nhà của họ, nhưng ban nhạc được thành lập tại Toluca Lake, Los Angeles.\rbox{<|end\_search\_result|>}
+
+Khoan đã, giờ kết quả lại ghi là Toluca Lake, Los Angeles, California. Trước đó, tôi có thông tin là Chino, California. Có lẽ có chút nhầm lẫn ở đây. Tôi nên kiểm tra thêm các nguồn khác để chắc chắn.
+
+{\raggedright \qbox{<|begin\_search\_query|>}thành phố gốc của Echosmith\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Echosmith sinh ra ở Chino, California, nhưng thành lập ban nhạc tại Toluca Lake, Los Angeles, California, vào tháng 2 năm 2009. Chino là quê nhà của họ, còn Toluca Lake là nơi họ chính thức thành lập ban nhạc.\rbox{<|end\_search\_result|>}
+
+Vậy có vẻ Echosmith có nguồn gốc từ Chino, California, nhưng được thành lập tại Toluca Lake, Los Angeles, California.
+
+Giờ so sánh với Goo Goo Dolls, ban nhạc được thành lập tại Buffalo, New York.
+
+Rõ ràng Buffalo, New York khác với Toluca Lake, Los Angeles, California.
+
+Nhưng để thật kỹ lưỡng, có thể còn mối liên hệ nào đó mà tôi đang bỏ sót.
+
+Để tôi xem Echosmith có mối liên hệ nào với Buffalo, New York hay không.
+
+{\raggedright \qbox{<|begin\_search\_query|>}Echosmith Buffalo, New York\qbox{<|end\_search\_query|>}\par}
+
+\rbox{<|begin\_search\_result|>}Echosmith từng biểu diễn tại Buffalo, New York, bằng chứng là danh sách bài hát (setlist) của một buổi hòa nhạc tại Waiting Room vào ngày 1 tháng 11 năm 2013. Tuy nhiên, các trang web tìm được không liệt kê lịch lưu diễn hiện tại nào ở Buffalo.\rbox{<|end\_search\_result|>}
+
+Vậy là họ từng biểu diễn ở Buffalo, nhưng điều đó không có nghĩa là họ được thành lập ở đó.
+
+Để tôi xem giữa hai ban nhạc còn mối liên hệ nào khác không.
+
+{\raggedright \qbox{<|begin\_search\_query|>}mối liên hệ giữa Goo Goo Dolls và Echosmith\qbox{<|end\_search\_query|>}\rbox{<|begin\_search\_result|>}Đã vượt quá giới hạn số lần tìm kiếm tối đa. Bạn không được phép tìm kiếm.\rbox{<|end\_search\_result|>}\par}
+
+Hừm, có vẻ tôi đã chạm đến giới hạn tìm kiếm. Dựa trên thông tin hiện có, Goo Goo Dolls được thành lập tại Buffalo, New York, còn Echosmith được thành lập tại Toluca Lake, Los Angeles, California. Đây là hai thành phố khác nhau, nên câu trả lời hẳn là không, họ không được thành lập tại cùng một thành phố.
+
+Vì vậy, tôi có thể tự tin khẳng định rằng Goo Goo Dolls và Echosmith không được thành lập tại cùng một thành phố.
+
+*Đáp án cuối cùng**
+\[
+\boxed{\text{không}}
+\]
+\end{casebox}

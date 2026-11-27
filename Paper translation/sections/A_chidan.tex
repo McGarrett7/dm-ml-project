@@ -1,0 +1,417 @@
+% ============================================================
+% A_chidan.tex -- Phụ lục A: Mẫu chỉ dẫn (Appendix A: Instruction Templates)
+% Nguồn: bài báo gốc, trang 5432--5433 (trang 13--14 của PDF)
+% Khung "Bản gốc (tiếng Anh)": chép nguyên văn chỉ dẫn và cách ngắt dòng của bài báo
+% (nháy cong -> nháy thẳng; từ bị ngắt bằng gạch nối cuối dòng được viết liền lại).
+% ============================================================
+
+\clearpage
+\section*{Phụ lục}
+\phantomsection\addcontentsline{toc}{section}{Phụ lục}
+
+\section{Mẫu chỉ dẫn}\label{app:A}
+
+Phần này trình bày các chỉ dẫn dùng trong công trình này, gồm chỉ dẫn cho chuỗi suy luận chính của Search-o1, cho mô-đun Reason-in-Documents, cho RAG tiêu chuẩn, cho tác tử RAG, cùng các hướng dẫn dành riêng cho từng nhiệm vụ.\ndn{Trong các khung ``Bản dịch'', những thành phần kỹ thuật của prompt được giữ nguyên như bản gốc: token đặc biệt, biến giữ chỗ trong ngoặc nhọn (ví dụ \{question\}, \{MAX\_SEARCH\_LIMIT\}), định dạng đáp án \texttt{\textbackslash boxed\{YOUR\_ANSWER\}}, \texttt{\textbackslash boxed\{YOUR\_CHOICE\}} và các chuỗi đầu ra cố định ``Final Information'' (\textit{thông tin cuối cùng}), ``No helpful information found.'' (\textit{không tìm thấy thông tin hữu ích}). Các khung ``Bản gốc (tiếng Anh)'' chép nguyên văn chỉ dẫn và cách ngắt dòng trong bài báo, chỉ đổi nháy cong thành nháy thẳng và viết liền các từ bị ngắt bằng gạch nối ở cuối dòng.}
+
+% ------------------------------------------------------------
+\subsection{Chỉ dẫn cho Search-o1}\label{app:A1}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Search-o1}
+\begin{verbatim}
+You are a reasoning assistant with the ability to perform
+web searches to help you answer the user's question accurately.
+You have special tools:
+To perform a search: write <|begin_search_query|> your
+query here <|end_search_query|>.
+Then, the system will search and analyze relevant
+web pages, then provide you with helpful information
+in the format <|begin_search_result|> ...search results...
+<|end_search_result|>.
+You can repeat the search process multiple times if necessary.
+The maximum number of search attempts is limited
+to {MAX_SEARCH_LIMIT}.
+Once you have all the information you need, continue your
+reasoning.
+Example:
+Question: "..."
+Assistant thinking steps:
+- I might need to look up details about ...
+Assistant:
+<|begin_search_query|>...<|end_search_query|>
+(System returns processed information from relevant web
+pages)
+Assistant continues reasoning with the new information...
+Remember:
+- Use <|begin_search_query|> to request a web search and
+end with <|end_search_query|>.
+- When done searching, continue your reasoning.
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho Search-o1}
+Bạn là một trợ lý suy luận có khả năng thực hiện tìm kiếm trên web để giúp bạn trả lời chính xác câu hỏi của người dùng. Bạn có các công cụ đặc biệt:
+
+Để thực hiện tìm kiếm: hãy viết \bsq{} truy vấn của bạn tại đây \esq.
+
+Sau đó, hệ thống sẽ tìm kiếm và phân tích các trang web liên quan, rồi cung cấp cho bạn thông tin hữu ích theo định dạng \bsr{} ...kết quả tìm kiếm... \esr.
+
+Bạn có thể lặp lại quá trình tìm kiếm nhiều lần nếu cần. Số lần tìm kiếm tối đa được giới hạn ở \{MAX\_SEARCH\_LIMIT\}.
+
+Khi đã có đủ mọi thông tin cần thiết, hãy tiếp tục suy luận.
+
+Ví dụ:
+
+Câu hỏi: ``...''
+
+Các bước suy nghĩ của trợ lý:
+
+- Tôi có thể cần tra cứu chi tiết về ...
+
+Trợ lý:
+
+\bsq...\esq
+
+(Hệ thống trả về thông tin đã xử lý từ các trang web liên quan)
+
+Trợ lý tiếp tục suy luận với thông tin mới...
+
+Hãy nhớ:
+
+- Dùng \bsq{} để yêu cầu tìm kiếm trên web và kết thúc bằng \esq.
+
+- Khi tìm kiếm xong, hãy tiếp tục suy luận.
+\end{promptbox}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Reason-in-Documents}
+\begin{verbatim}
+Task Instruction:
+You are tasked with reading and analyzing web pages based
+on the following inputs: Previous Reasoning Steps, Current
+Search Query, and Searched Web Pages. Your objective
+is to extract relevant and helpful information for Current
+Search Query from the Searched Web Pages and seamlessly
+integrate this information into the Previous Reasoning Steps
+to continue reasoning for the original question.
+Guidelines:
+1. Analyze the Searched Web Pages:
+- Carefully review the content of each searched web page.
+- Identify factual information that is relevant to the Current
+Search Query and can aid in the reasoning process for the
+original question.
+2. Extract Relevant Information:
+- Select the information from the Searched Web Pages that
+directly contributes to advancing the Previous Reasoning
+Steps.
+- Ensure that the extracted information is accurate and relevant.
+3. Output Format:
+- If the web pages provide helpful information for current
+search query: Present the information beginning with
+'Final Information' as shown below.
+Final Information
+[Helpful information]
+- If the web pages do not provide any helpful information
+for current search query: Output the following text.
+Final Information
+No helpful information found.
+Inputs:
+- Previous Reasoning Steps:
+{prev_reasoning}
+- Current Search Query:
+{search_query}
+- Searched Web Pages:
+{document}
+Now you should analyze each web page and find
+helpful information based on the current search query
+"{search_query}" and previous reasoning steps.
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho Reason-in-Documents}
+Chỉ dẫn nhiệm vụ:
+
+Bạn có nhiệm vụ đọc và phân tích các trang web dựa trên các đầu vào sau: Các bước suy luận trước đó, Truy vấn tìm kiếm hiện tại và Các trang web tìm được. Mục tiêu của bạn là trích xuất từ Các trang web tìm được những thông tin liên quan và hữu ích cho Truy vấn tìm kiếm hiện tại, đồng thời tích hợp liền mạch thông tin này vào Các bước suy luận trước đó để tiếp tục suy luận cho câu hỏi ban đầu.
+
+Hướng dẫn:
+
+1. Phân tích Các trang web tìm được:
+
+- Xem xét kỹ lưỡng nội dung của từng trang web tìm được.
+
+- Xác định những thông tin thực tế có liên quan đến Truy vấn tìm kiếm hiện tại và có thể hỗ trợ quá trình suy luận cho câu hỏi ban đầu.
+
+2. Trích xuất thông tin liên quan:
+
+- Chọn từ Các trang web tìm được những thông tin trực tiếp góp phần đưa Các bước suy luận trước đó tiến xa hơn.
+
+- Bảo đảm thông tin đã trích xuất là chính xác và có liên quan.
+
+3. Định dạng đầu ra:
+
+- Nếu các trang web cung cấp thông tin hữu ích cho truy vấn tìm kiếm hiện tại: Trình bày thông tin, mở đầu bằng `Final Information' như minh họa dưới đây.
+
+Final Information
+
+[Thông tin hữu ích]
+
+- Nếu các trang web không cung cấp bất kỳ thông tin hữu ích nào cho truy vấn tìm kiếm hiện tại: Xuất ra văn bản sau.
+
+Final Information
+
+No helpful information found.
+
+Đầu vào:
+
+- Các bước suy luận trước đó:
+
+\{prev\_reasoning\}
+
+- Truy vấn tìm kiếm hiện tại:
+
+\{search\_query\}
+
+- Các trang web tìm được:
+
+\{document\}
+
+Bây giờ, bạn hãy phân tích từng trang web và tìm thông tin hữu ích dựa trên truy vấn tìm kiếm hiện tại ``\{search\_query\}'' và các bước suy luận trước đó.
+\end{promptbox}
+
+% ------------------------------------------------------------
+\subsection{Chỉ dẫn cho RAG tiêu chuẩn}\label{app:A2}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Standard RAG}
+\begin{verbatim}
+You are a knowledgeable assistant that utilizes the provided
+documents to answer the user's question accurately.
+Question: {question}
+Documents: {documents}
+Guidelines:
+- Analyze the provided documents to extract relevant information.
+Synthesize the information to formulate a coherent
+and accurate answer.
+- Ensure that your response directly addresses the user's
+question using the information from the documents.
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho RAG tiêu chuẩn}
+Bạn là một trợ lý giàu kiến thức, sử dụng các tài liệu được cung cấp để trả lời chính xác câu hỏi của người dùng.
+
+Câu hỏi: \{question\}
+
+Tài liệu: \{documents\}
+
+Hướng dẫn:
+
+- Phân tích các tài liệu được cung cấp để trích xuất thông tin liên quan. Tổng hợp thông tin để xây dựng một câu trả lời mạch lạc và chính xác.
+
+- Bảo đảm câu trả lời của bạn giải quyết trực tiếp câu hỏi của người dùng bằng thông tin từ các tài liệu.
+\end{promptbox}
+
+% ------------------------------------------------------------
+\subsection{Chỉ dẫn cho tác tử RAG}\label{app:A3}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for RAG Agent}
+\begin{verbatim}
+You are a reasoning assistant with the ability to perform
+web searches and retrieve webpage content to help you
+answer the user's question accurately. You have special
+tools:
+- To perform a search: Write '<|begin_search_query|>' your
+query here '<|end_search_query|>'.
+The system will call the web search API with
+your query and return the search results in the
+format '<|begin_search_result|> ...search results...
+<|end_search_result|>'.
+The search results will include a list of webpages with titles,
+URLs, and snippets (but not full content).
+- To retrieve full page content: After receiving the search
+results, if you need more detailed information from specific
+URLs, write '<|begin_url|> url1, url2, ... <|end_url|>'.
+The system will fetch the full page content of those URLs
+and return it as '<|begin_full_page|> ...full page content...
+<|end_full_page|>'.
+You can repeat the search process multiple times if necessary.
+The maximum number of search attempts is limited
+to {MAX_SEARCH_LIMIT}. You can fetch up to
+{MAX_URL_FETCH} URLs for detailed information.
+Once you have all the information you need, continue your
+reasoning.
+Example:
+Question: "..."
+Assistant thinking steps: - I need to find out ...
+Assistant: '<|begin_search_query|>...<|end_search_query|>'
+(System returns search results)
+Assistant: '<|begin_search_result|> ...search results without
+full page... <|end_search_result|>'
+Assistant thinks: The search results mention several URLs.
+I want full details from one of them.
+Assistant: '<|begin_url|>http://...<|end_url|>'
+(System returns full page content)
+Assistant: '<|begin_full_page|> ...full page content...
+<|end_full_page|>'
+Now the assistant has enough information and can continue
+reasoning.
+Remember:
+- Use '<|begin_search_query|>' to request a web search and
+end with '<|end_search_query|>'.
+- Use '<|begin_url|>' to request full page content and end
+with '<|end_url|>'.
+- When done retrieving information, continue your reasoning.
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho tác tử RAG}
+Bạn là một trợ lý suy luận có khả năng thực hiện tìm kiếm trên web và truy xuất nội dung trang web để giúp bạn trả lời chính xác câu hỏi của người dùng. Bạn có các công cụ đặc biệt:
+
+- Để thực hiện tìm kiếm: Hãy viết `\bsq' truy vấn của bạn tại đây `\esq'.
+
+Hệ thống sẽ gọi API tìm kiếm web với truy vấn của bạn và trả về kết quả tìm kiếm theo định dạng `\bsr{} ...kết quả tìm kiếm... \esr'.
+
+Kết quả tìm kiếm sẽ bao gồm danh sách các trang web kèm tiêu đề, URL và đoạn trích (nhưng không có toàn văn).
+
+- Để truy xuất toàn văn trang: Sau khi nhận được kết quả tìm kiếm, nếu cần thông tin chi tiết hơn từ những URL cụ thể, hãy viết `\burl{} url1, url2, ... \eurl'.
+
+Hệ thống sẽ tải toàn văn của các URL đó và trả về dưới dạng `\bfp{} ...toàn văn trang... \efp'.
+
+Bạn có thể lặp lại quá trình tìm kiếm nhiều lần nếu cần. Số lần tìm kiếm tối đa được giới hạn ở \{MAX\_SEARCH\_LIMIT\}. Bạn có thể tải tối đa \{MAX\_URL\_FETCH\} URL để lấy thông tin chi tiết.
+
+Khi đã có đủ mọi thông tin cần thiết, hãy tiếp tục suy luận.
+
+Ví dụ:
+
+Câu hỏi: ``...''
+
+Các bước suy nghĩ của trợ lý: - Tôi cần tìm hiểu ...
+
+Trợ lý: `\bsq...\esq'
+
+(Hệ thống trả về kết quả tìm kiếm)
+
+Trợ lý: `\bsr{} ...kết quả tìm kiếm không kèm toàn văn trang... \esr'
+
+Trợ lý suy nghĩ: Kết quả tìm kiếm có nhắc đến một số URL. Tôi muốn xem đầy đủ chi tiết của một trong số đó.
+
+Trợ lý: `\burl http://...\eurl'
+
+(Hệ thống trả về toàn văn trang)
+
+Trợ lý: `\bfp{} ...toàn văn trang... \efp'
+
+Lúc này, trợ lý đã có đủ thông tin và có thể tiếp tục suy luận.
+
+Hãy nhớ:
+
+- Dùng `\bsq' để yêu cầu tìm kiếm trên web và kết thúc bằng `\esq'.
+
+- Dùng `\burl' để yêu cầu toàn văn trang và kết thúc bằng `\eurl'.
+
+- Khi đã truy xuất xong thông tin, hãy tiếp tục suy luận.
+\end{promptbox}
+
+% ------------------------------------------------------------
+\subsection{Chỉ dẫn dành riêng cho từng nhiệm vụ}\label{app:A4}
+
+\subsubsection{Chỉ dẫn cho nhiệm vụ hỏi đáp miền mở}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Open-Domain QA Tasks}
+\begin{verbatim}
+Please answer the following question.
+You should provide your final answer in the format
+\boxed{YOUR_ANSWER}.
+Question:
+{question}
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho nhiệm vụ hỏi đáp miền mở}
+Hãy trả lời câu hỏi sau.
+
+Bạn cần đưa ra đáp án cuối cùng theo định dạng \verb|\boxed{YOUR_ANSWER}|.
+
+Câu hỏi:
+
+\{question\}
+\end{promptbox}
+
+\subsubsection{Chỉ dẫn cho nhiệm vụ toán học}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Math Tasks}
+\begin{verbatim}
+Please answer the following math question.
+You should provide your final answer in the format
+\boxed{YOUR_ANSWER}.
+Question:
+{question}
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho nhiệm vụ toán học}
+Hãy trả lời câu hỏi toán học sau.
+
+Bạn cần đưa ra đáp án cuối cùng theo định dạng \verb|\boxed{YOUR_ANSWER}|.
+
+Câu hỏi:
+
+\{question\}
+\end{promptbox}
+
+\subsubsection{Chỉ dẫn cho nhiệm vụ trắc nghiệm}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Multi-choice Tasks}
+\begin{verbatim}
+You are to answer the following multiple-choice question
+by selecting the correct option.
+Your final choice should be one of the letters A, B, C, or
+D. Do not include any answer content beyond the choice
+letter.
+You should provide your final choice in the format
+\boxed{YOUR_CHOICE}.
+Question: {question}
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho nhiệm vụ trắc nghiệm}
+Bạn cần trả lời câu hỏi trắc nghiệm sau bằng cách chọn phương án đúng.
+
+Lựa chọn cuối cùng của bạn phải là một trong các chữ cái A, B, C hoặc D. Không đưa thêm bất kỳ nội dung đáp án nào ngoài chữ cái của phương án được chọn.
+
+Bạn cần đưa ra lựa chọn cuối cùng theo định dạng \verb|\boxed{YOUR_CHOICE}|.
+
+Câu hỏi: \{question\}
+\end{promptbox}
+
+\subsubsection{Chỉ dẫn cho nhiệm vụ lập trình}
+
+\begin{promptbox}{Bản gốc (tiếng Anh): Instruction for Code Tasks}
+\begin{verbatim}
+Generate a correct Python program that passes all tests for
+the given problem. You should provide your final code
+within a Python code block using triple backticks.
+```python
+# YOUR CODE HERE
+```
+Problem Title: {question_title}
+Problem Statement:
+{question}
+\end{verbatim}
+\end{promptbox}
+
+\begin{promptbox}{Bản dịch: Chỉ dẫn cho nhiệm vụ lập trình}
+Hãy viết một chương trình Python đúng, vượt qua tất cả các bài kiểm thử của bài toán đã cho. Bạn cần đặt mã cuối cùng trong một khối mã Python được bao bởi ba dấu nháy ngược (backtick).
+
+\verb|```python|\\
+\texttt{\# MÃ CỦA BẠN Ở ĐÂY}\\
+\verb|```|
+
+Tên bài toán: \{question\_title\}
+
+Đề bài:
+
+\{question\}
+\end{promptbox}
+
+% ------------------------------------------------------------
+\subsection{Ghi chú bổ sung}\label{app:A5}
+
+Chúng tôi đưa tất cả các chỉ dẫn nêu trên vào mô hình dưới dạng prompt người dùng (user prompt), không phải prompt hệ thống (system prompt). Các chỉ dẫn dành riêng cho từng nhiệm vụ trong Phụ lục~\ref{app:A4} được dùng cho mô hình QwQ-32B-Preview. Đối với các mô hình không phải mô hình suy luận như Qwen2.5-32B-Instruct, Qwen2.5-72B-Instruct, Llama3.3-70B-Instruct, v.v., chúng tôi thêm prompt chuỗi suy nghĩ (CoT) ``You should think step by step to solve it.''\ndn{Tạm dịch: ``Bạn nên suy nghĩ từng bước để giải câu hỏi này.'' Câu prompt được giữ nguyên tiếng Anh vì đây là câu lệnh thực tế đưa vào mô hình.} vào trước câu hỏi, nhằm yêu cầu rõ ràng các mô hình này phải suy luận trước khi đưa ra đáp án cuối cùng.

@@ -1,0 +1,139 @@
+% ============================================================
+% Phan 04: Muc 5 Ket luan, Muc 6 Han che, Loi cam on,
+% Tai lieu tham khao (nguon: trang 8--12 cua ban PDF goc)
+% ============================================================
+
+\section{Kết luận}\label{sec:conclusion}
+
+Trong công trình này, chúng tôi giới thiệu Search-o1, một khung giải quyết tình trạng thiếu hụt tri thức vốn có ở các mô hình suy luận lớn (LRM) bằng cách tích hợp cơ chế sinh tăng cường truy xuất dạng tác tử cùng với mô-đun Reason-in-Documents. Cách tiếp cận của chúng tôi cho phép LRM tự chủ truy xuất và lồng ghép liền mạch tri thức bên ngoài ngay trong quá trình suy luận, nhờ vậy nâng cao cả độ chính xác lẫn tính mạch lạc của năng lực suy luận qua chuỗi bước dài. Thực nghiệm toàn diện trên nhiều loại nhiệm vụ suy luận phức tạp thuộc các lĩnh vực khoa học, toán học và lập trình, cũng như trên nhiều bộ đánh giá hỏi đáp miền mở, cho thấy Search-o1 luôn vượt trội so với các phương pháp suy luận tăng cường truy xuất và suy luận trực tiếp hiện có. Công trình này mở ra tiềm năng tích hợp các công cụ như tìm kiếm vào LRM, tạo tiền đề cho những hệ thống thông minh đáng tin cậy và hiệu quả hơn trong các kịch bản giải quyết vấn đề phức tạp.
+
+\section{Hạn chế}\label{sec:limitations}
+
+Search-o1 có ba hạn chế chính mà các nghiên cứu trong tương lai có thể giải quyết: (1) hiện tại, Search-o1 chỉ tăng cường các mô hình suy luận kiểu o1 thông qua công cụ tìm kiếm. Các công trình tiếp theo có thể tích hợp thêm những công cụ khác như công cụ tính toán (calculator), trình thông dịch mã (code interpreter) và nhiều loại API thực tế; (2) công trình này tập trung vào cách dùng chỉ dẫn để giúp các mô hình suy luận tận dụng khả năng tìm kiếm. Để cải thiện khâu thực thi tìm kiếm cũng như cách sử dụng kết quả tìm kiếm, các nghiên cứu sau này có thể khảo sát các kỹ thuật tinh chỉnh và học tăng cường nhằm tối ưu Search-o1 hơn nữa; và (3) nghiên cứu này tập trung vào các mô hình ngôn ngữ suy luận lớn. Mở rộng khung Search-o1 để hỗ trợ các mô hình suy luận đa phương thức là một hướng đi đầy hứa hẹn để khám phá trong tương lai.
+
+\section*{Lời cảm ơn}
+\addcontentsline{toc}{section}{Lời cảm ơn}
+
+Công trình này nhận được tài trợ từ Dự án Khoa học và Công nghệ Thành phố Bắc Kinh (Beijing Municipal Science and Technology Project) số Z231100010323009, Quỹ Khoa học Tự nhiên Quốc gia Trung Quốc (National Natural Science Foundation of China) số 62272467 và Quỹ Khoa học Tự nhiên Bắc Kinh (Beijing Natural Science Foundation) số L233008. Một phần công trình được thực hiện tại Trung tâm Nghiên cứu Kỹ thuật về Tìm kiếm và Gợi ý Thông minh Thế hệ mới (Engineering Research Center of Next-Generation Intelligent Search and Recommendation) thuộc Bộ Giáo dục (MOE).
+
+\section*{Tài liệu tham khảo\protect\ndn{Danh mục tài liệu tham khảo được giữ nguyên bằng ngôn ngữ gốc (tiếng Anh) và theo đúng thứ tự như trong bài báo.}}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\small\frenchspacing\emergencystretch=1.5em
+
+\item Junying Chen, Zhenyang Cai, Ke Ji, Xidong Wang, Wanlong Liu, Rongsheng Wang, Jianye Hou, and Benyou Wang. 2024a. Huatuogpt-o1, towards medical complex reasoning with llms. \textit{arXiv preprint arXiv:2412.18925}.
+
+\item Xingyu Chen, Jiahao Xu, Tian Liang, Zhiwei He, Jianhui Pang, Dian Yu, Linfeng Song, Qiuzhi Liu, Mengfei Zhou, Zhuosheng Zhang, Rui Wang, Zhaopeng Tu, Haitao Mi, and Dong Yu. 2024b. Do not think that much for 2+3=? on the overthinking of o1-like llms. \textit{Preprint}, arXiv:2412.21187.
+
+\item Kahneman Daniel. 2017. \textit{Thinking, fast and slow}.
+
+\item Guanting Dong, Yifei Chen, Xiaoxi Li, Jiajie Jin, Hongjin Qian, Yutao Zhu, Hangyu Mao, Guorui Zhou, Zhicheng Dou, and Ji-Rong Wen. 2025a. Tool-star: Empowering llm-brained multi-tool reasoner via reinforcement learning. \textit{CoRR}, abs/2505.16410.
+
+\item Guanting Dong, Keming Lu, Chengpeng Li, Tingyu Xia, Bowen Yu, Chang Zhou, and Jingren Zhou. 2025b. Self-play with execution feedback: Improving instruction-following capabilities of large language models. In \textit{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}. OpenReview.net.
+
+\item Guanting Dong, Hangyu Mao, Kai Ma, Licheng Bao, Yifei Chen, Zhongyuan Wang, Zhongxia Chen, Jiazhen Du, Huiyang Wang, Fuzheng Zhang, Guorui Zhou, Yutao Zhu, Ji-Rong Wen, and Zhicheng Dou. 2025c. Agentic reinforced policy optimization. \textit{Preprint}, arXiv:2507.19849.
+
+\item Guanting Dong, Hongyi Yuan, Keming Lu, Chengpeng Li, Mingfeng Xue, Dayiheng Liu, Wei Wang, Zheng Yuan, Chang Zhou, and Jingren Zhou. 2024. How abilities in large language models are affected by supervised fine-tuning data composition. In \textit{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024}, pages 177--198. Association for Computational Linguistics.
+
+\item Guanting Dong, Chenghao Zhang, Mengjie Deng, Yutao Zhu, Zhicheng Dou, and Ji-Rong Wen. 2025d. Progressive multimodal reasoning via active retrieval. In \textit{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2025, Vienna, Austria, July 27 - August 1, 2025}, pages 3579--3602. Association for Computational Linguistics.
+
+\item Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. 2024. The llama 3 herd of models. \textit{arXiv preprint arXiv:2407.21783}.
+
+\item Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, and Jonathan Larson. 2024. From local to global: A graph rag approach to query-focused summarization. \textit{Preprint}, arXiv:2404.16130.
+
+\item Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma, Peiyi Wang, Xiao Bi, et al. 2025. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. \textit{arXiv preprint arXiv:2501.12948}.
+
+\item Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. 2021. Measuring mathematical problem solving with the MATH dataset. In \textit{Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1, NeurIPS Datasets and Benchmarks 2021, December 2021, virtual}.
+
+\item Tom Henighan, Jared Kaplan, Mor Katz, Mark Chen, Christopher Hesse, Jacob Jackson, Heewoo Jun, Tom B Brown, Prafulla Dhariwal, Scott Gray, et al. 2020. Scaling laws for autoregressive generative modeling. \textit{arXiv preprint arXiv:2010.14701}.
+
+\item Xanh Ho, Anh-Khoa Duong Nguyen, Saku Sugawara, and Akiko Aizawa. 2020. Constructing A multi-hop QA dataset for comprehensive evaluation of reasoning steps. In \textit{Proceedings of the 28th International Conference on Computational Linguistics, COLING 2020, Barcelona, Spain (Online), December 8-13, 2020}, pages 6609--6625. International Committee on Computational Linguistics.
+
+\item Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Dayiheng Liu, Lei Zhang, Tianyu Liu, Jiajun Zhang, Bowen Yu, Kai Dang, An Yang, Rui Men, Fei Huang, Xingzhang Ren, Xuancheng Ren, Jingren Zhou, and Junyang Lin. 2024. Qwen2.5-coder technical report. \textit{CoRR}, abs/2409.12186.
+
+\item Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. 2024. Gpt-4o system card. \textit{arXiv preprint arXiv:2410.21276}.
+
+\item Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Aleksander Madry, Alex Beutel, Alex Carney, et al. 2024. Openai o1 system card. \textit{arXiv preprint arXiv:2412.16720}.
+
+\item Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama, Koushik Sen, and Ion Stoica. 2024. Livecodebench: Holistic and contamination free evaluation of large language models for code. \textit{CoRR}, abs/2403.07974.
+
+\item Jinhao Jiang, Zhipeng Chen, Yingqian Min, Jie Chen, Xiaoxue Cheng, Jiapeng Wang, Yiru Tang, Haoxiang Sun, Jia Deng, Wayne Xin Zhao, et al. 2024. Technical report: Enhancing llm reasoning with reward-guided tree search. \textit{arXiv preprint arXiv:2411.11694}.
+
+\item Jiajie Jin, Xiaoxi Li, Guanting Dong, Yuyao Zhang, Yutao Zhu, Yongkang Wu, Zhonghua Li, Ye Qi, and Zhicheng Dou. 2025a. Hierarchical document refinement for long-context retrieval-augmented generation. In \textit{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2025, Vienna, Austria, July 27 - August 1, 2025}, pages 3502--3520. Association for Computational Linguistics.
+
+\item Jiajie Jin, Xiaoxi Li, Guanting Dong, Yuyao Zhang, Yutao Zhu, Zhao Yang, Hongjin Qian, and Zhicheng Dou. 2025b. Decoupled planning and execution: A hierarchical reasoning framework for deep search. \textit{CoRR}, abs/2507.02652.
+
+\item Mandar Joshi, Eunsol Choi, Daniel Weld, and Luke Zettlemoyer. 2017. TriviaQA: A large scale distantly supervised challenge dataset for reading comprehension. In \textit{ACL}, pages 1601--1611, Vancouver, Canada. Association for Computational Linguistics.
+
+\item Tom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin, Kenton Lee, et al. 2019. Natural questions: a benchmark for question answering research. \textit{Transactions of the Association for Computational Linguistics}, 7:453--466.
+
+\item Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich K\"{u}ttler, Mike Lewis, Wen-tau Yih, Tim Rockt\"{a}schel, et al. 2020. Retrieval-augmented generation for knowledge-intensive nlp tasks. \textit{Advances in Neural Information Processing Systems}, 33:9459--9474.
+
+\item Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay V. Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, Yuhuai Wu, Behnam Neyshabur, Guy Gur-Ari, and Vedant Misra. 2022. Solving quantitative reasoning problems with language models. In \textit{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}.
+
+\item Xiaoxi Li, Zhicheng Dou, Yujia Zhou, and Fangchao Liu. 2024. Corpuslm: Towards a unified language model on corpus for knowledge-intensive tasks. In \textit{Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval, SIGIR 2024, Washington DC, USA, July 14-18, 2024}, pages 26--37. ACM.
+
+\item Xiaoxi Li, Jiajie Jin, Guanting Dong, Hongjin Qian, Yutao Zhu, Yongkang Wu, Ji-Rong Wen, and Zhicheng Dou. 2025a. Webthinker: Empowering large reasoning models with deep research capability. \textit{CoRR}, abs/2504.21776.
+
+\item Xiaoxi Li, Jiajie Jin, Yujia Zhou, Yongkang Wu, Zhonghua Li, Ye Qi, and Zhicheng Dou. 2025b. Retrollm: Empowering large language models to retrieve fine-grained evidence within generation. In \textit{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2025, Vienna, Austria, July 27 - August 1, 2025}, pages 16754--16779. Association for Computational Linguistics.
+
+\item Xiaoxi Li, Jiajie Jin, Yujia Zhou, Yuyao Zhang, Peitian Zhang, Yutao Zhu, and Zhicheng Dou. 2025c. From matching to generation: A survey on generative information retrieval. \textit{ACM Trans. Inf. Syst.}, 43(3):83:1--83:62.
+
+\item Hunter Lightman, Vineet Kosaraju, Yuri Burda, Harrison Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe. 2024. Let's verify step by step. In \textit{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}. OpenReview.net.
+
+\item Bill Yuchen Lin, Abhilasha Ravichander, Ximing Lu, Nouha Dziri, Melanie Sclar, Khyathi Raghavi Chandu, Chandra Bhagavatula, and Yejin Choi. 2024. The unlocking spell on base llms: Rethinking alignment via in-context learning. In \textit{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}. OpenReview.net.
+
+\item Zhan Ling, Yunhao Fang, Xuanlin Li, Zhiao Huang, Mingu Lee, Roland Memisevic, and Hao Su. 2023. Deductive verification of chain-of-thought reasoning. In \textit{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}.
+
+\item Jingyu Liu, Jiaen Lin, and Yong Liu. 2024. How much can RAG help the reasoning of llm? \textit{CoRR}, abs/2410.02338.
+
+\item Wenhan Liu, Xinyu Ma, Weiwei Sun, Yutao Zhu, Yuchen Li, Dawei Yin, and Zhicheng Dou. 2025. Reasonrank: Empowering passage ranking with strong reasoning ability. \textit{Preprint}, arXiv:2508.07050.
+
+\item Yingqian Min, Zhipeng Chen, Jinhao Jiang, Jie Chen, Jia Deng, Yiwen Hu, Yiru Tang, Jiapeng Wang, Xiaoxue Cheng, Huatong Song, et al. 2024. Imitate, explore, and self-improve: A reproduction report on slow-thinking reasoning systems. \textit{arXiv preprint arXiv:2412.09413}.
+
+\item OpenAI. 2024. Learning to reason with llms.
+
+\item Ofir Press, Muru Zhang, Sewon Min, Ludwig Schmidt, Noah A. Smith, and Mike Lewis. 2023. Measuring and narrowing the compositionality gap in language models. In \textit{Findings of the Association for Computational Linguistics: EMNLP 2023, Singapore, December 6-10, 2023}, pages 5687--5711. Association for Computational Linguistics.
+
+\item Yiwei Qin, Xuefeng Li, Haoyang Zou, Yixiu Liu, Shijie Xia, Zhen Huang, Yixin Ye, Weizhe Yuan, Hector Liu, Yuanzhi Li, et al. 2024. O1 replication journey: A strategic progress report--part 1. \textit{arXiv preprint arXiv:2410.18982}.
+
+\item Qwen, :, An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le Yu, Mei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji Lin, Tianhao Li, Tingyu Xia, Xingzhang Ren, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yu Wan, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu. 2024. Qwen2.5 technical report. \textit{Preprint}, arXiv:2412.15115.
+
+\item Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. 2020. Exploring the limits of transfer learning with a unified text-to-text transformer. \textit{J. Mach. Learn. Res.}, 21:140:1--140:67.
+
+\item David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman. 2023. GPQA: A graduate-level google-proof q\&a benchmark. \textit{CoRR}, abs/2311.12022.
+
+\item Jiejun Tan, Zhicheng Dou, Yutao Zhu, Peidong Guo, Kun Fang, and Ji-Rong Wen. 2024. Small models, big insights: Leveraging slim proxy models to decide when and what to retrieve for llms. In \textit{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024}, pages 4420--4436. Association for Computational Linguistics.
+
+\item Qwen Team. 2024. Qwq: Reflect deeply on the boundaries of the unknown.
+
+\item Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. 2022. musique: Multihop questions via single-hop question composition. \textit{Transactions of the Association for Computational Linguistics}, 10:539--554.
+
+\item Jiaan Wang, Fandong Meng, Yunlong Liang, and Jie Zhou. 2024. Drt-o1: Optimized deep reasoning translation via long chain-of-thought. \textit{arXiv preprint arXiv:2412.17498}.
+
+\item Liang Wang, Nan Yang, and Furu Wei. 2023. Query2doc: Query expansion with large language models. In \textit{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, EMNLP 2023, Singapore, December 6-10, 2023}, pages 9414--9423. Association for Computational Linguistics.
+
+\item Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. 2022. Chain-of-thought prompting elicits reasoning in large language models. \textit{Advances in neural information processing systems}, 35:24824--24837.
+
+\item Ken C. L. Wong, Hongzhi Wang, Etienne E. Vos, Bianca Zadrozny, Campbell D. Watson, and Tanveer F. Syeda-Mahmood. 2021. Addressing deep learning model uncertainty in long-range climate forecasting with late fusion. \textit{CoRR}, abs/2112.05254.
+
+\item Siye Wu, Jian Xie, Jiangjie Chen, Tinghui Zhu, Kai Zhang, and Yanghua Xiao. 2024. How easily do irrelevant inputs skew the responses of large language models? \textit{Preprint}, arXiv:2404.03302.
+
+\item Fangyuan Xu, Weijia Shi, and Eunsol Choi. 2024a. RECOMP: improving retrieval-augmented lms with context compression and selective augmentation. In \textit{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}. OpenReview.net.
+
+\item Guowei Xu, Peng Jin, Li Hao, Yibing Song, Lichao Sun, and Li Yuan. 2024b. Llava-o1: Let vision language models reason step-by-step. \textit{arXiv preprint arXiv:2411.10440}.
+
+\item Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan Salakhutdinov, and Christopher D. Manning. 2018. HotpotQA: A dataset for diverse, explainable multi-hop question answering. In \textit{EMNLP}, pages 2369--2380, Brussels, Belgium. Association for Computational Linguistics.
+
+\item Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik R. Narasimhan, and Yuan Cao. 2023. React: Synergizing reasoning and acting in language models. In \textit{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}. OpenReview.net.
+
+\item Ori Yoran, Tomer Wolfson, Ori Ram, and Jonathan Berant. 2024. Making retrieval-augmented language models robust to irrelevant context. In \textit{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}. OpenReview.net.
+
+\item Zhiyuan Zeng, Qinyuan Cheng, Zhangyue Yin, Bo Wang, Shimin Li, Yunhua Zhou, Qipeng Guo, Xuanjing Huang, and Xipeng Qiu. 2024. Scaling of search and learning: A roadmap to reproduce o1 from reinforcement learning perspective. \textit{arXiv preprint arXiv:2412.14135}.
+
+\item Yuxiang Zhang, Shangxi Wu, Yuqi Yang, Jiangming Shu, Jinlin Xiao, Chao Kong, and Jitao Sang. 2024. o1-coder: an o1 replication for coding. \textit{arXiv preprint arXiv:2412.00154}.
+
+\item Chujie Zheng, Zhenru Zhang, Beichen Zhang, Runji Lin, Keming Lu, Bowen Yu, Dayiheng Liu, Jingren Zhou, and Junyang Lin. 2025. Processbench: Identifying process errors in mathematical reasoning. In \textit{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2025, Vienna, Austria, July 27 - August 1, 2025}, pages 1009--1024. Association for Computational Linguistics.
+
+\end{list}

@@ -1,0 +1,319 @@
+% ======================================================================
+% Bản dịch Search-o1 (EMNLP 2025) -- Phần 03: Mục 4 "Experiments"
+% Nguồn: bài báo gốc, trang 5425--5427 (trang PDF 6--8),
+%        gồm Bảng 1--4 và Hình 3.
+% ======================================================================
+
+\section{Thực nghiệm}\label{sec:exp}
+
+% ----------------------------------------------------------------------
+\subsection{Nhiệm vụ và bộ dữ liệu}\label{sec:tasks}
+
+\paragraph{Các nhiệm vụ suy luận khó:}
+(1) \textbf{GPQA} (Rein và cộng sự, 2023) là bộ dữ liệu hỏi đáp trắc nghiệm
+khoa học trình độ tiến sĩ. Các câu hỏi do chuyên gia trong các lĩnh vực vật lý,
+hóa học và sinh học biên soạn.
+(2) \textbf{Các bộ đánh giá toán học} gồm \textbf{MATH500} (Lightman và cộng sự,
+2024), \textbf{AMC2023} và \textbf{AIME2024}. MATH500 gồm 500 câu hỏi lấy từ tập
+kiểm tra của MATH (Hendrycks và cộng sự, 2021). AMC2023 và AIME2024 là các cuộc thi
+toán dành cho học sinh trung học cơ sở, bao quát số học, đại số, hình học, v.v.,
+với số câu hỏi lần lượt là 40 và 30.
+(3) \textbf{LiveCodeBench} (Jain và cộng sự, 2024) là bộ đánh giá năng lực lập
+trình của các mô hình ngôn ngữ lớn (LLM), gồm các bài toán ở ba mức độ khó: dễ, trung bình và khó.
+
+\paragraph{Các nhiệm vụ hỏi đáp miền mở:}
+(1) \textbf{Các bộ dữ liệu hỏi đáp một bước (single-hop QA): Natural Questions
+(NQ)} (Kwiatkowski và cộng sự, 2019) gồm các câu hỏi lấy từ truy vấn tìm kiếm
+Google, với câu trả lời lấy từ Wikipedia. \textbf{TriviaQA} (Joshi và cộng sự,
+2017) gồm các câu hỏi từ các trang web và cuộc thi đố vui.
+(2) \textbf{Các bộ dữ liệu hỏi đáp nhiều bước (multi-hop QA): HotpotQA} (Yang và
+cộng sự, 2018) đòi hỏi suy luận qua nhiều đoạn văn Wikipedia.
+\textbf{2WikiMultihopQA (2WIKI)} (Ho và cộng sự, 2020) cung cấp các đường suy luận
+tường minh. \textbf{MuSiQue} (Trivedi và cộng sự, 2022) gồm các câu hỏi 2--4 bước
+được xây dựng từ các bộ dữ liệu một bước. \textbf{Bamboogle} (Press và cộng sự,
+2023) gồm các câu hỏi phức tạp mà Google trả lời sai, dùng để đánh giá khả năng
+suy luận kết hợp (compositional reasoning).
+
+% ----------------------------------------------------------------------
+\subsection{Các phương pháp cơ sở}\label{sec:baselines}
+
+\paragraph{Suy luận trực tiếp.}
+Các phương pháp này sử dụng tri thức nội tại của mô hình mà không truy xuất.
+Các mô hình mã nguồn mở gồm Qwen2.5-32B-Instruct (Qwen và cộng sự, 2024),
+Qwen2.5-Coder-32B-Instruct (Hui và cộng sự, 2024), QwQ-32B-Preview (Team, 2024),
+Qwen2.5-72B-Instruct (Qwen và cộng sự, 2024), Llama3.3-70B-Instruct (Dubey và
+cộng sự, 2024) và DeepSeek-R1-Lite (Guo và cộng sự, 2025). Các mô hình mã nguồn đóng
+gồm OpenAI GPT-4o (Hurst và cộng sự, 2024) và o1-preview (Jaech và cộng sự, 2024).
+
+\paragraph{Suy luận tăng cường truy xuất.}
+Các phương pháp này sử dụng thông tin bên ngoài để suy luận. Chúng tôi xem xét:
+\textbf{(1) RAG tiêu chuẩn:} truy xuất 10 tài liệu đứng đầu (top-10) để suy luận
+và sinh câu trả lời. \textbf{(2) Tác tử RAG (RAG Agent, RAgent):} cho phép mô
+hình tự quyết định khi nào cần gửi truy vấn để truy xuất, như mô tả ở
+Mục~\ref{sec:agentic}. Lấy cảm hứng từ ReAct (Yao và cộng sự, 2023), trước tiên
+chúng tôi truy xuất 10 đoạn trích (snippet) đứng đầu, sau đó tải toàn văn tài
+liệu khi cần.
+
+% ----------------------------------------------------------------------
+\subsection{Chi tiết triển khai}\label{sec:impl}
+
+Chúng tôi dùng mô hình mã nguồn mở QwQ-32B-Preview làm mô hình suy luận lớn nền
+(backbone) của Search-o1. Về thiết lập sinh, với tất cả các mô hình, chúng tôi
+đặt số token tối đa là 32,768, nhiệt độ (temperature) 0.7, top\_p bằng 0.8,
+top\_k bằng 20 và hệ số phạt lặp (repetition penalty) 1.05. Về truy xuất, chúng
+tôi sử dụng Bing Web Search API, đặt khu vực (region) là US-EN và số tài liệu
+truy xuất đứng đầu (top-$k$) là 10. Với các mô hình cơ sở không được huấn luyện
+riêng cho suy luận kiểu o1, chúng tôi áp dụng kỹ thuật prompt chuỗi suy nghĩ
+(Chain-of-Thought prompting) để mô hình suy luận trước khi sinh câu trả lời.
+Chỉ dẫn chi tiết cho tất cả các mô hình được trình bày ở Phụ lục~\ref{app:A}.
+
+% ----------------------------------------------------------------------
+\subsection{Kết quả trên các nhiệm vụ suy luận khó}\label{sec:results-reasoning}
+
+% ---------------------------- Bảng 1 ----------------------------------
+\begin{table}[htbp]
+\centering
+\def\xam#1{\textcolor{gray}{#1}}%
+\caption[Kết quả chính trên các nhiệm vụ suy luận khó]{Kết quả chính trên các
+nhiệm vụ suy luận khó, gồm các bộ đánh giá hỏi đáp khoa học trình độ tiến sĩ,
+toán học và lập trình. Chúng tôi báo cáo độ đo Pass@1 cho tất cả các nhiệm vụ.
+Với các mô hình có 32B tham số, kết quả tốt nhất được in \textbf{đậm} và kết quả
+tốt thứ hai được \underline{gạch chân}. Kết quả của các mô hình lớn hơn hoặc
+không độc quyền (non-proprietary) được tô \textcolor{gray}{màu xám} để tham
+khảo. Ký hiệu ``$^\dagger$'' cho biết kết quả lấy từ công bố chính thức của các
+mô hình đó.}
+\label{tab:1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l*{11}{c}}
+\toprule
+\multirow{2}{*}{\textbf{Phương pháp}}
+ & \multicolumn{4}{c}{\makecell{\textbf{GPQA (hỏi đáp khoa học}\\\textbf{trình độ tiến sĩ)}}}
+ & \multicolumn{3}{c}{\textbf{Các bộ đánh giá toán học}}
+ & \multicolumn{4}{c}{\textbf{LiveCodeBench}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(l){9-12}
+ & Vật lý & Hóa học & Sinh học & Tổng thể & MATH500 & AMC23 & AIME24
+ & Dễ & Trung bình & Khó & Tổng thể \\
+\midrule
+\multicolumn{12}{l}{\textbf{\textit{Suy luận trực tiếp (không truy xuất)}}} \\
+Qwen2.5-32B & 57.0 & 33.3 & 52.6 & 45.5 & 75.8 & 57.5 & 23.3
+ & 42.3 & 18.9 & \underline{14.3} & 22.3 \\
+Qwen2.5-Coder-32B & 37.2 & 25.8 & 57.9 & 33.8 & 71.2 & 67.5 & 20.0
+ & \underline{61.5} & 16.2 & 12.2 & 25.0 \\
+QwQ-32B & 75.6 & 39.8 & 68.4 & 58.1 & 83.2 & \underline{82.5} & \underline{53.3}
+ & \underline{61.5} & \underline{29.7} & \textbf{20.4} & \textbf{33.0} \\
+\midrule
+Qwen2.5-72B & \xam{57.0} & \xam{37.6} & \xam{68.4} & \xam{49.0} & \xam{79.4}
+ & \xam{67.5} & \xam{20.0} & \xam{53.8} & \xam{29.7} & \xam{24.5} & \xam{33.0} \\
+Llama3.3-70B & \xam{54.7} & \xam{31.2} & \xam{52.6} & \xam{43.4} & \xam{70.8}
+ & \xam{47.5} & \xam{36.7} & \xam{57.7} & \xam{32.4} & \xam{24.5} & \xam{34.8} \\
+DeepSeek-R1-Lite$^\dagger$ & \xam{-} & \xam{-} & \xam{-} & \xam{58.5} & \xam{91.6}
+ & \xam{-} & \xam{52.5} & \xam{-} & \xam{-} & \xam{-} & \xam{51.6} \\
+GPT-4o$^\dagger$ & \xam{59.5} & \xam{40.2} & \xam{61.6} & \xam{50.6} & \xam{60.3}
+ & \xam{-} & \xam{9.3} & \xam{-} & \xam{-} & \xam{-} & \xam{33.4} \\
+o1-preview$^\dagger$ & \xam{89.4} & \xam{59.9} & \xam{65.9} & \xam{73.3} & \xam{85.5}
+ & \xam{-} & \xam{44.6} & \xam{-} & \xam{-} & \xam{-} & \xam{53.6} \\
+\midrule
+\multicolumn{12}{l}{\textbf{\textit{Suy luận tăng cường truy xuất}}} \\
+RAG-Qwen2.5-32B & 57.0 & 37.6 & 52.6 & 47.5 & 82.6 & 72.5 & 30.0
+ & \underline{61.5} & 24.3 & 8.2 & 25.9 \\
+RAG-QwQ-32B & \underline{76.7} & 38.7 & \underline{73.7} & 58.6 & 84.8
+ & \underline{82.5} & 50.0 & 57.7 & 16.2 & 12.2 & 24.1 \\
+RAgent-Qwen2.5-32B & 58.1 & 33.3 & 63.2 & 47.0 & 74.8 & 65.0 & 20.0
+ & 57.7 & 24.3 & 6.1 & 24.1 \\
+RAgent-QwQ-32B & \underline{76.7} & \underline{46.2} & 68.4 & \underline{61.6}
+ & \underline{85.0} & \textbf{85.0} & \textbf{56.7} & \textbf{65.4} & 18.9 & 12.2
+ & \underline{26.8} \\
+\midrule
+\multicolumn{12}{l}{\textbf{\textit{Suy luận tăng cường truy xuất kết hợp Reason-in-Documents}}} \\
+\rowcolor[RGB]{234,242,251}
+Search-o1 (của chúng tôi) & \textbf{77.9} & \textbf{47.3} & \textbf{78.9}
+ & \textbf{63.6} & \textbf{86.4} & \textbf{85.0} & \textbf{56.7} & 57.7
+ & \textbf{32.4} & \textbf{20.4} & \textbf{33.0} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Kết quả chính.}
+Bảng~\ref{tab:1} trình bày hiệu năng của Search-o1 trên các nhiệm vụ suy luận
+phức tạp: (1) Mô hình suy luận QwQ-32B-Preview luôn vượt trội các LLM đa dụng
+truyền thống trong cả thiết lập có truy xuất lẫn không truy xuất, thậm chí vượt
+cả những mô hình lớn hơn như Qwen2.5-72B và Llama3.3-70B khi suy luận trực tiếp,
+qua đó làm nổi bật hiệu quả của cách tiếp cận CoT dài kiểu o1.
+\textbf{(2) RAgent-QwQ-32B vượt trội cả các mô hình RAG tiêu chuẩn lẫn QwQ-32B
+trên hầu hết các nhiệm vụ}, nhờ cơ chế tìm kiếm tác tử tự động truy xuất thông
+tin để bổ sung tri thức cần thiết cho suy luận ở từng bước. Ngược lại, mô hình
+không chuyên suy luận Qwen2.5-32B khi dùng RAG tác tử cho hiệu năng tương đương
+RAG tiêu chuẩn trên GPQA nhưng kém hơn trên các nhiệm vụ toán và lập trình, cho
+thấy các LLM đa dụng gặp khó khăn với suy luận phức tạp.
+\textbf{(3) Search-o1 vượt RAgent-QwQ-32B trên hầu hết các nhiệm vụ,} chứng tỏ
+hiệu quả của chiến lược Reason-in-Documents. Cụ thể, tính trung bình trên cả năm
+bộ dữ liệu, Search-o1 vượt RAgent-QwQ-32B và QwQ-32B lần lượt 4.7\% và 3.1\%,
+đồng thời vượt xa các LLM không chuyên suy luận Qwen2.5-32B và Llama3.3-70B lần
+lượt 44.7\% và 39.3\%.
+
+% ---------------------------- Hình 3 ----------------------------------
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Hinhve/fig3_topk.png}
+\caption{Phân tích theo quy mô đối với số lượng tài liệu truy xuất đứng đầu
+(top-$k$) được sử dụng trong suy luận.}
+\label{fig:3}
+\end{figure}
+
+\paragraph{Phân tích theo quy mô (scaling analysis) đối với số lượng tài liệu truy xuất.}
+Chúng tôi phân tích sự thay đổi hiệu năng theo số lượng tài liệu truy xuất
+(Hình~\ref{fig:3}). \textbf{Search-o1 tận dụng hiệu quả số lượng tài liệu truy
+xuất ngày càng tăng, qua đó cải thiện khả năng xử lý các nhiệm vụ suy luận phức
+tạp}. Đáng chú ý, ngay cả khi chỉ truy xuất một tài liệu, Search-o1 vẫn có thể
+vượt suy luận trực tiếp và các mô hình RAG tiêu chuẩn dùng mười tài liệu, cho
+thấy sức mạnh của chiến lược tìm kiếm tác tử và Reason-in-Documents.
+
+% ---------------------------- Bảng 2 ----------------------------------
+\begin{table}[htbp]
+\centering\small
+\caption{So sánh hiệu năng với các mô hình suy luận lớn nền (backbone) khác nhau.}
+\label{tab:2}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Phương pháp} & \textbf{GPQA} & \textbf{MATH500} & \textbf{AIME24}
+ & \textbf{LiveCode} \\
+\midrule
+\multicolumn{5}{l}{\textbf{\textit{Sky-T1-32B-Preview}}} \\
+Suy luận trực tiếp & 57.6 & 83.2 & 43.3 & 26.8 \\
+RAG-Agent & 59.1 & 83.8 & 46.7 & 25.0 \\
+\rowcolor[RGB]{234,242,251}
+Search-o1 & \textbf{60.6} & \textbf{84.4} & \textbf{50.0} & \textbf{27.7} \\
+\midrule
+\multicolumn{5}{l}{\textbf{\textit{DeepSeek-R1-Distill-Qwen-32B}}} \\
+Suy luận trực tiếp & 65.7 & 88.2 & \textbf{73.3} & 42.9 \\
+RAG-Agent & 66.2 & 88.4 & 70.0 & 42.0 \\
+\rowcolor[RGB]{234,242,251}
+Search-o1 & \textbf{67.2} & \textbf{89.0} & \textbf{73.3} & \textbf{43.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Phân tích hiệu năng với các LRM nền khác nhau.}
+Chúng tôi khảo sát hiệu quả của việc tích hợp tìm kiếm với các mô hình suy luận
+khác nhau, cụ thể là Sky-T1-32B-Preview và DeepSeek-R1-Distill-Qwen-32B
+(Bảng~\ref{tab:2})\ndn{Bản gốc ghi ``(Figure 2)'' (Hình 2). Tuy nhiên, kết quả
+với hai LRM nền Sky-T1-32B-Preview và DeepSeek-R1-Distill-Qwen-32B nằm ở
+Bảng~\ref{tab:2}, còn Hình~\ref{fig:2} so sánh các cách tiếp cận suy luận; vì
+vậy nhóm dịch ghi là Bảng~\ref{tab:2}.}. Kết quả cho thấy \textbf{RAgent luôn
+vượt trội suy luận trực tiếp, còn Search-o1 đạt hiệu năng cao nhất trên tất cả
+các nhiệm vụ}. Những phát hiện này nhấn mạnh tính bền vững (robustness) của khung
+Search-o1, vốn tăng cường năng lực suy luận của nhiều LRM khác nhau và đặt nền
+tảng vững chắc cho các ứng dụng thực tế.
+
+% ---------------------------- Bảng 3 ----------------------------------
+\begin{table}[htbp]
+\centering\small
+\caption{So sánh hiệu năng với chuyên gia con người trên tập mở rộng của GPQA
+(Rein và cộng sự, 2023).}
+\label{tab:3}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Phương pháp} & \textbf{Vật lý} & \textbf{Hóa học} & \textbf{Sinh học}
+ & \textbf{Tổng thể} \\
+\midrule
+\multicolumn{5}{l}{\textbf{\textit{Chuyên gia con người}}} \\
+Nhà vật lý & 57.9 & 31.6 & 42.0 & 39.9 \\
+Nhà hóa học & 34.5 & \textbf{72.6} & 45.6 & 48.9 \\
+Nhà sinh học & 30.4 & 28.8 & \underline{68.9} & 37.2 \\
+\midrule
+\multicolumn{5}{l}{\textbf{\textit{Mô hình suy luận}}} \\
+QwQ-32B & 61.7 & 36.9 & 61.0 & 51.8 \\
+RAG-QwQ-32B & \underline{64.3} & 38.3 & 66.7 & \underline{54.6} \\
+\rowcolor[RGB]{234,242,251}
+Search-o1 & \textbf{68.7} & \underline{40.7} & \textbf{69.5} & \textbf{57.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{So sánh với chuyên gia con người.}
+Chúng tôi so sánh hiệu năng của Search-o1 với chuyên gia con người thuộc nhiều
+lĩnh vực trên tập mở rộng (extended set) của GPQA (Bảng~\ref{tab:3}). Xét tổng
+thể, Search-o1 vượt các chuyên gia con người (57.9), đặc biệt ở vật lý (68.7) và
+sinh học (69.5). Tuy kém các nhà hóa học ở lĩnh vực hóa học (40.7 so với 72.6),
+Search-o1 vẫn có sức cạnh tranh về tổng thể, qua đó làm nổi bật \textbf{khả năng
+của Search-o1 trong việc tận dụng truy xuất tài liệu và suy luận để đạt hiệu năng
+liên lĩnh vực ở trình độ chuyên gia.}
+
+% ----------------------------------------------------------------------
+\subsection{Kết quả trên các nhiệm vụ hỏi đáp miền mở}\label{sec:results-qa}
+
+% ---------------------------- Bảng 4 ----------------------------------
+\begin{table}[htbp]
+\centering
+\def\xam#1{\textcolor{gray}{#1}}%
+\caption[So sánh hiệu năng trên các nhiệm vụ hỏi đáp miền mở]{So sánh hiệu năng
+trên các nhiệm vụ hỏi đáp miền mở, gồm các bộ dữ liệu hỏi đáp một bước và hỏi đáp
+nhiều bước. Với các mô hình có 32B tham số, kết quả tốt nhất được in
+\textbf{đậm} và kết quả tốt thứ hai được \underline{gạch chân}. Kết quả của các
+mô hình lớn hơn được tô \textcolor{gray}{màu xám} để tham khảo.}
+\label{tab:4}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l*{12}{c}}
+\toprule
+\multirow{3}{*}{\textbf{Phương pháp}}
+ & \multicolumn{4}{c}{\textbf{Hỏi đáp một bước}}
+ & \multicolumn{8}{c}{\textbf{Hỏi đáp nhiều bước}} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-13}
+ & \multicolumn{2}{c}{\textbf{NQ}} & \multicolumn{2}{c}{\textbf{TriviaQA}}
+ & \multicolumn{2}{c}{\textbf{HotpotQA}} & \multicolumn{2}{c}{\textbf{2WIKI}}
+ & \multicolumn{2}{c}{\textbf{MuSiQue}} & \multicolumn{2}{c}{\textbf{Bamboogle}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\cmidrule(lr){10-11}\cmidrule(l){12-13}
+ & EM & F1 & EM & F1 & EM & F1 & EM & F1 & EM & F1 & EM & F1 \\
+\midrule
+\multicolumn{13}{l}{\textbf{\textit{Suy luận trực tiếp (không truy xuất)}}} \\
+Qwen2.5-32B & 22.8 & 33.9 & 52.0 & 60.3 & 25.4 & 34.7 & 29.8 & 36.3
+ & 8.4 & 18.0 & 49.6 & 63.2 \\
+QwQ-32B & 23.0 & 33.1 & 53.8 & 60.7 & 25.4 & 33.3 & 34.4 & 40.9
+ & 9.0 & 18.9 & 38.4 & 53.7 \\
+\midrule
+Qwen2.5-72B & \xam{27.6} & \xam{41.2} & \xam{56.8} & \xam{65.8} & \xam{29.2}
+ & \xam{38.8} & \xam{34.4} & \xam{42.7} & \xam{11.4} & \xam{20.4} & \xam{47.2}
+ & \xam{61.7} \\
+Llama3.3-70B & \xam{36.0} & \xam{48.7} & \xam{68.8} & \xam{76.8} & \xam{37.8}
+ & \xam{49.1} & \xam{46.0} & \xam{54.2} & \xam{14.8} & \xam{23.6} & \xam{54.4}
+ & \xam{67.8} \\
+\midrule
+\multicolumn{13}{l}{\textbf{\textit{Suy luận tăng cường truy xuất}}} \\
+RAG-Qwen2.5-32B & 33.4 & \underline{49.3} & \textbf{65.8} & \textbf{79.2} & 38.6
+ & 50.4 & 31.6 & 40.6 & 10.4 & 19.8 & 52.0 & 66.0 \\
+RAG-QwQ-32B & 29.6 & 44.4 & \underline{65.6} & \underline{77.6} & 34.2 & 46.4
+ & 35.6 & 46.2 & 10.6 & 20.2 & \underline{55.2} & \underline{67.4} \\
+RAgent-Qwen2.5-32B & 32.4 & 47.8 & 63.0 & 72.6 & \underline{44.6}
+ & \underline{56.8} & 55.4 & 69.7 & 13.0 & 25.4 & 54.4 & 66.4 \\
+RAgent-QwQ-32B & \underline{33.6} & 48.4 & 62.0 & 74.0 & 43.0 & 55.2
+ & \textbf{58.4} & \underline{71.2} & \underline{13.6} & \underline{25.5}
+ & 52.0 & 64.7 \\
+\midrule
+\multicolumn{13}{l}{\textbf{\textit{Suy luận tăng cường truy xuất kết hợp Reason-in-Documents}}} \\
+\rowcolor[RGB]{234,242,251}
+Search-o1 (của chúng tôi) & \textbf{34.0} & \textbf{49.7} & 63.4 & 74.1
+ & \textbf{45.2} & \textbf{57.3} & \underline{58.0} & \textbf{71.4}
+ & \textbf{16.6} & \textbf{28.2} & \textbf{56.0} & \textbf{67.8} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Bên cạnh các nhiệm vụ suy luận vốn là thế mạnh của LRM, chúng tôi còn khảo sát
+hiệu năng của Search-o1 trên các nhiệm vụ hỏi đáp miền mở. Bảng~\ref{tab:4} trình
+bày kết quả của Search-o1 trên các nhiệm vụ này: (1) Khi không truy xuất,
+QwQ-32B có hiệu năng tương đương Qwen2.5-32B, chỉ giảm nhẹ về điểm khớp chính xác
+(exact match, EM): 31.3 so với 30.7; điều này cho thấy \textbf{LRM yếu hơn trên
+các nhiệm vụ hỏi đáp miền mở so với trên các nhiệm vụ suy luận.}
+(2) Truy xuất cải thiện đáng kể hiệu năng của cả mô hình suy luận lẫn mô hình
+không chuyên suy luận, cho thấy ở các nhiệm vụ này tồn tại khoảng trống tri thức.
+RAG tác tử nâng hiệu năng của QwQ-32B thêm 23.2\% trên các nhiệm vụ hỏi đáp nhiều
+bước nhưng hầu như không thay đổi trên các nhiệm vụ một bước (47.8 so với 47.6
+EM), chứng tỏ \textbf{tìm kiếm tác tử có thể phát huy tốt hơn tiềm năng của LRM
+trong các nhiệm vụ hỏi đáp phức tạp hơn}. (3) \textbf{Với Search-o1, chúng tôi
+nhận thấy phương pháp này nhìn chung vượt trội tất cả các phương pháp cơ sở trên
+các nhiệm vụ nhiều bước.} Cụ thể, xét theo EM trung bình, Search-o1 vượt
+RAG-QwQ-32B và RAgent-QwQ-32B lần lượt 29.6\% và 5.3\%, chứng tỏ hiệu quả của
+chiến lược Reason-in-Documents do chúng tôi đề xuất trong các nhiệm vụ hỏi đáp
+phức tạp. \textbf{Điều này càng nhấn mạnh tầm quan trọng của việc duy trì tính nhất
+quán giữa tri thức bên ngoài và chuỗi suy luận logic.}

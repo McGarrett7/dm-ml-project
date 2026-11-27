@@ -1,0 +1,67 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\section{Đặt vấn đề}
+\label{sec:ch1-problem}
+
+Từ nửa cuối năm 2024, nhiều mô hình suy luận lớn (large reasoning model, LRM) lần lượt ra đời, tiêu biểu là OpenAI o1 \cite{openai2024o1card}, QwQ \cite{qwen2024qwq} và DeepSeek-R1 \cite{guo2025deepseekr1}. Trước khi trả lời, các mô hình này sinh một chuỗi suy luận dài: phân rã bài toán, thử nhiều hướng, tự kiểm tra và quay lại khi phát hiện sai. Với o1 và DeepSeek-R1, hành vi này hình thành nhờ học tăng cường (reinforcement learning, RL) quy mô lớn \cite{openai2024o1card,guo2025deepseekr1}.
+
+Chuỗi suy luận dài cũng có mặt trái. Chuỗi càng dài thì càng nhiều bước cần tri thức mà mô hình không nắm chắc. Các tác giả Search-o1 gọi đây là tình trạng thiếu hụt tri thức (knowledge insufficiency). Một khoảng trống tri thức ở một bước có thể lan lỗi sang các bước sau và làm hỏng cả chuỗi suy luận \cite{li2025searcho1}.
+
+Bài báo đo hiện tượng này gián tiếp qua tần suất từ do dự (hedge word) trong đầu ra của LRM trên GPQA diamond \cite{rein2024gpqa} (Hình~\ref{fig:ch1-uncertainty}), nhưng không ghi rõ mô hình được đo. Khi suy luận trực tiếp, mỗi đầu ra chứa trung bình 30.4 lần ``perhaps'' và 27.1 lần ``alternatively''. Sinh tăng cường truy xuất (retrieval-augmented generation, RAG) dạng tiêu chuẩn chỉ giảm hai con số này xuống 26.4 và 21.6. Search-o1 giảm chúng xuống 15.8 và 11.9. Ngược lại, ``wait'' gần như không đổi giữa ba phương pháp (7.8; 9.3; 8.2). Kết quả này gợi ý rằng không phải từ do dự nào cũng báo hiệu sự thiếu tri thức. Đây là một lý do để HedgeGate chỉ dùng một nhóm từ do dự chọn lọc làm tín hiệu.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Hinhve/fig1_uncertainty.png}
+    \caption[Tần suất từ do dự trong đầu ra của LRM trên GPQA diamond]{Phân tích sự không chắc chắn trong suy luận (nguồn: \cite{li2025searcho1}). Bên trái là ví dụ các từ do dự trong chuỗi suy luận của LRM. Bên phải là số lần xuất hiện trung bình của bốn từ do dự trong mỗi đầu ra trên GPQA diamond, với suy luận trực tiếp, RAG tiêu chuẩn và Search-o1.}
+    \label{fig:ch1-uncertainty}
+\end{figure}
+
+Số liệu của RAG tiêu chuẩn cho thấy thêm một bước truy xuất trước khi suy luận là chưa đủ. RAG dạng này \cite{lewis2020rag} dùng câu hỏi làm truy vấn và chỉ truy xuất một lần. Ở bài toán nhiều bước, tri thức cần cho từng bước thường chỉ xác định được khi suy luận đã đi tới bước đó. Các phương pháp xen kẽ truy xuất với suy luận như ReAct \cite{yao2023react} và IRCoT \cite{trivedi2023ircot} đều ra đời trước LRM và chưa khai thác năng lực suy luận của mô hình kiểu o1. Hơn nữa, trang web thường dài và nhiều thông tin thừa, nên chèn nguyên văn vào giữa chuỗi suy luận dễ làm đứt mạch suy luận \cite{li2025searcho1}.
+
+\section{Tóm lược phương pháp Search-o1}
+\label{sec:ch1-searcho1}
+
+Search-o1 \cite{li2025searcho1}, công bố tại EMNLP 2025, giải quyết hai vấn đề trên bằng hai thành phần. Thành phần thứ nhất là cơ chế RAG tác tử (agentic RAG). Khi thiếu tri thức, LRM tự viết truy vấn giữa hai thẻ \bsq{} và \esq{}. Gặp thẻ đóng, hệ thống dừng sinh, gọi công cụ tìm kiếm web và chèn thông tin thu được vào giữa \bsr{} và \esr{} để mô hình suy luận tiếp. Thành phần thứ hai là Reason-in-Documents, mô-đun đọc và tinh lọc tài liệu. Mô-đun này gọi chính LRM thêm một lần để đọc các trang tìm được, rồi chỉ đưa thông tin đã tinh lọc trở lại chuỗi suy luận chính. Với QwQ-32B-Preview và Bing Web Search API, Search-o1 đạt 63.6\% trên GPQA diamond, so với 58.1\% của suy luận trực tiếp và 58.6\% của RAG tiêu chuẩn. Trên bốn bộ hỏi đáp nhiều bước, điểm khớp chính xác (exact match, EM) trung bình của Search-o1 cao hơn RAG tiêu chuẩn 29.6\% theo mức tăng tương đối (Bảng~\ref{tab:ch4-paper}). Theo người duy trì kho mã, mỗi con số chỉ đến từ một lần chạy, nên báo cáo coi chúng là điểm tham chiếu.
+
+\section{Mục tiêu và câu hỏi nghiên cứu}
+\label{sec:ch1-goals}
+
+Học phần yêu cầu dịch bài báo sang tiếng Việt và đề xuất hướng phát triển tiếp. Một hướng phát triển chỉ thuyết phục khi đã được thực nghiệm. Vì vậy báo cáo đặt hai mục tiêu: tái hiện Search-o1 ở quy mô thu nhỏ và phát triển, kiểm chứng một cải tiến cụ thể.
+
+Các tác giả thừa nhận việc tìm kiếm của Search-o1 chỉ dựa vào chỉ dẫn trong prompt, chưa có tinh chỉnh hay học tăng cường \cite{li2025searcho1}. Trên kho mã chính thức, người dùng báo QwQ chỉ tìm kiếm ở 8 trên 30 câu, còn DeepSeek-R1 không tìm lần nào. Từ quan sát ở Hình~\ref{fig:ch1-uncertainty}, nhóm đề xuất HedgeGate. Đây là bộ kích hoạt tìm kiếm dựa trên mật độ từ do dự trong chuỗi suy luận, nhắm vào hạn chế trên mà không cần huấn luyện mô hình nền. Báo cáo trả lời ba câu hỏi nghiên cứu (CH):
+\begin{enumerate}
+    \item[CH1.] Với mô hình nền nhỏ hơn và công cụ tìm kiếm khác bài báo, Search-o1 có còn hơn suy luận trực tiếp và RAG tiêu chuẩn không?
+    \item[CH2.] Mật độ từ do dự có dự báo được câu trả lời sai và thời điểm mô hình tự tìm kiếm không? Ép tìm kiếm ở chỗ do dự nhiều có lợi hơn ở chỗ do dự ít không?
+    \item[CH3.] Trong vòng lặp Search-o1, HedgeGate có chính xác hơn Search-o1 gốc và một bộ kích hoạt ngẫu nhiên cùng số lần kích hoạt không?
+\end{enumerate}
+CH1 được trả lời ở Chương~\ref{chapter:Reproduction}. CH2 và CH3 ứng với các thí nghiệm E2, E3 và E4 ở Chương~\ref{chapter:Development}.
+
+\section{Đóng góp}
+\label{sec:ch1-contrib}
+
+Báo cáo có bốn đóng góp:
+\begin{itemize}
+    \item Bản dịch tiếng Việt toàn văn bài báo, kể cả sáu phụ lục, trình bày thành tài liệu riêng.
+    \item Một bản cài đặt lại mã nguồn chính thức để chạy trên Kaggle với máy chủ vLLM. Prompt, thẻ đặc biệt và cách chấm điểm được giữ như mã gốc. Một số lỗi âm thầm của mã gốc có thể làm sai số liệu đã được sửa (Mục~\ref{sec:ch4-obstacles}).
+    \item Một thực nghiệm tái hiện thu nhỏ có khoảng tin cậy bootstrap và kiểm định McNemar (Mục~\ref{sec:ch2-metrics}). Kết quả cùng chiều bài báo trên bốn bộ hỏi đáp nhưng ngược chiều trên GPQA.
+    \item HedgeGate cùng ba thí nghiệm E2, E3 và E4. Trên 50 câu GPQA, HedgeGate đạt 72\%, so với 68\% của Search-o1 và 64\% của bộ kích hoạt ngẫu nhiên, chưa có ý nghĩa thống kê.
+\end{itemize}
+
+Điểm mới của HedgeGate chỉ ở mức thấp đến trung bình. Từ do dự đã được dùng để đo độ bất định của LRM \cite{selfdoubt2026} và để kích hoạt hành động khác ngay khi sinh \cite{li2025start}. ReaLM-Retrieve \cite{guo2026realmretrieve} dùng RL để học thời điểm truy xuất trong chuỗi suy luận của LRM, với số lần đếm cụm từ do dự là một đặc trưng. Phần mới chỉ nằm ở sự kết hợp. HedgeGate dùng từ do dự do chính LRM viết ra để kích hoạt tìm kiếm web trong vòng lặp kiểu Search-o1, không cần huấn luyện. Thiết kế thí nghiệm có thêm đối chứng ngẫu nhiên cùng số lần kích hoạt. Trong đợt khảo sát tài liệu ngày 25/11/2026, nhóm chưa thấy công trình đã công bố nào có đủ các yếu tố này (Mục~\ref{sec:ch5-prior}).
+
+\section{Phạm vi và giới hạn}
+\label{sec:ch1-scope}
+
+Tài nguyên quyết định phạm vi thực nghiệm. Bing Search API đã ngừng hoạt động từ ngày 11/08/2025 \cite{microsoft2025bingretire}. Mã gốc cần GPU NVIDIA, trong khi máy của nhóm chỉ có GPU tích hợp AMD. Vì vậy mọi lượt chạy mô hình diễn ra trên Kaggle với hai GPU T4. Mô hình nền được chọn là Qwen3-14B-AWQ \cite{qwen2025qwen3} ở chế độ suy nghĩ, sau ba lượt chạy thử với các cỡ 4B, 8B và 14B (Mục~\ref{sec:ch4-model}). Công cụ tìm kiếm thay thế là Serper (kết quả của Google) cho GPQA và Wikipedia cho các bộ hỏi đáp (Mục~\ref{sec:ch4-search}).
+
+Dữ liệu gồm GPQA diamond và bốn bộ hỏi đáp nhiều bước HotpotQA, 2WikiMultihopQA, MuSiQue và Bamboogle. Mỗi bộ được chia thành tập dev và tập kiểm tra (Mục~\ref{sec:ch4-data}). Do hạn nộp, tập kiểm tra chỉ dùng 50 câu đầu của GPQA và 27 câu đầu của mỗi bộ hỏi đáp. Mỗi cấu hình chỉ chạy một lần. Vì mô hình nền, công cụ tìm kiếm và cỡ mẫu đều khác bài báo, báo cáo chỉ so thứ tự và chiều chênh lệch giữa các phương pháp.
+
+Báo cáo không huấn luyện mô hình bằng học tăng cường như Search-R1 \cite{jin2025searchr1}. Nhóm chưa thấy công thức đã công bố nào của hướng này vừa với hạn mức GPU miễn phí của Kaggle. Báo cáo cũng không xét công cụ ngoài tìm kiếm, mô hình đa phương thức và LiveCodeBench.
+
+\section{Bố cục báo cáo}
+\label{sec:ch1-outline}
+
+Chương~\ref{chapter:Theory} trình bày cơ sở lý thuyết, các độ đo và kiểm định thống kê. Chương~\ref{chapter:Method} mô tả phương pháp Search-o1. Chương~\ref{chapter:Reproduction} trình bày thực nghiệm tái hiện. Chương~\ref{chapter:Development} trình bày các hướng phát triển và HedgeGate. Chương~\ref{chapter:Conclusion} tổng kết báo cáo. Phụ lục~\ref{appendix:Prompts}, \ref{appendix:Code} và \ref{appendix:Examples} lần lượt chứa prompt, mã nguồn và ví dụ minh họa.
+
+\end{document}
