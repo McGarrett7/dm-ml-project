@@ -32,7 +32,7 @@
 % \usepackage[natbib,backend=biber,style=ieee]{biblatex} % Giúp chèn tài liệu tham khảo
 \usepackage{appendix}
 
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[font=small,labelfont=bf,justification=centering]{caption} % tiêu đề bảng, hình căn giữa (kể cả khi dài nhiều dòng)
 
 \usepackage{listings}
 \usepackage{float}
@@ -204,6 +204,7 @@
 \graphicspath{{./}{../}{Hinhve/}{../Hinhve/}} % Thư mục chứa các hình ảnh
 
 \counterwithin{figure}{chapter} % Đánh số hình ảnh kèm theo chapter. Ví dụ: Hình 1.1, 1.2,..
+\counterwithin{algocf}{chapter} % Đánh số thuật toán kèm theo chương: Thuật toán 3.1, 5.1,..
 
 \title{\bf \TITLE}
 \author{\AUTHOR}
@@ -299,6 +300,14 @@
 \renewcommand{\numberline}{Bảng~\oldnumberline}
 \listoftables}
 \phantomsection\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\newpage
+
+ %Tạo danh mục thuật toán.
+\renewcommand{\listalgorithmcfname}{DANH MỤC THUẬT TOÁN}
+{\let\oldnumberline\numberline
+\renewcommand{\numberline}{Thuật toán~\oldnumberline}
+\listofalgorithms}
+\phantomsection\addcontentsline{toc}{chapter}{DANH MỤC THUẬT TOÁN}
 
 \glsaddall 
  \renewcommand*{\glossaryname}{Danh sách thuật ngữ}
@@ -327,7 +336,7 @@
 %\fancyhead[LE]{\rightmark}
 \fancyfoot[C]{\thepage}
 
-\chapter{GIỚI THIỆU ĐỀ TÀI}
+\chapter{GIỚI THIỆU CHUNG}
 \label{chapter:Introduction}
 \subfile{Chuong/1_Gioi_thieu}
 

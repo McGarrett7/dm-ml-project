@@ -24,3 +24,16 @@ report/*.synctex(busy)
 report/*-blx.bib
 report/*.bibtex.out
 report/build/
+# Build files when a chapter is compiled on its own (subfiles), e.g. by VS Code
+report/Chuong/*.aux
+report/Chuong/*.bbl
+report/Chuong/*.blg
+report/Chuong/*.fdb_latexmk
+report/Chuong/*.fls
+report/Chuong/*.log
+report/Chuong/*.out
+report/Chuong/*.pdf
+report/Chuong/*.run.xml
+report/Chuong/*.synctex.gz
+report/Chuong/*.toc
+report/Chuong/*-blx.bib
