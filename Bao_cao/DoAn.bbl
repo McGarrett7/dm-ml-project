@@ -17,6 +17,220 @@
 \endgroup
 
 \datalist[entry]{none/global//global/global/global}
+  \entry{vaswani2017attention}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=VA}{%
+         family={Vaswani},
+         familyi={V\bibinitperiod},
+         given={Ashish},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={Shazeer},
+         familyi={S\bibinitperiod},
+         given={Noam},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=PN}{%
+         family={Parmar},
+         familyi={P\bibinitperiod},
+         given={Niki},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=UJ}{%
+         family={Uszkoreit},
+         familyi={U\bibinitperiod},
+         given={Jakob},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=JL}{%
+         family={Jones},
+         familyi={J\bibinitperiod},
+         given={Llion},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=GAN}{%
+         family={Gomez},
+         familyi={G\bibinitperiod},
+         given={Aidan\bibnamedelima N.},
+         giveni={A\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+      {{hash=KL}{%
+         family={Kaiser},
+         familyi={K\bibinitperiod},
+         given={{\L}ukasz},
+         giveni={{\L}\bibinitperiod},
+      }}%
+      {{hash=PI}{%
+         family={Polosukhin},
+         familyi={P\bibinitperiod},
+         given={Illia},
+         giveni={I\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{VA+1}
+    \strng{fullhash}{VASNPNUJJLGANKLPI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{5998\bibrangedash 6008}
+    \field{title}{Attention Is All You Need}
+    \field{volume}{30}
+    \field{year}{2017}
+  \endentry
+
+  \entry{brown2020gpt3}{inproceedings}{}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{10}{}{%
+      {{hash=BT}{%
+         family={Brown},
+         familyi={B\bibinitperiod},
+         given={Tom},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=MB}{%
+         family={Mann},
+         familyi={M\bibinitperiod},
+         given={Benjamin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=RN}{%
+         family={Ryder},
+         familyi={R\bibinitperiod},
+         given={Nick},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Subbiah},
+         familyi={S\bibinitperiod},
+         given={Melanie},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=KJD}{%
+         family={Kaplan},
+         familyi={K\bibinitperiod},
+         given={Jared\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=DP}{%
+         family={Dhariwal},
+         familyi={D\bibinitperiod},
+         given={Prafulla},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=NA}{%
+         family={Neelakantan},
+         familyi={N\bibinitperiod},
+         given={Arvind},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={Shyam},
+         familyi={S\bibinitperiod},
+         given={Pranav},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SG}{%
+         family={Sastry},
+         familyi={S\bibinitperiod},
+         given={Girish},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Askell},
+         familyi={A\bibinitperiod},
+         given={Amanda},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BT+1}
+    \strng{fullhash}{BTMBRNSMKJDDPNASPSGAA+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{1877\bibrangedash 1901}
+    \field{title}{Language Models are Few-Shot Learners}
+    \field{volume}{33}
+    \field{year}{2020}
+  \endentry
+
+  \entry{kaplan2020scaling}{misc}{}{}
+    \name{author}{10}{}{%
+      {{hash=KJ}{%
+         family={Kaplan},
+         familyi={K\bibinitperiod},
+         given={Jared},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=MS}{%
+         family={McCandlish},
+         familyi={M\bibinitperiod},
+         given={Sam},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HT}{%
+         family={Henighan},
+         familyi={H\bibinitperiod},
+         given={Tom},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=BTB}{%
+         family={Brown},
+         familyi={B\bibinitperiod},
+         given={Tom\bibnamedelima B.},
+         giveni={T\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=CB}{%
+         family={Chess},
+         familyi={C\bibinitperiod},
+         given={Benjamin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=CR}{%
+         family={Child},
+         familyi={C\bibinitperiod},
+         given={Rewon},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={Gray},
+         familyi={G\bibinitperiod},
+         given={Scott},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Radford},
+         familyi={R\bibinitperiod},
+         given={Alec},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Jeffrey},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=AD}{%
+         family={Amodei},
+         familyi={A\bibinitperiod},
+         given={Dario},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KJ+1}
+    \strng{fullhash}{KJMSHTBTBCBCRGSRAWJAD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2001.08361
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2001.08361}
+    \field{title}{Scaling Laws for Neural Language Models}
+    \field{eprinttype}{arXiv}
+    \field{year}{2020}
+  \endentry
+
   \entry{openai2024o1card}{misc}{}{}
     \name{author}{1}{}{%
       {{hash=O}{%
@@ -117,10 +331,123 @@
     \endverb
     \field{number}{8081}
     \field{pages}{633\bibrangedash 638}
-    \field{title}{{DeepSeek-R1} Incentivizes Reasoning in {LLMs} through Reinforcement Learning}
+    \field{title}{{DeepSeek-R1} Incentivizes Reasoning in {LLMs} through
+  Reinforcement Learning}
     \field{volume}{645}
     \field{journaltitle}{Nature}
     \field{year}{2025}
+  \endentry
+
+  \entry{snell2025testtime}{inproceedings}{}{}
+    \name{author}{4}{}{%
+      {{hash=SC}{%
+         family={Snell},
+         familyi={S\bibinitperiod},
+         given={Charlie},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=LJ}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Jaehoon},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=XK}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Kelvin},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=KA}{%
+         family={Kumar},
+         familyi={K\bibinitperiod},
+         given={Aviral},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SC+1}
+    \strng{fullhash}{SCLJXKKA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{International Conference on Learning Representations
+  (ICLR)}
+    \verb{eprint}
+    \verb 2408.03314
+    \endverb
+    \field{pages}{10131\bibrangedash 10165}
+    \field{title}{Scaling {LLM} Test-Time Compute Optimally Can be More
+  Effective than Scaling Parameters for Reasoning}
+    \field{eprinttype}{arXiv}
+    \field{year}{2025}
+  \endentry
+
+  \entry{wei2022cot}{inproceedings}{}{}
+    \name{author}{9}{}{%
+      {{hash=WJ}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Jason},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=WX}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Xuezhi},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=SD}{%
+         family={Schuurmans},
+         familyi={S\bibinitperiod},
+         given={Dale},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={Bosma},
+         familyi={B\bibinitperiod},
+         given={Maarten},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=IB}{%
+         family={Ichter},
+         familyi={I\bibinitperiod},
+         given={Brian},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=XF}{%
+         family={Xia},
+         familyi={X\bibinitperiod},
+         given={Fei},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=CE}{%
+         family={Chi},
+         familyi={C\bibinitperiod},
+         given={Ed},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=LQV}{%
+         family={Le},
+         familyi={L\bibinitperiod},
+         given={Quoc\bibnamedelima V.},
+         giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=ZD}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Denny},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJ+1}
+    \strng{fullhash}{WJWXSDBMIBXFCELQVZD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{24824\bibrangedash 24837}
+    \field{title}{Chain-of-Thought Prompting Elicits Reasoning in Large
+  Language Models}
+    \field{volume}{35}
+    \field{year}{2022}
   \endentry
 
   \entry{li2025searcho1}{inproceedings}{}{}
@@ -207,7 +534,8 @@
     \strng{fullhash}{LXDGJJZYZYZYZPDZ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}
+    \field{booktitle}{Proceedings of the 2025 Conference on Empirical Methods
+  in Natural Language Processing}
     \verb{doi}
     \verb 10.18653/v1/2025.emnlp-main.276
     \endverb
@@ -227,69 +555,6 @@
     \field{eprinttype}{arXiv}
     \field{month}{11}
     \field{year}{2025}
-  \endentry
-
-  \entry{rein2024gpqa}{inproceedings}{}{}
-    \name{author}{8}{}{%
-      {{hash=RD}{%
-         family={Rein},
-         familyi={R\bibinitperiod},
-         given={David},
-         giveni={D\bibinitperiod},
-      }}%
-      {{hash=HBL}{%
-         family={Hou},
-         familyi={H\bibinitperiod},
-         given={Betty\bibnamedelima Li},
-         giveni={B\bibinitperiod\bibinitdelim L\bibinitperiod},
-      }}%
-      {{hash=SAC}{%
-         family={Stickland},
-         familyi={S\bibinitperiod},
-         given={Asa\bibnamedelima Cooper},
-         giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod},
-      }}%
-      {{hash=PJ}{%
-         family={Petty},
-         familyi={P\bibinitperiod},
-         given={Jackson},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=PRY}{%
-         family={Pang},
-         familyi={P\bibinitperiod},
-         given={Richard\bibnamedelima Yuanzhe},
-         giveni={R\bibinitperiod\bibinitdelim Y\bibinitperiod},
-      }}%
-      {{hash=DJ}{%
-         family={Dirani},
-         familyi={D\bibinitperiod},
-         given={Julien},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=MJ}{%
-         family={Michael},
-         familyi={M\bibinitperiod},
-         given={Julian},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=BSR}{%
-         family={Bowman},
-         familyi={B\bibinitperiod},
-         given={Samuel\bibnamedelima R.},
-         giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{RD+1}
-    \strng{fullhash}{RDHBLSACPJPRYDJMJBSR1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{First Conference on Language Modeling (COLM)}
-    \field{title}{{GPQA}: A Graduate-Level Google-Proof {Q\&A} Benchmark}
-    \verb{url}
-    \verb https://openreview.net/forum?id=Ti67584b98
-    \endverb
-    \field{year}{2024}
   \endentry
 
   \entry{lewis2020rag}{inproceedings}{}{}
@@ -373,9 +638,383 @@
     \field{labeltitlesource}{title}
     \field{booktitle}{Advances in Neural Information Processing Systems}
     \field{pages}{9459\bibrangedash 9474}
-    \field{title}{Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks}
+    \field{title}{Retrieval-Augmented Generation for Knowledge-Intensive {NLP}
+  Tasks}
     \field{volume}{33}
     \field{year}{2020}
+  \endentry
+
+  \entry{gao2023ragsurvey}{misc}{}{}
+    \name{author}{10}{}{%
+      {{hash=GY}{%
+         family={Gao},
+         familyi={G\bibinitperiod},
+         given={Yunfan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=XY}{%
+         family={Xiong},
+         familyi={X\bibinitperiod},
+         given={Yun},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=GX}{%
+         family={Gao},
+         familyi={G\bibinitperiod},
+         given={Xinyu},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=JK}{%
+         family={Jia},
+         familyi={J\bibinitperiod},
+         given={Kangxiang},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={Pan},
+         familyi={P\bibinitperiod},
+         given={Jinliu},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Bi},
+         familyi={B\bibinitperiod},
+         given={Yuxi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=DY}{%
+         family={Dai},
+         familyi={D\bibinitperiod},
+         given={Yi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Jiawei},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=WM}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Meng},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=WH}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Haofen},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GY+1}
+    \strng{fullhash}{GYXYGXJKPJBYDYSJWMWH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2312.10997
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2312.10997}
+    \field{title}{Retrieval-Augmented Generation for Large Language Models: A
+  Survey}
+    \field{eprinttype}{arXiv}
+    \field{year}{2023}
+  \endentry
+
+  \entry{trivedi2023ircot}{inproceedings}{}{}
+    \name{author}{4}{}{%
+      {{hash=TH}{%
+         family={Trivedi},
+         familyi={T\bibinitperiod},
+         given={Harsh},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BN}{%
+         family={Balasubramanian},
+         familyi={B\bibinitperiod},
+         given={Niranjan},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=KT}{%
+         family={Khot},
+         familyi={K\bibinitperiod},
+         given={Tushar},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Sabharwal},
+         familyi={S\bibinitperiod},
+         given={Ashish},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Association for Computational Linguistics}%
+    }
+    \strng{namehash}{TH+1}
+    \strng{fullhash}{THBNKTSA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}
+    \verb{doi}
+    \verb 10.18653/v1/2023.acl-long.557
+    \endverb
+    \field{pages}{10014\bibrangedash 10037}
+    \field{title}{Interleaving Retrieval with Chain-of-Thought Reasoning for
+  Knowledge-Intensive Multi-Step Questions}
+    \list{location}{1}{%
+      {Toronto, Canada}%
+    }
+    \field{year}{2023}
+  \endentry
+
+  \entry{jiang2023flare}{inproceedings}{}{}
+    \name{author}{9}{}{%
+      {{hash=JZ}{%
+         family={Jiang},
+         familyi={J\bibinitperiod},
+         given={Zhengbao},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=XF}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Frank},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=GL}{%
+         family={Gao},
+         familyi={G\bibinitperiod},
+         given={Luyu},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SZ}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Zhiqing},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LQ}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Qian},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=DYJ}{%
+         family={Dwivedi-Yu},
+         familyi={D\bibinithyphendelim Y\bibinitperiod},
+         given={Jane},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=YY}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Yiming},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CJ}{%
+         family={Callan},
+         familyi={C\bibinitperiod},
+         given={Jamie},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=NG}{%
+         family={Neubig},
+         familyi={N\bibinitperiod},
+         given={Graham},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{JZ+1}
+    \strng{fullhash}{JZXFGLSZLQDYJYYCJNG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 2023 Conference on Empirical Methods
+  in Natural Language Processing}
+    \verb{doi}
+    \verb 10.18653/v1/2023.emnlp-main.495
+    \endverb
+    \field{pages}{7969\bibrangedash 7992}
+    \field{title}{Active Retrieval Augmented Generation}
+    \list{location}{1}{%
+      {Singapore}%
+    }
+    \field{year}{2023}
+  \endentry
+
+  \entry{shi2023distracted}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=SF}{%
+         family={Shi},
+         familyi={S\bibinitperiod},
+         given={Freda},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=CX}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Xinyun},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=MK}{%
+         family={Misra},
+         familyi={M\bibinitperiod},
+         given={Kanishka},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={Scales},
+         familyi={S\bibinitperiod},
+         given={Nathan},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=DD}{%
+         family={Dohan},
+         familyi={D\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=CEH}{%
+         family={Chi},
+         familyi={C\bibinitperiod},
+         given={Ed\bibnamedelima H.},
+         giveni={E\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={Sch{\"a}rli},
+         familyi={S\bibinitperiod},
+         given={Nathanael},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=ZD}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Denny},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SF+1}
+    \strng{fullhash}{SFCXMKSNDDCEHSNZD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 40th International Conference on
+  Machine Learning (ICML)}
+    \field{pages}{31210\bibrangedash 31227}
+    \field{title}{Large Language Models Can Be Easily Distracted by Irrelevant
+  Context}
+    \field{year}{2023}
+  \endentry
+
+  \entry{liu2024lost}{article}{}{}
+    \name{author}{7}{}{%
+      {{hash=LNF}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Nelson\bibnamedelima F.},
+         giveni={N\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=LK}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Kevin},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Hewitt},
+         familyi={H\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=PA}{%
+         family={Paranjape},
+         familyi={P\bibinitperiod},
+         given={Ashwin},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={Bevilacqua},
+         familyi={B\bibinitperiod},
+         given={Michele},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=PF}{%
+         family={Petroni},
+         familyi={P\bibinitperiod},
+         given={Fabio},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=LP}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={Percy},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LNF+1}
+    \strng{fullhash}{LNFLKHJPABMPFLP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{pages}{157\bibrangedash 173}
+    \field{title}{Lost in the Middle: How Language Models Use Long Contexts}
+    \field{volume}{12}
+    \field{journaltitle}{Transactions of the Association for Computational
+  Linguistics}
+    \field{year}{2024}
+  \endentry
+
+  \entry{microsoft2025bingretire}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{Microsoft}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{Microsoft Learn, Lifecycle announcement,
+  \url{https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement}}
+    \field{note}{Posted 2025-05-16; accessed 2026-11-25}
+    \field{title}{Bing Search {APIs} Retiring on August 11, 2025}
+    \field{year}{2025}
+  \endentry
+
+  \entry{qwen2025qwen3}{misc}{}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{3}{}{%
+      {{hash=YA}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={An},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LA}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Anfeng},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=YB}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Baosong},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{YA+1}
+    \strng{fullhash}{YALAYB+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2505.09388
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2505.09388}
+    \field{title}{{Qwen3} Technical Report}
+    \field{eprinttype}{arXiv}
+    \field{year}{2025}
   \endentry
 
   \entry{yao2023react}{inproceedings}{}{}
@@ -427,7 +1066,8 @@
     \strng{fullhash}{YSZJYDDNSINKCY1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{The Eleventh International Conference on Learning Representations (ICLR)}
+    \field{booktitle}{The Eleventh International Conference on Learning
+  Representations (ICLR)}
     \verb{eprint}
     \verb 2210.03629
     \endverb
@@ -436,221 +1076,45 @@
     \field{year}{2023}
   \endentry
 
-  \entry{trivedi2023ircot}{inproceedings}{}{}
-    \name{author}{4}{}{%
-      {{hash=TH}{%
-         family={Trivedi},
-         familyi={T\bibinitperiod},
-         given={Harsh},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=BN}{%
-         family={Balasubramanian},
-         familyi={B\bibinitperiod},
-         given={Niranjan},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=KT}{%
-         family={Khot},
-         familyi={K\bibinitperiod},
-         given={Tushar},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=SA}{%
-         family={Sabharwal},
-         familyi={S\bibinitperiod},
-         given={Ashish},
-         giveni={A\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {Association for Computational Linguistics}%
-    }
-    \strng{namehash}{TH+1}
-    \strng{fullhash}{THBNKTSA1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}
-    \verb{doi}
-    \verb 10.18653/v1/2023.acl-long.557
-    \endverb
-    \field{pages}{10014\bibrangedash 10037}
-    \field{title}{Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions}
-    \list{location}{1}{%
-      {Toronto, Canada}%
-    }
-    \field{year}{2023}
-  \endentry
-
-  \entry{selfdoubt2026}{misc}{}{}
+  \entry{xu2024recomp}{inproceedings}{}{}
     \name{author}{3}{}{%
-      {{hash=PS}{%
-         family={Pandey},
-         familyi={P\bibinitperiod},
-         given={Satwik},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=RS}{%
-         family={Raghu},
-         familyi={R\bibinitperiod},
-         given={Suresh},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=PS}{%
-         family={Pandey},
-         familyi={P\bibinitperiod},
-         given={Shashwat},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{PS+1}
-    \strng{fullhash}{PSRSPS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{eprint}
-    \verb 2604.06389
-    \endverb
-    \field{howpublished}{arXiv preprint arXiv:2604.06389}
-    \field{title}{{SELFDOUBT}: Uncertainty Quantification for Reasoning {LLMs} via the Hedge-to-Verify Ratio}
-    \field{eprinttype}{arXiv}
-    \field{year}{2026}
-  \endentry
-
-  \entry{li2025start}{inproceedings}{}{}
-    \true{moreauthor}
-    \true{morelabelname}
-    \name{author}{3}{}{%
-      {{hash=LC}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Chengpeng},
-         giveni={C\bibinitperiod},
-      }}%
-      {{hash=XM}{%
-         family={Xue},
+      {{hash=XF}{%
+         family={Xu},
          familyi={X\bibinitperiod},
-         given={Mingfeng},
-         giveni={M\bibinitperiod},
+         given={Fangyuan},
+         giveni={F\bibinitperiod},
       }}%
-      {{hash=ZZ}{%
-         family={Zhang},
-         familyi={Z\bibinitperiod},
-         given={Zhenru},
-         giveni={Z\bibinitperiod},
+      {{hash=SW}{%
+         family={Shi},
+         familyi={S\bibinitperiod},
+         given={Weijia},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=CE}{%
+         family={Choi},
+         familyi={C\bibinitperiod},
+         given={Eunsol},
+         giveni={E\bibinitperiod},
       }}%
     }
-    \list{publisher}{1}{%
-      {Association for Computational Linguistics}%
-    }
-    \strng{namehash}{LC+1}
-    \strng{fullhash}{LCXMZZ+1}
+    \strng{namehash}{XF+1}
+    \strng{fullhash}{XFSWCE1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}
-    \verb{doi}
-    \verb 10.18653/v1/2025.emnlp-main.683
-    \endverb
+    \field{booktitle}{International Conference on Learning Representations
+  (ICLR)}
     \verb{eprint}
-    \verb 2503.04625
+    \verb 2310.04408
     \endverb
-    \field{pages}{13512\bibrangedash 13553}
-    \field{title}{{START}: Self-taught Reasoner with Tools}
+    \field{pages}{43478\bibrangedash 43502}
+    \field{title}{{RECOMP}: Improving Retrieval-Augmented {LMs} with Context
+  Compression and Selective Augmentation}
     \verb{url}
-    \verb https://aclanthology.org/2025.emnlp-main.683/
+    \verb https://proceedings.iclr.cc/paper_files/paper/2024/hash/bda88ed2892f5
+    \verb e61c9a9bf215c566913-Abstract-Conference.html
     \endverb
-    \list{location}{1}{%
-      {Suzhou, China}%
-    }
     \field{eprinttype}{arXiv}
-    \field{month}{11}
-    \field{year}{2025}
-  \endentry
-
-  \entry{guo2026realmretrieve}{misc}{}{}
-    \name{author}{3}{}{%
-      {{hash=GD}{%
-         family={Guo},
-         familyi={G\bibinitperiod},
-         given={Dongxin},
-         giveni={D\bibinitperiod},
-      }}%
-      {{hash=WJ}{%
-         family={Wu},
-         familyi={W\bibinitperiod},
-         given={Jikun},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=YSM}{%
-         family={Yiu},
-         familyi={Y\bibinitperiod},
-         given={Siu\bibnamedelima Ming},
-         giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{GD+2}
-    \strng{fullhash}{GDWJYSM1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{eprint}
-    \verb 2604.26649
-    \endverb
-    \field{howpublished}{arXiv preprint arXiv:2604.26649}
-    \field{title}{When to Retrieve During Reasoning: Adaptive Retrieval for Large Reasoning Models}
-    \field{eprinttype}{arXiv}
-    \field{year}{2026}
-  \endentry
-
-  \entry{microsoft2025bingretire}{misc}{}{}
-    \name{author}{1}{}{%
-      {{hash=M}{%
-         family={{Microsoft}},
-         familyi={M\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{M1}
-    \strng{fullhash}{M1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{howpublished}{Microsoft Learn, Lifecycle announcement, \url{https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement}}
-    \field{note}{Posted 2025-05-16; accessed 2026-11-25}
-    \field{title}{Bing Search {APIs} Retiring on August 11, 2025}
-    \field{year}{2025}
-  \endentry
-
-  \entry{qwen2025qwen3}{misc}{}{}
-    \true{moreauthor}
-    \true{morelabelname}
-    \name{author}{3}{}{%
-      {{hash=YA}{%
-         family={Yang},
-         familyi={Y\bibinitperiod},
-         given={An},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=LA}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Anfeng},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=YB}{%
-         family={Yang},
-         familyi={Y\bibinitperiod},
-         given={Baosong},
-         giveni={B\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{YA+1}
-    \strng{fullhash}{YALAYB+1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{eprint}
-    \verb 2505.09388
-    \endverb
-    \field{howpublished}{arXiv preprint arXiv:2505.09388}
-    \field{title}{{Qwen3} Technical Report}
-    \field{eprinttype}{arXiv}
-    \field{year}{2025}
+    \field{year}{2024}
   \endentry
 
   \entry{jin2025searchr1}{inproceedings}{}{}
@@ -712,7 +1176,8 @@
     \verb{eprint}
     \verb 2503.09516
     \endverb
-    \field{title}{{Search-R1}: Training {LLMs} to Reason and Leverage Search Engines with Reinforcement Learning}
+    \field{title}{{Search-R1}: Training {LLMs} to Reason and Leverage Search
+  Engines with Reinforcement Learning}
     \verb{url}
     \verb https://openreview.net/forum?id=Rwhi91ideu
     \endverb
@@ -720,280 +1185,165 @@
     \field{year}{2025}
   \endentry
 
-  \entry{jurafsky2026slp3}{book}{}{}
-    \name{author}{2}{}{%
-      {{hash=JD}{%
-         family={Jurafsky},
-         familyi={J\bibinitperiod},
-         given={Daniel},
-         giveni={D\bibinitperiod},
+  \entry{song2025r1searcher}{misc}{}{}
+    \name{author}{8}{}{%
+      {{hash=SH}{%
+         family={Song},
+         familyi={S\bibinitperiod},
+         given={Huatong},
+         giveni={H\bibinitperiod},
       }}%
-      {{hash=MJH}{%
-         family={Martin},
-         familyi={M\bibinitperiod},
-         given={James\bibnamedelima H.},
-         giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{JDMJH1}
-    \strng{fullhash}{JDMJH1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{edition}{3rd}
-    \field{note}{Online manuscript released August 19, 2026}
-    \field{title}{Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition, with Language Models}
-    \verb{url}
-    \verb https://web.stanford.edu/~jurafsky/slp3/
-    \endverb
-    \field{year}{2026}
-  \endentry
-
-  \entry{ouyang2022instructgpt}{inproceedings}{}{}
-    \name{author}{20}{}{%
-      {{hash=OL}{%
-         family={Ouyang},
-         familyi={O\bibinitperiod},
-         given={Long},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=WJ}{%
-         family={Wu},
-         familyi={W\bibinitperiod},
-         given={Jeffrey},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=JX}{%
+      {{hash=JJ}{%
          family={Jiang},
          familyi={J\bibinitperiod},
-         given={Xu},
-         giveni={X\bibinitperiod},
+         given={Jinhao},
+         giveni={J\bibinitperiod},
       }}%
-      {{hash=AD}{%
-         family={Almeida},
-         familyi={A\bibinitperiod},
-         given={Diogo},
-         giveni={D\bibinitperiod},
-      }}%
-      {{hash=WC}{%
-         family={Wainwright},
-         familyi={W\bibinitperiod},
-         given={Carroll},
-         giveni={C\bibinitperiod},
-      }}%
-      {{hash=MP}{%
-         family={Mishkin},
+      {{hash=MY}{%
+         family={Min},
          familyi={M\bibinitperiod},
-         given={Pamela},
-         giveni={P\bibinitperiod},
+         given={Yingqian},
+         giveni={Y\bibinitperiod},
       }}%
-      {{hash=ZC}{%
-         family={Zhang},
+      {{hash=CJ}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Jie},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CZ}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Zhipeng},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=ZWX}{%
+         family={Zhao},
          familyi={Z\bibinitperiod},
-         given={Chong},
-         giveni={C\bibinitperiod},
+         given={Wayne\bibnamedelima Xin},
+         giveni={W\bibinitperiod\bibinitdelim X\bibinitperiod},
       }}%
-      {{hash=AS}{%
-         family={Agarwal},
-         familyi={A\bibinitperiod},
-         given={Sandhini},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=SK}{%
-         family={Slama},
-         familyi={S\bibinitperiod},
-         given={Katarina},
-         giveni={K\bibinitperiod},
-      }}%
-      {{hash=RA}{%
-         family={Ray},
-         familyi={R\bibinitperiod},
-         given={Alex},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=SJ}{%
-         family={Schulman},
-         familyi={S\bibinitperiod},
-         given={John},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=HJ}{%
-         family={Hilton},
-         familyi={H\bibinitperiod},
-         given={Jacob},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=KF}{%
-         family={Kelton},
-         familyi={K\bibinitperiod},
-         given={Fraser},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=ML}{%
-         family={Miller},
-         familyi={M\bibinitperiod},
-         given={Luke},
+      {{hash=FL}{%
+         family={Fang},
+         familyi={F\bibinitperiod},
+         given={Lei},
          giveni={L\bibinitperiod},
       }}%
-      {{hash=SM}{%
-         family={Simens},
-         familyi={S\bibinitperiod},
-         given={Maddie},
-         giveni={M\bibinitperiod},
-      }}%
-      {{hash=AA}{%
-         family={Askell},
-         familyi={A\bibinitperiod},
-         given={Amanda},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=WP}{%
-         family={Welinder},
+      {{hash=WJR}{%
+         family={Wen},
          familyi={W\bibinitperiod},
-         given={Peter},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=CPF}{%
-         family={Christiano},
-         familyi={C\bibinitperiod},
-         given={Paul\bibnamedelima F.},
-         giveni={P\bibinitperiod\bibinitdelim F\bibinitperiod},
-      }}%
-      {{hash=LJ}{%
-         family={Leike},
-         familyi={L\bibinitperiod},
-         given={Jan},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=LR}{%
-         family={Lowe},
-         familyi={L\bibinitperiod},
-         given={Ryan},
-         giveni={R\bibinitperiod},
+         given={Ji-Rong},
+         giveni={J\bibinithyphendelim R\bibinitperiod},
       }}%
     }
-    \strng{namehash}{OL+1}
-    \strng{fullhash}{OLWJJXADWCMPZCASSKRASJHJKFMLSMAAWPCPFLJLR1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Advances in Neural Information Processing Systems}
-    \field{pages}{27730\bibrangedash 27744}
-    \field{title}{Training Language Models to Follow Instructions with Human Feedback}
-    \field{volume}{35}
-    \field{year}{2022}
-  \endentry
-
-  \entry{wei2022cot}{inproceedings}{}{}
-    \name{author}{9}{}{%
-      {{hash=WJ}{%
-         family={Wei},
-         familyi={W\bibinitperiod},
-         given={Jason},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=WX}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Xuezhi},
-         giveni={X\bibinitperiod},
-      }}%
-      {{hash=SD}{%
-         family={Schuurmans},
-         familyi={S\bibinitperiod},
-         given={Dale},
-         giveni={D\bibinitperiod},
-      }}%
-      {{hash=BM}{%
-         family={Bosma},
-         familyi={B\bibinitperiod},
-         given={Maarten},
-         giveni={M\bibinitperiod},
-      }}%
-      {{hash=IB}{%
-         family={Ichter},
-         familyi={I\bibinitperiod},
-         given={Brian},
-         giveni={B\bibinitperiod},
-      }}%
-      {{hash=XF}{%
-         family={Xia},
-         familyi={X\bibinitperiod},
-         given={Fei},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=CE}{%
-         family={Chi},
-         familyi={C\bibinitperiod},
-         given={Ed},
-         giveni={E\bibinitperiod},
-      }}%
-      {{hash=LQV}{%
-         family={Le},
-         familyi={L\bibinitperiod},
-         given={Quoc\bibnamedelima V.},
-         giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod},
-      }}%
-      {{hash=ZD}{%
-         family={Zhou},
-         familyi={Z\bibinitperiod},
-         given={Denny},
-         giveni={D\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{WJ+2}
-    \strng{fullhash}{WJWXSDBMIBXFCELQVZD1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Advances in Neural Information Processing Systems}
-    \field{pages}{24824\bibrangedash 24837}
-    \field{title}{Chain-of-Thought Prompting Elicits Reasoning in Large Language Models}
-    \field{volume}{35}
-    \field{year}{2022}
-  \endentry
-
-  \entry{schulman2017ppo}{misc}{}{}
-    \name{author}{5}{}{%
-      {{hash=SJ}{%
-         family={Schulman},
-         familyi={S\bibinitperiod},
-         given={John},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=WF}{%
-         family={Wolski},
-         familyi={W\bibinitperiod},
-         given={Filip},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=DP}{%
-         family={Dhariwal},
-         familyi={D\bibinitperiod},
-         given={Prafulla},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=RA}{%
-         family={Radford},
-         familyi={R\bibinitperiod},
-         given={Alec},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=KO}{%
-         family={Klimov},
-         familyi={K\bibinitperiod},
-         given={Oleg},
-         giveni={O\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{SJ+1}
-    \strng{fullhash}{SJWFDPRAKO1}
+    \strng{namehash}{SH+1}
+    \strng{fullhash}{SHJJMYCJCZZWXFLWJR1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \verb{eprint}
-    \verb 1707.06347
+    \verb 2503.05592
     \endverb
-    \field{howpublished}{arXiv preprint arXiv:1707.06347}
-    \field{title}{Proximal Policy Optimization Algorithms}
+    \field{howpublished}{arXiv preprint arXiv:2503.05592}
+    \field{title}{{R1-Searcher}: Incentivizing the Search Capability in {LLMs}
+  via Reinforcement Learning}
     \field{eprinttype}{arXiv}
-    \field{year}{2017}
+    \field{year}{2025}
+  \endentry
+
+  \entry{chen2025research}{inproceedings}{}{}
+    \name{author}{13}{}{%
+      {{hash=CM}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Mingyang},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SL}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Linzhuang},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Tianpeng},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=SH}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Haoze},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=ZY}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Yijie},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZC}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Chenzheng},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=WH}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Haofen},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=PJZ}{%
+         family={Pan},
+         familyi={P\bibinitperiod},
+         given={Jeff\bibnamedelima Z.},
+         giveni={J\bibinitperiod\bibinitdelim Z\bibinitperiod},
+      }}%
+      {{hash=ZW}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Wen},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=CH}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Huajun},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=YF}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Fan},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=ZZ}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Zenan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=CW}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Weipeng},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CM+1}
+    \strng{fullhash}{CMSLLTSHZYZCWHPJZZWCHYFZZCW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems 38
+  (NeurIPS 2025)}
+    \verb{eprint}
+    \verb 2503.19470
+    \endverb
+    \field{title}{{ReSearch}: Learning to Reason with Search for {LLMs} via
+  Reinforcement Learning}
+    \field{eprinttype}{arXiv}
+    \field{year}{2025}
   \endentry
 
   \entry{shao2024deepseekmath}{misc}{}{}
@@ -1073,74 +1423,227 @@
     \verb 2402.03300
     \endverb
     \field{howpublished}{arXiv preprint arXiv:2402.03300}
-    \field{title}{{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models}
+    \field{title}{{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning
+  in Open Language Models}
     \field{eprinttype}{arXiv}
     \field{year}{2024}
   \endentry
 
-  \entry{manning2008iir}{book}{}{}
-    \name{author}{3}{}{%
-      {{hash=MCD}{%
-         family={Manning},
-         familyi={M\bibinitperiod},
-         given={Christopher\bibnamedelima D.},
-         giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod},
+  \entry{chen2025overthinking}{inproceedings}{}{}
+    \name{author}{14}{}{%
+      {{hash=CX}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Xingyu},
+         giveni={X\bibinitperiod},
       }}%
-      {{hash=RP}{%
-         family={Raghavan},
-         familyi={R\bibinitperiod},
-         given={Prabhakar},
-         giveni={P\bibinitperiod},
+      {{hash=XJ}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Jiahao},
+         giveni={J\bibinitperiod},
       }}%
-      {{hash=SH}{%
-         family={Sch{\"u}tze},
+      {{hash=LT}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={Tian},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=HZ}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Zhiwei},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={Pang},
+         familyi={P\bibinitperiod},
+         given={Jianhui},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=YD}{%
+         family={Yu},
+         familyi={Y\bibinitperiod},
+         given={Dian},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=SL}{%
+         family={Song},
          familyi={S\bibinitperiod},
-         given={Hinrich},
+         given={Linfeng},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LQ}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Qiuzhi},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=ZM}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Mengfei},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=ZZ}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Zhuosheng},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=WR}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Rui},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TZ}{%
+         family={Tu},
+         familyi={T\bibinitperiod},
+         given={Zhaopeng},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=MH}{%
+         family={Mi},
+         familyi={M\bibinitperiod},
+         given={Haitao},
          giveni={H\bibinitperiod},
+      }}%
+      {{hash=YD}{%
+         family={Yu},
+         familyi={Y\bibinitperiod},
+         given={Dong},
+         giveni={D\bibinitperiod},
       }}%
     }
     \list{publisher}{1}{%
-      {Cambridge University Press}%
+      {PMLR}%
     }
-    \strng{namehash}{MCD+1}
-    \strng{fullhash}{MCDRPSH1}
+    \strng{namehash}{CX+1}
+    \strng{fullhash}{CXXJLTHZPJYDSLLQZMZZWRTZMHYD1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1017/CBO9780511809071
+    \field{booktitle}{Proceedings of the 42nd International Conference on
+  Machine Learning (ICML)}
+    \verb{eprint}
+    \verb 2412.21187
     \endverb
-    \field{title}{Introduction to Information Retrieval}
-    \field{year}{2008}
+    \field{pages}{9487\bibrangedash 9499}
+    \field{series}{Proceedings of Machine Learning Research}
+    \field{title}{Do {NOT} Think That Much for 2+3=? On the Overthinking of
+  Long Reasoning Models}
+    \field{volume}{267}
+    \field{eprinttype}{arXiv}
+    \field{year}{2025}
   \endentry
 
-  \entry{robertson2009bm25}{article}{}{}
-    \name{author}{2}{}{%
-      {{hash=RS}{%
-         family={Robertson},
-         familyi={R\bibinitperiod},
-         given={Stephen},
-         giveni={S\bibinitperiod},
+  \entry{kojima2022zeroshot}{inproceedings}{}{}
+    \name{author}{5}{}{%
+      {{hash=KT}{%
+         family={Kojima},
+         familyi={K\bibinitperiod},
+         given={Takeshi},
+         giveni={T\bibinitperiod},
       }}%
-      {{hash=ZH}{%
-         family={Zaragoza},
-         familyi={Z\bibinitperiod},
-         given={Hugo},
-         giveni={H\bibinitperiod},
+      {{hash=GSS}{%
+         family={Gu},
+         familyi={G\bibinitperiod},
+         given={Shixiang\bibnamedelima Shane},
+         giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=RM}{%
+         family={Reid},
+         familyi={R\bibinitperiod},
+         given={Machel},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MY}{%
+         family={Matsuo},
+         familyi={M\bibinitperiod},
+         given={Yutaka},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=IY}{%
+         family={Iwasawa},
+         familyi={I\bibinitperiod},
+         given={Yusuke},
+         giveni={Y\bibinitperiod},
       }}%
     }
-    \strng{namehash}{RSZH1}
-    \strng{fullhash}{RSZH1}
+    \strng{namehash}{KT+1}
+    \strng{fullhash}{KTGSSRMMYIY1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1561/1500000019
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{22199\bibrangedash 22213}
+    \field{title}{Large Language Models are Zero-Shot Reasoners}
+    \field{volume}{35}
+    \field{year}{2022}
+  \endentry
+
+  \entry{wang2023selfconsistency}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=WX}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Xuezhi},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Jason},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SD}{%
+         family={Schuurmans},
+         familyi={S\bibinitperiod},
+         given={Dale},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=LQ}{%
+         family={Le},
+         familyi={L\bibinitperiod},
+         given={Quoc},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=CE}{%
+         family={Chi},
+         familyi={C\bibinitperiod},
+         given={Ed},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=NS}{%
+         family={Narang},
+         familyi={N\bibinitperiod},
+         given={Sharan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=CA}{%
+         family={Chowdhery},
+         familyi={C\bibinitperiod},
+         given={Aakanksha},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=ZD}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Denny},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WX+1}
+    \strng{fullhash}{WXWJSDLQCENSCAZD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{The Eleventh International Conference on Learning
+  Representations (ICLR)}
+    \field{title}{Self-Consistency Improves Chain of Thought Reasoning in
+  Language Models}
+    \verb{url}
+    \verb https://openreview.net/forum?id=1PL1NIMMrw
     \endverb
-    \field{number}{4}
-    \field{pages}{333\bibrangedash 389}
-    \field{title}{The Probabilistic Relevance Framework: {BM25} and Beyond}
-    \field{volume}{3}
-    \field{journaltitle}{Foundations and Trends in Information Retrieval}
-    \field{year}{2009}
+    \field{year}{2023}
   \endentry
 
   \entry{karpukhin2020dpr}{inproceedings}{}{}
@@ -1201,755 +1704,14 @@
     \strng{fullhash}{KVOBMSLPWLESCDYWt1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)}
+    \field{booktitle}{Proceedings of the 2020 Conference on Empirical Methods
+  in Natural Language Processing (EMNLP)}
     \verb{doi}
     \verb 10.18653/v1/2020.emnlp-main.550
     \endverb
     \field{pages}{6769\bibrangedash 6781}
     \field{title}{Dense Passage Retrieval for Open-Domain Question Answering}
     \field{year}{2020}
-  \endentry
-
-  \entry{singh2025agenticrag}{misc}{}{}
-    \name{author}{5}{}{%
-      {{hash=SA}{%
-         family={Singh},
-         familyi={S\bibinitperiod},
-         given={Aditi},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=EA}{%
-         family={Ehtesham},
-         familyi={E\bibinitperiod},
-         given={Abul},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=KS}{%
-         family={Kumar},
-         familyi={K\bibinitperiod},
-         given={Saket},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=KTT}{%
-         family={Khoei},
-         familyi={K\bibinitperiod},
-         given={Tala\bibnamedelima Talaei},
-         giveni={T\bibinitperiod\bibinitdelim T\bibinitperiod},
-      }}%
-      {{hash=VAV}{%
-         family={Vasilakos},
-         familyi={V\bibinitperiod},
-         given={Athanasios\bibnamedelima V.},
-         giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{SA+1}
-    \strng{fullhash}{SAEAKSKTTVAV1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{eprint}
-    \verb 2501.09136
-    \endverb
-    \field{howpublished}{arXiv preprint arXiv:2501.09136}
-    \field{title}{Agentic Retrieval-Augmented Generation: A Survey on Agentic {RAG}}
-    \field{eprinttype}{arXiv}
-    \field{year}{2025}
-  \endentry
-
-  \entry{jiang2023flare}{inproceedings}{}{}
-    \name{author}{9}{}{%
-      {{hash=JZ}{%
-         family={Jiang},
-         familyi={J\bibinitperiod},
-         given={Zhengbao},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=XF}{%
-         family={Xu},
-         familyi={X\bibinitperiod},
-         given={Frank},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=GL}{%
-         family={Gao},
-         familyi={G\bibinitperiod},
-         given={Luyu},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=SZ}{%
-         family={Sun},
-         familyi={S\bibinitperiod},
-         given={Zhiqing},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=LQ}{%
-         family={Liu},
-         familyi={L\bibinitperiod},
-         given={Qian},
-         giveni={Q\bibinitperiod},
-      }}%
-      {{hash=DYJ}{%
-         family={Dwivedi-Yu},
-         familyi={D\bibinithyphendelim Y\bibinitperiod},
-         given={Jane},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=YY}{%
-         family={Yang},
-         familyi={Y\bibinitperiod},
-         given={Yiming},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=CJ}{%
-         family={Callan},
-         familyi={C\bibinitperiod},
-         given={Jamie},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=NG}{%
-         family={Neubig},
-         familyi={N\bibinitperiod},
-         given={Graham},
-         giveni={G\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{JZ+1}
-    \strng{fullhash}{JZXFGLSZLQDYJYYCJNG1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}
-    \verb{doi}
-    \verb 10.18653/v1/2023.emnlp-main.495
-    \endverb
-    \field{pages}{7969\bibrangedash 7992}
-    \field{title}{Active Retrieval Augmented Generation}
-    \list{location}{1}{%
-      {Singapore}%
-    }
-    \field{year}{2023}
-  \endentry
-
-  \entry{su2024dragin}{inproceedings}{}{}
-    \name{author}{5}{}{%
-      {{hash=SW}{%
-         family={Su},
-         familyi={S\bibinitperiod},
-         given={Weihang},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=TY}{%
-         family={Tang},
-         familyi={T\bibinitperiod},
-         given={Yichen},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=AQ}{%
-         family={Ai},
-         familyi={A\bibinitperiod},
-         given={Qingyao},
-         giveni={Q\bibinitperiod},
-      }}%
-      {{hash=WZ}{%
-         family={Wu},
-         familyi={W\bibinitperiod},
-         given={Zhijing},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=LY}{%
-         family={Liu},
-         familyi={L\bibinitperiod},
-         given={Yiqun},
-         giveni={Y\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {Association for Computational Linguistics}%
-    }
-    \strng{namehash}{SW+1}
-    \strng{fullhash}{SWTYAQWZLY1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
-    \verb{doi}
-    \verb 10.18653/v1/2024.acl-long.702
-    \endverb
-    \verb{eprint}
-    \verb 2403.10081
-    \endverb
-    \field{pages}{12991\bibrangedash 13013}
-    \field{title}{{DRAGIN}: Dynamic Retrieval Augmented Generation based on the Real-time Information Needs of Large Language Models}
-    \verb{url}
-    \verb https://aclanthology.org/2024.acl-long.702/
-    \endverb
-    \list{location}{1}{%
-      {Bangkok, Thailand}%
-    }
-    \field{eprinttype}{arXiv}
-    \field{month}{08}
-    \field{year}{2024}
-  \endentry
-
-  \entry{asai2024selfrag}{inproceedings}{}{}
-    \name{author}{5}{}{%
-      {{hash=AA}{%
-         family={Asai},
-         familyi={A\bibinitperiod},
-         given={Akari},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=WZ}{%
-         family={Wu},
-         familyi={W\bibinitperiod},
-         given={Zeqiu},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=WY}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Yizhong},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=SA}{%
-         family={Sil},
-         familyi={S\bibinitperiod},
-         given={Avirup},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=HH}{%
-         family={Hajishirzi},
-         familyi={H\bibinitperiod},
-         given={Hannaneh},
-         giveni={H\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{AA+1}
-    \strng{fullhash}{AAWZWYSAHH1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{International Conference on Learning Representations (ICLR)}
-    \field{pages}{9112\bibrangedash 9141}
-    \field{title}{{Self-RAG}: Learning to Retrieve, Generate, and Critique through Self-Reflection}
-    \field{year}{2024}
-  \endentry
-
-  \entry{wang2025hedging}{misc}{}{}
-    \true{moreauthor}
-    \true{morelabelname}
-    \name{author}{3}{}{%
-      {{hash=WJ}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Junlin},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=ZS}{%
-         family={Zhu},
-         familyi={Z\bibinitperiod},
-         given={Shang},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=SFJ}{%
-         family={Saad-Falcon},
-         familyi={S\bibinithyphendelim F\bibinitperiod},
-         given={Jon},
-         giveni={J\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{WJ+1}
-    \strng{fullhash}{WJZSSFJ+1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{eprint}
-    \verb 2504.14047
-    \endverb
-    \field{howpublished}{arXiv preprint arXiv:2504.14047}
-    \field{title}{Rethinking Inference-Time Scaling: Efficiency Limits and Linguistic Signals}
-    \field{eprinttype}{arXiv}
-    \field{year}{2025}
-  \endentry
-
-  \entry{hanley1982auc}{article}{}{}
-    \name{author}{2}{}{%
-      {{hash=HJA}{%
-         family={Hanley},
-         familyi={H\bibinitperiod},
-         given={J.\bibnamedelima A.},
-         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
-      }}%
-      {{hash=MBJ}{%
-         family={McNeil},
-         familyi={M\bibinitperiod},
-         given={B.\bibnamedelima J.},
-         giveni={B\bibinitperiod\bibinitdelim J\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{HJAMBJ1}
-    \strng{fullhash}{HJAMBJ1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1148/radiology.143.1.7063747
-    \endverb
-    \field{number}{1}
-    \field{pages}{29\bibrangedash 36}
-    \field{title}{The meaning and use of the area under a receiver operating characteristic ({ROC}) curve}
-    \field{volume}{143}
-    \field{journaltitle}{Radiology}
-    \field{month}{04}
-    \field{year}{1982}
-  \endentry
-
-  \entry{efron1994bootstrap}{book}{}{}
-    \name{author}{2}{}{%
-      {{hash=EB}{%
-         family={Efron},
-         familyi={E\bibinitperiod},
-         given={Bradley},
-         giveni={B\bibinitperiod},
-      }}%
-      {{hash=TRJ}{%
-         family={Tibshirani},
-         familyi={T\bibinitperiod},
-         given={R.\bibnamedelima J.},
-         giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{2}{%
-      {Chapman}%
-      {Hall/CRC}%
-    }
-    \strng{namehash}{EBTRJ1}
-    \strng{fullhash}{EBTRJ1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1201/9780429246593
-    \endverb
-    \field{title}{An Introduction to the Bootstrap}
-    \field{year}{1994}
-  \endentry
-
-  \entry{mcnemar1947}{article}{}{}
-    \name{author}{1}{}{%
-      {{hash=MQ}{%
-         family={McNemar},
-         familyi={M\bibinitperiod},
-         given={Quinn},
-         giveni={Q\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{MQ1}
-    \strng{fullhash}{MQ1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1007/BF02295996
-    \endverb
-    \field{number}{2}
-    \field{pages}{153\bibrangedash 157}
-    \field{title}{Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages}
-    \field{volume}{12}
-    \field{journaltitle}{Psychometrika}
-    \field{month}{06}
-    \field{year}{1947}
-  \endentry
-
-  \entry{holm1979}{article}{}{}
-    \name{author}{1}{}{%
-      {{hash=HS}{%
-         family={Holm},
-         familyi={H\bibinitperiod},
-         given={Sture},
-         giveni={S\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{HS1}
-    \strng{fullhash}{HS1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{number}{2}
-    \field{pages}{65\bibrangedash 70}
-    \field{title}{A simple sequentially rejective multiple test procedure}
-    \verb{url}
-    \verb https://www.jstor.org/stable/4615733
-    \endverb
-    \field{volume}{6}
-    \field{journaltitle}{Scandinavian Journal of Statistics}
-    \field{year}{1979}
-  \endentry
-
-  \entry{jinareader}{misc}{}{}
-    \name{author}{1}{}{%
-      {{hash=J}{%
-         family={{Jina AI}},
-         familyi={J\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{J1}
-    \strng{fullhash}{J1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{howpublished}{\url{https://jina.ai/reader/}}
-    \field{note}{Converts any URL to Markdown for grounding LLMs. Accessed 2026-11-25}
-    \field{title}{Reader {API}}
-  \endentry
-
-  \entry{kwon2023vllm}{inproceedings}{}{}
-    \name{author}{9}{}{%
-      {{hash=KW}{%
-         family={Kwon},
-         familyi={K\bibinitperiod},
-         given={Woosuk},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=LZ}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Zhuohan},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=ZS}{%
-         family={Zhuang},
-         familyi={Z\bibinitperiod},
-         given={Siyuan},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=SY}{%
-         family={Sheng},
-         familyi={S\bibinitperiod},
-         given={Ying},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=ZL}{%
-         family={Zheng},
-         familyi={Z\bibinitperiod},
-         given={Lianmin},
-         giveni={L\bibinitperiod},
-      }}%
-      {{hash=YCH}{%
-         family={Yu},
-         familyi={Y\bibinitperiod},
-         given={Cody\bibnamedelima Hao},
-         giveni={C\bibinitperiod\bibinitdelim H\bibinitperiod},
-      }}%
-      {{hash=GJE}{%
-         family={Gonzalez},
-         familyi={G\bibinitperiod},
-         given={Joseph\bibnamedelima E.},
-         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
-      }}%
-      {{hash=ZH}{%
-         family={Zhang},
-         familyi={Z\bibinitperiod},
-         given={Hao},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=SI}{%
-         family={Stoica},
-         familyi={S\bibinitperiod},
-         given={Ion},
-         giveni={I\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {ACM}%
-    }
-    \strng{namehash}{KW+1}
-    \strng{fullhash}{KWLZZSSYZLYCHGJEZHSI1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23)}
-    \verb{doi}
-    \verb 10.1145/3600006.3613165
-    \endverb
-    \field{pages}{611\bibrangedash 626}
-    \field{title}{Efficient Memory Management for Large Language Model Serving with {PagedAttention}}
-    \field{year}{2023}
-  \endentry
-
-  \entry{lightman2024verify}{inproceedings}{}{}
-    \name{author}{10}{}{%
-      {{hash=LH}{%
-         family={Lightman},
-         familyi={L\bibinitperiod},
-         given={Hunter},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=KV}{%
-         family={Kosaraju},
-         familyi={K\bibinitperiod},
-         given={Vineet},
-         giveni={V\bibinitperiod},
-      }}%
-      {{hash=BY}{%
-         family={Burda},
-         familyi={B\bibinitperiod},
-         given={Yuri},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=EH}{%
-         family={Edwards},
-         familyi={E\bibinitperiod},
-         given={Harrison},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=BB}{%
-         family={Baker},
-         familyi={B\bibinitperiod},
-         given={Bowen},
-         giveni={B\bibinitperiod},
-      }}%
-      {{hash=LT}{%
-         family={Lee},
-         familyi={L\bibinitperiod},
-         given={Teddy},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=LJ}{%
-         family={Leike},
-         familyi={L\bibinitperiod},
-         given={Jan},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=SJ}{%
-         family={Schulman},
-         familyi={S\bibinitperiod},
-         given={John},
-         giveni={J\bibinitperiod},
-      }}%
-      {{hash=SI}{%
-         family={Sutskever},
-         familyi={S\bibinitperiod},
-         given={Ilya},
-         giveni={I\bibinitperiod},
-      }}%
-      {{hash=CK}{%
-         family={Cobbe},
-         familyi={C\bibinitperiod},
-         given={Karl},
-         giveni={K\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{LH+2}
-    \strng{fullhash}{LHKVBYEHBBLTLJSJSICK1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{International Conference on Learning Representations (ICLR)}
-    \field{pages}{39578\bibrangedash 39601}
-    \field{title}{Let's Verify Step by Step}
-    \field{year}{2024}
-  \endentry
-
-  \entry{jain2025livecodebench}{inproceedings}{}{}
-    \name{author}{10}{}{%
-      {{hash=JN}{%
-         family={Jain},
-         familyi={J\bibinitperiod},
-         given={Naman},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=HK}{%
-         family={Han},
-         familyi={H\bibinitperiod},
-         given={King},
-         giveni={K\bibinitperiod},
-      }}%
-      {{hash=GA}{%
-         family={Gu},
-         familyi={G\bibinitperiod},
-         given={Alex},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=LWD}{%
-         family={Li},
-         familyi={L\bibinitperiod},
-         given={Wen-Ding},
-         giveni={W\bibinithyphendelim D\bibinitperiod},
-      }}%
-      {{hash=YF}{%
-         family={Yan},
-         familyi={Y\bibinitperiod},
-         given={Fanjia},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=ZT}{%
-         family={Zhang},
-         familyi={Z\bibinitperiod},
-         given={Tianjun},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=WS}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Sida},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=SLA}{%
-         family={Solar-Lezama},
-         familyi={S\bibinithyphendelim L\bibinitperiod},
-         given={Armando},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=SK}{%
-         family={Sen},
-         familyi={S\bibinitperiod},
-         given={Koushik},
-         giveni={K\bibinitperiod},
-      }}%
-      {{hash=SI}{%
-         family={Stoica},
-         familyi={S\bibinitperiod},
-         given={Ion},
-         giveni={I\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{JN+1}
-    \strng{fullhash}{JNHKGALWDYFZTWSSLASKSI1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{International Conference on Learning Representations (ICLR)}
-    \field{pages}{58791\bibrangedash 58831}
-    \field{title}{{LiveCodeBench}: Holistic and Contamination Free Evaluation of Large Language Models for Code}
-    \field{year}{2025}
-  \endentry
-
-  \entry{yang2018hotpotqa}{inproceedings}{}{}
-    \name{author}{7}{}{%
-      {{hash=YZ}{%
-         family={Yang},
-         familyi={Y\bibinitperiod},
-         given={Zhilin},
-         giveni={Z\bibinitperiod},
-      }}%
-      {{hash=QP}{%
-         family={Qi},
-         familyi={Q\bibinitperiod},
-         given={Peng},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=ZS}{%
-         family={Zhang},
-         familyi={Z\bibinitperiod},
-         given={Saizheng},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=BY}{%
-         family={Bengio},
-         familyi={B\bibinitperiod},
-         given={Yoshua},
-         giveni={Y\bibinitperiod},
-      }}%
-      {{hash=CW}{%
-         family={Cohen},
-         familyi={C\bibinitperiod},
-         given={William},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=SR}{%
-         family={Salakhutdinov},
-         familyi={S\bibinitperiod},
-         given={Ruslan},
-         giveni={R\bibinitperiod},
-      }}%
-      {{hash=MCD}{%
-         family={Manning},
-         familyi={M\bibinitperiod},
-         given={Christopher\bibnamedelima D.},
-         giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{YZ+1}
-    \strng{fullhash}{YZQPZSBYCWSRMCD1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing}
-    \verb{doi}
-    \verb 10.18653/v1/D18-1259
-    \endverb
-    \field{pages}{2369\bibrangedash 2380}
-    \field{title}{{HotpotQA}: A Dataset for Diverse, Explainable Multi-hop Question Answering}
-    \list{location}{1}{%
-      {Brussels, Belgium}%
-    }
-    \field{year}{2018}
-  \endentry
-
-  \entry{ho2020twowiki}{inproceedings}{}{}
-    \name{author}{3}{}{%
-      {{hash=HX}{%
-         family={Ho},
-         familyi={H\bibinitperiod},
-         given={Xanh},
-         giveni={X\bibinitperiod},
-      }}%
-      {{hash=SS}{%
-         family={Sugawara},
-         familyi={S\bibinitperiod},
-         given={Saku},
-         giveni={S\bibinitperiod},
-      }}%
-      {{hash=AA}{%
-         family={Aizawa},
-         familyi={A\bibinitperiod},
-         given={Akiko},
-         giveni={A\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {International Committee on Computational Linguistics}%
-    }
-    \strng{namehash}{HX+1}
-    \strng{fullhash}{HXSSAA1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 28th International Conference on Computational Linguistics (COLING)}
-    \verb{doi}
-    \verb 10.18653/v1/2020.coling-main.580
-    \endverb
-    \field{pages}{6609\bibrangedash 6625}
-    \field{title}{Constructing A Multi-hop {QA} Dataset for Comprehensive Evaluation of Reasoning Steps}
-    \field{year}{2020}
-  \endentry
-
-  \entry{trivedi2022musique}{article}{}{}
-    \name{author}{4}{}{%
-      {{hash=TH}{%
-         family={Trivedi},
-         familyi={T\bibinitperiod},
-         given={Harsh},
-         giveni={H\bibinitperiod},
-      }}%
-      {{hash=BN}{%
-         family={Balasubramanian},
-         familyi={B\bibinitperiod},
-         given={Niranjan},
-         giveni={N\bibinitperiod},
-      }}%
-      {{hash=KT}{%
-         family={Khot},
-         familyi={K\bibinitperiod},
-         given={Tushar},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=SA}{%
-         family={Sabharwal},
-         familyi={S\bibinitperiod},
-         given={Ashish},
-         giveni={A\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{TH+1}
-    \strng{fullhash}{THBNKTSA1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \verb{doi}
-    \verb 10.1162/tacl_a_00475
-    \endverb
-    \field{pages}{539\bibrangedash 554}
-    \field{title}{{MuSiQue}: Multihop Questions via Single-hop Question Composition}
-    \field{volume}{10}
-    \field{journaltitle}{Transactions of the Association for Computational Linguistics}
-    \field{year}{2022}
   \endentry
 
   \entry{press2023selfask}{inproceedings}{}{}
@@ -1998,16 +1760,63 @@
     \strng{fullhash}{POZMMSSLSNLM1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Findings of the Association for Computational Linguistics: {EMNLP} 2023}
+    \field{booktitle}{Findings of the Association for Computational
+  Linguistics: {EMNLP} 2023}
     \verb{doi}
     \verb 10.18653/v1/2023.findings-emnlp.378
     \endverb
     \field{pages}{5687\bibrangedash 5711}
-    \field{title}{Measuring and Narrowing the Compositionality Gap in Language Models}
+    \field{title}{Measuring and Narrowing the Compositionality Gap in Language
+  Models}
     \list{location}{1}{%
       {Singapore}%
     }
     \field{year}{2023}
+  \endentry
+
+  \entry{asai2024selfrag}{inproceedings}{}{}
+    \name{author}{5}{}{%
+      {{hash=AA}{%
+         family={Asai},
+         familyi={A\bibinitperiod},
+         given={Akari},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=WZ}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Zeqiu},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=WY}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Yizhong},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Sil},
+         familyi={S\bibinitperiod},
+         given={Avirup},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HH}{%
+         family={Hajishirzi},
+         familyi={H\bibinitperiod},
+         given={Hannaneh},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AA+1}
+    \strng{fullhash}{AAWZWYSAHH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{International Conference on Learning Representations
+  (ICLR)}
+    \field{pages}{9112\bibrangedash 9141}
+    \field{title}{{Self-RAG}: Learning to Retrieve, Generate, and Critique
+  through Self-Reflection}
+    \field{year}{2024}
   \endentry
 
   \entry{jin2025flashrag}{inproceedings}{}{}
@@ -2080,13 +1889,914 @@
     \strng{fullhash}{JJZYDGZYYXZCZTYZDZWJR1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Companion Proceedings of the ACM on Web Conference 2025 (WWW Companion '25)}
+    \field{booktitle}{Companion Proceedings of the ACM on Web Conference 2025
+  (WWW Companion '25)}
     \verb{doi}
     \verb 10.1145/3701716.3715313
     \endverb
     \field{pages}{737\bibrangedash 740}
-    \field{title}{{FlashRAG}: A Modular Toolkit for Efficient Retrieval-Augmented Generation Research}
+    \field{title}{{FlashRAG}: A Modular Toolkit for Efficient
+  Retrieval-Augmented Generation Research}
     \field{year}{2025}
+  \endentry
+
+  \entry{rein2024gpqa}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=RD}{%
+         family={Rein},
+         familyi={R\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=HBL}{%
+         family={Hou},
+         familyi={H\bibinitperiod},
+         given={Betty\bibnamedelima Li},
+         giveni={B\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+      {{hash=SAC}{%
+         family={Stickland},
+         familyi={S\bibinitperiod},
+         given={Asa\bibnamedelima Cooper},
+         giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={Petty},
+         familyi={P\bibinitperiod},
+         given={Jackson},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=PRY}{%
+         family={Pang},
+         familyi={P\bibinitperiod},
+         given={Richard\bibnamedelima Yuanzhe},
+         giveni={R\bibinitperiod\bibinitdelim Y\bibinitperiod},
+      }}%
+      {{hash=DJ}{%
+         family={Dirani},
+         familyi={D\bibinitperiod},
+         given={Julien},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=MJ}{%
+         family={Michael},
+         familyi={M\bibinitperiod},
+         given={Julian},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=BSR}{%
+         family={Bowman},
+         familyi={B\bibinitperiod},
+         given={Samuel\bibnamedelima R.},
+         giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RD+1}
+    \strng{fullhash}{RDHBLSACPJPRYDJMJBSR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{First Conference on Language Modeling (COLM)}
+    \field{title}{{GPQA}: A Graduate-Level Google-Proof {Q\&A} Benchmark}
+    \verb{url}
+    \verb https://openreview.net/forum?id=Ti67584b98
+    \endverb
+    \field{year}{2024}
+  \endentry
+
+  \entry{lightman2024verify}{inproceedings}{}{}
+    \name{author}{10}{}{%
+      {{hash=LH}{%
+         family={Lightman},
+         familyi={L\bibinitperiod},
+         given={Hunter},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=KV}{%
+         family={Kosaraju},
+         familyi={K\bibinitperiod},
+         given={Vineet},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Burda},
+         familyi={B\bibinitperiod},
+         given={Yuri},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=EH}{%
+         family={Edwards},
+         familyi={E\bibinitperiod},
+         given={Harrison},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BB}{%
+         family={Baker},
+         familyi={B\bibinitperiod},
+         given={Bowen},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Teddy},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=LJ}{%
+         family={Leike},
+         familyi={L\bibinitperiod},
+         given={Jan},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Schulman},
+         familyi={S\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SI}{%
+         family={Sutskever},
+         familyi={S\bibinitperiod},
+         given={Ilya},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=CK}{%
+         family={Cobbe},
+         familyi={C\bibinitperiod},
+         given={Karl},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LH+2}
+    \strng{fullhash}{LHKVBYEHBBLTLJSJSICK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{International Conference on Learning Representations
+  (ICLR)}
+    \field{pages}{39578\bibrangedash 39601}
+    \field{title}{Let's Verify Step by Step}
+    \field{year}{2024}
+  \endentry
+
+  \entry{hendrycks2021math}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=HD}{%
+         family={Hendrycks},
+         familyi={H\bibinitperiod},
+         given={Dan},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=BC}{%
+         family={Burns},
+         familyi={B\bibinitperiod},
+         given={Collin},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=KS}{%
+         family={Kadavath},
+         familyi={K\bibinitperiod},
+         given={Saurav},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Arora},
+         familyi={A\bibinitperiod},
+         given={Akul},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={Basart},
+         familyi={B\bibinitperiod},
+         given={Steven},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=TE}{%
+         family={Tang},
+         familyi={T\bibinitperiod},
+         given={Eric},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=SD}{%
+         family={Song},
+         familyi={S\bibinitperiod},
+         given={Dawn},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Steinhardt},
+         familyi={S\bibinitperiod},
+         given={Jacob},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=VJ}{%
+         family={Vanschoren},
+         familyi={V\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=YS}{%
+         family={Yeung},
+         familyi={Y\bibinitperiod},
+         given={S.},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HD+1}
+    \strng{fullhash}{HDBCKSAABSTESDSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the Neural Information Processing Systems
+  Track on Datasets and Benchmarks}
+    \field{title}{Measuring Mathematical Problem Solving With the {MATH}
+  Dataset}
+    \field{volume}{1}
+    \field{year}{2021}
+  \endentry
+
+  \entry{jain2025livecodebench}{inproceedings}{}{}
+    \name{author}{10}{}{%
+      {{hash=JN}{%
+         family={Jain},
+         familyi={J\bibinitperiod},
+         given={Naman},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=HK}{%
+         family={Han},
+         familyi={H\bibinitperiod},
+         given={King},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=GA}{%
+         family={Gu},
+         familyi={G\bibinitperiod},
+         given={Alex},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LWD}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Wen-Ding},
+         giveni={W\bibinithyphendelim D\bibinitperiod},
+      }}%
+      {{hash=YF}{%
+         family={Yan},
+         familyi={Y\bibinitperiod},
+         given={Fanjia},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=ZT}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Tianjun},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Sida},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SLA}{%
+         family={Solar-Lezama},
+         familyi={S\bibinithyphendelim L\bibinitperiod},
+         given={Armando},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SK}{%
+         family={Sen},
+         familyi={S\bibinitperiod},
+         given={Koushik},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=SI}{%
+         family={Stoica},
+         familyi={S\bibinitperiod},
+         given={Ion},
+         giveni={I\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{JN+1}
+    \strng{fullhash}{JNHKGALWDYFZTWSSLASKSI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{International Conference on Learning Representations
+  (ICLR)}
+    \field{pages}{58791\bibrangedash 58831}
+    \field{title}{{LiveCodeBench}: Holistic and Contamination Free Evaluation
+  of Large Language Models for Code}
+    \field{year}{2025}
+  \endentry
+
+  \entry{kwiatkowski2019nq}{article}{}{}
+    \name{author}{18}{}{%
+      {{hash=KT}{%
+         family={Kwiatkowski},
+         familyi={K\bibinitperiod},
+         given={Tom},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={Palomaki},
+         familyi={P\bibinitperiod},
+         given={Jennimaria},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=RO}{%
+         family={Redfield},
+         familyi={R\bibinitperiod},
+         given={Olivia},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={Collins},
+         familyi={C\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=PA}{%
+         family={Parikh},
+         familyi={P\bibinitperiod},
+         given={Ankur},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=AC}{%
+         family={Alberti},
+         familyi={A\bibinitperiod},
+         given={Chris},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=ED}{%
+         family={Epstein},
+         familyi={E\bibinitperiod},
+         given={Danielle},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=PI}{%
+         family={Polosukhin},
+         familyi={P\bibinitperiod},
+         given={Illia},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=DJ}{%
+         family={Devlin},
+         familyi={D\bibinitperiod},
+         given={Jacob},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LK}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Kenton},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=TK}{%
+         family={Toutanova},
+         familyi={T\bibinitperiod},
+         given={Kristina},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=JL}{%
+         family={Jones},
+         familyi={J\bibinitperiod},
+         given={Llion},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=KM}{%
+         family={Kelcey},
+         familyi={K\bibinitperiod},
+         given={Matthew},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CMW}{%
+         family={Chang},
+         familyi={C\bibinitperiod},
+         given={Ming-Wei},
+         giveni={M\bibinithyphendelim W\bibinitperiod},
+      }}%
+      {{hash=DAM}{%
+         family={Dai},
+         familyi={D\bibinitperiod},
+         given={Andrew\bibnamedelima M.},
+         giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=UJ}{%
+         family={Uszkoreit},
+         familyi={U\bibinitperiod},
+         given={Jakob},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LQ}{%
+         family={Le},
+         familyi={L\bibinitperiod},
+         given={Quoc},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=PS}{%
+         family={Petrov},
+         familyi={P\bibinitperiod},
+         given={Slav},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KT+2}
+    \strng{fullhash}{KTPJROCMPAACEDPIDJLKTKJLKMCMWDAMUJLQPS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1162/tacl_a_00276
+    \endverb
+    \field{pages}{452\bibrangedash 466}
+    \field{title}{Natural Questions: A Benchmark for Question Answering
+  Research}
+    \field{volume}{7}
+    \field{journaltitle}{Transactions of the Association for Computational
+  Linguistics}
+    \field{year}{2019}
+  \endentry
+
+  \entry{joshi2017triviaqa}{inproceedings}{}{}
+    \name{author}{4}{}{%
+      {{hash=JM}{%
+         family={Joshi},
+         familyi={J\bibinitperiod},
+         given={Mandar},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CE}{%
+         family={Choi},
+         familyi={C\bibinitperiod},
+         given={Eunsol},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=WD}{%
+         family={Weld},
+         familyi={W\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=ZL}{%
+         family={Zettlemoyer},
+         familyi={Z\bibinitperiod},
+         given={Luke},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{JM+1}
+    \strng{fullhash}{JMCEWDZL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 55th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}
+    \verb{doi}
+    \verb 10.18653/v1/P17-1147
+    \endverb
+    \field{pages}{1601\bibrangedash 1611}
+    \field{title}{{TriviaQA}: A Large Scale Distantly Supervised Challenge
+  Dataset for Reading Comprehension}
+    \list{location}{1}{%
+      {Vancouver, Canada}%
+    }
+    \field{year}{2017}
+  \endentry
+
+  \entry{yang2018hotpotqa}{inproceedings}{}{}
+    \name{author}{7}{}{%
+      {{hash=YZ}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Zhilin},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=QP}{%
+         family={Qi},
+         familyi={Q\bibinitperiod},
+         given={Peng},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZS}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Saizheng},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Bengio},
+         familyi={B\bibinitperiod},
+         given={Yoshua},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CW}{%
+         family={Cohen},
+         familyi={C\bibinitperiod},
+         given={William},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=SR}{%
+         family={Salakhutdinov},
+         familyi={S\bibinitperiod},
+         given={Ruslan},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=MCD}{%
+         family={Manning},
+         familyi={M\bibinitperiod},
+         given={Christopher\bibnamedelima D.},
+         giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{YZ+1}
+    \strng{fullhash}{YZQPZSBYCWSRMCD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 2018 Conference on Empirical Methods
+  in Natural Language Processing}
+    \verb{doi}
+    \verb 10.18653/v1/D18-1259
+    \endverb
+    \field{pages}{2369\bibrangedash 2380}
+    \field{title}{{HotpotQA}: A Dataset for Diverse, Explainable Multi-hop
+  Question Answering}
+    \list{location}{1}{%
+      {Brussels, Belgium}%
+    }
+    \field{year}{2018}
+  \endentry
+
+  \entry{ho2020twowiki}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=HX}{%
+         family={Ho},
+         familyi={H\bibinitperiod},
+         given={Xanh},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={Sugawara},
+         familyi={S\bibinitperiod},
+         given={Saku},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Aizawa},
+         familyi={A\bibinitperiod},
+         given={Akiko},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {International Committee on Computational Linguistics}%
+    }
+    \strng{namehash}{HX+1}
+    \strng{fullhash}{HXSSAA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 28th International Conference on
+  Computational Linguistics (COLING)}
+    \verb{doi}
+    \verb 10.18653/v1/2020.coling-main.580
+    \endverb
+    \field{pages}{6609\bibrangedash 6625}
+    \field{title}{Constructing A Multi-hop {QA} Dataset for Comprehensive
+  Evaluation of Reasoning Steps}
+    \field{year}{2020}
+  \endentry
+
+  \entry{trivedi2022musique}{article}{}{}
+    \name{author}{4}{}{%
+      {{hash=TH}{%
+         family={Trivedi},
+         familyi={T\bibinitperiod},
+         given={Harsh},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BN}{%
+         family={Balasubramanian},
+         familyi={B\bibinitperiod},
+         given={Niranjan},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=KT}{%
+         family={Khot},
+         familyi={K\bibinitperiod},
+         given={Tushar},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Sabharwal},
+         familyi={S\bibinitperiod},
+         given={Ashish},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TH+1}
+    \strng{fullhash}{THBNKTSA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1162/tacl_a_00475
+    \endverb
+    \field{pages}{539\bibrangedash 554}
+    \field{title}{{MuSiQue}: Multihop Questions via Single-hop Question
+  Composition}
+    \field{volume}{10}
+    \field{journaltitle}{Transactions of the Association for Computational
+  Linguistics}
+    \field{year}{2022}
+  \endentry
+
+  \entry{yang2024qwen25}{misc}{}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{6}{}{%
+      {{hash=YA}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={An},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=YB}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Baosong},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=ZB}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Beichen},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=HB}{%
+         family={Hui},
+         familyi={H\bibinitperiod},
+         given={Binyuan},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=ZB}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Bo},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=YB}{%
+         family={Yu},
+         familyi={Y\bibinitperiod},
+         given={Bowen},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{YA+1}
+    \strng{fullhash}{YAYBZBHBZBYB+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2412.15115
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2412.15115}
+    \field{title}{{Qwen2.5} Technical Report}
+    \field{eprinttype}{arXiv}
+    \field{year}{2024}
+  \endentry
+
+  \entry{manning2008iir}{book}{}{}
+    \name{author}{3}{}{%
+      {{hash=MCD}{%
+         family={Manning},
+         familyi={M\bibinitperiod},
+         given={Christopher\bibnamedelima D.},
+         giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=RP}{%
+         family={Raghavan},
+         familyi={R\bibinitperiod},
+         given={Prabhakar},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SH}{%
+         family={Sch{\"u}tze},
+         familyi={S\bibinitperiod},
+         given={Hinrich},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Cambridge University Press}%
+    }
+    \strng{namehash}{MCD+1}
+    \strng{fullhash}{MCDRPSH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1017/CBO9780511809071
+    \endverb
+    \field{title}{Introduction to Information Retrieval}
+    \field{year}{2008}
+  \endentry
+
+  \entry{hanley1982auc}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=HJA}{%
+         family={Hanley},
+         familyi={H\bibinitperiod},
+         given={J.\bibnamedelima A.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=MBJ}{%
+         family={McNeil},
+         familyi={M\bibinitperiod},
+         given={B.\bibnamedelima J.},
+         giveni={B\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HJAMBJ1}
+    \strng{fullhash}{HJAMBJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1148/radiology.143.1.7063747
+    \endverb
+    \field{number}{1}
+    \field{pages}{29\bibrangedash 36}
+    \field{title}{The meaning and use of the area under a receiver operating
+  characteristic ({ROC}) curve}
+    \field{volume}{143}
+    \field{journaltitle}{Radiology}
+    \field{month}{04}
+    \field{year}{1982}
+  \endentry
+
+  \entry{efron1994bootstrap}{book}{}{}
+    \name{author}{2}{}{%
+      {{hash=EB}{%
+         family={Efron},
+         familyi={E\bibinitperiod},
+         given={Bradley},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=TRJ}{%
+         family={Tibshirani},
+         familyi={T\bibinitperiod},
+         given={R.\bibnamedelima J.},
+         giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{2}{%
+      {Chapman}%
+      {Hall/CRC}%
+    }
+    \strng{namehash}{EBTRJ1}
+    \strng{fullhash}{EBTRJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1201/9780429246593
+    \endverb
+    \field{title}{An Introduction to the Bootstrap}
+    \field{year}{1994}
+  \endentry
+
+  \entry{mcnemar1947}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=MQ}{%
+         family={McNemar},
+         familyi={M\bibinitperiod},
+         given={Quinn},
+         giveni={Q\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MQ1}
+    \strng{fullhash}{MQ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1007/BF02295996
+    \endverb
+    \field{number}{2}
+    \field{pages}{153\bibrangedash 157}
+    \field{title}{Note on the Sampling Error of the Difference Between
+  Correlated Proportions or Percentages}
+    \field{volume}{12}
+    \field{journaltitle}{Psychometrika}
+    \field{month}{06}
+    \field{year}{1947}
+  \endentry
+
+  \entry{holm1979}{article}{}{}
+    \name{author}{1}{}{%
+      {{hash=HS}{%
+         family={Holm},
+         familyi={H\bibinitperiod},
+         given={Sture},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HS1}
+    \strng{fullhash}{HS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{65\bibrangedash 70}
+    \field{title}{A simple sequentially rejective multiple test procedure}
+    \verb{url}
+    \verb https://www.jstor.org/stable/4615733
+    \endverb
+    \field{volume}{6}
+    \field{journaltitle}{Scandinavian Journal of Statistics}
+    \field{year}{1979}
+  \endentry
+
+  \entry{kwon2023vllm}{inproceedings}{}{}
+    \name{author}{9}{}{%
+      {{hash=KW}{%
+         family={Kwon},
+         familyi={K\bibinitperiod},
+         given={Woosuk},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=LZ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Zhuohan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=ZS}{%
+         family={Zhuang},
+         familyi={Z\bibinitperiod},
+         given={Siyuan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SY}{%
+         family={Sheng},
+         familyi={S\bibinitperiod},
+         given={Ying},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZL}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Lianmin},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=YCH}{%
+         family={Yu},
+         familyi={Y\bibinitperiod},
+         given={Cody\bibnamedelima Hao},
+         giveni={C\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=GJE}{%
+         family={Gonzalez},
+         familyi={G\bibinitperiod},
+         given={Joseph\bibnamedelima E.},
+         giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=ZH}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Hao},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=SI}{%
+         family={Stoica},
+         familyi={S\bibinitperiod},
+         given={Ion},
+         giveni={I\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {ACM}%
+    }
+    \strng{namehash}{KW+1}
+    \strng{fullhash}{KWLZZSSYZLYCHGJEZHSI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP '23)}
+    \verb{doi}
+    \verb 10.1145/3600006.3613165
+    \endverb
+    \field{pages}{611\bibrangedash 626}
+    \field{title}{Efficient Memory Management for Large Language Model Serving
+  with {PagedAttention}}
+    \field{year}{2023}
+  \endentry
+
+  \entry{jinareader}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=J}{%
+         family={{Jina AI}},
+         familyi={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{J1}
+    \strng{fullhash}{J1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{\url{https://jina.ai/reader/}}
+    \field{note}{Converts any URL to Markdown for grounding LLMs. Accessed
+  2026-11-25}
+    \field{title}{Reader {API}}
   \endentry
 
   \entry{jiang2025s3}{inproceedings}{}{}
@@ -2119,7 +2829,8 @@
     \strng{fullhash}{JPXXLJ+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}
+    \field{booktitle}{Proceedings of the 2025 Conference on Empirical Methods
+  in Natural Language Processing}
     \verb{doi}
     \verb 10.18653/v1/2025.emnlp-main.1095
     \endverb
@@ -2127,9 +2838,61 @@
     \verb 2505.14146
     \endverb
     \field{pages}{21599\bibrangedash 21617}
-    \field{title}{{s3}: You Don't Need That Much Data to Train a Search Agent via {RL}}
+    \field{title}{{s3}: You Don't Need That Much Data to Train a Search Agent
+  via {RL}}
     \verb{url}
     \verb https://aclanthology.org/2025.emnlp-main.1095/
+    \endverb
+    \list{location}{1}{%
+      {Suzhou, China}%
+    }
+    \field{eprinttype}{arXiv}
+    \field{month}{11}
+    \field{year}{2025}
+  \endentry
+
+  \entry{li2025start}{inproceedings}{}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{3}{}{%
+      {{hash=LC}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Chengpeng},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=XM}{%
+         family={Xue},
+         familyi={X\bibinitperiod},
+         given={Mingfeng},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=ZZ}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Zhenru},
+         giveni={Z\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Association for Computational Linguistics}%
+    }
+    \strng{namehash}{LC+1}
+    \strng{fullhash}{LCXMZZ+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the 2025 Conference on Empirical Methods
+  in Natural Language Processing}
+    \verb{doi}
+    \verb 10.18653/v1/2025.emnlp-main.683
+    \endverb
+    \verb{eprint}
+    \verb 2503.04625
+    \endverb
+    \field{pages}{13512\bibrangedash 13553}
+    \field{title}{{START}: Self-taught Reasoner with Tools}
+    \verb{url}
+    \verb https://aclanthology.org/2025.emnlp-main.683/
     \endverb
     \list{location}{1}{%
       {Suzhou, China}%
@@ -2175,11 +2938,12 @@
     \list{publisher}{1}{%
       {Association for Computational Linguistics}%
     }
-    \strng{namehash}{WJ+4}
+    \strng{namehash}{WJ+3}
     \strng{fullhash}{WJZJLYXMJY1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
+    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the
+  {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
     \verb{doi}
     \verb 10.18653/v1/2025.acl-long.1383
     \endverb
@@ -2187,7 +2951,8 @@
     \verb 2502.04644
     \endverb
     \field{pages}{28489\bibrangedash 28503}
-    \field{title}{Agentic Reasoning: A Streamlined Framework for Enhancing {LLM} Reasoning with Agentic Tools}
+    \field{title}{Agentic Reasoning: A Streamlined Framework for Enhancing
+  {LLM} Reasoning with Agentic Tools}
     \verb{url}
     \verb https://aclanthology.org/2025.acl-long.1383/
     \endverb
@@ -2197,45 +2962,6 @@
     \field{eprinttype}{arXiv}
     \field{month}{07}
     \field{year}{2025}
-  \endentry
-
-  \entry{xu2024recomp}{inproceedings}{}{}
-    \name{author}{3}{}{%
-      {{hash=XF}{%
-         family={Xu},
-         familyi={X\bibinitperiod},
-         given={Fangyuan},
-         giveni={F\bibinitperiod},
-      }}%
-      {{hash=SW}{%
-         family={Shi},
-         familyi={S\bibinitperiod},
-         given={Weijia},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=CE}{%
-         family={Choi},
-         familyi={C\bibinitperiod},
-         given={Eunsol},
-         giveni={E\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{XF+1}
-    \strng{fullhash}{XFSWCE1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{International Conference on Learning Representations (ICLR)}
-    \verb{eprint}
-    \verb 2310.04408
-    \endverb
-    \field{pages}{43478\bibrangedash 43502}
-    \field{title}{{RECOMP}: Improving Retrieval-Augmented {LMs} with Context Compression and Selective Augmentation}
-    \verb{url}
-    \verb https://proceedings.iclr.cc/paper_files/paper/2024/hash/bda88ed2892f5
-    \verb e61c9a9bf215c566913-Abstract-Conference.html
-    \endverb
-    \field{eprinttype}{arXiv}
-    \field{year}{2024}
   \endentry
 
   \entry{jin2025longrefiner}{inproceedings}{}{}
@@ -2268,7 +2994,8 @@
     \strng{fullhash}{JJLXDG+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
+    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the
+  {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
     \verb{doi}
     \verb 10.18653/v1/2025.acl-long.176
     \endverb
@@ -2276,7 +3003,8 @@
     \verb 2505.10413
     \endverb
     \field{pages}{3502\bibrangedash 3520}
-    \field{title}{Hierarchical Document Refinement for Long-context Retrieval-augmented Generation}
+    \field{title}{Hierarchical Document Refinement for Long-context
+  Retrieval-augmented Generation}
     \verb{url}
     \verb https://aclanthology.org/2025.acl-long.176/
     \endverb
@@ -2319,7 +3047,8 @@
     \verb 2504.14870
     \endverb
     \field{howpublished}{arXiv preprint arXiv:2504.14870}
-    \field{title}{Acting Less is Reasoning More! {T}eaching Model to Act Efficiently}
+    \field{title}{Acting Less is Reasoning More! {T}eaching Model to Act
+  Efficiently}
     \field{eprinttype}{arXiv}
     \field{year}{2025}
   \endentry
@@ -2354,7 +3083,9 @@
     \strng{fullhash}{XRGDQD+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
+    \field{booktitle}{Proceedings of the 19th Conference of the {E}uropean
+  Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1:
+  Long Papers)}
     \verb{doi}
     \verb 10.18653/v1/2026.eacl-long.361
     \endverb
@@ -2414,7 +3145,8 @@
     \strng{fullhash}{WFWXSRCJASO1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
+    \field{booktitle}{Proceedings of the 63rd Annual Meeting of the
+  {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)}
     \verb{doi}
     \verb 10.18653/v1/2025.acl-long.1476
     \endverb
@@ -2422,7 +3154,8 @@
     \verb 2410.07176
     \endverb
     \field{pages}{30553\bibrangedash 30571}
-    \field{title}{Astute {RAG}: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models}
+    \field{title}{Astute {RAG}: Overcoming Imperfect Retrieval Augmentation and
+  Knowledge Conflicts for Large Language Models}
     \verb{url}
     \verb https://aclanthology.org/2025.acl-long.1476/
     \endverb
@@ -2485,7 +3218,7 @@
          giveni={Z\bibinitperiod},
       }}%
     }
-    \strng{namehash}{WJ+3}
+    \strng{namehash}{WJ+2}
     \strng{fullhash}{WJDZLWLYYBLBMZLZ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
@@ -2553,11 +3286,13 @@
     \strng{fullhash}{LXJJDGQHWYWJRZYDZ1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Advances in Neural Information Processing Systems 38 (NeurIPS 2025)}
+    \field{booktitle}{Advances in Neural Information Processing Systems 38
+  (NeurIPS 2025)}
     \verb{eprint}
     \verb 2504.21776
     \endverb
-    \field{title}{{WebThinker}: Empowering Large Reasoning Models with Deep Research Capability}
+    \field{title}{{WebThinker}: Empowering Large Reasoning Models with Deep
+  Research Capability}
     \field{eprinttype}{arXiv}
     \field{year}{2025}
   \endentry
@@ -2589,13 +3324,15 @@
     \strng{fullhash}{GJFWXM+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{International Conference on Learning Representations (ICLR)}
+    \field{booktitle}{International Conference on Learning Representations
+  (ICLR)}
     \verb{eprint}
     \verb 2508.07976
     \endverb
     \field{note}{ASearcher, \url{https://github.com/inclusionAI/ASearcher}}
     \field{pages}{107331\bibrangedash 107352}
-    \field{title}{Unlocking Long-Horizon Agentic Search with Large-Scale End-to-End {RL}}
+    \field{title}{Unlocking Long-Horizon Agentic Search with Large-Scale
+  End-to-End {RL}}
     \verb{url}
     \verb https://proceedings.iclr.cc/paper_files/paper/2026/hash/af125cae03cf4
     \verb c7198f93060a7edec1f-Abstract-Conference.html
@@ -2638,9 +3375,11 @@
     \strng{fullhash}{LNKNDHLTNM1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the Thirteenth Language Resources and Evaluation Conference}
+    \field{booktitle}{Proceedings of the Thirteenth Language Resources and
+  Evaluation Conference}
     \field{pages}{6521\bibrangedash 6529}
-    \field{title}{{VIMQA}: A {V}ietnamese Dataset for Advanced Reasoning and Explainable Multi-hop Question Answering}
+    \field{title}{{VIMQA}: A {V}ietnamese Dataset for Advanced Reasoning and
+  Explainable Multi-hop Question Answering}
     \verb{url}
     \verb https://aclanthology.org/2022.lrec-1.700/
     \endverb
@@ -2687,7 +3426,8 @@
          family={Nguyen},
          familyi={N\bibinitperiod},
          given={Ngan Luu-Thuy},
-         giveni={N\bibinitperiod\bibinitdelim L\bibinithyphendelim T\bibinitperiod},
+         giveni={N\bibinitperiod\bibinitdelim L\bibinithyphendelim
+  T\bibinitperiod},
       }}%
     }
     \strng{namehash}{NKV+1}
@@ -2701,11 +3441,48 @@
     \verb 2203.11400
     \endverb
     \field{number}{2}
-    \field{title}{{VLSP} 2021 -- {ViMRC} Challenge: {V}ietnamese Machine Reading Comprehension}
+    \field{title}{{VLSP} 2021 -- {ViMRC} Challenge: {V}ietnamese Machine
+  Reading Comprehension}
     \field{volume}{38}
-    \field{journaltitle}{VNU Journal of Science: Computer Science and Communication Engineering}
+    \field{journaltitle}{VNU Journal of Science: Computer Science and
+  Communication Engineering}
     \field{eprinttype}{arXiv}
     \field{year}{2022}
+  \endentry
+
+  \entry{selfdoubt2026}{misc}{}{}
+    \name{author}{3}{}{%
+      {{hash=PS}{%
+         family={Pandey},
+         familyi={P\bibinitperiod},
+         given={Satwik},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=RS}{%
+         family={Raghu},
+         familyi={R\bibinitperiod},
+         given={Suresh},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PS}{%
+         family={Pandey},
+         familyi={P\bibinitperiod},
+         given={Shashwat},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PS+1}
+    \strng{fullhash}{PSRSPS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2604.06389
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2604.06389}
+    \field{title}{{SELFDOUBT}: Uncertainty Quantification for Reasoning {LLMs}
+  via the Hedge-to-Verify Ratio}
+    \field{eprinttype}{arXiv}
+    \field{year}{2026}
   \endentry
 
   \entry{ugl2026}{inproceedings}{}{}
@@ -2735,7 +3512,8 @@
     \strng{fullhash}{BJBFGJ+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}
+    \field{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}
     \verb{eprint}
     \verb 2511.15613
     \endverb
@@ -2780,7 +3558,8 @@
     \strng{fullhash}{ZYPYNCT+1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2026}
+    \field{booktitle}{Findings of the {A}ssociation for {C}omputational
+  {L}inguistics: {ACL} 2026}
     \verb{doi}
     \verb 10.18653/v1/2026.findings-acl.333
     \endverb
@@ -2788,7 +3567,8 @@
     \verb 2604.14847
     \endverb
     \field{pages}{6700\bibrangedash 6718}
-    \field{title}{{TrigReason}: Trigger-Based Collaboration between Small and Large Reasoning Models}
+    \field{title}{{TrigReason}: Trigger-Based Collaboration between Small and
+  Large Reasoning Models}
     \verb{url}
     \verb https://aclanthology.org/2026.findings-acl.333/
     \endverb
@@ -2797,6 +3577,41 @@
     }
     \field{eprinttype}{arXiv}
     \field{month}{07}
+    \field{year}{2026}
+  \endentry
+
+  \entry{guo2026realmretrieve}{misc}{}{}
+    \name{author}{3}{}{%
+      {{hash=GD}{%
+         family={Guo},
+         familyi={G\bibinitperiod},
+         given={Dongxin},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Jikun},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=YSM}{%
+         family={Yiu},
+         familyi={Y\bibinitperiod},
+         given={Siu\bibnamedelima Ming},
+         giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GD+2}
+    \strng{fullhash}{GDWJYSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{eprint}
+    \verb 2604.26649
+    \endverb
+    \field{howpublished}{arXiv preprint arXiv:2604.26649}
+    \field{title}{When to Retrieve During Reasoning: Adaptive Retrieval for
+  Large Reasoning Models}
+    \field{eprinttype}{arXiv}
     \field{year}{2026}
   \endentry
 
@@ -2837,12 +3652,14 @@
     \strng{fullhash}{SCELLYGWZWTW1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{booktitle}{Advances in Neural Information Processing Systems (NeurIPS 2026)}
+    \field{booktitle}{Advances in Neural Information Processing Systems
+  (NeurIPS 2026)}
     \verb{eprint}
     \verb 2605.09252
     \endverb
     \field{note}{To appear}
-    \field{title}{{LLM} Agents Already Know When to Call Tools -- Even Without Reasoning}
+    \field{title}{{LLM} Agents Already Know When to Call Tools -- Even Without
+  Reasoning}
     \verb{url}
     \verb https://openreview.net/forum?id=xCTlbKHWcR
     \endverb
@@ -2879,7 +3696,8 @@
     \verb 2607.25600
     \endverb
     \field{howpublished}{arXiv preprint arXiv:2607.25600}
-    \field{title}{Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning and Retrieval in {LLMs}}
+    \field{title}{Beyond Self-Knowledge: Propagating Uncertainty Across
+  Reasoning and Retrieval in {LLMs}}
     \field{eprinttype}{arXiv}
     \field{year}{2026}
   \endentry
@@ -2913,7 +3731,8 @@
     \verb 2610.34714
     \endverb
     \field{howpublished}{arXiv preprint arXiv:2610.34714}
-    \field{title}{{SearchHorizonBench}: A Benchmark for Search Value in {AI} Agents}
+    \field{title}{{SearchHorizonBench}: A Benchmark for Search Value in {AI}
+  Agents}
     \field{eprinttype}{arXiv}
     \field{year}{2026}
   \endentry
@@ -2993,7 +3812,7 @@
          giveni={Y\bibinitperiod},
       }}%
     }
-    \strng{namehash}{KJ+1}
+    \strng{namehash}{KJ+2}
     \strng{fullhash}{KJLXKMLSLDYY1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
@@ -3001,9 +3820,40 @@
     \verb 2603.15500
     \endverb
     \field{howpublished}{arXiv preprint arXiv:2603.15500}
-    \field{title}{Understanding Reasoning in {LLMs} through Strategic Information Allocation under Uncertainty}
+    \field{title}{Understanding Reasoning in {LLMs} through Strategic
+  Information Allocation under Uncertainty}
     \field{eprinttype}{arXiv}
     \field{year}{2026}
+  \endentry
+
+  \entry{robertson2009bm25}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=RS}{%
+         family={Robertson},
+         familyi={R\bibinitperiod},
+         given={Stephen},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=ZH}{%
+         family={Zaragoza},
+         familyi={Z\bibinitperiod},
+         given={Hugo},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RSZH1}
+    \strng{fullhash}{RSZH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1561/1500000019
+    \endverb
+    \field{number}{4}
+    \field{pages}{333\bibrangedash 389}
+    \field{title}{The Probabilistic Relevance Framework: {BM25} and Beyond}
+    \field{volume}{3}
+    \field{journaltitle}{Foundations and Trends in Information Retrieval}
+    \field{year}{2009}
   \endentry
 \enddatalist
 \endinput

@@ -1,13 +1,13 @@
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Tần suất từ do dự trong đầu ra của LRM trên GPQA diamond}}{1}{figure.caption.7}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Từ LLM đến LRM tăng cường tìm kiếm}}{5}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Phân tích mức độ không chắc chắn trong quá trình suy luận của LRM trên tập GPQA diamond. Trái: ví dụ các từ thể hiện sự không chắc chắn. Phải: số lần xuất hiện trung bình của các từ này trong mỗi đầu ra (nguồn: \blx@tocontentsinit {0}\cite {li2025searcho1}).}}{8}{figure.caption.7}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces So sánh ba cách suy luận trên một câu hỏi GPQA}}{13}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces So sánh ba phương thức suy luận: (a) suy luận trực tiếp không truy xuất, (b) suy luận với Agentic RAG, (c) khung Search-o1 với mô-đun Reason-in-Documents (nguồn: \blx@tocontentsinit {0}\cite {li2025searcho1}).}}{20}{figure.caption.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Tái hiện Hình 1 của bài báo với Qwen3 trên 50 câu đầu của tập kiểm tra GPQA.}}{24}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Pass@1 trên GPQA theo số tài liệu truy xuất}}{32}{figure.caption.13}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Tái hiện Hình 1 của bài báo với Qwen3 trên 50 câu đầu của tập kiểm tra GPQA.}}{43}{figure.caption.23}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Vòng lặp HedgeGate cho một câu hỏi. Nút xanh là bước xử lý, nút cam là điểm quyết định. Nhánh ``mô hình tự viết truy vấn'' giữ nguyên như Search-o1; nhánh ``đủ 768 token'' là phần nhóm thêm vào.}}{29}{figure.caption.21}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Vòng lặp HedgeGate cho một câu hỏi. Nút xanh là bước xử lý, nút cam là điểm quyết định. Nhánh ``mô hình tự viết truy vấn'' giữ nguyên như Search-o1; nhánh ``đủ 768 token'' là phần nhóm thêm vào.}}{48}{figure.caption.26}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

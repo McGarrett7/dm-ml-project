@@ -31,7 +31,7 @@ Tiếng Việt & VIMQA~\cite{le2022vimqa}, UIT-ViQuAD 2.0~\cite{nguyen2022viquad
 \end{tabularx}
 \end{table}
 
-Theo Bảng~\ref{tab:ch5-map}, các hướng cần huấn luyện đều vượt quá tài nguyên của nhóm; riêng ASearcher đã tốn khoảng 16\,000 giờ GPU H800. Bài toán khi nào nên tìm nằm giữa hướng RL và hướng chi phí. Nhóm chọn biến thể không huấn luyện của bài toán này. Cụ thể, sáu ứng viên khả thi được chấm theo năm tiêu chí: điểm mới, giá trị khoa học, mức khả thi, mức gắn với môn học và độ rõ của cách đánh giá. HedgeGate và Search-o1-Lite (thay bộ tinh lọc bằng mô hình nhỏ) có điểm gần như ngang nhau. HedgeGate được chọn vì ý tưởng đến trực tiếp từ Hình 1 của bài báo (Hình~\ref{fig:ch1-uncertainty}), không cần huấn luyện và giàu nội dung khai phá dữ liệu. Search-o1-Lite là phương án dự phòng (Mục~\ref{sec:ch5-hyp}).
+Theo Bảng~\ref{tab:ch5-map}, các hướng cần huấn luyện đều vượt quá tài nguyên của nhóm; riêng ASearcher đã tốn khoảng 16\,000 giờ GPU H800. Bài toán khi nào nên tìm nằm giữa hướng RL và hướng chi phí. Nhóm chọn biến thể không huấn luyện của bài toán này. Cụ thể, sáu ứng viên khả thi được chấm theo năm tiêu chí: điểm mới, giá trị khoa học, mức khả thi, mức gắn với môn học và độ rõ của cách đánh giá. HedgeGate và Search-o1-Lite (thay bộ tinh lọc bằng mô hình nhỏ) có điểm gần như ngang nhau. HedgeGate được chọn vì ý tưởng đến trực tiếp từ Hình 1 của bài báo (Hình~\ref{fig:uncertainty}), không cần huấn luyện và giàu nội dung khai phá dữ liệu. Search-o1-Lite là phương án dự phòng (Mục~\ref{sec:ch5-hyp}).
 
 % =====================================================================
 \section{Công trình liên quan và vị trí của HedgeGate}
@@ -166,7 +166,7 @@ Mã gốc chỉ chặn truy vấn trùng khít với một truy vấn đã tìm.
 \section{Thiết kế thực nghiệm}
 \label{sec:ch5-design}
 
-Dữ liệu, cách chia tập, công cụ tìm kiếm và tham số sinh giống Chương~\ref{chapter:Reproduction} (Mục~\ref{sec:ch4-setup}). Mô hình nền là Qwen3-14B-AWQ ở chế độ suy nghĩ, chọn sau ba lượt chạy thử (Mục~\ref{sec:ch5-res-pilot}). Tập dev gồm 129 câu (49 câu GPQA và 80 câu hỏi đáp), dùng để khai phá tín hiệu và hiệu chỉnh tham số. Mọi ngưỡng được cố định trước khi chạy tập kiểm tra.
+Dữ liệu, cách chia tập, công cụ tìm kiếm và tham số sinh giống Chương~\ref{chapter:Experiment} (Mục~\ref{sec:ch4-setup}). Mô hình nền là Qwen3-14B-AWQ ở chế độ suy nghĩ, chọn sau ba lượt chạy thử (Mục~\ref{sec:ch5-res-pilot}). Tập dev gồm 129 câu (49 câu GPQA và 80 câu hỏi đáp), dùng để khai phá tín hiệu và hiệu chỉnh tham số. Mọi ngưỡng được cố định trước khi chạy tập kiểm tra.
 
 \subsection{E2: độ hợp lệ của tín hiệu}
 \label{sec:ch5-e2}
@@ -321,7 +321,7 @@ Kết quả cần được đọc cùng bốn hạn chế. Thứ nhất, cỡ m�
 
 Việc gần nhất là chạy nốt phần E4 còn thiếu (bốn bộ hỏi đáp, ba đối chứng mô tả, biến thể chỉ bật cổng) và tăng số câu của E3. Bốn hướng khác cũng dùng lại được bản cài đặt hiện có.
 
-\textbf{Học tăng cường thu nhỏ.} Một mô hình cỡ 1.5B được huấn luyện bằng GRPO (Mục~\ref{sec:ch2-rl}) với LoRA, phần thưởng F1 và môi trường BM25~\cite{robertson2009bm25} chạy trên CPU. Theo s3, khoảng 2\,400 mẫu đã đủ để huấn luyện phần tìm kiếm~\cite{jiang2025s3}. Câu hỏi cần trả lời là huấn luyện có giúp mô hình tìm đúng lúc hơn chỉ dẫn hay không.
+\textbf{Học tăng cường thu nhỏ.} Một mô hình cỡ 1.5B được huấn luyện bằng GRPO (Mục~\ref{section:2.2}) với LoRA, phần thưởng F1 và môi trường BM25~\cite{robertson2009bm25} chạy trên CPU. Theo s3, khoảng 2\,400 mẫu đã đủ để huấn luyện phần tìm kiếm~\cite{jiang2025s3}. Câu hỏi cần trả lời là huấn luyện có giúp mô hình tìm đúng lúc hơn chỉ dẫn hay không.
 
 \textbf{Search-o1-Lite.} Reason-in-Documents là phần chi phí tăng nhiều nhất của HedgeGate (Bảng~\ref{tab:ch5-cost}). Hướng này thay bước đó bằng một bộ chọn câu hoặc một mô hình nhỏ như LongRefiner~\cite{jin2025longrefiner}.
 

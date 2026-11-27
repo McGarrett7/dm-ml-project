@@ -1,28 +1,33 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Các cách chọn thời điểm truy xuất}}{9}{table.caption.9}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces So sánh Search-o1 với một số phương pháp kết hợp suy luận và truy xuất}}{16}{table.caption.8}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Các con số chính của bài báo dùng làm mốc}}{17}{table.caption.11}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Khác biệt giữa thiết lập của nhóm và bài báo}}{20}{table.caption.12}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Độ chính xác trên tập kiểm tra của GPQA diamond}}{21}{table.caption.13}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces EM và F1 trên tập kiểm tra của bốn bộ hỏi đáp nhiều bước}}{22}{table.caption.14}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Hành vi tìm kiếm và chi phí mỗi câu trên tập kiểm tra}}{23}{table.caption.15}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Hiệu theo cặp của nhóm so với bài báo}}{23}{table.caption.16}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Số lần xuất hiện của bốn từ do dự trong Hình 1}}{24}{table.caption.17}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Các bộ dữ liệu đánh giá của bài báo}}{27}{table.caption.10}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Pass@1 trên các bài toán suy luận khó (bài báo)}}{31}{table.caption.11}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Chênh lệch Pass@1 giữa các cấu hình dùng QwQ-32B}}{31}{table.caption.12}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Pass@1 với các mô hình suy luận nền khác}}{33}{table.caption.14}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces So sánh với chuyên gia trên GPQA extended}}{33}{table.caption.15}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces EM và F1 trên các bài toán hỏi đáp miền mở (bài báo)}}{34}{table.caption.16}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Khác biệt giữa thiết lập của nhóm và bài báo}}{39}{table.caption.17}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Độ chính xác trên tập kiểm tra của GPQA diamond}}{40}{table.caption.18}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces EM và F1 trên tập kiểm tra của bốn bộ hỏi đáp nhiều bước}}{41}{table.caption.19}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Hành vi tìm kiếm và chi phí mỗi câu trên tập kiểm tra}}{41}{table.caption.20}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Hiệu theo cặp của nhóm so với bài báo}}{42}{table.caption.21}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Số lần xuất hiện của bốn từ do dự trong Hình 1}}{43}{table.caption.22}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Tám hướng phát triển sau Search-o1}}{26}{table.caption.19}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces So sánh HedgeGate với các công trình gần nhất}}{28}{table.caption.20}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Kết quả ba lượt chạy thử (pilot)}}{33}{table.caption.22}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Độ hợp lệ của tín hiệu do dự (E2)}}{34}{table.caption.23}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Thí nghiệm can thiệp E3}}{35}{table.caption.24}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces Thử nghiệm trực tuyến E4 trên GPQA}}{36}{table.caption.25}%
-\contentsline {table}{\numberline {5.7}{\ignorespaces Chi phí trung bình mỗi câu trên 50 câu đầu của tập kiểm tra GPQA (E4)}}{36}{table.caption.26}%
-\contentsline {table}{\numberline {5.8}{\ignorespaces Đối chiếu kết quả với các giả thuyết đăng ký trước}}{37}{table.caption.27}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Tám hướng phát triển sau Search-o1}}{45}{table.caption.24}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces So sánh HedgeGate với các công trình gần nhất}}{47}{table.caption.25}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Kết quả ba lượt chạy thử (pilot)}}{52}{table.caption.27}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Độ hợp lệ của tín hiệu do dự (E2)}}{53}{table.caption.28}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Thí nghiệm can thiệp E3}}{54}{table.caption.29}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Thử nghiệm trực tuyến E4 trên GPQA}}{55}{table.caption.30}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Chi phí trung bình mỗi câu trên 50 câu đầu của tập kiểm tra GPQA (E4)}}{55}{table.caption.31}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Đối chiếu kết quả với các giả thuyết đăng ký trước}}{56}{table.caption.32}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{\ignorespaces Các thành phần của mã nguồn (Sửa: sửa một phần mã gốc; Mới: nhóm viết)}}{49}{table.caption.29}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Các thành phần của mã nguồn (Sửa: sửa một phần mã gốc; Mới: nhóm viết)}}{69}{table.caption.34}%
 \addvspace {10\p@ }
 \contentsfinish 
 \contentsfinish 

@@ -1,66 +1,69 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
+This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: DoAn.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
 The style file: biblatex.bst
-Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
-Reallocated global_strs (elt_size=200001) to 20 items from 10.
-Reallocated glb_str_end (elt_size=4) to 20 items from 10.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated field_info (elt_size=4) to 13400 items from 5000.
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+Reallocating 'name_of_file' (item size: 1) to 29 items.
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'field_info' (item size: 4) to 14800 items.
 Database file #1: DoAn-blx.bib
 Database file #2: Danh_sach_tai_lieu_tham_khao.bib
 Biblatex version: 3.21
-Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 60 entries,
+Reallocating 'wiz_functions' (item size: 4) to 9000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+You've used 70 entries,
             6402 wiz_defined-function locations,
-            1579 strings with 24893 characters,
-and the built_in function-call counts, 738807 in all, are:
-= -- 66280
-> -- 8196
-< -- 2125
-+ -- 26552
-- -- 3422
-* -- 50773
-:= -- 93277
+            1628 strings with 27659 characters,
+and the built_in function-call counts, 941696 in all, are:
+= -- 85781
+> -- 9592
+< -- 2243
++ -- 34945
+- -- 4103
+* -- 64745
+:= -- 121947
 add.period$ -- 0
-call.type$ -- 60
-change.case$ -- 1279
-chr.to.int$ -- 126
-cite$ -- 118
-duplicate$ -- 82818
-empty$ -- 58345
-format.name$ -- 5663
-if$ -- 142649
+call.type$ -- 70
+change.case$ -- 1312
+chr.to.int$ -- 120
+cite$ -- 138
+duplicate$ -- 106758
+empty$ -- 73507
+format.name$ -- 7120
+if$ -- 179685
 int.to.chr$ -- 0
-int.to.str$ -- 160
+int.to.str$ -- 183
 missing$ -- 0
-newline$ -- 3009
-num.names$ -- 3202
-pop$ -- 24528
+newline$ -- 3775
+num.names$ -- 3553
+pop$ -- 29758
 preamble$ -- 1
-purify$ -- 1952
+purify$ -- 2198
 quote$ -- 0
-skip$ -- 12490
+skip$ -- 14144
 stack$ -- 0
-substring$ -- 121636
-swap$ -- 11457
-text.length$ -- 1588
+substring$ -- 158327
+swap$ -- 13783
+text.length$ -- 1848
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 2028
+type$ -- 2368
 warning$ -- 0
-while$ -- 12122
+while$ -- 15985
 width$ -- 0
-write$ -- 2950
+write$ -- 3706
