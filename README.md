@@ -23,7 +23,9 @@ Bài báo nghiên cứu: X. Li và cộng sự, *Search-o1: Agentic Search-Enhan
 │   ├── Chuong/                  tóm tắt, danh mục viết tắt, 6 chương và phụ lục
 │   ├── So_lieu/                 bảng số liệu sinh tự động từ code/analysis
 │   ├── Hinhve/                  hình vẽ
-│   └── Danh_sach_tai_lieu_tham_khao.bib
+│   ├── Danh_sach_tai_lieu_tham_khao.bib
+│   ├── .latexmkrc               cấu hình latexmk: gom file phụ khi biên dịch vào build/
+│   └── build/                   file phụ khi biên dịch (aux, log, bbl, ...), không đưa lên git
 ├── code/                        mã nguồn tái hiện Search-o1 và HedgeGate
 │   ├── scripts/                 mã chạy: mã gốc của Search-o1 và phần nhóm viết (run_agent.py, hedge.py, ...)
 │   ├── kaggle/                  điều phối các lượt chạy trên Kaggle
@@ -32,6 +34,7 @@ Bài báo nghiên cứu: X. Li và cộng sự, *Search-o1: Agentic Search-Enhan
 │   ├── results/                 kết quả tải về từ Kaggle (records.jsonl, log, trạng thái)
 │   ├── tests/                   kiểm thử chạy không cần GPU
 │   └── README.md                hướng dẫn chi tiết cho phần mã
+├── demo/                        chương trình demo (web 5 tab) và kịch bản quay video
 └── docs/
     └── 2025.emnlp-main.276.pdf  bài báo gốc
 ```
@@ -52,8 +55,12 @@ Biên dịch (cần TeX Live hoặc MiKTeX có gói `vietnam`, `biblatex`, backe
 
 ```bash
 cd report
-latexmk -pdf DoAn.tex
+latexmk -pdf DoAn.tex      # DoAn.pdf nằm cạnh DoAn.tex, các file phụ vào report/build/
 ```
+
+## Demo
+
+Chương trình demo chỉ dùng thư viện chuẩn của Python cùng mã trong `code/`, không cần GPU. Chạy `python demo/app.py` (hoặc nháy đúp `demo/chay_demo.bat` trên Windows); chi tiết xem [demo/README.md](demo/README.md).
 
 ## Mã nguồn
 

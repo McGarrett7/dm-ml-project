@@ -1,0 +1,252 @@
+{
+ "e1": [
+  {
+   "dataset": "GPQA diamond",
+   "n": 50,
+   "paper_direct": 58.1,
+   "paper_stdrag": 58.6,
+   "paper_searcho1": 63.6,
+   "direct": 76.0,
+   "direct_searches": 0.0,
+   "stdrag": 74.0,
+   "stdrag_searches": 1.0,
+   "searcho1": 68.0,
+   "searcho1_searches": 0.3
+  },
+  {
+   "dataset": "HotpotQA",
+   "n": 27,
+   "paper_direct": 25.4,
+   "paper_stdrag": 34.2,
+   "paper_searcho1": 45.2,
+   "direct": 22.2,
+   "direct_searches": 0.0,
+   "stdrag": null,
+   "stdrag_searches": null,
+   "searcho1": 44.4,
+   "searcho1_searches": 2.11
+  },
+  {
+   "dataset": "2WikiMultihopQA",
+   "n": 27,
+   "paper_direct": 34.4,
+   "paper_stdrag": 35.6,
+   "paper_searcho1": 58.0,
+   "direct": 22.2,
+   "direct_searches": 0.0,
+   "stdrag": null,
+   "stdrag_searches": null,
+   "searcho1": 44.4,
+   "searcho1_searches": 3.33
+  },
+  {
+   "dataset": "MuSiQue",
+   "n": 27,
+   "paper_direct": 9.0,
+   "paper_stdrag": 10.6,
+   "paper_searcho1": 16.6,
+   "direct": 3.7,
+   "direct_searches": 0.0,
+   "stdrag": null,
+   "stdrag_searches": null,
+   "searcho1": 33.3,
+   "searcho1_searches": 1.74
+  },
+  {
+   "dataset": "Bamboogle",
+   "n": 27,
+   "paper_direct": 38.4,
+   "paper_stdrag": 55.2,
+   "paper_searcho1": 56.0,
+   "direct": 37.0,
+   "direct_searches": 0.0,
+   "stdrag": null,
+   "stdrag_searches": null,
+   "searcho1": 44.4,
+   "searcho1_searches": 1.96
+  }
+ ],
+ "e2": [
+  {
+   "feature": "Mật độ do dự nhận thức",
+   "H1_gpqa": [
+    0.74,
+    0.59,
+    0.87
+   ],
+   "H1_qa": [
+    0.72,
+    0.6,
+    0.83
+   ],
+   "H3_gpqa": [
+    0.8,
+    0.6,
+    0.91
+   ],
+   "H3_qa": [
+    0.54,
+    0.48,
+    0.59
+   ]
+  },
+  {
+   "feature": "HVR",
+   "H1_gpqa": [
+    0.74,
+    0.6,
+    0.87
+   ],
+   "H1_qa": [
+    0.66,
+    0.55,
+    0.77
+   ],
+   "H3_gpqa": [
+    0.72,
+    0.51,
+    0.87
+   ],
+   "H3_qa": [
+    0.52,
+    0.45,
+    0.58
+   ]
+  },
+  {
+   "feature": "Phản tư",
+   "H1_gpqa": [
+    0.68,
+    0.49,
+    0.85
+   ],
+   "H1_qa": [
+    0.76,
+    0.63,
+    0.87
+   ],
+   "H3_gpqa": [
+    0.6,
+    0.33,
+    0.81
+   ],
+   "H3_qa": [
+    0.58,
+    0.52,
+    0.64
+   ]
+  },
+  {
+   "feature": "Entropy trung bình",
+   "H1_gpqa": [
+    0.75,
+    0.6,
+    0.88
+   ],
+   "H1_qa": [
+    0.66,
+    0.53,
+    0.78
+   ],
+   "H3_gpqa": [
+    0.77,
+    0.67,
+    0.87
+   ],
+   "H3_qa": [
+    0.71,
+    0.64,
+    0.78
+   ]
+  }
+ ],
+ "e3": {
+  "n": 16,
+  "gain_high": [
+   0.125,
+   [
+    -0.125,
+    0.375
+   ]
+  ],
+  "gain_low": [
+   0.0625,
+   [
+    -0.125,
+    0.25
+   ]
+  ],
+  "interaction": [
+   0.0625,
+   [
+    -0.125,
+    0.25
+   ]
+  ],
+  "perm_p": 1.0
+ },
+ "e4": {
+  "arms": [
+   {
+    "tag": "searcho1",
+    "name": "Search-o1",
+    "acc": 0.68,
+    "searches": 0.3,
+    "trig": 0.0,
+    "gen_tokens": 5096.12,
+    "refine_prompt_tokens": 2014.22,
+    "time_sec": 896.895
+   },
+   {
+    "tag": "hedge",
+    "name": "HedgeGate",
+    "acc": 0.72,
+    "searches": 1.04,
+    "trig": 0.74,
+    "gen_tokens": 5066.52,
+    "refine_prompt_tokens": 6723.3,
+    "time_sec": 1878.92
+   },
+   {
+    "tag": "random",
+    "name": "Ngẫu nhiên",
+    "acc": 0.64,
+    "searches": 1.18,
+    "trig": 1.14,
+    "gen_tokens": 5493.12,
+    "refine_prompt_tokens": 7139.48,
+    "time_sec": 1914.12
+   }
+  ],
+  "tests": [
+   {
+    "arm": "hedge",
+    "ref": "searcho1",
+    "diff": 0.04,
+    "ci": [
+     -0.1,
+     0.18
+    ],
+    "p": 0.791,
+    "p_holm": 1.0
+   },
+   {
+    "arm": "hedge",
+    "ref": "random",
+    "diff": 0.08,
+    "ci": [
+     0.0,
+     0.18
+    ],
+    "p": 0.219,
+    "p_holm": 0.875
+   }
+  ]
+ },
+ "setup": {
+  "model": "Qwen3-14B-AWQ",
+  "hardware": "Kaggle, 2 × NVIDIA T4",
+  "gpqa_n": 50,
+  "qa_n": 27
+ }
+}
