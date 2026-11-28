@@ -78,15 +78,6 @@ python demo/app.py             # mở http://127.0.0.1:8765
 
 Demo chạy trên CPU, chỉ cần thư viện chuẩn của Python cho phần lớn các tab; chi tiết xem [demo/README.md](demo/README.md).
 
-### Biên dịch báo cáo
-
-Cần TeX Live hoặc MiKTeX có gói `vietnam`, `biblatex` (backend `bibtex`):
-
-```bash
-cd report
-latexmk -pdf DoAn.tex          # file phụ khi biên dịch nằm trong report/build/
-```
-
 ## Trích dẫn
 
 Nếu dùng Search-o1, vui lòng trích dẫn bài báo gốc:
