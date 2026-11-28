@@ -1,79 +1,107 @@
-# Search-o1: phân tích, tái hiện và hướng phát triển HedgeGate
+# Search-o1 Revisited: Reproduction and HedgeGate
 
-Đồ án cuối kỳ môn **Học máy và Khai phá dữ liệu**, Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội.
+Phân tích, tái hiện và mở rộng **Search-o1** ([Li et al., EMNLP 2025](https://aclanthology.org/2025.emnlp-main.276/)), một khung tích hợp tìm kiếm tác tử (agentic search) và mô-đun tinh lọc tài liệu Reason-in-Documents vào chuỗi suy luận dài của mô hình suy luận lớn (LRM).
 
-Nhóm thực hiện: Nguyễn Sơn Tùng, Võ Thị Thúy Ngân, Nguyễn Trang Nhung.
+[Báo cáo (PDF)](report/DoAn.pdf) · [Bài báo gốc](docs/2025.emnlp-main.276.pdf) · [Mã gốc Search-o1](https://github.com/RUC-NLPIR/Search-o1)
 
-Bài báo nghiên cứu: X. Li và cộng sự, *Search-o1: Agentic Search-Enhanced Large Reasoning Models*, EMNLP 2025, tr. 5420–5438 ([mã gốc](https://github.com/RUC-NLPIR/Search-o1)).
+## Tổng quan
 
-Đồ án gồm ba phần:
+Kho này gồm ba phần:
 
-1. Phân tích phương pháp Search-o1 đối chiếu với mã nguồn công bố, và phân tích lại các kết quả thực nghiệm của bài báo.
-2. Tái hiện Search-o1 ở quy mô thu nhỏ với Qwen3-14B-AWQ trên hai GPU T4 miễn phí của Kaggle. Do Bing Search API đã ngừng hoạt động, phần tìm kiếm dùng Serper (Google) cho GPQA và Wikipedia cho bốn bộ hỏi đáp nhiều bước.
-3. Đề xuất, cài đặt và kiểm chứng **HedgeGate**: chủ động kích hoạt tìm kiếm khi mật độ từ do dự trong chuỗi suy luận vượt một ngưỡng, không cần huấn luyện mô hình nền.
+1. **Phân tích.** Đối chiếu phương pháp Search-o1 với mã nguồn công bố, làm rõ các chi tiết cài đặt có thể ảnh hưởng tới kết quả (giới hạn số lần tìm kiếm, bộ nhớ đệm truy vấn, ngân sách token, chiến lược dự phòng), và phân tích lại các kết quả thực nghiệm của bài báo.
+2. **Tái hiện.** Chạy lại Search-o1 ở quy mô thu nhỏ với mô hình nền Qwen3-14B-AWQ phục vụ qua vLLM. Vì Bing Search API đã ngừng hoạt động, phần tìm kiếm dùng Serper (Google) cho GPQA và Wikipedia cho bốn bộ hỏi đáp nhiều bước (HotpotQA, 2WikiMultihopQA, MuSiQue, Bamboogle). Mọi so sánh đều kèm khoảng tin cậy bootstrap và kiểm định McNemar chính xác có hiệu chỉnh Holm.
+3. **HedgeGate.** Một cơ chế kích hoạt tìm kiếm không cần huấn luyện. Khi mật độ từ do dự (như "maybe", "I think") trong một đoạn suy luận vượt ngưỡng, hệ thống chèn một câu gợi ý để mô hình tự viết truy vấn tìm kiếm. Kèm theo là các điều kiện an toàn (thời gian chờ, số lần kích hoạt tối đa) và bộ lọc truy vấn gần trùng.
+
+Thực nghiệm được tổ chức thành bốn thí nghiệm:
+
+| Thí nghiệm | Mục đích |
+|---|---|
+| E1 | Tái hiện Search-o1 so với suy luận trực tiếp và RAG tiêu chuẩn |
+| E2 | Đánh giá mật độ từ do dự như một tín hiệu dự báo câu trả lời sai (AUROC) |
+| E3 | Thí nghiệm can thiệp: ép tìm kiếm tại đoạn có điểm do dự cao so với thấp |
+| E4 | Thử nghiệm trực tuyến HedgeGate so với Search-o1 gốc và bộ kích hoạt ngẫu nhiên |
+
+Kết quả chi tiết và thảo luận nằm trong Chương 4–6 của [báo cáo](report/DoAn.pdf).
 
 ## Cấu trúc thư mục
 
 ```text
 .
-├── report/                      báo cáo LaTeX theo mẫu của HUS
+├── report/                      báo cáo LaTeX
 │   ├── DoAn.tex                 tệp chính
 │   ├── DoAn.pdf                 bản PDF đã biên dịch
-│   ├── Bia.tex                  trang bìa
 │   ├── Chuong/                  tóm tắt, danh mục viết tắt, 6 chương và phụ lục
 │   ├── So_lieu/                 bảng số liệu sinh tự động từ code/analysis
 │   ├── Hinhve/                  hình vẽ
-│   ├── Danh_sach_tai_lieu_tham_khao.bib
-│   ├── .latexmkrc               cấu hình latexmk: gom file phụ khi biên dịch vào build/
-│   └── build/                   file phụ khi biên dịch (aux, log, bbl, ...), không đưa lên git
+│   └── Danh_sach_tai_lieu_tham_khao.bib
 ├── code/                        mã nguồn tái hiện Search-o1 và HedgeGate
-│   ├── scripts/                 mã chạy: mã gốc của Search-o1 và phần nhóm viết (run_agent.py, hedge.py, ...)
+│   ├── scripts/                 mã gốc của Search-o1 và phần mở rộng (run_agent.py, hedge.py, ...)
 │   ├── kaggle/                  điều phối các lượt chạy trên Kaggle
 │   ├── analysis/                phân tích kết quả, sinh bảng cho report/So_lieu
 │   ├── data/                    dữ liệu đã chuẩn bị và tập dev/test cố định
-│   ├── results/                 kết quả tải về từ Kaggle (records.jsonl, log, trạng thái)
-│   ├── tests/                   kiểm thử chạy không cần GPU
-│   └── README.md                hướng dẫn chi tiết cho phần mã
-├── demo/                        chương trình demo (web 5 tab) và kịch bản quay video
-└── docs/
-    └── 2025.emnlp-main.276.pdf  bài báo gốc
+│   ├── results/                 bản ghi các lượt chạy (records.jsonl, log, trạng thái)
+│   └── tests/                   kiểm thử chạy không cần GPU
+├── demo/                        giao diện web minh họa Search-o1 và HedgeGate
+└── docs/                        bài báo gốc
 ```
 
-## Báo cáo
-
-| Chương | Nội dung |
-|---|---|
-| 1 | Giới thiệu đề tài |
-| 2 | Cơ sở lý thuyết và các nghiên cứu liên quan |
-| 3 | Phương pháp Search-o1 và các chi tiết cài đặt |
-| 4 | Thực nghiệm và đánh giá: phân tích kết quả của bài báo, độ đo và kiểm định, thực nghiệm tái hiện của nhóm |
-| 5 | Hướng phát triển và thực nghiệm HedgeGate |
-| 6 | Kết luận |
-| Phụ lục | Ví dụ minh họa từ các lượt chạy của nhóm |
-
-Biên dịch (cần TeX Live hoặc MiKTeX có gói `vietnam`, `biblatex`, backend `bibtex`):
+## Bắt đầu nhanh
 
 ```bash
-cd report
-latexmk -pdf DoAn.tex      # DoAn.pdf nằm cạnh DoAn.tex, các file phụ vào report/build/
+pip install -r code/requirements.txt
+
+# Chạy thử Search-o1 với mô hình giả lập (không cần GPU), tìm kiếm Wikipedia thật
+cd code
+python scripts/run_agent.py --method searcho1 --dataset bamboogle --subset_num 3 --backend mock \
+       --tokenizer Qwen/Qwen3-8B --search_engine wikipedia --out_dir outputs/smoke.searcho1
+
+# Bật HedgeGate
+python scripts/run_agent.py --method searcho1 --dataset bamboogle --subset_num 3 --backend mock \
+       --tokenizer Qwen/Qwen3-8B --search_engine wikipedia --trigger hedge --tau 5 --cooldown 0 --gate dup \
+       --out_dir outputs/smoke.hedge
 ```
 
-## Demo
+Cách cấu hình khóa API, chạy với máy chủ vLLM thật và chạy trên Kaggle xem tại [code/README.md](code/README.md).
 
-Chương trình demo chỉ dùng thư viện chuẩn của Python cùng mã trong `code/`, không cần GPU. Chạy `python demo/app.py` (hoặc nháy đúp `demo/chay_demo.bat` trên Windows); chi tiết xem [demo/README.md](demo/README.md).
-
-## Mã nguồn
-
-Xem [code/README.md](code/README.md) để biết phần nhóm đã thêm và sửa so với mã gốc, cách cài đặt, chạy thử trên máy cá nhân (không cần GPU) và chạy trên Kaggle.
-
-Tính lại toàn bộ bảng số liệu của báo cáo từ kết quả trong `code/results/`:
+### Tính lại bảng số liệu
 
 ```bash
 cd code
 bash analysis/finalize.sh      # ghi bảng vào ../report/So_lieu và hình vào ../report/Hinhve
 ```
 
-Khóa API (Serper, Kaggle) không có trong kho; cách cấu hình nằm trong `code/README.md`.
+### Demo
+
+```bash
+python demo/app.py             # mở http://127.0.0.1:8765
+```
+
+Demo chạy trên CPU, chỉ cần thư viện chuẩn của Python cho phần lớn các tab; chi tiết xem [demo/README.md](demo/README.md).
+
+### Biên dịch báo cáo
+
+Cần TeX Live hoặc MiKTeX có gói `vietnam`, `biblatex` (backend `bibtex`):
+
+```bash
+cd report
+latexmk -pdf DoAn.tex          # file phụ khi biên dịch nằm trong report/build/
+```
+
+## Trích dẫn
+
+Nếu dùng Search-o1, vui lòng trích dẫn bài báo gốc:
+
+```bibtex
+@inproceedings{li2025searcho1,
+  title     = {{Search-o1}: Agentic Search-Enhanced Large Reasoning Models},
+  author    = {Li, Xiaoxi and Dong, Guanting and Jin, Jiajie and Zhang, Yuyao and Zhou, Yujia and Zhu, Yutao and Zhang, Peitian and Dou, Zhicheng},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {5420--5438},
+  year      = {2025},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.emnlp-main.276}
+}
+```
 
 ## Giấy phép
 

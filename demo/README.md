@@ -1,15 +1,15 @@
 # Chương trình demo: Search-o1 và HedgeGate
 
-Chương trình dùng để quay video demo cho báo cáo môn Học máy và Khai phá dữ liệu (HUS–VNU) của nhóm Nguyễn Sơn Tùng, Võ Thị Thúy Ngân, Nguyễn Trang Nhung.
+Giao diện minh họa Search-o1 và HedgeGate, dùng các bản ghi thực nghiệm trong `../code/results/`.
 Giao diện web chạy trên máy cá nhân, **không cần GPU**, gồm 5 tab:
 
 | Tab | Nội dung | Dữ liệu |
 |---|---|---|
 | 1. Search-o1 từng bước | Phát lại từng bước 11 vết suy luận Search-o1 thật trên các bộ hỏi đáp: suy nghĩ, truy vấn, tri thức đã tinh lọc, đáp án; so với đáp án đúng và suy luận trực tiếp | Bản ghi thật từ Kaggle (Qwen3-14B-AWQ, 2 × T4) |
-| 2. Tín hiệu do dự | Nhập đoạn suy luận, xem mật độ từ do dự từng đoạn và quyết định kích hoạt của HedgeGate | Gọi trực tiếp mô-đun HedgeGate của nhóm |
+| 2. Tín hiệu do dự | Nhập đoạn suy luận, xem mật độ từ do dự từng đoạn và quyết định kích hoạt của HedgeGate | Gọi trực tiếp mô-đun HedgeGate |
 | 3. HedgeGate trên GPQA | Biểu đồ điểm do dự theo đoạn, vị trí HedgeGate kích hoạt và vị trí mô hình tự tìm, cho 50 câu GPQA | Bản ghi thật của E4, **chỉ số liệu** |
 | 4. Chạy trực tiếp | Tìm Wikipedia thật; chạy toàn bộ bộ điều phối Search-o1 / HedgeGate với log thời gian thực | Chạy ngay trên máy |
-| 5. Kết quả | Biểu đồ và bảng của E1–E4 | Kết quả phân tích của nhóm |
+| 5. Kết quả | Biểu đồ và bảng của E1–E4 | Kết quả phân tích trong `code/analysis/out/` |
 
 Kịch bản quay và lời thoại từng cảnh: **[KICH_BAN_VIDEO.md](KICH_BAN_VIDEO.md)**.
 
@@ -26,7 +26,7 @@ python demo/app.py --port 9000 --no-browser
 Yêu cầu:
 - Python 3.9 trở lên. Tab 1, 2, 3, 5 chỉ cần thư viện chuẩn.
 - Tab 4 cần các gói trong `code/requirements.txt`, cần mạng (Wikipedia) và tokenizer Qwen3 (tự tải từ Hugging Face ở lần đầu).
-- Mã nguồn của nhóm phải nằm ở `../code` so với thư mục `demo/`. Nếu đặt chỗ khác, khai báo biến môi trường `SEARCHO1_CODE`.
+- Mã nguồn phải nằm ở `../code` so với thư mục `demo/`. Nếu đặt chỗ khác, khai báo biến môi trường `SEARCHO1_CODE`.
 - Tùy chọn: tệp `~/.searcho1/keys.json` có trường `wiki_contact` (email liên hệ gửi kèm User-Agent theo chính sách của Wikimedia). Không có tệp này, Wikipedia vẫn trả kết quả nhưng giới hạn số yêu cầu thấp hơn.
 
 Phím tắt: `1`–`5` chuyển tab; ở Tab 1, `Space` phát hoặc tạm dừng, `→` sang bước tiếp, `R` làm lại.
@@ -34,7 +34,7 @@ Thêm `?all=1&trace=9` vào địa chỉ để mở Tab 1 với toàn bộ các 
 
 ## Mô hình giả lập ở Tab 4
 
-Máy cá nhân của nhóm không có GPU NVIDIA nên không chạy được Qwen3-14B. Tab 4 mặc định dùng **mô hình giả lập** có sẵn trong bộ điều phối. Mô hình này viết theo kịch bản cố định, nên đáp án của nó không có ý nghĩa. Mọi bước còn lại đều chạy thật:
+Qwen3-14B cần GPU để chạy. Trên máy không có GPU, Tab 4 mặc định dùng **mô hình giả lập** có sẵn trong bộ điều phối. Mô hình này viết theo kịch bản cố định, nên đáp án của nó không có ý nghĩa. Mọi bước còn lại đều chạy thật:
 - gửi truy vấn tới Wikipedia;
 - tải 10 trang và cắt đoạn ngữ cảnh;
 - gọi Reason-in-Documents;
@@ -54,7 +54,7 @@ Nếu có một máy chủ vLLM tương thích OpenAI (ví dụ chạy trên Kag
 3. Bật *GPU T4 × 2* và *Internet*. Thêm dataset ở bước 1 vào *Input*.
 4. Chạy các ô theo thứ tự. Cài vLLM và nạp mô hình mất khoảng 10–15 phút, nên chạy trước khi bắt đầu quay.
 
-Sổ tay dùng đúng lệnh khởi động vLLM của các job đã chạy thành công trong thí nghiệm. Tuy vậy, nhóm chưa chạy thử nguyên sổ tay này. Nên chạy một lần trước ngày quay.
+Sổ tay dùng đúng lệnh khởi động vLLM của các job đã chạy thành công trong thí nghiệm. Tuy vậy, nguyên sổ tay này chưa được chạy thử trọn vẹn. Nên chạy một lần trước ngày quay.
 
 ## Cấu trúc thư mục
 
@@ -64,9 +64,9 @@ demo/
 ├── chay_demo.bat           mở demo bằng cách nháy đúp (Windows)
 ├── KICH_BAN_VIDEO.md       kịch bản quay và lời thoại từng cảnh
 ├── demo_core/
-│   ├── paths.py            đường dẫn tới mã nguồn của nhóm
+│   ├── paths.py            đường dẫn tới mã nguồn trong code/
 │   ├── trace_parse.py      tách chuỗi suy luận thành các bước
-│   ├── signal.py           phân tích tín hiệu do dự bằng mô-đun HedgeGate của nhóm
+│   ├── signal.py           phân tích tín hiệu do dự bằng mô-đun HedgeGate
 │   └── live.py             tìm Wikipedia và chạy bộ điều phối trực tiếp
 ├── static/                 giao diện (HTML, CSS, JavaScript, không dùng thư viện ngoài)
 ├── data/                   dữ liệu trích từ kết quả thật (sinh bởi tools/build_data.py)

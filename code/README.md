@@ -1,21 +1,21 @@
 # Search-o1 trên Kaggle và HedgeGate
 
-Mã nguồn đi kèm báo cáo cuối kỳ môn Học máy và Khai phá dữ liệu (HUS–VNU) của nhóm Nguyễn Sơn Tùng, Võ Thị Thúy Ngân, Nguyễn Trang Nhung. Kho mã làm hai việc:
+Mã nguồn đi kèm báo cáo trong `../report/`. Kho mã làm hai việc:
 
 1. **Tái hiện** Search-o1 (Li và cộng sự, EMNLP 2025) với Qwen3-14B-AWQ trên hai GPU T4 miễn phí của Kaggle (Chương 4 của báo cáo).
 2. **Phát triển** thêm HedgeGate: cho mô hình đi tìm kiếm ở những chỗ chính nó đang do dự, đo bằng mật độ từ do dự nhận thức trong từng đoạn suy luận (Chương 5).
 
-Commit đầu tiên (`46836cb`) chép nguyên các script của kho [RUC-NLPIR/Search-o1](https://github.com/RUC-NLPIR/Search-o1) tại commit `c76a700`, kèm giấy phép MIT (`LICENSE_SearchO1_MIT`). Mọi thay đổi của nhóm trên tệp gốc xem được bằng:
+Commit đầu tiên (`46836cb`) chép nguyên các script của kho [RUC-NLPIR/Search-o1](https://github.com/RUC-NLPIR/Search-o1) tại commit `c76a700`, kèm giấy phép MIT (`LICENSE_SearchO1_MIT`). Mọi thay đổi trên tệp gốc xem được bằng:
 
 ```bash
 git diff 46836cb -- scripts/bing_search.py scripts/evaluate.py
 ```
 
-## Nhóm đã thêm và sửa gì
+## Thay đổi so với mã gốc
 
 | Phần | Tệp | Nội dung |
 |---|---|---|
-| Backend tìm kiếm | `scripts/search_backends.py` (mới) | Bing Search API ngừng từ 11/08/2025 nên nhóm thay bằng Serper (Google), MediaWiki API (Wikipedia) và `ddgs`. Cả ba trả JSON đúng dạng Bing, nên phần đọc kết quả của mã gốc giữ nguyên. Có danh sách chặn trang lộ đáp án benchmark. |
+| Backend tìm kiếm | `scripts/search_backends.py` (mới) | Bing Search API ngừng từ 11/08/2025 nên được thay bằng Serper (Google), MediaWiki API (Wikipedia) và `ddgs`. Cả ba trả JSON đúng dạng Bing, nên phần đọc kết quả của mã gốc giữ nguyên. Có danh sách chặn trang lộ đáp án benchmark. |
 | Sửa lỗi mã gốc | `scripts/bing_search.py`, `scripts/evaluate.py` (sửa) | Jina gửi `Bearer None` rồi lưu lỗi 401 vào bộ nhớ đệm; thiếu `punkt_tab` của NLTK; lưu cả trang lỗi và kết quả rỗng vào bộ nhớ đệm; `evaluate.py` luôn nạp bộ chấm LiveCodeBench; dấu hai chấm trong tên tệp kết quả (nay thay bằng gạch nối). |
 | Bộ điều phối | `scripts/run_agent.py` (mới) | Thay vLLM offline bằng máy chủ vLLM và gọi `/v1/completions` bất đồng bộ. Một script chạy cả suy luận trực tiếp, RAG tiêu chuẩn và Search-o1 với chung ngân sách token. Prompt, thẻ đặc biệt và hàm chấm giữ như bản gốc. Mỗi câu xong được ghi ngay vào `records.jsonl`, chạy lại thì bỏ qua câu đã có. |
 | **HedgeGate** | `scripts/hedge.py` (mới) + cờ `--trigger` trong `run_agent.py` | Sinh theo khối 768 token, tách đoạn ở dòng trống, tính đặc trưng do dự (`h_epi`, `hvr`, entropy, ...) cho mỗi đoạn. Khi điểm vượt ngưỡng τ (và còn lượt tìm, đã qua 600 token chờ, chưa quá 3 lần), chèn câu gợi ý và thẻ mở truy vấn để mô hình tự viết truy vấn. Có cổng chặn truy vấn gần trùng (`--gate dup`). Đối chứng: `random`, `interval`, `start`, `trigreason`; thêm chính sách `lr` (hồi quy logistic học trên dev). |
@@ -31,7 +31,7 @@ Các script gốc `run_search_o1.py`, `run_naive_rag.py`, `run_direct_gen.py`, `
 
 ```text
 code/
-├── scripts/            mã chạy (gốc + phần nhóm viết, xem bảng trên)
+├── scripts/            mã chạy (gốc + phần mở rộng, xem bảng trên)
 ├── kaggle/             điều khiển Kaggle API: kaggle_ops.py, plans.py, kernel_template.py, progress.py
 ├── analysis/           phân tích trên CPU; analysis/out/ là kết quả đã tính (csv, json, joblib, hình)
 ├── data/               dữ liệu đã chuẩn bị + data/splits/ (id tập dev/test)
@@ -124,7 +124,7 @@ Mỗi tài khoản Kaggle chạy tối đa hai phiên GPU cùng lúc.
 | E3 can thiệp | `e3s-gpqa-base` (lượt `gpqa.dev.e3`) | 16 câu GPQA dev | Ch. 5 |
 | E4 trực tuyến | `e4s-gpqa-hedge`, `e4s-gpqa-random` (so với `e1v2-gpqa-so1`) | 50 câu đầu tập kiểm tra GPQA | Ch. 5 |
 
-Job `e1-*` lần đầu bị dừng vì lỗi token kết thúc lượt `<|im_end|>` lọt vào khối kết quả tìm kiếm (đã sửa ở commit `76015a0`). Các job `e1v2-qa-test`, `e3r-gpqa`, `e4r-*` bị dừng khi nhóm thu nhỏ cỡ mẫu còn 1/3 vì hạn nộp. Không job bị dừng nào được dùng trong báo cáo; lịch sử ghi trong `results/jobs.json`.
+Job `e1-*` lần đầu bị dừng vì lỗi token kết thúc lượt `<|im_end|>` lọt vào khối kết quả tìm kiếm (đã sửa ở commit `76015a0`). Các job `e1v2-qa-test`, `e3r-gpqa`, `e4r-*` bị dừng khi thu nhỏ cỡ mẫu còn 1/3. Không job bị dừng nào được dùng trong báo cáo; lịch sử ghi trong `results/jobs.json`.
 
 ## Tái tạo số liệu trong báo cáo
 
@@ -151,5 +151,5 @@ Kết quả chính (Qwen3-14B-AWQ, độ chính xác GPQA / EM hỏi đáp, %):
 ## Lưu ý
 
 - **GPQA:** tác giả GPQA đề nghị không đăng câu hỏi dưới dạng văn bản thô lên mạng. `data/GPQA/` và các `records.jsonl` của GPQA trong `results/` chứa nguyên văn câu hỏi, nên **không đưa kho này lên kho công khai** (GitHub public, v.v.). Có thể xóa `data/GPQA/` rồi tạo lại bằng `prepare_data.py`.
-- **Sai khác cố ý so với mã gốc:** prompt RAG tiêu chuẩn của mã gốc thiếu một dòng trống; nhóm giữ nguyên để so sánh công bằng với bài báo (ghi trong Chương 4).
+- **Sai khác cố ý so với mã gốc:** prompt RAG tiêu chuẩn của mã gốc thiếu một dòng trống; bản cài đặt lại giữ nguyên để so sánh công bằng với bài báo.
 - `TIEN_DO.md` và `results/progress.json` là đầu ra của bộ theo dõi; tất cả job đã kết thúc.

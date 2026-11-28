@@ -5,18 +5,17 @@
     \Large{\textbf{TÓM TẮT NỘI DUNG ĐỀ TÀI}}\\
 \end{center}
 \vspace{1cm}
-Các mô hình suy luận lớn (LRM) như OpenAI-o1, Qwen-QwQ và DeepSeek-R1 đạt được năng lực suy luận nhiều bước ấn tượng nhờ học tăng cường quy mô lớn.
-Tuy nhiên, trong các chuỗi suy luận dài, các mô hình này thường xuyên gặp phải tình trạng thiếu hụt kiến thức, biểu hiện qua việc sử dụng nhiều từ ngữ thể hiện sự không chắc chắn và dẫn tới các lỗi lan truyền trong toàn bộ chuỗi lập luận.
-Báo cáo này tìm hiểu và phân tích Search-o1, một framework tích hợp cơ chế tạo sinh tăng cường truy xuất dạng tác tử (Agentic RAG) vào quá trình suy luận của LRM, cho phép mô hình tự quyết định thời điểm và nội dung cần tìm kiếm thông tin bên ngoài ngay trong khi suy luận.
+Các mô hình suy luận lớn (Large Reasoning Model -- LRM) như OpenAI-o1, Qwen-QwQ và DeepSeek-R1 có năng lực suy luận nhiều bước mạnh nhờ học tăng cường quy mô lớn, nhưng trong các chuỗi suy luận dài thường gặp tình trạng thiếu hụt kiến thức, và sai sót ở một bước có thể lan truyền sang toàn bộ chuỗi.
+Báo cáo này nghiên cứu Search-o1, một khung tích hợp RAG tác tử (Agentic RAG) vào quá trình suy luận của LRM, cho phép mô hình tự quyết định khi nào và tìm gì trên Web ngay trong khi suy luận.
+Thành phần cốt lõi là mô-đun Reason-in-Documents, dùng chính LRM để tinh lọc tài liệu thô thành thông tin súc tích trước khi đưa trở lại chuỗi suy luận.
 
-Điểm cốt lõi của hệ thống là mô-đun Reason-in-Documents, một quá trình sinh độc lập với chuỗi suy luận chính, giúp phân tích và tinh lọc các tài liệu thô thành thông tin súc tích dựa trên truy vấn hiện tại và các bước suy luận trước đó, từ đó giảm nhiễu và duy trì dòng lập luận mạch lạc.
-Báo cáo hệ thống hóa nền tảng lý thuyết, khảo sát các nghiên cứu liên quan trước và sau Search-o1, phân tích chi tiết phương pháp đối chiếu với mã nguồn công bố, đồng thời tổng hợp và phân tích lại các kết quả thực nghiệm trên năm bộ dữ liệu suy luận khó (khoa học, toán học, lập trình) và sáu bộ dữ liệu hỏi đáp miền mở.
-Kết quả cho thấy Search-o1 vượt trội so với suy luận trực tiếp và các phương pháp RAG truyền thống, đặc biệt trên các bài toán khoa học chuyên sâu và hỏi đáp nhiều bước.
-Báo cáo cũng chỉ ra các hạn chế của phương pháp về chi phí tính toán, độ tin cậy của mô-đun tinh lọc và cơ chế quyết định truy xuất.
+Báo cáo hệ thống hóa nền tảng lý thuyết, phân tích phương pháp đối chiếu với mã nguồn công bố và phân tích lại các kết quả thực nghiệm của bài báo.
+Theo kết quả công bố, Search-o1 đạt độ chính xác cao hơn suy luận trực tiếp và RAG tiêu chuẩn, rõ nhất trên các bài toán khoa học chuyên sâu và hỏi đáp nhiều bước; phương pháp còn hạn chế về chi phí tính toán, độ tin cậy của mô-đun tinh lọc và cơ chế quyết định truy xuất.
 
-Về phần cải tiến, nhóm đề xuất HedgeGate: khi mật độ từ do dự (như ``perhaps'', ``maybe'') trong chuỗi suy luận vượt ngưỡng, hệ thống chèn một câu gợi ý để mô hình tự viết truy vấn tìm kiếm, không cần huấn luyện thêm.
-Nhóm đã tiến hành cài đặt HedgeGate trên bản tái hiện Search-o1 với Qwen3-14B-AWQ.
-Trên GPQA, HedgeGate cho độ chính xác cao hơn cả Search-o1 gốc lẫn bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt.
+Đề tài tái hiện Search-o1 ở quy mô thu nhỏ với mô hình nền Qwen3-14B-AWQ, kèm khoảng tin cậy và kiểm định thống kê.
+Trên bốn bộ hỏi đáp nhiều bước, kết quả cùng chiều với bài báo nhưng chưa có ý nghĩa thống kê; trên GPQA, xu hướng của bài báo không được tái hiện, với nguyên nhân khả dĩ là mô hình nền hiếm khi tự tìm kiếm với câu hỏi chuyên môn.
 
+Về phần cải tiến, đề tài đề xuất HedgeGate: khi mật độ từ do dự (như ``maybe'', ``I think'') trong chuỗi suy luận vượt ngưỡng, hệ thống chèn một câu gợi ý để mô hình tự viết truy vấn tìm kiếm, không cần huấn luyện thêm.
+Trên GPQA, HedgeGate cho độ chính xác cao hơn cả Search-o1 gốc lẫn bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt kỳ vọng, nhưng các chênh lệch chưa có ý nghĩa thống kê, và suy luận trực tiếp không tìm kiếm vẫn cho kết quả tốt nhất trên bộ dữ liệu này.
 
 \end{document}
