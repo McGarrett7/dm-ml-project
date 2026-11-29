@@ -938,6 +938,10 @@ def build():
     assert len(PAGES) == total, (len(PAGES), total)
     for i, b in enumerate(PAGES):
         b.text_frame.paragraphs[0].runs[0].text = '%02d / %02d' % (i + 1, total)
+    from script_v2 import SCRIPT
+    assert len(SCRIPT) == total, (len(SCRIPT), total)
+    for sl, (_, sec, text) in zip(prs.slides, SCRIPT):
+        sl.notes_slide.notes_text_frame.text = text
     prs.save(OUT)
     _theme_fonts(OUT)
     print('Saved', OUT, total, 'slides')
