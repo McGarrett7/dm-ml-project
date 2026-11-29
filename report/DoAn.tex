@@ -171,6 +171,9 @@
 \titlespacing{\subsection}{30pt}{\parskip}{0.5\parskip}
 
 \renewcommand\thesubsubsection{\alph{subsubsection}}
+\makeatletter
+\renewcommand\p@subsubsection{\thesubsection.} % \ref tới subsubsection in dạng 4.4.1.a
+\makeatother
 \titleformat
     {\subsubsection} % command
     [hang] % shape

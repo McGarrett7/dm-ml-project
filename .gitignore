@@ -37,3 +37,9 @@ report/Chuong/*.run.xml
 report/Chuong/*.synctex.gz
 report/Chuong/*.toc
 report/Chuong/*-blx.bib
+
+# Office lock files
+~$*
+
+# Slide template (local only)
+report/Slide/slide-thuyet-trinh/

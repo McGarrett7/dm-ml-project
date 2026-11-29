@@ -4,7 +4,9 @@
 \section{Mô hình ngôn ngữ lớn}
 \label{section:2.1}
 
-\textbf{Khái niệm và kiến trúc.} Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là các mô hình ngôn ngữ quy mô hàng tỷ tham số, được huấn luyện trên lượng dữ liệu văn bản rất lớn nhằm thực hiện các nhiệm vụ hiểu và sinh ngôn ngữ tự nhiên.
+\subsection{Khái niệm và kiến trúc} 
+
+Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là các mô hình ngôn ngữ quy mô hàng tỷ tham số, được huấn luyện trên lượng dữ liệu văn bản rất lớn nhằm thực hiện các nhiệm vụ hiểu và sinh ngôn ngữ tự nhiên.
 Khác với các mô hình xử lý ngôn ngữ truyền thống được thiết kế cho từng nhiệm vụ cụ thể, LLM học các biểu diễn ngôn ngữ tổng quát, từ đó có thể được sử dụng cho nhiều nhiệm vụ khác nhau như trả lời câu hỏi, tóm tắt văn bản, dịch máy, sinh mã nguồn và suy luận, thậm chí chỉ với một vài ví dụ minh họa trong ngữ cảnh (in-context learning).
 
 Về kiến trúc, LLM hiện đại hầu hết dựa trên Transformer \cite{vaswani2017attention}, trong đó cơ chế tự chú ý (self-attention) cho phép mô hình xác định mối quan hệ giữa các token trong chuỗi đầu vào.
@@ -23,11 +25,15 @@ Với một chuỗi token $x = (x_1, \ldots, x_T)$, mô hình tham số $\theta$
 bằng cách cực tiểu hóa hàm mất mát log-likelihood âm trên tập dữ liệu huấn luyện.
 Khi suy luận, mô hình sinh lần lượt từng token dựa trên phân phối có điều kiện trên, kết hợp với các chiến lược giải mã như lấy mẫu theo nhiệt độ, top-$p$ hay top-$k$.
 
-\textbf{Quy luật mở rộng và tinh chỉnh.} Các nghiên cứu về quy luật mở rộng cho thấy hiệu năng của mô hình ngôn ngữ cải thiện theo quy luật lũy thừa khi tăng số tham số, lượng dữ liệu và năng lực tính toán trong huấn luyện.
+\subsection{Quy luật mở rộng và tinh chỉnh} 
+
+Các nghiên cứu về quy luật mở rộng cho thấy hiệu năng của mô hình ngôn ngữ cải thiện theo quy luật lũy thừa khi tăng số tham số, lượng dữ liệu và năng lực tính toán trong huấn luyện.
 Đây là một động lực cho sự ra đời của các mô hình ngày càng lớn như GPT-3 hay Qwen2.5.
 Sau giai đoạn tiền huấn luyện, mô hình thường được tinh chỉnh theo chỉ dẫn (instruction tuning) và học tăng cường (Reinforcement Learning -- RL) từ phản hồi của con người (Reinforcement Learning from Human Feedback -- RLHF) để bám sát yêu cầu của người dùng.
 
-\textbf{Tri thức tham số và các hạn chế.} Một đặc điểm quan trọng của LLM là tri thức được lưu trữ ngầm trong các tham số của mô hình (parametric knowledge).
+\subsection{Tri thức tham số và các hạn chế} 
+
+Một đặc điểm quan trọng của LLM là tri thức được lưu trữ ngầm trong các tham số của mô hình (parametric knowledge).
 Cơ chế này cho phép LLM thực hiện nhiều nhiệm vụ mà không cần truy cập cơ sở dữ liệu bên ngoài, nhưng đồng thời tạo ra ba hạn chế đáng kể.
 Thứ nhất, tri thức bị ``đóng băng'' tại thời điểm thu thập dữ liệu huấn luyện, nên mô hình không biết các thông tin mới phát sinh sau đó.
 Thứ hai, các tri thức hiếm gặp hoặc chuyên sâu (long-tail knowledge) thường được biểu diễn kém trong tham số.
@@ -46,14 +52,16 @@ Search-o1 \cite{li2025searcho1} được xây dựng trên định hướng này
 
 \subsection{Mô hình suy luận lớn}
 
-\textbf{Khái niệm LRM.} Mô hình suy luận lớn (LRM) là hướng phát triển của LLM tập trung vào việc nâng cao khả năng giải quyết các bài toán phức tạp thông qua quá trình suy luận nhiều bước.
+\subsubsection{Khái niệm LRM}
+Mô hình suy luận lớn (LRM) là hướng phát triển của LLM tập trung vào việc nâng cao khả năng giải quyết các bài toán phức tạp thông qua quá trình suy luận nhiều bước.
 Khác với các LLM trước đó chủ yếu cải thiện năng lực bằng cách mở rộng quy mô mô hình hoặc dữ liệu trong giai đoạn huấn luyện, LRM chú trọng khai thác thêm năng lực tính toán tại thời điểm suy luận (test-time compute) bằng cách sinh ra các chuỗi suy luận kéo dài trước khi trả lời.
 Snell và cộng sự cho thấy việc phân bổ tối ưu năng lực tính toán lúc suy luận có thể hiệu quả hơn việc tăng số tham số của mô hình đối với nhiều bài toán.
 
 Các mô hình tiêu biểu thuộc nhóm này gồm OpenAI-o1 \cite{openai2024o1card}, Qwen-QwQ \cite{qwen2024qwq} và DeepSeek-R1 \cite{guo2025deepseekr1}.
 Kiểu suy luận của các mô hình này thường được ví như lối ``tư duy chậm'' (System 2) trong tâm lý học nhận thức: mô hình phân rã bài toán phức tạp, xây dựng một chuỗi suy luận nội bộ dài, tự kiểm tra, phản tỉnh và quay lui khi phát hiện sai sót trước khi đưa ra đáp án cuối cùng.
 
-\textbf{Các hướng xây dựng năng lực suy luận.} Sự xuất hiện của OpenAI-o1 đã thúc đẩy nhiều nghiên cứu nhằm tái hiện khả năng suy luận theo phong cách o1 trên các mô hình mã nguồn mở.
+\subsubsection{Các hướng xây dựng năng lực suy luận}
+Sự xuất hiện của OpenAI-o1 đã thúc đẩy nhiều nghiên cứu nhằm tái hiện khả năng suy luận theo phong cách o1 trên các mô hình mã nguồn mở.
 Một số hướng tiếp cận kết hợp mô hình chính sách, mô hình phần thưởng và tìm kiếm cây Monte Carlo (Monte Carlo Tree Search -- MCTS) để tìm các chuỗi suy luận chất lượng cao.
 Tuy nhiên, với cách làm này, năng lực suy luận không được tích hợp vào chính mô hình mà phụ thuộc vào quá trình tìm kiếm bên ngoài.
 Các mô hình phần thưởng theo quá trình (Process Reward Model -- PRM) đánh giá từng bước suy luận và cho kết quả tốt hơn mô hình chỉ đánh giá kết quả cuối trong thực nghiệm trên bài toán toán học của Lightman và cộng sự.
@@ -68,7 +76,8 @@ DeepSeek-R1 \cite{guo2025deepseekr1} sử dụng thuật toán GRPO (Group Relat
 Cách làm này không cần một mô hình giá trị riêng, và theo báo cáo của DeepSeek-R1, hành vi suy luận dài, tự kiểm tra có thể tự xuất hiện chỉ từ phần thưởng kết quả \cite{guo2025deepseekr1}.
 GRPO sau đó cũng trở thành nền tảng cho nhiều nghiên cứu huấn luyện mô hình biết sử dụng công cụ tìm kiếm được trình bày ở Mục \ref{section:2.7}.
 
-\textbf{Hạn chế của LRM.} Mặc dù khả năng suy luận nhiều bước giúp LRM đạt hiệu quả cao trên các bài toán phức tạp, quá trình suy luận kéo dài cũng đặt ra một số hạn chế.
+\subsubsection{Hạn chế của LRM}
+Mặc dù khả năng suy luận nhiều bước giúp LRM đạt hiệu quả cao trên các bài toán phức tạp, quá trình suy luận kéo dài cũng đặt ra một số hạn chế.
 Hạn chế quan trọng nhất là thiếu hụt kiến thức: các LRM vẫn chỉ dựa vào tri thức tham số tĩnh, nên khi gặp thông tin không có hoặc không chắc chắn, mô hình đưa ra giả định thay vì xác minh.
 Nếu giả định ban đầu sai, sai sót tiếp tục được sử dụng làm tiền đề cho các bước sau.
 
@@ -89,12 +98,14 @@ Hạn chế thứ hai là hiện tượng suy nghĩ quá mức (overthinking): C
 Hạn chế thứ ba, theo các tác giả của Search-o1 \cite{li2025searcho1}, là việc tối ưu mạnh cho tác vụ suy luận có thể làm suy giảm một phần năng lực tổng quát của mô hình, trong đó có khả năng đọc hiểu tài liệu dài.
 Hạn chế này cần được tính đến khi đưa tài liệu truy xuất vào ngữ cảnh của LRM, và là một động lực của mô-đun Reason-in-Documents (Mục~\ref{section:3.4}).
 
-\textbf{Vai trò của LRM trong Search-o1.} Trong Search-o1, LRM vừa thực hiện suy luận vừa đóng vai trò tác tử quyết định khi nào cần tìm kiếm, đồng thời được dùng lại để đọc tài liệu truy xuất; cơ chế này được trình bày ở Mục~\ref{section:3.3} và Mục~\ref{section:3.4}.
+\subsubsection{Vai trò của LRM trong Search-o1}
+Trong Search-o1, LRM vừa thực hiện suy luận vừa đóng vai trò tác tử quyết định khi nào cần tìm kiếm, đồng thời được dùng lại để đọc tài liệu truy xuất; cơ chế này được trình bày ở Mục~\ref{section:3.3} và Mục~\ref{section:3.4}.
 
 \subsection{Chuỗi suy luận (Chain-of-Thought)}
 \label{section:2.3}
 
-\textbf{Khái niệm.} Chuỗi suy luận (Chain-of-Thought -- CoT) là phương pháp tổ chức quá trình suy luận của mô hình ngôn ngữ thành một chuỗi các bước trung gian trước khi đưa ra đáp án cuối cùng.
+\subsubsection{Khái niệm}
+Chuỗi suy luận (Chain-of-Thought -- CoT) là phương pháp tổ chức quá trình suy luận của mô hình ngôn ngữ thành một chuỗi các bước trung gian trước khi đưa ra đáp án cuối cùng.
 Wei và cộng sự \cite{wei2022cot} chỉ ra rằng chỉ cần cung cấp vài ví dụ có kèm lời giải từng bước trong chỉ dẫn, các LLM đủ lớn có thể cải thiện đáng kể độ chính xác trên các bài toán số học, suy luận thường thức và suy luận ký hiệu.
 Kojima và cộng sự tiếp tục cho thấy chỉ cần thêm câu ``Let's think step by step'' (zero-shot CoT) cũng đủ để kích hoạt khả năng suy luận từng bước.
 
@@ -106,23 +117,27 @@ Về mặt hình thức, thay vì mô hình hóa trực tiếp $P(a \mid q)$, Co
 trong đó mô hình sinh $R$ trước rồi sinh $a$ dựa trên $R$.
 Có thể khái quát quá trình như sau: Câu hỏi $\rightarrow$ Phân tích vấn đề $\rightarrow$ Bước 1 $\rightarrow$ Bước 2 $\rightarrow \cdots \rightarrow$ Bước $n$ $\rightarrow$ Đáp án, trong đó mỗi bước sử dụng kết quả của các bước trước làm cơ sở.
 
-\textbf{Các biến thể của CoT.} Từ ý tưởng CoT ban đầu, nhiều biến thể đã được đề xuất.
+\subsubsection{Các biến thể của CoT}
+Từ ý tưởng CoT ban đầu, nhiều biến thể đã được đề xuất.
 Self-Consistency lấy mẫu nhiều chuỗi suy luận độc lập $R^{(1)}, \ldots, R^{(m)}$ từ $P(R \mid q)$, mỗi chuỗi cho một đáp án, rồi chọn đáp án xuất hiện nhiều nhất.
 Về bản chất, tần suất của mỗi đáp án trong $m$ mẫu là ước lượng Monte Carlo của $P(a \mid q)$ trong công thức \eqref{eq:cot}, và đáp án được chọn là đáp án có xác suất ước lượng lớn nhất.
 Các LRM như o1 hay DeepSeek-R1 có thể xem là bước phát triển tiếp theo, khi năng lực tạo ra chuỗi suy luận dài, tự phản tỉnh và sửa sai được tích hợp vào chính mô hình thông qua học tăng cường thay vì phụ thuộc vào kỹ thuật thiết kế chỉ dẫn \cite{guo2025deepseekr1}.
 
-\textbf{Chuỗi suy luận dài và lan truyền sai số.} Một đặc điểm của CoT trong các LRM là chuỗi suy luận rất dài (long CoT), có thể lên tới hàng chục nghìn token.
+\subsubsection{Chuỗi suy luận dài và lan truyền sai số}
+Một đặc điểm của CoT trong các LRM là chuỗi suy luận rất dài (long CoT), có thể lên tới hàng chục nghìn token.
 Cách tiếp cận này thường được dùng cho các nhiệm vụ đòi hỏi nhiều bước như giải toán, khoa học, lập trình hoặc hỏi đáp nhiều bước.
 Tuy nhiên, chuỗi suy luận càng dài thì sự phụ thuộc giữa các bước càng lớn.
 Nếu xác suất mỗi bước đúng là $p$ và các bước độc lập, xác suất toàn bộ chuỗi $n$ bước đúng chỉ còn $p^n$, giảm nhanh theo $n$.
 Mô hình đơn giản này giải thích trực quan vì sao một khoảng trống tri thức nhỏ ở một bước có thể làm hỏng toàn bộ lời giải, và vì sao việc kiểm chứng từng bước suy luận là cần thiết.
 
-\textbf{Hạn chế của CoT.} Mặc dù CoT mang lại nhiều lợi ích, phương pháp này vẫn tồn tại một số hạn chế.
+\subsubsection{Hạn chế của CoT}
+Mặc dù CoT mang lại nhiều lợi ích, phương pháp này vẫn tồn tại một số hạn chế.
 Thứ nhất, CoT tự thân không cung cấp thêm tri thức mới cho mô hình: chất lượng suy luận vẫn bị giới hạn bởi tri thức tham số, và chuỗi càng dài thì khả năng gặp khoảng trống tri thức (Hình~\ref{fig:uncertainty}) càng tăng.
 Thứ hai, chuỗi suy luận dài có thể dẫn tới hiện tượng suy nghĩ quá mức đã nêu ở trên.
 Hạn chế thứ nhất là khoảng trống mà các phương pháp kết hợp suy luận với truy xuất hướng tới \cite{trivedi2023ircot}.
 
-\textbf{CoT trong Search-o1.} Search-o1 giữ CoT làm luồng suy luận chính nhưng cho phép chèn tri thức truy xuất vào giữa chuỗi khi mô hình cần; cơ chế cụ thể được trình bày ở Mục~\ref{section:3.3} và Mục~\ref{section:3.4}.
+\subsubsection{CoT trong Search-o1}
+Search-o1 giữ CoT làm luồng suy luận chính nhưng cho phép chèn tri thức truy xuất vào giữa chuỗi khi mô hình cần; cơ chế cụ thể được trình bày ở Mục~\ref{section:3.3} và Mục~\ref{section:3.4}.
 
 \section{Sinh tăng cường truy xuất}
 \label{section:2.4}
@@ -132,7 +147,8 @@ Sinh tăng cường truy xuất (RAG) là phương pháp kết hợp mô hình s
 Nhờ đó, tri thức có thể được cập nhật ở nguồn dữ liệu bên ngoài mà không cần huấn luyện lại mô hình, đồng thời câu trả lời có thể được truy vết về nguồn gốc.
 Gao và cộng sự phân loại sự phát triển của RAG thành ba giai đoạn: Naive RAG, Advanced RAG và Modular RAG.
 
-\textbf{Nguyên lý hoạt động.} Một hệ thống RAG gồm hai thành phần chính: bộ truy xuất (retriever) và bộ sinh (generator).
+\subsection{Nguyên lý hoạt động}
+Một hệ thống RAG gồm hai thành phần chính: bộ truy xuất (retriever) và bộ sinh (generator).
 Bộ truy xuất có thể là thưa (sparse) như BM25, dựa trên tần suất từ khóa, hoặc dày (dense) như DPR (Dense Passage Retrieval), trong đó câu hỏi $q$ và tài liệu $d$ được mã hóa thành vector bởi hai bộ mã hóa $E_Q$, $E_D$ và độ liên quan được tính bằng tích vô hướng
 \begin{equation}
     \mathrm{sim}(q, d) = E_Q(q)^\top E_D(d).
@@ -149,11 +165,13 @@ Fusion-in-Decoder (FiD) theo một hướng khác: bộ mã hóa xử lý riêng
 Với các LLM chỉ gồm phần giải mã hiện nay, cách làm phổ biến hơn là ghép trực tiếp các tài liệu vào chỉ dẫn và để mô hình sinh câu trả lời; cách này khác FiD ở chỗ mọi tài liệu được xử lý chung trong một ngữ cảnh duy nhất.
 Quy trình tổng quát là: Câu hỏi $\rightarrow$ Truy xuất tài liệu $\rightarrow$ Chọn tài liệu liên quan $\rightarrow$ Bổ sung ngữ cảnh $\rightarrow$ Sinh câu trả lời.
 
-\textbf{RAG tiêu chuẩn.} Trong RAG tiêu chuẩn (Standard RAG), quá trình truy xuất thực hiện đúng một lần dựa trên câu hỏi ban đầu.
+\subsection{RAG tiêu chuẩn}
+Trong RAG tiêu chuẩn (Standard RAG), quá trình truy xuất thực hiện đúng một lần dựa trên câu hỏi ban đầu.
 RAG tiêu chuẩn có ưu điểm là kiến trúc đơn giản, dễ triển khai và chi phí truy xuất thấp, nhưng phù hợp chủ yếu với những nhiệm vụ mà nhu cầu thông tin có thể xác định đầy đủ ngay từ câu hỏi, chẳng hạn hỏi đáp một bước (single-hop).
-Phương pháp này cũng là một đường cơ sở trong thực nghiệm của bài báo (Mục~\ref{sec:ch4p-setup}).
+Phương pháp này cũng là một đường cơ sở trong thực nghiệm gốc (Mục~\ref{sec:ch4p-setup}).
 
-\textbf{Hạn chế của RAG tiêu chuẩn trong bài toán suy luận.} Đối với các bài toán suy luận nhiều bước, RAG tiêu chuẩn bộc lộ ba hạn chế chính.
+\subsection{Hạn chế của RAG tiêu chuẩn trong bài toán suy luận}
+Đối với các bài toán suy luận nhiều bước, RAG tiêu chuẩn bộc lộ ba hạn chế chính.
 Thứ nhất, truy xuất theo hướng vấn đề (problem-oriented): nhu cầu tri thức thay đổi trong quá trình giải, nên một truy vấn ban đầu không thể bao quát mọi thông tin cần cho từng bước \cite{trivedi2023ircot,li2025searcho1}.
 Thứ hai, nhiễu từ tài liệu không liên quan.
 Shi và cộng sự \cite{shi2023distracted} cho thấy LLM dễ bị phân tâm bởi thông tin không liên quan trong ngữ cảnh.
@@ -171,11 +189,13 @@ Mô-đun Reason-in-Documents của Search-o1 cũng thuộc nhánh này; điểm 
 
 \subsection{Khái niệm và các phương pháp tiêu biểu}
 
-\textbf{Khái niệm RAG tác tử.} RAG tác tử là hướng mở rộng của RAG, trong đó mô hình không chỉ sử dụng kết quả truy xuất mà còn đóng vai trò tác tử (agent), chủ động quyết định khi nào cần truy xuất, truy xuất cái gì và khi nào dừng.
+\subsubsection{Khái niệm RAG tác tử}
+RAG tác tử là hướng mở rộng của RAG, trong đó mô hình không chỉ sử dụng kết quả truy xuất mà còn đóng vai trò tác tử (agent), chủ động quyết định khi nào cần truy xuất, truy xuất cái gì và khi nào dừng.
 Khác với RAG tiêu chuẩn có luồng xử lý cố định, RAG tác tử biến quá trình truy xuất thành một hành động có thể được gọi nhiều lần, được điều khiển bởi trạng thái hiện tại của quá trình suy luận.
 Khảo sát của Singh và cộng sự khái quát các mẫu thiết kế cốt lõi của RAG tác tử gồm phản tỉnh (reflection), lập kế hoạch (planning), sử dụng công cụ (tool use) và cộng tác đa tác tử.
 
-\textbf{Các phương pháp tiêu biểu.} Ý tưởng xen kẽ suy luận và truy xuất đã được nghiên cứu trước Search-o1 qua nhiều công trình.
+\subsubsection{Các phương pháp tiêu biểu}
+Ý tưởng xen kẽ suy luận và truy xuất đã được nghiên cứu trước Search-o1 qua nhiều công trình.
 Self-Ask \cite{press2023selfask} yêu cầu mô hình tự đặt các câu hỏi con và trả lời chúng bằng công cụ tìm kiếm, đồng thời giới thiệu bộ dữ liệu Bamboogle.
 ReAct \cite{yao2023react} xen kẽ các bước ``Thought'' (suy nghĩ), ``Action'' (hành động, ví dụ gọi tìm kiếm) và ``Observation'' (quan sát kết quả), trở thành khuôn mẫu phổ biến cho các tác tử dựa trên LLM.
 Toolformer huấn luyện mô hình tự học cách chèn lời gọi API công cụ vào văn bản.
@@ -187,46 +207,54 @@ DRAGIN phát hiện nhu cầu thông tin thời gian thực dựa trên độ b�
 Self-RAG \cite{asai2024selfrag} huấn luyện mô hình sinh các token phản tỉnh đặc biệt để quyết định truy xuất và tự đánh giá chất lượng tài liệu cũng như câu trả lời.
 Adaptive-RAG dùng một bộ phân loại độ phức tạp của câu hỏi để chọn giữa không truy xuất, truy xuất một lần hoặc truy xuất nhiều bước.
 
-\textbf{RAG tác tử trong Search-o1.} Search-o1 áp dụng RAG tác tử vào chuỗi suy luận dài của LRM: khi gặp khoảng trống tri thức, mô hình tự sinh truy vấn được bao bởi các ký hiệu đặc biệt, hệ thống tạm dừng sinh để tìm kiếm rồi chèn kết quả trở lại chuỗi suy luận (chi tiết ở Mục~\ref{section:3.3}).
+\subsubsection{RAG tác tử trong Search-o1}
+Search-o1 áp dụng RAG tác tử vào chuỗi suy luận dài của LRM: khi gặp khoảng trống tri thức, mô hình tự sinh truy vấn được bao bởi các ký hiệu đặc biệt, hệ thống tạm dừng sinh để tìm kiếm rồi chèn kết quả trở lại chuỗi suy luận (chi tiết ở Mục~\ref{section:3.3}).
 Khác với FLARE hay DRAGIN vốn quyết định truy xuất dựa trên tín hiệu xác suất ở mức token, quyết định truy xuất trong Search-o1 do mô hình tự diễn đạt bằng ngôn ngữ trong chuỗi suy luận, chỉ được hướng dẫn bằng chỉ dẫn mà không cần huấn luyện.
 Cách làm này dựa trên giả định rằng LRM có khả năng tự phản tỉnh để nhận ra lúc mình thiếu thông tin.
 Ví dụ trên GPQA được phân tích ở Mục~\ref{sec:ch4p-cases} minh họa giả định này: mô hình viết ``Wait, maybe I should look up...'' ngay trước khi sinh truy vấn \cite{li2025searcho1}; tuy nhiên một ví dụ không đủ để khẳng định hành vi này xảy ra ổn định.
 
-\textbf{Ưu điểm và hạn chế.} RAG tác tử có ưu điểm là truy xuất theo nhu cầu thực tế của quá trình suy luận: mô hình chỉ tìm kiếm khi cần, với truy vấn cụ thể cho bước hiện tại, nên phù hợp hơn với các tác vụ suy luận nhiều bước.
+\subsubsection{Ưu điểm và hạn chế}
+RAG tác tử có ưu điểm là truy xuất theo nhu cầu thực tế của quá trình suy luận: mô hình chỉ tìm kiếm khi cần, với truy vấn cụ thể cho bước hiện tại, nên phù hợp hơn với các tác vụ suy luận nhiều bước.
 Tuy nhiên, tài liệu truy xuất thường dài và dư thừa; nếu chèn trực tiếp vào chuỗi suy luận, chúng có thể gây nhiễu và làm gián đoạn mạch suy luận.
 Nói cách khác, RAG tác tử giải quyết câu hỏi ``tìm khi nào và tìm gì'' nhưng chưa giải quyết thỏa đáng câu hỏi ``dùng kết quả tìm được như thế nào''; Search-o1 bổ sung mô-đun Reason-in-Documents (Mục~\ref{section:3.4}) cho vấn đề thứ hai này.
 
 \subsection{Tìm kiếm Web làm nguồn tri thức}
 \label{section:2.6}
 
-\textbf{Tìm kiếm Web như một nguồn tri thức.} Đối với LRM, nhu cầu truy xuất không chỉ xuất hiện tại thời điểm nhận câu hỏi mà có thể phát sinh ở bất kỳ bước nào của quá trình suy luận, với nội dung rất đa dạng (công thức toán, cấu trúc hóa học, sự kiện lịch sử...).
+\subsubsection{Tìm kiếm Web như một nguồn tri thức}
+Đối với LRM, nhu cầu truy xuất không chỉ xuất hiện tại thời điểm nhận câu hỏi mà có thể phát sinh ở bất kỳ bước nào của quá trình suy luận, với nội dung rất đa dạng (công thức toán, cấu trúc hóa học, sự kiện lịch sử...).
 Do đó, Search-o1 sử dụng công cụ tìm kiếm Web thay vì một kho tài liệu cố định như Wikipedia.
 Tìm kiếm Web có ưu điểm là độ phủ rộng và được cập nhật thường xuyên, nhưng nhược điểm là chất lượng và độ dài tài liệu không đồng đều, chi phí API và độ trễ mạng cao hơn so với truy xuất cục bộ.
-Thiết lập cụ thể của bài báo được trình bày ở Mục~\ref{sec:ch4p-setup}.
+Thiết lập thực nghiệm gốc được trình bày ở Mục~\ref{sec:ch4p-setup}.
 
 \section{Các nghiên cứu liên quan}
 \label{section:2.7}
 
 Mục này tổng hợp các hướng nghiên cứu liên quan trực tiếp đến bài toán kết hợp suy luận với truy xuất, bao gồm các phương pháp ra đời trước và sau Search-o1, nhằm đặt phương pháp này vào bối cảnh chung của lĩnh vực.
 
-\textbf{Truy xuất xen kẽ với suy luận dựa trên chỉ dẫn.} Nhóm phương pháp đầu tiên sử dụng chỉ dẫn để điều khiển một LLM có sẵn thực hiện truy xuất xen kẽ với suy luận, không cần huấn luyện.
+\subsection{Truy xuất xen kẽ với suy luận dựa trên chỉ dẫn}
+Nhóm phương pháp đầu tiên sử dụng chỉ dẫn để điều khiển một LLM có sẵn thực hiện truy xuất xen kẽ với suy luận, không cần huấn luyện.
 Tiêu biểu là Self-Ask \cite{press2023selfask}, ReAct \cite{yao2023react}, IRCoT \cite{trivedi2023ircot} và FLARE \cite{jiang2023flare} đã trình bày ở Mục \ref{section:2.5}.
 Các phương pháp này được thiết kế cho LLM với chuỗi suy luận ngắn.
 Search-o1 thuộc nhóm này; theo các tác giả của Search-o1, đây là công trình đầu tiên tích hợp quy trình tìm kiếm tác tử vào chuỗi suy luận dài của LRM kiểu o1 \cite{li2025searcho1}, và phương pháp bổ sung bước tinh lọc tài liệu để phù hợp với đặc thù của LRM.
 
-\textbf{Truy xuất thích ứng có huấn luyện.} Nhóm thứ hai huấn luyện mô hình (hoặc mô hình phụ) để quyết định thời điểm truy xuất và đánh giá chất lượng tài liệu, như Self-RAG \cite{asai2024selfrag} hay Adaptive-RAG.
+\subsection{Truy xuất thích ứng có huấn luyện}
+Nhóm thứ hai huấn luyện mô hình (hoặc mô hình phụ) để quyết định thời điểm truy xuất và đánh giá chất lượng tài liệu, như Self-RAG \cite{asai2024selfrag} hay Adaptive-RAG.
 Ưu điểm của nhóm này là quyết định truy xuất được tối ưu từ dữ liệu, nhưng nhược điểm là cần dữ liệu huấn luyện có gán nhãn hoặc được sinh bởi mô hình mạnh hơn, và chủ yếu được đánh giá trên các bài toán hỏi đáp chứ chưa nhắm tới suy luận toán học hay khoa học chuyên sâu.
 
-\textbf{Học tăng cường cho mô hình suy luận biết tìm kiếm.} Sau Search-o1, nhiều nghiên cứu áp dụng học tăng cường kiểu DeepSeek-R1 để dạy LLM tự sử dụng công cụ tìm kiếm trong quá trình suy luận, giải quyết đúng hạn chế ``chỉ dùng chỉ dẫn, chưa huấn luyện'' mà Search-o1 nêu ra.
+\subsection{Học tăng cường cho mô hình suy luận biết tìm kiếm}
+Sau Search-o1, nhiều nghiên cứu áp dụng học tăng cường kiểu DeepSeek-R1 để dạy LLM tự sử dụng công cụ tìm kiếm trong quá trình suy luận, giải quyết đúng hạn chế ``chỉ dùng chỉ dẫn, chưa huấn luyện'' mà Search-o1 nêu ra.
 Search-R1 \cite{jin2025searchr1} huấn luyện mô hình sinh xen kẽ suy luận và truy vấn tìm kiếm bằng PPO hoặc GRPO với phần thưởng chỉ dựa trên kết quả cuối, và đề xuất kỹ thuật che các token do bộ truy xuất trả về khỏi hàm mất mát để quá trình tối ưu ổn định.
 R1-Searcher \cite{song2025r1searcher} sử dụng học tăng cường hai giai đoạn: giai đoạn một thưởng cho việc gọi truy xuất đúng định dạng, giai đoạn hai thưởng theo độ chính xác câu trả lời (F1), và cũng áp dụng che token tài liệu truy xuất khi tính mất mát.
 ReSearch \cite{chen2025research} xem thao tác tìm kiếm là một phần của chuỗi suy luận và huấn luyện bằng GRPO chỉ với phần thưởng dựa trên luật, cho thấy các hành vi phản tỉnh và tự sửa sai tự nhiên xuất hiện trong quá trình huấn luyện.
 Các phương pháp này chủ yếu dùng kho Wikipedia cục bộ và được đánh giá trên hỏi đáp nhiều bước, trong khi Search-o1 dùng tìm kiếm Web và đánh giá thêm trên toán, khoa học và lập trình.
 
-\textbf{Nghiên cứu sâu.} Mở rộng hơn nữa, WebThinker \cite{li2025webthinker}, cũng do các tác giả của Search-o1 phát triển, trang bị cho LRM khả năng tự duyệt Web sâu: không chỉ tìm kiếm mà còn tự điều hướng qua các liên kết, thu thập thông tin và viết báo cáo nghiên cứu dài, kết hợp với học tăng cường để tối ưu việc sử dụng công cụ.
+\subsection{Nghiên cứu sâu}
+Mở rộng hơn nữa, WebThinker \cite{li2025webthinker}, cũng do các tác giả của Search-o1 phát triển, trang bị cho LRM khả năng tự duyệt Web sâu: không chỉ tìm kiếm mà còn tự điều hướng qua các liên kết, thu thập thông tin và viết báo cáo nghiên cứu dài, kết hợp với học tăng cường để tối ưu việc sử dụng công cụ.
 Có thể xem WebThinker là bước mở rộng của Search-o1 theo hướng các hệ thống ``nghiên cứu sâu'' dựa trên LRM.
 
-\textbf{So sánh tổng hợp.} Bảng \ref{tab:related_compare} tổng hợp sự khác biệt giữa Search-o1 và một số phương pháp tiêu biểu theo bốn tiêu chí: kiểu mô hình nền, cách quyết định truy xuất, có tinh lọc tài liệu hay không và có yêu cầu huấn luyện hay không.
+\subsection{So sánh tổng hợp}
+Bảng \ref{tab:related_compare} tổng hợp sự khác biệt giữa Search-o1 và một số phương pháp tiêu biểu theo bốn tiêu chí: kiểu mô hình nền, cách quyết định truy xuất, có tinh lọc tài liệu hay không và có yêu cầu huấn luyện hay không.
 
 \begin{table}[!htbp]
 \centering

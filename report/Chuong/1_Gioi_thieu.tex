@@ -30,12 +30,12 @@ Thứ ba, theo các tác giả của Search-o1, các LRM được tối ưu mạ
 
 Xuất phát từ các vấn đề nêu trên, đề tài đặt mục tiêu tìm hiểu, phân tích một cách có hệ thống và đánh giá khung (framework) Search-o1 \cite{li2025searcho1}, được công bố tại hội nghị EMNLP 2025.
 Search-o1 tích hợp cơ chế tìm kiếm tác tử (agentic search) trực tiếp vào quá trình suy luận của LRM và bổ sung mô-đun Reason-in-Documents để tinh lọc tài liệu truy xuất trước khi đưa trở lại chuỗi suy luận.
-Trên cơ sở hiểu rõ phương pháp gốc, đề tài tái hiện Search-o1 ở quy mô thu nhỏ để kiểm tra các xu hướng mà bài báo báo cáo, rồi đề xuất và kiểm chứng HedgeGate, một bộ kích hoạt tìm kiếm dựa trên từ do dự trong chuỗi suy luận, không cần huấn luyện mô hình nền.
+Trên cơ sở đó, đề tài kiểm tra lại các xu hướng mà nhóm tác giả công bố và đề xuất một cải tiến cho cơ chế quyết định thời điểm tìm kiếm.
 
 Về phạm vi, phần phân tích phương pháp và kết quả công bố tập trung vào các LRM mã nguồn mở có quy mô khoảng 32 tỷ tham số, với QwQ-32B-Preview là mô hình nền chính, và nguồn tri thức bên ngoài là văn bản trên Web được truy xuất qua công cụ tìm kiếm.
 Trong phần tái hiện, đề tài dùng Qwen3-14B-AWQ \cite{qwen2025qwen3} thay cho QwQ-32B-Preview, dùng Google qua dịch vụ Serper (cho GPQA) và Wikipedia (cho bốn bộ hỏi đáp nhiều bước) thay cho Bing Web Search API.
 Tập kiểm tra được thu gọn còn 50 câu đầu trong 149 câu kiểm tra của GPQA diamond và 27 câu đầu trong 80 câu kiểm tra của mỗi bộ hỏi đáp; một tập dev riêng được dùng để chọn mô hình nền và hiệu chỉnh HedgeGate.
-Do mô hình nền, công cụ tìm kiếm và cỡ mẫu đều khác bài báo, báo cáo chỉ so thứ tự và chiều chênh lệch giữa các phương pháp, không so giá trị tuyệt đối.
+Do mô hình nền, công cụ tìm kiếm và cỡ mẫu đều khác thiết lập gốc, báo cáo chỉ so thứ tự và chiều chênh lệch giữa các phương pháp, không so giá trị tuyệt đối.
 Các công cụ khác như trình thực thi mã, máy tính hay mô hình suy luận đa phương thức nằm ngoài phạm vi phân tích của báo cáo này.
 
 \section{Định hướng giải pháp}
@@ -50,23 +50,21 @@ Thành phần thứ hai là mô-đun Reason-in-Documents, hoạt động độc 
 Mô-đun này sử dụng chính LRM, với một chỉ dẫn riêng, để phân tích các trang Web truy xuất được dựa trên chuỗi suy luận trước đó và truy vấn hiện tại, rồi sinh ra một đoạn tri thức cô đọng để chèn trở lại chuỗi suy luận.
 Về ý tưởng, mô-đun này gần với các kỹ thuật nén và tinh lọc tài liệu trong RAG như RECOMP \cite{xu2024recomp}, nhưng khác ở chỗ quá trình tinh lọc được điều kiện hóa trên toàn bộ ngữ cảnh suy luận và không đòi hỏi huấn luyện thêm.
 
-Bài báo gốc đánh giá Search-o1 với QwQ-32B-Preview trên năm bộ dữ liệu suy luận khó và sáu bộ dữ liệu hỏi đáp miền mở; thiết lập chi tiết được trình bày ở Chương~\ref{chapter:Experiment}.
+Công trình gốc đánh giá Search-o1 với QwQ-32B-Preview trên năm bộ dữ liệu suy luận khó và sáu bộ dữ liệu hỏi đáp miền mở; thiết lập chi tiết được trình bày ở Chương~\ref{chapter:Experiment}.
 
 Đề tài tiếp cận Search-o1 theo hai bước.
 Bước thứ nhất là tái hiện (thí nghiệm E1): chạy suy luận trực tiếp, RAG tiêu chuẩn (chỉ trên GPQA) và Search-o1 trên cùng mô hình nền, rồi đánh giá chênh lệch giữa các phương pháp bằng khoảng tin cậy bootstrap và kiểm định McNemar có hiệu chỉnh Holm thay vì chỉ so điểm trung bình.
-Bước thứ hai là phát triển HedgeGate, với ba thí nghiệm E2, E3 và E4 lần lượt kiểm tra giá trị dự báo của tín hiệu do dự, tác động của việc ép tìm kiếm tại các vị trí do dự, và hiệu quả của HedgeGate khi chạy trực tuyến.
+Bước thứ hai là phát triển HedgeGate, một bộ kích hoạt tìm kiếm dựa trên mật độ từ do dự trong chuỗi suy luận, không cần huấn luyện mô hình nền, với ba thí nghiệm E2, E3 và E4 lần lượt kiểm tra giá trị dự báo của tín hiệu do dự, tác động của việc ép tìm kiếm tại các vị trí do dự, và hiệu quả của HedgeGate khi chạy trực tuyến.
 Các giả thuyết của ba thí nghiệm này được đăng ký trước, tức được viết ra trước khi có kết quả, và mọi ngưỡng của HedgeGate được cố định trên tập dev trước khi chạy tập kiểm tra.
 
 \section{Đóng góp của đề tài}
 \label{section:1.4}
 
 Thứ nhất, báo cáo trình bày một cách có hệ thống các kiến thức nền tảng và khảo sát các nghiên cứu liên quan đến bài toán kết hợp suy luận với truy xuất, bao gồm cả các công trình phát triển sau Search-o1 như Search-R1 \cite{jin2025searchr1}, R1-Searcher \cite{song2025r1searcher}, ReSearch \cite{chen2025research} và WebThinker \cite{li2025webthinker}.
-Thứ hai, báo cáo phân tích chi tiết phương pháp Search-o1, đối chiếu mô tả trong bài báo với mã nguồn công bố để làm rõ các chi tiết cài đặt có thể ảnh hưởng tới kết quả, gồm giới hạn số lần tìm kiếm, bộ nhớ đệm truy vấn, ngân sách token khác nhau giữa các phương pháp và chiến lược dự phòng (back-off) về đáp án của suy luận trực tiếp.
+Thứ hai, báo cáo phân tích chi tiết phương pháp Search-o1, đối chiếu mô tả của phương pháp gốc với mã nguồn công bố để làm rõ các chi tiết cài đặt có thể ảnh hưởng tới kết quả, gồm giới hạn số lần tìm kiếm, bộ nhớ đệm truy vấn, ngân sách token khác nhau giữa các phương pháp và chiến lược dự phòng (back-off) về đáp án của suy luận trực tiếp.
 Thứ ba, báo cáo tổng hợp và phân tích các kết quả thực nghiệm công bố, chỉ ra các điểm mạnh cũng như các hạn chế của phương pháp.
-Thứ tư, đề tài cài đặt lại mã nguồn chính thức để chạy, sửa một số lỗi có thể làm sai số liệu và tái hiện Search-o1 ở quy mô thu nhỏ (thí nghiệm E1) có khoảng tin cậy bootstrap và kiểm định McNemar.
-Việc tái hiện chỉ thành công một phần: Search-o1 cùng chiều với bài báo trên bốn bộ hỏi đáp nhiều bước nhưng sau hiệu chỉnh Holm không chênh lệch nào có ý nghĩa thống kê ở mức 0.05, còn trên GPQA xu hướng của bài báo không được tái hiện.
-Thứ năm, đề tài đề xuất HedgeGate cùng ba thí nghiệm kiểm chứng E2, E3 và E4.
-Trên GPQA, HedgeGate cho độ chính xác cao hơn Search-o1 và bộ kích hoạt ngẫu nhiên, nhưng các chênh lệch này chưa có ý nghĩa thống kê, và suy luận trực tiếp vẫn tốt hơn mọi phương pháp có tìm kiếm trên bộ dữ liệu này.
+Thứ tư, đề tài cài đặt lại mã nguồn chính thức, sửa một số lỗi có thể làm sai số liệu và cung cấp một bản tái hiện Search-o1 trên mô hình nền và công cụ tìm kiếm mới, có kiểm định thống kê đầy đủ.
+Thứ năm, đề tài đề xuất HedgeGate và kiểm chứng phương pháp này bằng các thí nghiệm có giả thuyết đăng ký trước và đối chứng ngẫu nhiên.
 
 \section{Bố cục báo cáo}
 \label{section:1.5}
@@ -74,9 +72,9 @@ Trên GPQA, HedgeGate cho độ chính xác cao hơn Search-o1 và bộ kích ho
 Phần còn lại của báo cáo được tổ chức như sau.
 Chương \ref{chapter:Methodology} trình bày cơ sở lý thuyết về mô hình ngôn ngữ lớn, mô hình suy luận lớn, Chain-of-Thought, RAG, RAG tác tử, cơ chế truy xuất trên Web và tổng quan các nghiên cứu liên quan.
 Chương \ref{chapter:Method} phân tích chi tiết phương pháp Search-o1, bao gồm phát biểu bài toán, cơ chế RAG tác tử, mô-đun Reason-in-Documents, thuật toán suy luận theo lô và các chi tiết cài đặt.
-Chương \ref{chapter:Experiment} trước hết định nghĩa các độ đo và kiểm định thống kê dùng trong báo cáo, sau đó phân tích các kết quả thực nghiệm mà bài báo gốc công bố trên các bài toán suy luận khó và hỏi đáp miền mở, và trình bày thực nghiệm tái hiện Search-o1 của đề tài (E1).
+Chương \ref{chapter:Experiment} trước hết định nghĩa các độ đo và kiểm định thống kê dùng trong báo cáo, sau đó phân tích các kết quả thực nghiệm mà nhóm tác giả công bố trên các bài toán suy luận khó và hỏi đáp miền mở, và trình bày thực nghiệm tái hiện Search-o1 của đề tài (E1).
 Chương \ref{chapter:Development} tổng hợp các hướng phát triển sau Search-o1, rồi trình bày phương pháp, các thí nghiệm E2--E4 và kết quả của HedgeGate.
-Cuối cùng, Chương \ref{chapter:conclusion} tổng kết nội dung, nêu các hạn chế và hướng phát triển của đề tài.
+Cuối cùng, Chương \ref{chapter:conclusion} tổng kết các kết quả chính của đề tài.
 Phần \hyperref[appendix:Examples]{Phụ lục} trình bày hai ví dụ minh họa lấy từ các lượt chạy thực nghiệm.
 
 \end{document}

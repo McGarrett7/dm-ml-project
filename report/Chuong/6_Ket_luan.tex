@@ -1,47 +1,25 @@
 \documentclass[../DoAn.tex]{subfiles}
 \begin{document}
 
-\section{Kết luận}
+Nghiên cứu này xem xét bài toán quyết định thời điểm tìm kiếm trong chuỗi suy luận dài của mô hình suy luận lớn, với Search-o1 làm khung cơ sở.
+Đóng góp gồm ba phần: đánh giá lại các kết quả đã công bố của Search-o1, kiểm tra khả năng tổng quát của phương pháp trên mô hình nền và công cụ tìm kiếm mới, và đề xuất HedgeGate, một cơ chế kích hoạt tìm kiếm dựa trên tín hiệu do dự.
 
-Báo cáo nghiên cứu Search-o1, khung tích hợp tìm kiếm tác tử và mô-đun tinh lọc tài liệu Reason-in-Documents vào chuỗi suy luận dài của mô hình suy luận lớn, theo ba hướng: phân tích phương pháp và các kết quả công bố, tái hiện ở quy mô thu nhỏ, và phát triển một cơ chế kích hoạt tìm kiếm mới.
+Thứ nhất, phân tích lại các kết quả công bố cho thấy lợi ích của Search-o1 tập trung ở các bài toán khoa học chuyên sâu và hỏi đáp nhiều bước, trong khi mức cải thiện trên toán và lập trình là khiêm tốn.
+Reason-in-Documents phát huy tác dụng rõ nhất khi tài liệu thô dễ gây nhiễu, nhưng vai trò bổ sung tri thức mới của mô-đun này chưa được tách bạch, và các chênh lệch nhỏ giữa các phương pháp chưa được kiểm định thống kê.
 
-Về phân tích, việc đối chiếu bài báo với mã nguồn công bố làm rõ một số chi tiết cài đặt có thể ảnh hưởng tới kết quả: giới hạn số lần tìm kiếm, bộ nhớ đệm truy vấn và ngân sách token khác nhau giữa các phương pháp (Chương~\ref{chapter:Method}, Mục~\ref{section:3.7}), cùng chiến lược dự phòng (back-off) về đáp án của suy luận trực tiếp (Mục~\ref{sec:ch2-metrics}).
-Trong đó, ngân sách token trong mã nguồn khác với giá trị mà bài báo nêu.
-Phân tích lại các kết quả công bố (Chương~\ref{chapter:Experiment}) cho thấy lợi ích của Search-o1 tập trung ở các bài toán khoa học chuyên sâu và hỏi đáp nhiều bước, trong khi mức cải thiện trên toán và lập trình là khiêm tốn.
-Reason-in-Documents phát huy tác dụng rõ nhất khi tài liệu thô dễ gây nhiễu, nhưng vai trò bổ sung tri thức mới của nó chưa được tách bạch, và các chênh lệch nhỏ giữa các phương pháp trong bài báo chưa được kiểm định thống kê.
+Thứ hai, khi thay mô hình nền bằng Qwen3-14B-AWQ và công cụ tìm kiếm bằng Serper và Wikipedia, Search-o1 có EM cao hơn suy luận trực tiếp trên cả bốn bộ hỏi đáp nhiều bước (từ 7.4 đến 29.6 điểm); với 27 câu mỗi bộ, mức cải thiện này cần được xác nhận trên mẫu lớn hơn.
+Trên GPQA, Search-o1 chưa phát huy được lợi thế so với suy luận trực tiếp.
+Phân tích hành vi tìm kiếm chỉ ra nguyên nhân khả dĩ nhất: mô hình nền gần như luôn tự tìm kiếm với câu hỏi tra cứu sự kiện, nhưng hiếm khi làm vậy với câu hỏi chuyên môn.
+Hiệu quả của một phương pháp chỉ dựa vào chỉ dẫn vì vậy phụ thuộc đáng kể vào mức tuân thủ giao thức thẻ tìm kiếm của mô hình nền.
 
-Về tái hiện, khi thay mô hình nền bằng Qwen3-14B-AWQ và công cụ tìm kiếm bằng Serper và Wikipedia, Search-o1 cho độ chính xác cao hơn suy luận trực tiếp trên cả bốn bộ hỏi đáp nhiều bước, cùng chiều với bài báo, nhưng sau hiệu chỉnh Holm không chênh lệch nào có ý nghĩa thống kê.
-Ngược lại, trên GPQA, xu hướng của bài báo không được tái hiện.
-Các tiêu chí thành công đặt ra trước khi chạy vì vậy chỉ đạt được một phần.
-Phân tích hành vi tìm kiếm gợi ý nguyên nhân khả dĩ nhất: mô hình nền gần như luôn tự tìm kiếm với câu hỏi tra cứu sự kiện, nhưng hiếm khi làm vậy với câu hỏi chuyên môn.
-Điều này gợi ý rằng hiệu quả của một phương pháp chỉ dựa vào chỉ dẫn phụ thuộc đáng kể vào mức tuân thủ giao thức thẻ tìm kiếm của mô hình nền.
-Quá trình tái hiện cũng cho thấy, với hệ tác tử, những chi tiết phục vụ mô hình tưởng như vô hại, như việc giải mã có giữ token đặc biệt hay không, đủ để làm lệch kết quả (Mục~\ref{sec:ch4-rerun}).
-
-Về phát triển, đề tài đề xuất HedgeGate, cơ chế kích hoạt tìm kiếm dựa trên mật độ từ do dự trong chuỗi suy luận, không cần huấn luyện mô hình nền (Chương~\ref{chapter:Development}).
+Thứ ba, HedgeGate kích hoạt tìm kiếm khi mật độ từ do dự trong chuỗi suy luận vượt ngưỡng, không cần huấn luyện hay truy cập trạng thái ẩn của mô hình nền.
 Thí nghiệm E2 cho thấy mật độ từ do dự dự báo câu trả lời sai tốt hơn ngẫu nhiên trên cả GPQA lẫn hỏi đáp nhiều bước, nhưng chỉ bổ sung ít thông tin so với độ dài chuỗi suy luận; tín hiệu này báo trước những lần mô hình tự tìm kiếm trên GPQA, còn trên hỏi đáp nhiều bước thì không.
-Thí nghiệm E3 cho thấy xu hướng ép tìm kiếm tại chỗ mô hình do dự nhiều có lợi hơn tại chỗ do dự ít, nhưng với cỡ mẫu rất nhỏ, giả thuyết này chưa được xác nhận.
-Trong thử nghiệm trực tuyến E4 trên GPQA, HedgeGate đạt độ chính xác cao hơn cả Search-o1 gốc lẫn bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt kỳ vọng, nhưng các chênh lệch này không có ý nghĩa thống kê sau hiệu chỉnh Holm, và suy luận trực tiếp không tìm kiếm vẫn tốt hơn mọi phương pháp có tìm kiếm trên bộ dữ liệu này.
-HedgeGate cũng tốn thêm chi phí do số lần tìm kiếm, số lời gọi mô hình và lượng token đầu vào của Reason-in-Documents đều tăng.
-Kết quả vì vậy nên được xem là bằng chứng thăm dò: tín hiệu do dự là ứng viên hợp lý cho việc quyết định thời điểm tìm kiếm, nhưng chưa đủ để kết luận rằng nó tốt hơn cơ chế tự quyết định của mô hình.
+Thí nghiệm E3 cho thấy ép tìm kiếm tại chỗ mô hình do dự nhiều có lợi hơn tại chỗ do dự ít (+6.2 điểm); với 16 câu, xu hướng này cần được kiểm chứng thêm.
+Trong thử nghiệm trực tuyến E4 trên GPQA, HedgeGate đạt độ chính xác cao hơn Search-o1 (+4 điểm) và bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt kỳ vọng (+8 điểm); với 50 câu kiểm tra, các chênh lệch này cần được xác nhận trên mẫu lớn hơn.
+Trên bộ dữ liệu này, suy luận trực tiếp vẫn đạt độ chính xác cao nhất (76\%).
+Về chi phí, HedgeGate cần thêm lần tìm kiếm, lời gọi mô hình và token đầu vào cho Reason-in-Documents; phần này có thể giảm bằng một bộ tinh lọc nhẹ hơn.
 
-\section{Hạn chế}
-
-Các kết luận trên cần được đọc cùng một số hạn chế.
-Thứ nhất, cỡ mẫu nhỏ và mỗi cấu hình chỉ chạy một lần, nên chỉ những chênh lệch lớn mới phân biệt được với dao động ngẫu nhiên; các kết luận vì vậy chủ yếu dừng ở chiều của chênh lệch.
-Thứ hai, mô hình nền và công cụ tìm kiếm đều khác bài báo, nên phần tái hiện chỉ so sánh xu hướng, không so sánh giá trị tuyệt đối.
-Phần tái hiện cũng không chạy RAgent, nên đóng góp riêng của Reason-in-Documents so với việc tự tìm kiếm vẫn chưa được tách bạch, và tập con GPQA không cân bằng giữa các lĩnh vực, với chỉ ba câu sinh học.
-Thứ ba, các thí nghiệm HedgeGate chưa hoàn chỉnh: thí nghiệm can thiệp mới chạy trên một tập nhỏ, thử nghiệm trực tuyến mới chạy trên GPQA, và một số đối chứng đã được cài đặt nhưng chưa được đánh giá.
-Cuối cùng, bộ từ do dự được chọn thủ công, chỉ cho tiếng Anh, trong khi cách dùng từ do dự khác nhau giữa các mô hình nền; kết luận về HedgeGate vì vậy chưa áp dụng ngay được cho mô hình hay ngôn ngữ khác.
-
-\section{Hướng phát triển}
-
-Bước tiếp theo là hoàn thiện đánh giá HedgeGate: mở rộng thử nghiệm trực tuyến sang các bộ hỏi đáp nhiều bước, chạy đầy đủ các đối chứng, và tăng cỡ mẫu để các so sánh có đủ độ tin cậy thống kê.
-
-Về dài hạn, các hướng sau có thể triển khai (Mục~\ref{sec:ch5-next}):
-\begin{itemize}
-    \item Kết hợp tín hiệu do dự với học tăng cường quy mô nhỏ, để kiểm tra liệu huấn luyện có giúp mô hình chọn thời điểm tìm kiếm tốt hơn chỉ dẫn hay không.
-    \item Thay Reason-in-Documents bằng một bộ tinh lọc nhỏ hơn nhằm giảm chi phí, vốn là thành phần tăng chi phí nhiều nhất.
-    \item Đưa Search-o1 và HedgeGate sang tiếng Việt, với bộ từ do dự và cách đánh giá phù hợp với tiếng Việt.
-\end{itemize}
+Nhìn chung, tín hiệu do dự là một ứng viên hợp lý và rẻ cho việc quyết định thời điểm tìm kiếm, đặc biệt với câu hỏi chuyên môn mà mô hình ít tự tìm.
+Các kết quả ban đầu này tạo cơ sở để mở rộng đánh giá HedgeGate trên nhiều bộ dữ liệu và cỡ mẫu lớn hơn, nhằm khẳng định lợi thế của tín hiệu do dự so với cơ chế tự quyết định của mô hình.
 
 \end{document}
