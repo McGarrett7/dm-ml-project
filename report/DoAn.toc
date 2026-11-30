@@ -1,0 +1,151 @@
+\ttl@change@i {\@ne }{chapter}{0.0cm}{\bfseries \vspace {0.3cm}}{{\bfseries {\scshape } CHƯƠNG \thecontentslabel .\ }}{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {chapter}{}{}{}\relax 
+\ttl@change@i {\@ne }{section}{0.0cm}{\vspace {0.3cm}}{\thecontentslabel \ }{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {section}{}{}{}\relax 
+\ttl@change@i {\@ne }{subsection}{1.0cm}{\vspace {0.3cm}}{\thecontentslabel \ }{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {subsection}{}{}{}\relax 
+\thispagestyle {empty}
+\contentsline {chapter}{DANH MỤC HÌNH VẼ}{vi}{section*.3}%
+\contentsline {chapter}{DANH MỤC BẢNG BIỂU}{vii}{section*.5}%
+\contentsline {chapter}{DANH MỤC THUẬT TOÁN}{viii}{section*.7}%
+\contentsline {chapter}{DANH MỤC THUẬT NGỮ VÀ TỪ VIẾT TẮT}{ix}{chapter*.8}%
+\contentsline {chapter}{\numberline {1}GIỚI THIỆU CHUNG}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Đặt vấn đề}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Mục tiêu và phạm vi đề tài}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Định hướng giải pháp}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Đóng góp của đề tài}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Bố cục báo cáo}{4}{section.1.5}%
+\contentsline {chapter}{\numberline {2}CƠ SỞ LÝ THUYẾT}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Mô hình ngôn ngữ lớn}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Khái niệm và kiến trúc}{5}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Quy luật mở rộng và tinh chỉnh}{5}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Tri thức tham số và các hạn chế}{6}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Mô hình suy luận lớn và chuỗi suy luận}{6}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Mô hình suy luận lớn}{6}{subsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {a}Khái niệm LRM}{6}{subsubsection.2.2.1.1}%
+\contentsline {subsubsection}{\numberline {b}Các hướng xây dựng năng lực suy luận}{7}{subsubsection.2.2.1.2}%
+\contentsline {subsubsection}{\numberline {c}Hạn chế của LRM}{7}{subsubsection.2.2.1.3}%
+\contentsline {subsubsection}{\numberline {d}Vai trò của LRM trong Search-o1}{8}{subsubsection.2.2.1.4}%
+\contentsline {subsection}{\numberline {2.2.2}Chuỗi suy luận (Chain-of-Thought)}{9}{subsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {a}Khái niệm}{9}{subsubsection.2.2.2.1}%
+\contentsline {subsubsection}{\numberline {b}Các biến thể của CoT}{9}{subsubsection.2.2.2.2}%
+\contentsline {subsubsection}{\numberline {c}Chuỗi suy luận dài và lan truyền sai số}{9}{subsubsection.2.2.2.3}%
+\contentsline {subsubsection}{\numberline {d}Hạn chế của CoT}{10}{subsubsection.2.2.2.4}%
+\contentsline {subsubsection}{\numberline {e}CoT trong Search-o1}{10}{subsubsection.2.2.2.5}%
+\contentsline {section}{\numberline {2.3}Sinh tăng cường truy xuất}{10}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Nguyên lý hoạt động}{10}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}RAG tiêu chuẩn}{11}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Hạn chế của RAG tiêu chuẩn trong bài toán suy luận}{11}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}RAG tác tử và tìm kiếm Web}{12}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Khái niệm và các phương pháp tiêu biểu}{12}{subsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {a}Khái niệm RAG tác tử}{12}{subsubsection.2.4.1.1}%
+\contentsline {subsubsection}{\numberline {b}Các phương pháp tiêu biểu}{12}{subsubsection.2.4.1.2}%
+\contentsline {subsubsection}{\numberline {c}RAG tác tử trong Search-o1}{13}{subsubsection.2.4.1.3}%
+\contentsline {subsubsection}{\numberline {d}Ưu điểm và hạn chế}{13}{subsubsection.2.4.1.4}%
+\contentsline {subsection}{\numberline {2.4.2}Tìm kiếm Web làm nguồn tri thức}{13}{subsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {a}Tìm kiếm Web như một nguồn tri thức}{13}{subsubsection.2.4.2.1}%
+\contentsline {section}{\numberline {2.5}Các nghiên cứu liên quan}{13}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Truy xuất xen kẽ với suy luận dựa trên chỉ dẫn}{14}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Truy xuất thích ứng có huấn luyện}{14}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Học tăng cường cho mô hình suy luận biết tìm kiếm}{14}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Nghiên cứu sâu}{15}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}So sánh tổng hợp}{15}{subsection.2.5.5}%
+\contentsline {chapter}{\numberline {3}PHƯƠNG PHÁP SEARCH-O1}{16}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Phát biểu bài toán}{16}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Mô tả bài toán}{16}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Mô hình hóa quá trình suy luận}{16}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Mục tiêu thiết kế}{17}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}So sánh ba phương thức suy luận}{17}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Suy luận trực tiếp}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Suy luận với RAG tác tử}{18}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Khung Search-o1}{18}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Cơ chế RAG tác tử}{18}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Sinh truy vấn tìm kiếm}{18}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Truy xuất và chèn kết quả}{19}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Tinh lọc tri thức với Reason-in-Documents}{19}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Động lực}{19}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Quá trình tinh lọc hai giai đoạn}{20}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Tích hợp tri thức vào chuỗi suy luận}{20}{subsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {a}Phân tích vai trò của Reason-in-Documents}{21}{subsubsection.3.4.3.1}%
+\contentsline {section}{\numberline {3.5}Quy trình suy luận và thiết kế chỉ dẫn}{21}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Suy luận cho một câu hỏi}{21}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Cơ chế suy luận theo lô}{21}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Thiết kế chỉ dẫn}{22}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Các chi tiết cài đặt}{23}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Điều khiển quá trình sinh}{23}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Giới hạn và bộ nhớ đệm tìm kiếm}{24}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Tiền xử lý tài liệu}{24}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Phân tích chi phí tính toán}{24}{subsection.3.6.4}%
+\contentsline {chapter}{\numberline {4}THỰC NGHIỆM VÀ ĐÁNH GIÁ}{26}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Bộ dữ liệu và thiết lập gốc}{26}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Bộ dữ liệu}{26}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Các phương pháp so sánh}{26}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Độ đo và kiểm định thống kê}{27}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Độ đo chất lượng câu trả lời}{27}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Entropy dự đoán và xấp xỉ top-$k$}{27}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Hồi quy logistic và AUROC}{28}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Khoảng tin cậy bootstrap ghép cặp}{28}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Kiểm định McNemar chính xác và hiệu chỉnh Holm}{28}{subsection.4.2.5}%
+\contentsline {section}{\numberline {4.3}Tóm tắt kết quả của công trình gốc}{29}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Bài toán suy luận khó}{29}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Bài toán hỏi đáp miền mở}{30}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Phân tích bổ sung và ví dụ}{30}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Nhận xét chung}{31}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}Thiết lập tái hiện}{31}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Mô hình và công cụ tìm kiếm}{31}{subsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {a}Mô hình nền và tham số sinh}{31}{subsubsection.4.4.1.1}%
+\contentsline {subsubsection}{\numberline {b}Công cụ tìm kiếm và đọc trang}{32}{subsubsection.4.4.1.2}%
+\contentsline {subsection}{\numberline {4.4.2}Dữ liệu và các phương pháp so sánh}{32}{subsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {a}Các phương pháp so sánh và bộ điều phối}{32}{subsubsection.4.4.2.1}%
+\contentsline {subsubsection}{\numberline {b}Lỗi của bản cài đặt lại và lần chạy lại}{32}{subsubsection.4.4.2.2}%
+\contentsline {subsection}{\numberline {4.4.3}Tiêu chí thành công}{33}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Kết quả tái hiện}{33}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Độ chính xác trên GPQA và hỏi đáp nhiều bước}{34}{subsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {a}GPQA}{34}{subsubsection.4.5.1.1}%
+\contentsline {subsubsection}{\numberline {b}Hỏi đáp nhiều bước}{34}{subsubsection.4.5.1.2}%
+\contentsline {subsection}{\numberline {4.5.2}Hành vi tìm kiếm và chi phí}{35}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}So sánh xu hướng với kết quả gốc}{36}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Tần suất từ do dự với mô hình nền mới}{37}{subsection.4.5.4}%
+\contentsline {section}{\numberline {4.6}Thảo luận về kết quả tái hiện}{38}{section.4.6}%
+\contentsline {chapter}{\numberline {5}ĐỀ XUẤT CẢI TIẾN HEDGEGATE}{40}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Các hướng phát triển và vị trí của HedgeGate}{40}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Bản đồ các hướng phát triển}{40}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Công trình liên quan}{41}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Phương pháp HedgeGate}{42}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Tín hiệu do dự}{42}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Nhãn tự giám sát và hàm điểm hồi quy logistic}{44}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Chính sách kích hoạt, đối chứng và bộ lọc truy vấn}{44}{subsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {a}Bộ lọc truy vấn gần trùng}{45}{subsubsection.5.2.3.1}%
+\contentsline {subsection}{\numberline {5.2.4}Thuật toán tổng thể}{46}{subsection.5.2.4}%
+\contentsline {section}{\numberline {5.3}Thiết kế thực nghiệm}{46}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Các thí nghiệm E2, E3 và E4}{46}{subsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {a}E2: độ hợp lệ của tín hiệu}{46}{subsubsection.5.3.1.1}%
+\contentsline {subsubsection}{\numberline {b}E3: thí nghiệm can thiệp rẽ nhánh}{48}{subsubsection.5.3.1.2}%
+\contentsline {subsubsection}{\numberline {c}E4: thử nghiệm trực tuyến}{48}{subsubsection.5.3.1.3}%
+\contentsline {subsection}{\numberline {5.3.2}Chỉ số đánh giá và giả thuyết đăng ký trước}{49}{subsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {a}Giả thuyết đăng ký trước}{50}{subsubsection.5.3.2.1}%
+\contentsline {section}{\numberline {5.4}Kết quả}{50}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Chạy thử và chọn mô hình nền}{50}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Độ hợp lệ của tín hiệu (E2)}{51}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Thí nghiệm can thiệp (E3)}{52}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Thử nghiệm trực tuyến (E4) và chi phí}{53}{subsection.5.4.4}%
+\contentsline {section}{\numberline {5.5}Thảo luận và hướng tiếp theo}{54}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Học tăng cường thu nhỏ}{56}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Search-o1-Lite}{56}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Tiếng Việt}{56}{subsection.5.5.3}%
+\contentsline {chapter}{\numberline {6}KẾT LUẬN}{57}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Kết quả chính}{57}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Hạn chế}{58}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Hướng phát triển}{58}{section.6.3}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{60}{chapter*.29}%
+\ttl@change@i {\@ne }{chapter}{0.0cm}{\bfseries \vspace {0.3cm}}{{\bfseries PHỤ LỤC \thecontentslabel .\ }}{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {chapter}{}{}{}\relax 
+\contentsline {chapter}{\numberline {A}CÁC PROMPT SỬ DỤNG}{63}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Chỉ dẫn chính của Search-o1}{63}{appendix.A.1}%
+\contentsline {section}{\numberline {A.2}Chỉ dẫn cho Reason-in-Documents}{64}{appendix.A.2}%
+\contentsline {section}{\numberline {A.3}Các prompt khác}{65}{appendix.A.3}%
+\contentsline {section}{\numberline {A.4}Câu gợi ý của HedgeGate}{65}{appendix.A.4}%
+\contentsline {chapter}{\numberline {B}VÍ DỤ MINH HỌA}{66}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Hai lần tìm nối tiếp trên Bamboogle}{66}{appendix.B.1}%
+\contentsline {section}{\numberline {B.2}Một lần kích hoạt của HedgeGate trên GPQA}{66}{appendix.B.2}%
+\contentsfinish 

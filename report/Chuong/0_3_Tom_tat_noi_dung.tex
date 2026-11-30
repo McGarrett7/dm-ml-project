@@ -1,0 +1,21 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\begin{center}
+    \Large{\textbf{TÓM TẮT NỘI DUNG ĐỀ TÀI}}\\
+\end{center}
+\vspace{1cm}
+Các mô hình suy luận lớn (Large Reasoning Model -- LRM) như OpenAI-o1, Qwen-QwQ và DeepSeek-R1 có năng lực suy luận nhiều bước mạnh nhờ học tăng cường quy mô lớn, nhưng trong các chuỗi suy luận dài thường gặp tình trạng thiếu hụt kiến thức. Sai sót ở một bước có thể lan truyền sang toàn bộ chuỗi.
+Báo cáo này nghiên cứu Search-o1, một khung tích hợp RAG tác tử (Agentic RAG) vào quá trình suy luận của LRM, cho phép mô hình tự quyết định khi nào và tìm gì trên Web ngay trong khi suy luận.
+Thành phần cốt lõi là mô-đun Reason-in-Documents, dùng chính LRM để tinh lọc tài liệu thô thành thông tin súc tích trước khi đưa trở lại chuỗi suy luận.
+
+Báo cáo hệ thống hóa nền tảng lý thuyết, phân tích phương pháp đối chiếu với mã nguồn công bố và phân tích lại các kết quả thực nghiệm đã công bố.
+Theo kết quả công bố, Search-o1 đạt độ chính xác cao hơn suy luận trực tiếp và RAG tiêu chuẩn, rõ nhất trên các bài toán khoa học chuyên sâu và hỏi đáp nhiều bước; phương pháp còn hạn chế về chi phí tính toán, độ tin cậy của mô-đun tinh lọc và cơ chế quyết định truy xuất.
+
+Đề tài tái hiện Search-o1 ở quy mô thu nhỏ với mô hình nền Qwen3-14B-AWQ, kèm khoảng tin cậy và kiểm định thống kê.
+Trên cả bốn bộ hỏi đáp nhiều bước, Search-o1 có EM cao hơn suy luận trực tiếp (từ 7.4 đến 29.6 điểm), cùng chiều với công trình gốc; với 27 câu mỗi bộ, mức cải thiện này cần được xác nhận trên mẫu lớn hơn. 
+
+Về phần cải tiến, đề tài đề xuất HedgeGate: khi mật độ từ do dự (như ``maybe'', ``I think'') trong chuỗi suy luận vượt ngưỡng, hệ thống chèn một câu gợi ý để mô hình tự viết truy vấn tìm kiếm, không cần huấn luyện thêm.
+Trên GPQA, HedgeGate cho độ chính xác cao hơn cả Search-o1 gốc (+4 điểm) lẫn bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt kỳ vọng (+8 điểm); với 50 câu kiểm tra, các chênh lệch này cần được xác nhận trên mẫu lớn hơn.
+
+\end{document}

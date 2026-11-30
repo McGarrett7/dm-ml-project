@@ -1,0 +1,18 @@
+% Tệp sinh tự động bởi analysis/make_tex_ch5.py. Không sửa tay.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption[Thử nghiệm trực tuyến E4 trên GPQA]{Thử nghiệm trực tuyến E4 trên 50 câu đầu của tập kiểm tra GPQA. Hiệu tính theo điểm phần trăm trên các câu mà mọi nhánh đều có, kèm KTC 95\% (bootstrap ghép cặp), $p$ McNemar chính xác và $p$ sau hiệu chỉnh Holm trên hai phép so sánh xác nhận đã chạy.}
+\label{tab:ch5-e4}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\centering\arraybackslash}p{1.1cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.1cm}*{2}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Nhánh} & \makecell{\textbf{Acc}\\\textbf{(\%)}} & \makecell{\textbf{Kích}\\\textbf{hoạt/câu}} & \makecell{\textbf{Tìm}\\\textbf{/câu}} & \makecell{\textbf{So với Search-o1}} & \makecell{\textbf{So với ngẫu nhiên}} \\
+\midrule
+Suy luận trực tiếp (E1) & 76.0 & -- & 0 & -- & -- \\
+Search-o1 (E1) & 68.0 & -- & 0.30 & -- & -- \\
+HedgeGate ($h_{\text{epi}}$, kèm cổng gần trùng) & 72.0 & 0.74 & 1.04 & \makecell[t]{+4.0\\{[$-$10.0, +18.0]}\\$p$ = 0.791\\Holm: 0.791} & \makecell[t]{+8.0\\{[+0.0, +18.0]}\\$p$ = 0.219\\Holm: 0.438} \\
+Ngẫu nhiên khớp số lần (kèm cổng) & 64.0 & 1.14 & 1.18 & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}

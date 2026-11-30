@@ -5,7 +5,7 @@ Giảng viên: PGS.TS Trần Trọng Hiếu. Hà Nội, 11/2026.
 
 Nhóm thực hiện: Nguyễn Sơn Tùng, Võ Thị Thúy Ngân, Nguyễn Trang Nhung.
 
-Bài báo nghiên cứu: X. Li và cộng sự, *Search-o1: Agentic Search-Enhanced Large Reasoning Models*, EMNLP 2025, tr. 5420–5438.
+Bài báo nghiên cứu: X. Li và cộng sự, *Search-o1: Agentic Search-Enhanced Large Reasoning Models*, EMNLP 2025, tr. 5420–5438. Bản PDF nằm trong thư mục `docs/`.
 
 Đồ án gồm ba phần:
 
@@ -19,11 +19,11 @@ Ngoài ra, nhóm chuẩn bị một chương trình demo để quay video trình
 
 | Sản phẩm | Tệp | Mô tả |
 |---|---|---|
-| Bản dịch | `Paper translation/BanDich_SearchO1.pdf` | Toàn văn bài báo, gồm tài liệu tham khảo và phụ lục A–F (40 trang) |
-| Báo cáo | `Bao_cao/DoAn.pdf` | 6 chương và 3 phụ lục (62 trang) |
-| Mã nguồn LaTeX của báo cáo | `DMML_Project_v3.zip` | Thư mục `Bao_cao/` đã đóng gói |
-| Slide thuyết trình | `Slides/SearchO1_ThuyetTrinh.pptx` | 20 slide, khoảng 20 phút, chia cho 3 người; lời thoại nằm trong phần ghi chú của từng slide |
-| Lời thoại thuyết trình | `Slides/Transcript_ThuyetTrinh.docx` | Bảng slide, người nói, thời lượng, lời thoại |
+| Bản dịch | `docs/Paper translation/BanDich_SearchO1.pdf` | Toàn văn bài báo, gồm tài liệu tham khảo và phụ lục A–F (40 trang) |
+| Báo cáo | `report/DoAn.pdf` | 6 chương và 2 phụ lục (78 trang) |
+| Mã nguồn LaTeX của báo cáo | `DMML_Project_v3.zip` | Mã nguồn trong thư mục `report/` đã đóng gói (không gồm slide) |
+| Slide thuyết trình | `report/Slide/SearchO1_HedgeGate.pptx` | 28 slide; lời thoại của từng slide nằm trong phần ghi chú |
+| Lời thoại thuyết trình | `report/Slide/Script_thuyet_trinh.docx` | Lời thoại viết theo thứ tự từng slide |
 | Mã nguồn | `Code/search_01_develop/` | Mã tái hiện Search-o1 và HedgeGate, kèm kết quả tải về từ Kaggle |
 | Mã nguồn đóng gói | `Code_SearchO1_HedgeGate.zip` | Thư mục `search_01_develop/` kèm lịch sử git |
 | Demo | `demo/` | Chương trình web 5 tab và kịch bản quay video |
@@ -32,26 +32,30 @@ Ngoài ra, nhóm chuẩn bị một chương trình demo để quay video trình
 
 ```text
 Final report/
-├── Paper_Search-o1 Agentic Search-Enhanced Large Reasoning Models.pdf   bài báo gốc
 ├── Yêu cầu của thầy.jpg            yêu cầu của học phần
-├── Paper translation/              bản dịch
-│   ├── BanDich_SearchO1.tex        tệp chính
-│   ├── sections/                   các mục của bài báo, từ tóm tắt đến phụ lục F
-│   └── Hinhve/                     hình lấy từ bài gốc
-├── Bao_cao/                        báo cáo theo mẫu của HUS
+├── docs/
+│   ├── Paper_Search-o1 Agentic Search-Enhanced Large Reasoning Models.pdf   bài báo gốc
+│   └── Paper translation/          bản dịch
+│       ├── BanDich_SearchO1.tex    tệp chính
+│       ├── BanDich_SearchO1.pdf    bản dịch đã biên dịch
+│       ├── sections/               các mục của bài báo, từ tóm tắt đến phụ lục F
+│       └── Hinhve/                 hình lấy từ bài gốc
+├── report/                         báo cáo theo mẫu của HUS
 │   ├── DoAn.tex                    tệp chính
+│   ├── DoAn.pdf                    báo cáo đã biên dịch
 │   ├── Chuong/                     các chương và phụ lục
-│   ├── So_lieu/                    bảng số liệu sinh tự động từ kết quả thực nghiệm
+│   ├── So_lieu/                    bảng số liệu sinh từ kết quả thực nghiệm
 │   ├── Hinhve/                     hình vẽ
-│   └── Danh_sach_tai_lieu_tham_khao.bib
-├── Slides/                         slide và lời thoại
+│   ├── Slide/                      slide, lời thoại và script dựng slide
+│   ├── Danh_sach_tai_lieu_tham_khao.bib
+│   └── .latexmkrc                  cấu hình latexmk cho MiKTeX
 ├── Code/
 │   ├── search_01_develop/          mã nguồn của nhóm (kho git riêng)
 │   ├── Search-o1/                  bản sao kho gốc RUC-NLPIR/Search-o1 tại commit c76a700, không sửa
 │   └── Xem_thay_doi_VSCode/        bản làm việc phụ của search_01_develop, dùng để xem thay đổi trong VS Code
 ├── demo/                           chương trình demo và kịch bản quay video
 ├── DMML_Project.zip                bản báo cáo ban đầu của nhóm, giữ lại để đối chiếu
-├── DMML_Project_v3.zip             mã nguồn LaTeX của báo cáo hiện tại
+├── DMML_Project_v3.zip             mã nguồn LaTeX của báo cáo hiện tại (không gồm slide)
 └── Code_SearchO1_HedgeGate.zip     mã nguồn đóng gói để nộp
 ```
 
@@ -95,7 +99,7 @@ Các ước lượng trên GPQA cùng chiều với giả thuyết của nhóm. 
 
 **Demo.** Nháy đúp `demo/chay_demo.bat`, hoặc chạy `python demo/app.py`. Trình duyệt mở tại `http://127.0.0.1:8765`. Hướng dẫn chi tiết ở `demo/README.md`. Kịch bản quay video ở `demo/KICH_BAN_VIDEO.md`.
 
-**Báo cáo.** Cần TeX Live với pdfLaTeX và biblatex. Trong thư mục `Bao_cao/`:
+**Báo cáo.** Cần một bản phân phối LaTeX có pdfLaTeX và biblatex. Trong thư mục `report/`:
 
 ```bash
 pdflatex DoAn
@@ -104,11 +108,15 @@ pdflatex DoAn
 pdflatex DoAn
 ```
 
-**Bản dịch.** Trong thư mục `Paper translation/`, chạy `pdflatex BanDich_SearchO1` hai lần để cập nhật mục lục.
+Với MiKTeX, có thể chạy `latexmk -pdf DoAn`. Tệp `.latexmkrc` gom các tệp phụ khi biên dịch vào thư mục `build/`. Tệp này dùng tùy chọn bibtex riêng của MiKTeX, nên không dùng được với TeX Live.
+
+**Slide.** `report/Slide/SearchO1_HedgeGate.pptx` mở được bằng PowerPoint. Các script Python trong cùng thư mục dựng lại slide và ghi lời thoại vào phần ghi chú của từng slide.
+
+**Bản dịch.** Trong thư mục `docs/Paper translation/`, chạy `pdflatex BanDich_SearchO1` hai lần để cập nhật mục lục.
 
 ## Lưu ý về dữ liệu GPQA
 
-Tác giả GPQA đề nghị không công bố câu hỏi của bộ dữ liệu dưới dạng văn bản trên web. Thư mục `data/`, các bản ghi trong `results/` của mã nguồn và tệp `Code_SearchO1_HedgeGate.zip` đều chứa câu hỏi GPQA. Vì vậy không đưa các phần này lên kho công khai. Báo cáo và demo chỉ dùng số liệu tổng hợp của GPQA, không trích nguyên văn câu hỏi.
+Tác giả GPQA đề nghị không công bố câu hỏi của bộ dữ liệu dưới dạng văn bản trên web. Thư mục `data/`, các bản ghi trong `results/` của mã nguồn và tệp `Code_SearchO1_HedgeGate.zip` đều chứa câu hỏi GPQA. Vì vậy không đưa các phần này lên kho công khai. Báo cáo chỉ trích một đoạn vết suy luận trên GPQA, đã lược bỏ câu hỏi và đáp án (Phụ lục B). Demo chỉ hiển thị số liệu của GPQA.
 
 ## Giấy phép
 

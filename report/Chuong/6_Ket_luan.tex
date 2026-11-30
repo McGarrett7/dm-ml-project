@@ -1,0 +1,67 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\section{Kết quả chính}
+
+Nghiên cứu này xem xét bài toán chọn thời điểm tìm kiếm trong chuỗi suy luận dài của mô hình suy luận lớn, với Search-o1 làm khung cơ sở.
+Đề tài gồm ba phần việc: đánh giá lại các kết quả đã công bố của Search-o1, tái hiện phương pháp với mô hình nền và công cụ tìm kiếm mới, đề xuất và kiểm chứng HedgeGate.
+
+Thứ nhất, đọc lại các bảng gốc cho thấy lợi ích của Search-o1 tập trung ở câu hỏi khoa học chuyên sâu và hỏi đáp nhiều bước.
+Mức cải thiện trên toán và lập trình chỉ khiêm tốn.
+Reason-in-Documents có tác dụng rõ nhất khi tài liệu thô dễ gây nhiễu.
+Công trình gốc chưa tách riêng vai trò bổ sung tri thức của mô-đun này, cũng chưa kiểm định thống kê các chênh lệch nhỏ (Mục~\ref{sec:ch4p-discussion}).
+
+Thứ hai, nhóm thay mô hình nền bằng Qwen3-14B-AWQ, thay công cụ tìm kiếm bằng Serper và Wikipedia.
+Khi đó, Search-o1 có EM cao hơn suy luận trực tiếp trên cả bốn bộ hỏi đáp nhiều bước, từ 7.4 đến 29.6 điểm.
+Trên GPQA, kết quả ngược chiều công trình gốc: Search-o1 đạt 68\%, thấp hơn suy luận trực tiếp (76\%) và RAG tiêu chuẩn (74\%).
+Với 50 câu GPQA và 27 câu mỗi bộ hỏi đáp, không hiệu nào có ý nghĩa thống kê sau hiệu chỉnh Holm.
+Nguyên nhân khả dĩ nhất nằm ở hành vi tìm kiếm.
+Mô hình nền gần như luôn tự tìm với câu hỏi tra cứu sự kiện, nhưng hiếm khi tìm với câu hỏi chuyên môn (0.30 lần mỗi câu trên GPQA).
+Hiệu quả của một phương pháp chỉ dựa vào chỉ dẫn vì thế phụ thuộc nhiều vào mức tuân thủ giao thức thẻ tìm kiếm của mô hình nền.
+
+Thứ ba, HedgeGate kích hoạt tìm kiếm khi mật độ từ do dự trong chuỗi suy luận vượt ngưỡng.
+Phương pháp không cần huấn luyện hay truy cập trạng thái ẩn của mô hình nền.
+Thí nghiệm E2 cho thấy mật độ từ do dự dự báo câu trả lời sai tốt hơn ngẫu nhiên, nhưng chỉ bổ sung ít thông tin so với độ dài chuỗi suy luận.
+Tín hiệu này báo trước những lần mô hình tự tìm trên GPQA (AUROC 0.80, chỉ có 8 đoạn dương), còn trên hỏi đáp thì không (AUROC 0.54).
+Thí nghiệm E3 cho thấy ép tìm tại chỗ do dự nhiều có lợi hơn tại chỗ do dự ít 6.2 điểm, nhưng $p = 1.0$ với 16 câu.
+Trong thử nghiệm trực tuyến E4 trên 50 câu GPQA, HedgeGate đạt 72\%, Search-o1 đạt 68\%, đối chứng ngẫu nhiên đạt 64\%.
+Sau hiệu chỉnh Holm, $p$ của HedgeGate so với Search-o1 và so với đối chứng ngẫu nhiên lần lượt là 0.79 và 0.44.
+Trên bộ dữ liệu này, suy luận trực tiếp vẫn đạt độ chính xác cao nhất (76\%).
+
+HedgeGate không rẻ hơn Search-o1.
+Theo Bảng~\ref{tab:ch5-cost}, mỗi câu cần 8.2 lời gọi mô hình thay vì 1.4.
+Token đầu vào của Reason-in-Documents tăng từ khoảng 2\,000 lên khoảng 6\,700 mỗi câu.
+Thời gian trung vị mỗi câu tăng khoảng 2.1 lần (1\,879 so với 897 giây).
+Số token sinh trên mỗi câu đúng cũng cao hơn (8\,506 so với 7\,983).
+Nếu tính cả token đầu vào của Reason-in-Documents, tổng số token trên mỗi câu đúng tăng khoảng 63\%.
+Chi phí tăng vì HedgeGate sinh theo khối, mỗi khối là một lời gọi mô hình, cùng với các lần tìm và lượt Reason-in-Documents tăng thêm.
+
+Với cỡ mẫu hiện tại, các ước lượng trên GPQA cùng chiều với giả thuyết của nhóm nhưng chưa đủ để xác nhận.
+Tín hiệu do dự là một ứng viên đáng thử cho việc chọn thời điểm tìm kiếm, nhất là với câu hỏi chuyên môn mà mô hình ít tự tìm.
+Tuy vậy, lợi ích về độ chính xác, nếu có, phải được cân với chi phí tính toán tăng thêm.
+Cả hai mặt này cần được kiểm chứng trên nhiều bộ dữ liệu với cỡ mẫu lớn hơn.
+
+\section{Hạn chế}
+
+Các kết quả trên có năm hạn chế.
+\begin{itemize}
+    \item Cỡ mẫu nhỏ và mỗi cấu hình chỉ chạy một lần. Tập kiểm tra chỉ gồm 50 câu GPQA và 27 câu mỗi bộ hỏi đáp, nên chỉ các hiệu lớn mới phân biệt được với nhiễu.
+    \item Mô hình nền và công cụ tìm kiếm đều khác công trình gốc. Báo cáo vì thế chỉ so xu hướng, không so giá trị tuyệt đối.
+    \item Thí nghiệm HedgeGate chưa đầy đủ do hạn nộp và hạn mức GPU. E3 chỉ chạy trên 16 câu GPQA thuộc tập dev. E4 chỉ chạy trên GPQA với HedgeGate và đối chứng ngẫu nhiên. Ba đối chứng mô tả, biến thể chỉ bật bộ lọc truy vấn gần trùng cùng nhánh AIME24 và AMC23 chưa được chạy (Mục~\ref{sec:ch5-e4}).
+    \item HedgeGate tốn thời gian gấp khoảng hai lần Search-o1. Phương pháp chưa phù hợp với ứng dụng cần trả lời nhanh.
+    \item Bộ từ do dự chỉ có tiếng Anh và được chọn thủ công. Kết luận về HedgeGate chưa áp dụng được cho mô hình hay ngôn ngữ khác.
+\end{itemize}
+
+\section{Hướng phát triển}
+
+Việc gần nhất là hoàn tất phần E4 còn thiếu và tăng số câu của E3, dùng cùng bộ mã và tham số đã hiệu chỉnh.
+Mục~\ref{sec:ch5-next} đề xuất thêm ba hướng dùng lại được bản cài đặt hiện có:
+\begin{itemize}
+    \item huấn luyện một phiên bản học tăng cường thu nhỏ;
+    \item thay Reason-in-Documents bằng một bộ tinh lọc nhẹ hơn để giảm chi phí (Search-o1-Lite);
+    \item đưa Search-o1 sang tiếng Việt.
+\end{itemize}
+Với tài nguyên của một nhóm học viên, hướng thứ hai và thứ ba thực tế nhất vì không đòi hỏi huấn luyện mô hình suy luận lớn.
+Hướng thứ hai cũng trực tiếp giảm phần chi phí tăng nhiều nhất của HedgeGate.
+
+\end{document}

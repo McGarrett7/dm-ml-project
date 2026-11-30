@@ -1,0 +1,81 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\section{Đặt vấn đề}
+\label{section:1.1}
+
+Trong vài năm gần đây, các mô hình ngôn ngữ lớn (Large Language Model -- LLM) dựa trên kiến trúc Transformer \cite{vaswani2017attention} đã tiến bộ đáng kể nhờ việc mở rộng quy mô tham số và dữ liệu huấn luyện.
+Tiếp nối xu hướng đó, một thế hệ mô hình mới được gọi là mô hình suy luận lớn (Large Reasoning Model -- LRM), tiêu biểu là OpenAI-o1 \cite{openai2024o1card}, Qwen-QwQ \cite{qwen2024qwq} và DeepSeek-R1 \cite{guo2025deepseekr1}, đã chuyển trọng tâm từ việc mở rộng quy mô ở giai đoạn huấn luyện sang việc khai thác thêm năng lực tính toán tại thời điểm suy luận.
+Các mô hình này được huấn luyện bằng học tăng cường quy mô lớn để sinh ra những chuỗi suy luận nhiều bước \cite{wei2022cot} rất dài trước khi đưa ra đáp án, nhờ đó đạt độ chính xác cao trên các bài toán toán học, lập trình và khoa học ở mức độ chuyên gia.
+
+Tuy nhiên, việc duy trì một chuỗi suy luận kéo dài cũng làm gia tăng nguy cơ thiếu hụt kiến thức \cite{li2025searcho1}.
+Tri thức của LRM được mã hóa tĩnh trong các tham số tại thời điểm huấn luyện, do đó mô hình không thể bảo đảm mọi dữ kiện được sử dụng trong quá trình suy luận là đầy đủ, chính xác và cập nhật.
+Khi gặp một khái niệm hoặc dữ kiện không chắc chắn, mô hình thường tự đưa ra giả định để tiếp tục suy luận.
+Chỉ cần một giả định sai ở một bước trung gian, sai lệch có thể lan truyền sang các bước tiếp theo và làm hỏng toàn bộ chuỗi suy luận.
+Đây cũng là một biểu hiện của hiện tượng ảo giác (hallucination) vốn đã được ghi nhận rộng rãi ở các mô hình ngôn ngữ lớn.
+
+Trong thực nghiệm sơ bộ, các tác giả của Search-o1 ghi nhận rằng khi xử lý các bài toán có độ khó cao, LRM thường xuyên sinh ra các biểu thức thể hiện sự không chắc chắn như ``perhaps'', ``alternatively'' hay ``likely''.
+Trên tập GPQA diamond, riêng từ ``perhaps'' xuất hiện trung bình hơn 30 lần trong mỗi quá trình suy luận của mô hình QwQ-32B-Preview \cite{li2025searcho1}.
+Điều này phản ánh rằng mô hình đang phải dựa vào kiến thức nội tại chưa đầy đủ thay vì có cơ chế tiếp cận các nguồn thông tin đáng tin cậy từ bên ngoài.
+Vì vậy, việc tự động bổ sung tri thức ngay trong quá trình suy luận trở thành một yêu cầu quan trọng để nâng cao độ tin cậy của LRM.
+
+Một hướng tiếp cận tự nhiên để khắc phục hạn chế về tri thức là sinh tăng cường truy xuất (Retrieval-Augmented Generation -- RAG) \cite{lewis2020rag}.
+Tuy nhiên, các phương pháp RAG tiêu chuẩn bộc lộ nhiều hạn chế khi áp dụng cho các tác vụ suy luận chuyên sâu.
+Thứ nhất, phần lớn hệ thống RAG chỉ thực hiện truy xuất một lần dựa trên câu hỏi ban đầu, trong khi nhu cầu thông tin của mô hình suy luận thay đổi liên tục theo từng bước.
+Thứ hai, tài liệu truy xuất từ Web thường dài và chứa nhiều nội dung không liên quan; việc đưa trực tiếp các tài liệu này vào ngữ cảnh có thể gây nhiễu và làm giảm chất lượng suy luận.
+Thứ ba, theo các tác giả của Search-o1, các LRM được tối ưu mạnh cho tác vụ suy luận có xu hướng suy giảm năng lực hiểu tài liệu dài, khiến việc đơn thuần tăng lượng tài liệu không mang lại hiệu quả tương ứng.
+
+\section{Mục tiêu và phạm vi đề tài}
+\label{section:1.2}
+
+Xuất phát từ các vấn đề nêu trên, đề tài đặt mục tiêu tìm hiểu, phân tích một cách có hệ thống và đánh giá khung (framework) Search-o1 \cite{li2025searcho1}, được công bố tại hội nghị EMNLP 2025.
+Search-o1 tích hợp cơ chế tìm kiếm tác tử (agentic search) trực tiếp vào quá trình suy luận của LRM và bổ sung mô-đun Reason-in-Documents để tinh lọc tài liệu truy xuất trước khi đưa trở lại chuỗi suy luận.
+Trên cơ sở đó, đề tài kiểm tra lại các xu hướng mà nhóm tác giả công bố và đề xuất một cải tiến cho cơ chế quyết định thời điểm tìm kiếm.
+
+Về phạm vi, phần phân tích phương pháp và kết quả công bố tập trung vào các LRM mã nguồn mở có quy mô khoảng 32 tỷ tham số, với QwQ-32B-Preview là mô hình nền chính. Nguồn tri thức bên ngoài là văn bản trên Web được truy xuất qua công cụ tìm kiếm.
+Trong phần tái hiện, đề tài dùng Qwen3-14B-AWQ \cite{qwen2025qwen3} thay cho QwQ-32B-Preview, dùng Google qua dịch vụ Serper (cho GPQA) và Wikipedia (cho bốn bộ hỏi đáp nhiều bước) thay cho Bing Web Search API.
+Tập kiểm tra được thu gọn còn 50 câu đầu trong 149 câu kiểm tra của GPQA diamond và 27 câu đầu trong 80 câu kiểm tra của mỗi bộ hỏi đáp; một tập dev riêng được dùng để chọn mô hình nền và hiệu chỉnh HedgeGate.
+Do mô hình nền, công cụ tìm kiếm và cỡ mẫu đều khác thiết lập gốc, báo cáo chỉ so thứ tự và chiều chênh lệch giữa các phương pháp, không so giá trị tuyệt đối.
+Các công cụ khác như trình thực thi mã, máy tính hay mô hình suy luận đa phương thức nằm ngoài phạm vi phân tích của báo cáo này.
+
+\section{Định hướng giải pháp}
+\label{section:1.3}
+
+Search-o1 giải quyết bài toán thiếu hụt tri thức bằng hai thành phần chính.
+Thành phần thứ nhất là cơ chế RAG tác tử (Agentic RAG), cho phép chính LRM tự quyết định thời điểm cần tìm kiếm và nội dung cần tìm kiếm thông qua việc sinh ra truy vấn được bao bởi các ký hiệu đặc biệt ngay trong chuỗi suy luận.
+Cách tiếp cận này kế thừa ý tưởng xen kẽ giữa suy luận và hành động của ReAct \cite{yao2023react} cũng như các phương pháp truy xuất chủ động như IRCoT \cite{trivedi2023ircot} và FLARE \cite{jiang2023flare}, nhưng theo các tác giả, đây là lần đầu cách tiếp cận này được áp dụng cho các mô hình suy luận theo phong cách o1 với chuỗi suy luận rất dài.
+Nhờ đó, việc truy xuất có thể được kích hoạt nhiều lần trong một phiên suy luận, đáp ứng nhu cầu tri thức khác nhau ở từng bước.
+
+Thành phần thứ hai là mô-đun Reason-in-Documents, hoạt động độc lập với chuỗi suy luận chính.
+Mô-đun này sử dụng chính LRM, với một chỉ dẫn riêng, để phân tích các trang Web truy xuất được dựa trên chuỗi suy luận trước đó và truy vấn hiện tại, rồi sinh ra một đoạn tri thức cô đọng để chèn trở lại chuỗi suy luận.
+Về ý tưởng, mô-đun này gần với các kỹ thuật nén và tinh lọc tài liệu trong RAG như RECOMP \cite{xu2024recomp}, nhưng khác ở chỗ quá trình tinh lọc được điều kiện hóa trên toàn bộ ngữ cảnh suy luận và không đòi hỏi huấn luyện thêm.
+
+Công trình gốc đánh giá Search-o1 với QwQ-32B-Preview trên năm bộ dữ liệu suy luận khó và sáu bộ dữ liệu hỏi đáp miền mở; thiết lập chi tiết được trình bày ở Chương~\ref{chapter:Experiment}.
+
+Đề tài tiếp cận Search-o1 theo hai bước.
+Bước thứ nhất là tái hiện (thí nghiệm E1): chạy suy luận trực tiếp, RAG tiêu chuẩn (chỉ trên GPQA) và Search-o1 trên cùng mô hình nền, rồi đánh giá chênh lệch giữa các phương pháp bằng khoảng tin cậy bootstrap và kiểm định McNemar có hiệu chỉnh Holm thay vì chỉ so điểm trung bình.
+Bước thứ hai là phát triển HedgeGate, một bộ kích hoạt tìm kiếm dựa trên mật độ từ do dự trong chuỗi suy luận, không cần huấn luyện mô hình nền. Ba thí nghiệm kiểm chứng phương pháp này: E2 kiểm tra giá trị dự báo của tín hiệu do dự, E3 đo tác động của việc ép tìm kiếm tại các vị trí do dự, E4 đánh giá hiệu quả của HedgeGate khi chạy trực tuyến.
+Các giả thuyết của ba thí nghiệm này được đăng ký trước, tức được viết ra trước khi có kết quả. Mọi ngưỡng của HedgeGate được cố định trên tập dev trước khi chạy tập kiểm tra.
+
+\section{Đóng góp của đề tài}
+\label{section:1.4}
+
+Thứ nhất, báo cáo trình bày một cách có hệ thống các kiến thức nền tảng và khảo sát các nghiên cứu liên quan đến bài toán kết hợp suy luận với truy xuất, bao gồm cả các công trình phát triển sau Search-o1 như Search-R1 \cite{jin2025searchr1}, R1-Searcher \cite{song2025r1searcher}, ReSearch \cite{chen2025research} và WebThinker \cite{li2025webthinker}.
+Thứ hai, báo cáo phân tích chi tiết phương pháp Search-o1, đối chiếu mô tả của phương pháp gốc với mã nguồn công bố để làm rõ các chi tiết cài đặt có thể ảnh hưởng tới kết quả, gồm giới hạn số lần tìm kiếm, bộ nhớ đệm truy vấn, ngân sách token khác nhau giữa các phương pháp và chiến lược dự phòng (back-off) về đáp án của suy luận trực tiếp.
+Thứ ba, báo cáo tổng hợp và phân tích các kết quả thực nghiệm công bố, chỉ ra các điểm mạnh cũng như các hạn chế của phương pháp.
+Thứ tư, đề tài cài đặt lại mã nguồn chính thức\footnote{Mã nguồn của đề tài: \url{https://github.com/McGarrett7/dm-ml-project}}, sửa một số lỗi có thể làm sai số liệu và cung cấp một bản tái hiện Search-o1 trên mô hình nền và công cụ tìm kiếm mới, có kiểm định thống kê đầy đủ.
+Thứ năm, đề tài đề xuất HedgeGate và kiểm chứng phương pháp này bằng các thí nghiệm có giả thuyết đăng ký trước và đối chứng ngẫu nhiên.
+
+\section{Bố cục báo cáo}
+\label{section:1.5}
+
+Phần còn lại của báo cáo được tổ chức như sau.
+Chương \ref{chapter:Methodology} trình bày cơ sở lý thuyết về mô hình ngôn ngữ lớn, mô hình suy luận lớn, Chain-of-Thought, RAG, RAG tác tử, cơ chế truy xuất trên Web và tổng quan các nghiên cứu liên quan.
+Chương \ref{chapter:Method} phân tích chi tiết phương pháp Search-o1, bao gồm phát biểu bài toán, cơ chế RAG tác tử, mô-đun Reason-in-Documents, thuật toán suy luận theo lô và các chi tiết cài đặt.
+Chương \ref{chapter:Experiment} trước hết định nghĩa các độ đo và kiểm định thống kê dùng trong báo cáo, sau đó tóm tắt các kết quả mà nhóm tác giả công bố trên các bài toán suy luận khó và hỏi đáp miền mở. Phần còn lại của chương trình bày thực nghiệm tái hiện Search-o1 của đề tài (E1).
+Chương \ref{chapter:Development} tổng hợp các hướng phát triển sau Search-o1, rồi trình bày phương pháp, các thí nghiệm E2--E4 và kết quả của HedgeGate.
+Cuối cùng, Chương \ref{chapter:conclusion} tổng kết các kết quả chính, hạn chế và hướng phát triển của đề tài.
+Phụ lục~\ref{appendix:Prompts} chép các prompt dùng trong thực nghiệm, gồm cả câu gợi ý của HedgeGate.
+Phụ lục~\ref{appendix:Examples} trình bày hai ví dụ minh họa lấy từ các lượt chạy thực nghiệm.
+
+\end{document}
