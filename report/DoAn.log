@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.25)  30 NOV 2026 11:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.25)  1 DEC 2026 00:12
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -482,7 +482,11 @@ File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
 File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
 ) (c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2026-08-01 v3.1.12 (3.1.12)
-) (c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/indentfirst.sty
+) (c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
 ) (c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
@@ -1693,7 +1697,7 @@ Ch\uhorn \ohorn ng 2.
 (./Chuong/2_Co_so_ly_thuyet.tex [5
 
 ] [6] [7]
-<Hinhve/fig1_uncertainty.png, id=952, 411.6981pt x 160.9212pt>
+<Hinhve/fig1_uncertainty.png, id=954, 411.6981pt x 160.9212pt>
 File: Hinhve/fig1_uncertainty.png Graphic file (type png)
 <use Hinhve/fig1_uncertainty.png>
 Package pdftex.def Info: Hinhve/fig1_uncertainty.png  used on input line 86.
@@ -1703,37 +1707,12 @@ Ch\uhorn \ohorn ng 3.
 (./Chuong/3_Phuong_phap_SearchO1.tex [16
 
 ]
-<Hinhve/fig2_compare.png, id=1100, 459.8781pt x 255.1131pt>
+<Hinhve/fig2_compare.png, id=1102, 459.8781pt x 255.1131pt>
 File: Hinhve/fig2_compare.png Graphic file (type png)
 <use Hinhve/fig2_compare.png>
 Package pdftex.def Info: Hinhve/fig2_compare.png  used on input line 51.
 (pdftex.def)             Requested size: 426.79135pt x 236.75835pt.
- [17 <./Hinhve/fig2_compare.png (PNG copy)>]
-Overfull \hbox (21.98949pt too wide) in paragraph at lines 69--73
-[]\T5/cmr/m/n/13 Search-o1 (H¼nh []3.1[]c) mð rëng RAG t¡c tû b¬ng mæ-^^_un Reason-in-Documents.
- []
-
-
-Overfull \hbox (66.07526pt too wide) in paragraph at lines 80--82
-\T5/cmr/m/n/13 v§n $\OML/cmm/m/it/12 q[]$ \T5/cmr/m/n/13 ^^_÷ñc bao bði hai kþ hi»u \T5/cmtt/m/n/13 <|begin_search_query|> \T5/cmr/m/n/13 v  \T5/cmtt/m/n/13 <|end_search_query|>\T5/cmr/m/n/13 ,
- []
-
-[18]
-Overfull \hbox (37.031pt too wide) in paragraph at lines 95--99
-\T5/cmr/m/n/13 v§n $\OML/cmm/m/it/12 q[]$\T5/cmr/m/n/13 , giúa hai kþ hi»u \T5/cmtt/m/n/13 <|begin_search_result|> \T5/cmr/m/n/13 v  \T5/cmtt/m/n/13 <|end_search_result|>\T5/cmr/m/n/13 ,
- []
-
-[19] [20] [21] [22]
-Overfull \hbox (28.59656pt too wide) in paragraph at lines 224--230
-\T5/cmr/m/n/13 nâ câ cæng cö t¼m ki¸m, mæ t£ có ph¡p vi¸t truy v§n giúa \T5/cmtt/m/n/13 <|begin_search_query|>
- []
-
-
-Overfull \hbox (27.02756pt too wide) in paragraph at lines 237--242
-\T5/cmr/m/n/13 luªn ch½nh ^^_÷ñc c§u h¼nh vîi chuéi døng (stop se-quence) l  \T5/cmtt/m/n/13 <|end_search_query|>
- []
-
-[23]) [24] [25]
+ [17 <./Hinhve/fig2_compare.png (PNG copy)>] [18] [19] [20] [21] [22] [23] [24]) [25]
 Ch\uhorn \ohorn ng 4.
 (./Chuong/4_Thuc_nghiem_va_danh_gia.tex [26
 
@@ -1757,7 +1736,7 @@ Overfull \hbox (0.94794pt too wide) in paragraph at lines 288--296
  []
 
 [33] (./So_lieu/ch4_gpqa_rows.tex) (./So_lieu/ch4_gpqa_rows.tex) (./So_lieu/ch4_gpqa_rows.tex) [34] (./So_lieu/ch4_qa_rows.tex) (./So_lieu/ch4_qa_rows.tex) (./So_lieu/ch4_qa_rows.tex) [35] (./So_lieu/ch4_cost_rows.tex) (./So_lieu/ch4_cost_rows.tex) (./So_lieu/ch4_cost_rows.tex) (./So_lieu/ch4_trend_rows.tex) [36] (./So_lieu/ch4_fig1_count_rows.tex) (./So_lieu/ch4_fig1_density_rows.tex) (./So_lieu/ch4_fig1_count_rows.tex) (./So_lieu/ch4_fig1_density_rows.tex) (./So_lieu/ch4_fig1_count_rows.tex) (./So_lieu/ch4_fig1_density_rows.tex)
-<Hinhve/ch4_fig1_replication.pdf, id=1319, 455.30101pt x 195.129pt>
+<Hinhve/ch4_fig1_replication.pdf, id=1324, 455.30101pt x 195.129pt>
 File: Hinhve/ch4_fig1_replication.pdf Graphic file (type pdf)
 <use Hinhve/ch4_fig1_replication.pdf>
 Package pdftex.def Info: Hinhve/ch4_fig1_replication.pdf  used on input line 459.
@@ -1767,49 +1746,49 @@ Ch\uhorn \ohorn ng 5.
 (./Chuong/5_Huong_phat_trien.tex [40
 
 ] [41]
-LaTeX Font Info:    Calculating math sizes for size <8.66673> on input line 147.
+LaTeX Font Info:    Calculating math sizes for size <8.66673> on input line 149.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.33336> not available
-(Font)              size <5> substituted on input line 147.
+(Font)              size <5> substituted on input line 149.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.33336> not available
-(Font)              size <5> substituted on input line 147.
+(Font)              size <5> substituted on input line 149.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.33336> not available
-(Font)              size <5> substituted on input line 147.
+(Font)              size <5> substituted on input line 149.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <4.33336> not available
-(Font)              size <5> substituted on input line 147.
+(Font)              size <5> substituted on input line 149.
 
 
 LaTeX Font Warning: Font shape `U/lasy/m/n' in size <4.33336> not available
-(Font)              size <5> substituted on input line 147.
+(Font)              size <5> substituted on input line 149.
 
-LaTeX Font Info:    Calculating math sizes for size <11.86258> on input line 151.
+LaTeX Font Info:    Calculating math sizes for size <11.86258> on input line 155.
 [42] [43] [44] [45]
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/n' in size <13> not available
-(Font)              size <12> substituted on input line 335.
+(Font)              size <12> substituted on input line 339.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/n' in size <6.5> not available
-(Font)              size <6> substituted on input line 335.
+(Font)              size <6> substituted on input line 339.
 
 [46] [47] [48] [49]
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/n' in size <7.58339> not available
-(Font)              size <8> substituted on input line 452.
+(Font)              size <8> substituted on input line 456.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/n' in size <5.41673> not available
-(Font)              size <5> substituted on input line 452.
+(Font)              size <5> substituted on input line 456.
 
 
-Overfull \hbox (12.81354pt too wide) in paragraph at lines 452--461
+Overfull \hbox (12.81354pt too wide) in paragraph at lines 456--465
  [][] 
  []
 
@@ -1823,24 +1802,24 @@ Overfull \hbox (5.86983pt too wide) in paragraph at lines 17--17
  [] 
  []
 
-) [53] (./So_lieu/ch5_cost_table.tex) [54] [55]) [56]
+) [53] (./So_lieu/ch5_cost_table.tex) [54] [55] [56]) [57]
 Ch\uhorn \ohorn ng 6.
-(./Chuong/6_Ket_luan.tex [57
+(./Chuong/6_Ket_luan.tex [58
 
-] [58]) [59]
+] [59]) [60]
 Underfull \hbox (badness 1472) in paragraph at lines 374--374
 []\T5/cmr/m/n/10.83347 A. Yang, A. Li, B. Yang, et al., ``Qwen3 tech-ni-cal re-port,'' arXiv preprint
  []
 
-[60
+[61
 
-] [61] [62]
+] [62] [63]
 Ph\d {u} l\d {u}c A.
-(./Chuong/Phu_luc_A_Prompt.tex [63
+(./Chuong/Phu_luc_A_Prompt.tex [64
 
-] [64]) [65]
+] [65]) [66]
 Ph\d {u} l\d {u}c B.
-(./Chuong/Phu_luc_Vi_du.tex [66
+(./Chuong/Phu_luc_Vi_du.tex [67
 
 ])
 
@@ -1848,7 +1827,7 @@ Package glossaries Warning: No \printnoidxglossary or \printnoidxglossaries
  found. (Remove \makenoidxglossaries if you don't want any glossaries.)
 This document will not have a glossary.
 
-[67] (./DoAn.aux)
+[68] (./DoAn.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-16>
@@ -1862,24 +1841,24 @@ LaTeX Font Warning: Size substitutions with differences
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `DoAn.out' has not changed.
-(rerunfilecheck)             Checksum: 188499035223050D110F7CFA65B6FCE3;24374.
+(rerunfilecheck)             Checksum: 6B6C456AA2E54E5067F91316FE4928DC;24374.
 Package logreq Info: Writing requests to 'DoAn.run.xml'.
 \openout1 = `DoAn.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 51269 strings out of 468902
- 1056550 string characters out of 5450509
- 2058766 words of memory out of 5000000
- 79167 multiletter control sequences out of 15000+600000
+ 51813 strings out of 468902
+ 1070109 string characters out of 5450509
+ 2080611 words of memory out of 5000000
+ 79703 multiletter control sequences out of 15000+600000
  673378 words of font info for 150 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  108i,23n,107p,2505b,1802s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tctt1095.600pk> <c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnbx10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnbx12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnbx9.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnbxti10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vncsc10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnitt10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnr10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnr12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnr17.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnr8.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnr9.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnti10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnti12.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnti8.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vntt10.pfb><c:/Users/nhungtrang/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vntt12.pfb>
-Output written on DoAn.pdf (78 pages, 1188864 bytes).
+Output written on DoAn.pdf (79 pages, 1188605 bytes).
 PDF statistics:
- 2089 PDF objects out of 2487 (max. 8388607)
- 1656 compressed objects within 17 object streams
- 463 named destinations out of 1000 (max. 500000)
+ 2102 PDF objects out of 2487 (max. 8388607)
+ 1668 compressed objects within 17 object streams
+ 464 named destinations out of 1000 (max. 500000)
  1097 words of extra memory for PDF output out of 10000 (max. 10000000)
 

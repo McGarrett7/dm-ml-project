@@ -7,6 +7,11 @@ Mỗi phần tử: (tiêu đề slide, lời thoại). Thời lượng mỗi sli
 
 WPM = 150
 
+
+def _p(*paras):
+    """Ghép các đoạn nói. Mỗi đoạn thành một đoạn riêng trong speaker notes, cách nhau một dòng trống."""
+    return '\n\n'.join(paras)
+
 _RAW = [
     ('Bìa',
      'Kính chào thầy và các bạn. Nhóm em gồm Nguyễn Sơn Tùng, Võ Thị Thúy Ngân và Nguyễn Trang Nhung. Hôm nay nhóm '
@@ -142,82 +147,117 @@ _RAW = [
      'hình bớt do dự. Bài học rút ra cho HedgeGate: danh sách từ do dự cần được chọn và kiểm tra riêng cho từng mô hình '
      'nền.'),
 
-    ('Chuyển mục 03', 'Phần ba: đề xuất HedgeGate.'),
+    ('Chuyển mục 03', _p(
+        'Tiếp theo, em xin trình bày phần ba. Đây là phần chúng em tự đề xuất, tên là HedgeGate.',
+    )),
 
-    ('HedgeGate: chủ động tìm kiếm khi mô hình do dự',
-     'Ý tưởng của HedgeGate xuất phát từ một quan sát rất đời thường: khi một người giải bài viết “có lẽ”, “tôi không '
-     'chắc”, đó thường là lúc nên đi tra cứu. HedgeGate đọc chuỗi suy luận trong lúc mô hình đang viết. Thay vì để mô '
-     'hình sinh liền một mạch, bộ điều phối cho sinh từng khối tối đa 768 token. Sau mỗi khối, nó đo mật độ từ do dự trên '
-     'hai đoạn gần nhất, tức là số từ như “perhaps”, “maybe”, “I think” trên mỗi nghìn từ. Nếu mật độ vượt ngưỡng 36.4, '
-     'nó chèn một câu gợi ý cùng thẻ mở truy vấn để chính mô hình viết truy vấn, rồi phần tìm kiếm và tinh lọc diễn ra '
-     'như Search-o1. Về thiết kế, HedgeGate không huấn luyện gì và coi mô hình là hộp đen, không đọc trọng số hay trạng '
-     'thái ẩn; ngưỡng được cố định trên tập dev; và có thêm bộ lọc chặn các truy vấn gần trùng với truy vấn đã tìm.'),
+    ('HedgeGate: chủ động tìm kiếm khi mô hình do dự', _p(
+        'Ý tưởng của HedgeGate thật ra rất đời thường.',
+        'Thầy và các bạn thử nghĩ xem: khi làm bài mà mình bắt đầu viết “hình như”, “chắc là”, “em không chắc lắm”, thì '
+        'đó thường là lúc nên dừng lại để tra cứu.',
+        'HedgeGate làm đúng như vậy với mô hình. Cứ mỗi khối khoảng 768 token, nó đọc hai đoạn mô hình vừa viết, rồi đếm '
+        'xem có bao nhiêu từ kiểu “perhaps”, “maybe”, “I think”.',
+        'Nếu con số này vượt 36.4 từ trên một nghìn từ, HedgeGate chen vào một câu gợi ý và mở sẵn thẻ tìm kiếm. Mô hình '
+        'tự viết truy vấn, phần còn lại chạy y như Search-o1.',
+        'Thiết kế của HedgeGate có ba điểm. Không huấn luyện thêm gì. Không cần nhìn vào bên trong mô hình. Ngưỡng được '
+        'chốt trên tập dev từ trước. Ngoài ra, chúng em thêm một bộ lọc để mô hình không tìm lại những truy vấn gần giống '
+        'truy vấn cũ.',
+    )),
 
-    ('Khi nào HedgeGate kích hoạt?',
-     'Cụ thể, HedgeGate chỉ kích hoạt khi thỏa đồng thời năm điều kiện: mật độ do dự vượt ngưỡng 36.4, ứng với phân vị '
-     '95 trên tập dev; số lần tìm còn dưới giới hạn của Search-o1; số lần kích hoạt dưới 3; đã qua ít nhất 600 token kể '
-     'từ lần tìm trước để tránh tìm dồn dập; và mô hình chưa bắt đầu viết đáp án. Câu gợi ý được chèn là: “Hmm, I am not '
-     'fully certain about this. Let me verify it with a quick search.” Để tách lợi ích của '
-     'thời điểm tìm khỏi lợi ích của việc tìm nhiều hơn, nhóm so với một bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt '
-     'kỳ vọng, khoảng một lần mỗi câu.'),
+    ('Khi nào HedgeGate kích hoạt?', _p(
+        'Vậy khi nào thì HedgeGate chen vào? Không phải cứ thấy từ do dự là tìm ngay, mà phải đủ năm điều kiện.',
+        'Một là mật độ do dự vượt 36.4, tức phân vị 95 trên tập dev. Hai là vẫn còn lượt tìm theo giới hạn của Search-o1. '
+        'Ba là HedgeGate chưa chen vào đủ 3 lần. Bốn là đã qua ít nhất 600 token kể từ lần tìm trước, để không tìm dồn '
+        'dập. Năm là mô hình chưa bắt đầu viết đáp án.',
+        'Khi đủ điều kiện, câu được chèn vào là: “Hmm, I am not fully certain about this. Let me verify it with a quick '
+        'search.”',
+        'Nếu HedgeGate tốt hơn, thì là nhờ tìm đúng lúc, hay chỉ nhờ tìm nhiều hơn? Để tách hai chuyện này, chúng em so '
+        'thêm với một bộ kích hoạt ngẫu nhiên, cũng tìm khoảng một lần mỗi câu.',
+    )),
 
-    ('HedgeGate khác gì các công trình gần nhất?',
-     'Bảng này so HedgeGate với các công trình gần nhất. SELFDOUBT dùng tỉ số từ do dự trên từ kiểm tra, nhưng chỉ để đo '
-     'độ bất định trên vết đã hoàn tất, đạt AUROC trung bình 0.751. TrigReason dùng từ do dự để chuyển việc sang một mô '
-     'hình lớn hơn, không tìm web. ReaLM-Retrieve học chính sách truy xuất bằng học tăng cường, nên cần huấn luyện. '
-     'Probe&Prefill thêm bộ quyết định cho Search-o1 nhưng phải đọc trạng thái ẩn của mô hình. Mỗi thành phần của '
-     'HedgeGate đều có tiền lệ; điểm mới nằm ở cách kết hợp: dùng từ do dự của mô hình suy luận để kích hoạt tìm kiếm '
-     'web, không huấn luyện, chạy trong vòng lặp Search-o1, và có đối chứng ngẫu nhiên.'),
+    ('HedgeGate khác gì các công trình gần nhất?', _p(
+        'Bảng này cho thấy HedgeGate đứng ở đâu so với các công trình gần nhất.',
+        'SELFDOUBT cũng dựa vào từ do dự, nhưng chỉ để chấm độ bất định sau khi mô hình đã viết xong. AUROC trung bình '
+        'của họ là 0.751.',
+        'TrigReason dùng từ do dự để chuyển câu hỏi sang một mô hình lớn hơn, chứ không tìm trên web. ReaLM-Retrieve thì '
+        'phải huấn luyện bằng học tăng cường. Còn Probe&Prefill cũng gắn thêm bộ quyết định vào Search-o1, nhưng phải đọc '
+        'trạng thái ẩn bên trong mô hình.',
+        'Nói thật là từng mảnh của HedgeGate đều đã có người làm. Cái mới nằm ở cách ghép lại: dùng chính từ do dự để '
+        'quyết định lúc nào tìm web, không huấn luyện, chạy ngay trong vòng lặp Search-o1, lại có đối chứng ngẫu nhiên đi '
+        'kèm.',
+    )),
 
-    ('Ba thí nghiệm kiểm chứng HedgeGate',
-     'Nhóm kiểm chứng bằng ba thí nghiệm, đánh số tiếp theo thí nghiệm tái hiện E1. E2 hỏi: tín hiệu do dự có báo trước '
-     'câu trả lời sai, và có báo trước lần mô hình tự tìm hay không; thí nghiệm này dùng lại vết suy luận của E1 trên '
-     'tập dev nên không tốn thêm GPU. E3 là thí nghiệm can thiệp: từ cùng một đoạn suy luận, nhóm rẽ hai nhánh, một nhánh '
-     'sinh tiếp bình thường và một nhánh ép tìm kiếm, thực hiện ở chỗ do dự cao và chỗ do dự thấp, trên 16 câu GPQA. E4 '
-     'là chạy thật trên 50 câu GPQA kiểm tra. Mọi giả thuyết được viết ra trước khi có kết quả, và mọi ngưỡng được cố '
-     'định trên 129 câu dev trước khi chạy tập kiểm tra.'),
+    ('Ba thí nghiệm kiểm chứng HedgeGate', _p(
+        'Chúng em kiểm chứng HedgeGate bằng ba thí nghiệm, đặt tên nối tiếp E1 là E2, E3 và E4.',
+        'E2 kiểm tra bản thân tín hiệu: mô hình do dự nhiều thì có hay sai không, có sắp tự đi tìm không? E2 dùng lại dữ '
+        'liệu của E1 trên tập dev, nên không tốn thêm GPU.',
+        'E3 là thí nghiệm can thiệp. Từ một đoạn suy luận, chúng em tách hai nhánh: một nhánh viết tiếp bình thường, một '
+        'nhánh bắt phải tìm. Làm như vậy ở cả chỗ do dự nhiều lẫn chỗ do dự ít, trên 16 câu GPQA.',
+        'E4 là chạy HedgeGate thật trên 50 câu GPQA của tập kiểm tra.',
+        'Toàn bộ giả thuyết được viết ra trước khi có kết quả. Mọi ngưỡng được chốt trên 129 câu dev, trước khi đụng tới '
+        'tập kiểm tra.',
+    )),
 
-    ('Tín hiệu do dự có thật sự mang thông tin?',
-     'Kết quả E2. Với nhãn câu trả lời sai, mật độ do dự đạt AUROC 0.74 trên GPQA, gần con số 0.751 của SELFDOUBT. '
-     'Nhưng riêng độ dài chuỗi suy luận đã đạt 0.69, nên phần thông tin thêm của từ do dự chỉ khoảng 0.05 – còn nhỏ. Với '
-     'nhãn lần mô hình tự tìm, AUROC đạt 0.80 trên GPQA, dù chỉ dựa trên 8 đoạn dương trong khoảng 2 800 đoạn; còn trên '
-     'hỏi đáp chỉ 0.54, vì ở đó mô hình tự tìm ở những vị trí đoán được theo cấu trúc chứ không phải sau khi do dự. Phân '
-     'tích quanh mỗi lần tự tìm trên GPQA cho thấy mật độ do dự tăng từ khoảng 10 lên 15.4 ngay trước truy vấn, rồi giảm '
-     'còn 2.2 sau khi có kết quả. Về E3, ép tìm ở chỗ do dự cao có lợi hơn chỗ do dự thấp 6.2 điểm, cùng chiều giả '
-     'thuyết, nhưng với 16 câu thì khoảng tin cậy chứa 0, chưa xác nhận được.'),
+    ('Tín hiệu do dự có thật sự mang thông tin?', _p(
+        'Vậy tín hiệu do dự có thật sự nói lên điều gì không? Đây là kết quả E2.',
+        'Câu hỏi thứ nhất: do dự nhiều thì có hay sai không? Trên GPQA, AUROC đạt 0.74, gần 0.751 của SELFDOUBT. Nhưng '
+        'chỉ nhìn độ dài chuỗi suy luận đã được 0.69 rồi, nên từ do dự chỉ thêm khoảng 0.05.',
+        'Câu hỏi thứ hai: do dự nhiều thì có sắp tự đi tìm không? Trên GPQA, AUROC lên tới 0.80, nhưng chỉ dựa trên 8 '
+        'đoạn dương trong khoảng 2 800 đoạn. Trên hỏi đáp chỉ được 0.54, vì ở đó mô hình thường tìm ở những vị trí đoán '
+        'trước được.',
+        'Quanh mỗi lần mô hình tự tìm trên GPQA, mật độ do dự tăng từ khoảng 10 lên 15.4 ngay trước khi tìm, rồi tụt còn '
+        '2.2 sau khi có kết quả. Khá giống con người: băn khoăn thì đi tra, tra xong thì yên tâm.',
+        'Với E3, bắt mô hình tìm ở chỗ đang do dự có lợi hơn chỗ không do dự 6.2 điểm, đúng chiều dự đoán. Nhưng với 16 '
+        'câu, khoảng tin cậy vẫn chứa 0, nên chưa khẳng định được.',
+    )),
 
-    ('E4: HedgeGate gần mức suy luận trực tiếp nhất',
-     'Đây là kết quả chính, E4 trên 50 câu GPQA. HedgeGate đạt 72%, hơn Search-o1 4 điểm, gồm 8 câu chỉ HedgeGate đúng '
-     'và 6 câu chỉ Search-o1 đúng; và hơn bộ kích hoạt ngẫu nhiên 8 điểm. Trong các phương pháp có tìm kiếm, HedgeGate '
-     'gần suy luận trực tiếp nhất, vốn vẫn cao nhất với 76%. Tuy nhiên p sau hiệu chỉnh Holm là 0.79 và 0.44, nên các '
-     'chênh lệch này cần xác nhận trên mẫu lớn hơn. Về chi phí, chuỗi chính gần như không đổi, nhưng token đầu vào của Reason-in-Documents tăng khoảng 3.3 '
-     'lần, số lời gọi mô hình từ 1.4 lên 8.2 mỗi câu, và thời gian mỗi câu tăng khoảng 2.1 lần.'),
+    ('E4: HedgeGate gần mức suy luận trực tiếp nhất', _p(
+        'Và đây là kết quả chính, E4 trên 50 câu GPQA.',
+        'HedgeGate đúng 72 phần trăm, hơn Search-o1 4 điểm: có 8 câu chỉ HedgeGate đúng, 6 câu chỉ Search-o1 đúng. So với '
+        'bộ kích hoạt ngẫu nhiên thì HedgeGate hơn 8 điểm.',
+        'Trong các cách có tìm kiếm, HedgeGate tiến gần suy luận trực tiếp nhất. Còn suy luận trực tiếp vẫn cao nhất, với '
+        '76 phần trăm.',
+        'Tuy vậy, p sau hiệu chỉnh Holm là 0.79 và 0.44, tức là chưa có ý nghĩa thống kê. Cần thêm dữ liệu để xác nhận.',
+        'Về chi phí thì HedgeGate không hề rẻ. Chuỗi chính gần như không dài thêm, nhưng token đầu vào của '
+        'Reason-in-Documents tăng khoảng 3.3 lần. Số lần gọi mô hình tăng từ 1.4 lên 8.2 mỗi câu, thời gian mỗi câu tăng '
+        'khoảng 2.1 lần.',
+    )),
 
-    ('Đối chiếu với giả thuyết đăng ký trước',
-     'Đối chiếu với bảy giả thuyết đã viết trước. H1, từ do dự báo trước câu sai, được ủng hộ yếu vì phần thêm so với độ '
-     'dài nhỏ. H2, Search-o1 bớt từ do dự, không được ủng hộ sau khi chuẩn hóa theo độ dài. H3, từ do dự báo trước lần tự '
-     'tìm, được ủng hộ trên GPQA nhưng không trên hỏi đáp. H4 và H5 có ước lượng cùng chiều với dự đoán nhưng chưa xác '
-     'nhận được do cỡ mẫu nhỏ. H6 và H7 chưa kiểm định vì các nhánh tương ứng chưa chạy.'),
+    ('Đối chiếu với giả thuyết đăng ký trước', _p(
+        'Giờ chúng ta nhìn lại bảy giả thuyết đặt ra từ đầu, xem cái nào đứng được.',
+        'H1, do dự báo trước câu sai, chỉ được ủng hộ yếu. So với độ dài chuỗi, phần thêm vào còn nhỏ.',
+        'H2, Search-o1 giúp mô hình bớt do dự, thì không được ủng hộ. Khi tính theo độ dài, khác biệt biến mất.',
+        'H3, do dự báo trước lúc mô hình tự tìm, được ủng hộ trên GPQA, nhưng không được ủng hộ trên hỏi đáp.',
+        'H4 và H5 có ước lượng đúng chiều dự đoán, nhưng mẫu nhỏ nên chưa xác nhận được. H6 và H7 thì chưa kiểm định, vì '
+        'các nhánh tương ứng chưa kịp chạy.',
+    )),
 
-    ('Kết luận',
-     'Tóm lại, đề tài có ba kết luận chính. Thứ nhất, phân tích lại kết quả công bố cho thấy Search-o1 có lợi nhất ở hỏi '
-     'đáp nhiều bước và câu hỏi khoa học chuyên sâu, còn với toán và lập trình chỉ tăng nhẹ; và nhiều chênh lệch nhỏ '
-     'trong bài báo chưa được kiểm định. Thứ hai, khi tái hiện với Qwen3-14B, hiệu quả của Search-o1 phụ thuộc vào việc '
-     'mô hình nền có chịu tự sinh truy vấn hay không: tốt trên hỏi đáp, nhưng chưa có lợi thế trên GPQA. Thứ ba, từ do '
-     'dự là một tín hiệu rẻ, đọc trực tiếp từ văn bản, và hợp lý để quyết định khi nào tìm kiếm, đặc biệt với câu hỏi '
-     'chuyên môn mà mô hình ít tự tìm – nhưng cần kiểm chứng trên mẫu lớn hơn.'),
+    ('Kết luận', _p(
+        'Từ đây, chúng em rút ra ba kết luận.',
+        'Thứ nhất, khi xem lại số liệu của bài báo, Search-o1 có lợi nhất với hỏi đáp nhiều bước và câu hỏi khoa học '
+        'chuyên sâu. Với toán và lập trình thì chỉ tăng nhẹ. Nhiều chênh lệch nhỏ trong bài báo cũng chưa được kiểm định.',
+        'Thứ hai, khi chạy lại với Qwen3-14B, Search-o1 có hiệu quả hay không phụ thuộc vào chuyện mô hình có chịu tự đi '
+        'tìm hay không. Trên hỏi đáp thì tốt, còn trên GPQA thì chưa có lợi thế.',
+        'Thứ ba, từ do dự là một tín hiệu tính toán nhẹ, đọc ngay từ văn bản mô hình viết ra. Nó khá hợp lý để quyết định '
+        'lúc nào nên tìm, nhất là với câu chuyên môn mà mô hình ít khi tự tìm. Có điều, vẫn cần kiểm chứng trên mẫu lớn '
+        'hơn.',
+    )),
 
-    ('Hạn chế và hướng phát triển',
-     'Đề tài còn một số hạn chế. Cỡ mẫu nhỏ, 50 và 27 câu, nên khoảng tin cậy rộng và kết luận mới dừng ở chiều của ước '
-     'lượng. Nhãn tự giám sát chỉ là xấp xỉ, với 8 nhãn dương trên GPQA. Bộ từ do dự phụ thuộc mô hình nền. Và trên '
-     'GPQA, suy luận trực tiếp vẫn cao nhất, trong khi HedgeGate tốn thêm chi phí. Hướng tiếp theo gồm bốn việc: mở '
-     'rộng E4 sang hỏi đáp, thêm các đối chứng và tăng cỡ mẫu; xây dựng Search-o1-Lite, thay Reason-in-Documents bằng '
-     'một bộ tinh lọc nhẹ hơn để giảm chi phí; thử học tăng cường thu nhỏ trên mô hình khoảng 1.5 tỉ tham số với GRPO và '
-     'LoRA; và mở rộng sang tiếng Việt với các bộ VIMQA và UIT-ViQuAD 2.0.'),
+    ('Hạn chế và hướng phát triển', _p(
+        'Tất nhiên, đề tài vẫn còn những hạn chế.',
+        'Mẫu còn nhỏ, chỉ 50 câu và 27 câu, nên khoảng tin cậy rộng. Hiện tại chúng em mới dám nói về chiều của kết quả. '
+        'Nhãn tự giám sát cũng chỉ là xấp xỉ, trên GPQA chỉ có 8 nhãn dương. Bộ từ do dự thì phụ thuộc vào từng mô hình.',
+        'Trên GPQA, suy luận trực tiếp vẫn cao nhất, trong khi HedgeGate lại tốn thêm chi phí.',
+        'Hướng tiếp theo có bốn việc. Một là mở rộng E4 sang hỏi đáp, thêm đối chứng, tăng cỡ mẫu. Hai là làm '
+        'Search-o1-Lite, thay Reason-in-Documents bằng bộ tinh lọc nhẹ hơn cho đỡ tốn. Ba là thử học tăng cường quy mô '
+        'nhỏ với GRPO và LoRA, trên mô hình khoảng 1.5 tỉ tham số. Bốn là mở rộng sang tiếng Việt, với VIMQA và '
+        'UIT-ViQuAD 2.0.',
+    )),
 
-    ('Cảm ơn',
-     'Phần trình bày của nhóm em đến đây là kết thúc. Nhóm xin cảm ơn thầy và các bạn đã lắng nghe, và rất mong nhận '
-     'được câu hỏi cũng như góp ý.'),
+    ('Cảm ơn', _p(
+        'Phần trình bày của chúng em đến đây là kết thúc.',
+        'Chúng em xin cảm ơn thầy và các bạn đã lắng nghe. Chúng em rất mong nhận được câu hỏi và góp ý ạ.',
+    )),
 ]
 
 

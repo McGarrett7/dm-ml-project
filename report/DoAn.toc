@@ -36,11 +36,11 @@
 \contentsline {subsection}{\numberline {2.3.1}Nguyên lý hoạt động}{10}{subsection.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}RAG tiêu chuẩn}{11}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Hạn chế của RAG tiêu chuẩn trong bài toán suy luận}{11}{subsection.2.3.3}%
-\contentsline {section}{\numberline {2.4}RAG tác tử và tìm kiếm Web}{12}{section.2.4}%
+\contentsline {section}{\numberline {2.4}Agentic RAG và tìm kiếm Web}{12}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Khái niệm và các phương pháp tiêu biểu}{12}{subsection.2.4.1}%
-\contentsline {subsubsection}{\numberline {a}Khái niệm RAG tác tử}{12}{subsubsection.2.4.1.1}%
+\contentsline {subsubsection}{\numberline {a}Khái niệm Agentic RAG}{12}{subsubsection.2.4.1.1}%
 \contentsline {subsubsection}{\numberline {b}Các phương pháp tiêu biểu}{12}{subsubsection.2.4.1.2}%
-\contentsline {subsubsection}{\numberline {c}RAG tác tử trong Search-o1}{13}{subsubsection.2.4.1.3}%
+\contentsline {subsubsection}{\numberline {c}Agentic RAG trong Search-o1}{13}{subsubsection.2.4.1.3}%
 \contentsline {subsubsection}{\numberline {d}Ưu điểm và hạn chế}{13}{subsubsection.2.4.1.4}%
 \contentsline {subsection}{\numberline {2.4.2}Tìm kiếm Web làm nguồn tri thức}{13}{subsection.2.4.2}%
 \contentsline {subsubsection}{\numberline {a}Tìm kiếm Web như một nguồn tri thức}{13}{subsubsection.2.4.2.1}%
@@ -57,9 +57,9 @@
 \contentsline {subsection}{\numberline {3.1.3}Mục tiêu thiết kế}{17}{subsection.3.1.3}%
 \contentsline {section}{\numberline {3.2}So sánh ba phương thức suy luận}{17}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Suy luận trực tiếp}{17}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Suy luận với RAG tác tử}{18}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.2}Suy luận với Agentic RAG}{18}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}Khung Search-o1}{18}{subsection.3.2.3}%
-\contentsline {section}{\numberline {3.3}Cơ chế RAG tác tử}{18}{section.3.3}%
+\contentsline {section}{\numberline {3.3}Cơ chế Agentic RAG}{18}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Sinh truy vấn tìm kiếm}{18}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Truy xuất và chèn kết quả}{19}{subsection.3.3.2}%
 \contentsline {section}{\numberline {3.4}Tinh lọc tri thức với Reason-in-Documents}{19}{section.3.4}%
@@ -69,8 +69,8 @@
 \contentsline {subsubsection}{\numberline {a}Phân tích vai trò của Reason-in-Documents}{21}{subsubsection.3.4.3.1}%
 \contentsline {section}{\numberline {3.5}Quy trình suy luận và thiết kế chỉ dẫn}{21}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Suy luận cho một câu hỏi}{21}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Cơ chế suy luận theo lô}{21}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Thiết kế chỉ dẫn}{22}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.2}Cơ chế suy luận theo batch}{21}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Thiết kế chỉ dẫn}{23}{subsection.3.5.3}%
 \contentsline {section}{\numberline {3.6}Các chi tiết cài đặt}{23}{section.3.6}%
 \contentsline {subsection}{\numberline {3.6.1}Điều khiển quá trình sinh}{23}{subsection.3.6.1}%
 \contentsline {subsection}{\numberline {3.6.2}Giới hạn và bộ nhớ đệm tìm kiếm}{24}{subsection.3.6.2}%
@@ -115,7 +115,7 @@
 \contentsline {subsection}{\numberline {5.2.1}Tín hiệu do dự}{42}{subsection.5.2.1}%
 \contentsline {subsection}{\numberline {5.2.2}Nhãn tự giám sát và hàm điểm hồi quy logistic}{44}{subsection.5.2.2}%
 \contentsline {subsection}{\numberline {5.2.3}Chính sách kích hoạt, đối chứng và bộ lọc truy vấn}{44}{subsection.5.2.3}%
-\contentsline {subsubsection}{\numberline {a}Bộ lọc truy vấn gần trùng}{45}{subsubsection.5.2.3.1}%
+\contentsline {subsubsection}{\numberline {a}Bộ lọc truy vấn gần trùng}{46}{subsubsection.5.2.3.1}%
 \contentsline {subsection}{\numberline {5.2.4}Thuật toán tổng thể}{46}{subsection.5.2.4}%
 \contentsline {section}{\numberline {5.3}Thiết kế thực nghiệm}{46}{section.5.3}%
 \contentsline {subsection}{\numberline {5.3.1}Các thí nghiệm E2, E3 và E4}{46}{subsection.5.3.1}%
@@ -127,25 +127,25 @@
 \contentsline {section}{\numberline {5.4}Kết quả}{50}{section.5.4}%
 \contentsline {subsection}{\numberline {5.4.1}Chạy thử và chọn mô hình nền}{50}{subsection.5.4.1}%
 \contentsline {subsection}{\numberline {5.4.2}Độ hợp lệ của tín hiệu (E2)}{51}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Thí nghiệm can thiệp (E3)}{52}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.3}Thí nghiệm can thiệp (E3)}{53}{subsection.5.4.3}%
 \contentsline {subsection}{\numberline {5.4.4}Thử nghiệm trực tuyến (E4) và chi phí}{53}{subsection.5.4.4}%
-\contentsline {section}{\numberline {5.5}Thảo luận và hướng tiếp theo}{54}{section.5.5}%
+\contentsline {section}{\numberline {5.5}Thảo luận và hướng tiếp theo}{55}{section.5.5}%
 \contentsline {subsection}{\numberline {5.5.1}Học tăng cường thu nhỏ}{56}{subsection.5.5.1}%
 \contentsline {subsection}{\numberline {5.5.2}Search-o1-Lite}{56}{subsection.5.5.2}%
-\contentsline {subsection}{\numberline {5.5.3}Tiếng Việt}{56}{subsection.5.5.3}%
-\contentsline {chapter}{\numberline {6}KẾT LUẬN}{57}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Kết quả chính}{57}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Hạn chế}{58}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Hướng phát triển}{58}{section.6.3}%
-\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{60}{chapter*.29}%
+\contentsline {subsection}{\numberline {5.5.3}Tiếng Việt}{57}{subsection.5.5.3}%
+\contentsline {chapter}{\numberline {6}KẾT LUẬN}{58}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Kết quả chính}{58}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Hạn chế}{59}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Hướng phát triển}{59}{section.6.3}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{61}{chapter*.29}%
 \ttl@change@i {\@ne }{chapter}{0.0cm}{\bfseries \vspace {0.3cm}}{{\bfseries PHỤ LỤC \thecontentslabel .\ }}{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
 \ttl@change@v {chapter}{}{}{}\relax 
-\contentsline {chapter}{\numberline {A}CÁC PROMPT SỬ DỤNG}{63}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Chỉ dẫn chính của Search-o1}{63}{appendix.A.1}%
-\contentsline {section}{\numberline {A.2}Chỉ dẫn cho Reason-in-Documents}{64}{appendix.A.2}%
-\contentsline {section}{\numberline {A.3}Các prompt khác}{65}{appendix.A.3}%
-\contentsline {section}{\numberline {A.4}Câu gợi ý của HedgeGate}{65}{appendix.A.4}%
-\contentsline {chapter}{\numberline {B}VÍ DỤ MINH HỌA}{66}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Hai lần tìm nối tiếp trên Bamboogle}{66}{appendix.B.1}%
-\contentsline {section}{\numberline {B.2}Một lần kích hoạt của HedgeGate trên GPQA}{66}{appendix.B.2}%
+\contentsline {chapter}{\numberline {A}CÁC PROMPT SỬ DỤNG}{64}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Chỉ dẫn chính của Search-o1}{64}{appendix.A.1}%
+\contentsline {section}{\numberline {A.2}Chỉ dẫn cho Reason-in-Documents}{65}{appendix.A.2}%
+\contentsline {section}{\numberline {A.3}Các prompt khác}{66}{appendix.A.3}%
+\contentsline {section}{\numberline {A.4}Câu gợi ý của HedgeGate}{66}{appendix.A.4}%
+\contentsline {chapter}{\numberline {B}VÍ DỤ MINH HỌA}{67}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Hai lần tìm nối tiếp trên Bamboogle}{67}{appendix.B.1}%
+\contentsline {section}{\numberline {B.2}Một lần kích hoạt của HedgeGate trên GPQA}{67}{appendix.B.2}%
 \contentsfinish 

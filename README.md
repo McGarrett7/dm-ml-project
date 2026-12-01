@@ -20,13 +20,13 @@ Ngoài ra, nhóm chuẩn bị một chương trình demo để quay video trình
 | Sản phẩm | Tệp | Mô tả |
 |---|---|---|
 | Bản dịch | `docs/Paper translation/BanDich_SearchO1.pdf` | Toàn văn bài báo, gồm tài liệu tham khảo và phụ lục A–F (40 trang) |
-| Báo cáo | `report/DoAn.pdf` | 6 chương và 2 phụ lục (78 trang) |
+| Báo cáo | `report/DoAn.pdf` | 6 chương và 2 phụ lục (79 trang) |
 | Mã nguồn LaTeX của báo cáo | `DMML_Project_v3.zip` | Mã nguồn trong thư mục `report/` đã đóng gói (không gồm slide) |
 | Slide thuyết trình | `report/Slide/SearchO1_HedgeGate.pptx` | 28 slide; lời thoại của từng slide nằm trong phần ghi chú |
 | Lời thoại thuyết trình | `report/Slide/Script_thuyet_trinh.docx` | Lời thoại viết theo thứ tự từng slide |
 | Mã nguồn | `Code/search_01_develop/` | Mã tái hiện Search-o1 và HedgeGate, kèm kết quả tải về từ Kaggle |
 | Mã nguồn đóng gói | `Code_SearchO1_HedgeGate.zip` | Thư mục `search_01_develop/` kèm lịch sử git |
-| Demo | `demo/` | Chương trình web 5 tab và kịch bản quay video |
+| Demo | `demo/` | Chương trình web tái hiện từng thí nghiệm (cách làm, tham số, lý do chọn cách làm, tính lại số liệu từ bản ghi Kaggle, ví dụ bốc ngẫu nhiên từ tập kiểm tra) và kịch bản quay video |
 
 ## Cấu trúc thư mục
 

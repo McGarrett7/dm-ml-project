@@ -1,0 +1,251 @@
+{
+ "title": "Search-o1 · HedgeGate",
+ "subtitle": "Demo tái hiện thí nghiệm",
+ "steps": [
+  {
+   "id": "tong-quan",
+   "nav": "Tổng quan",
+   "title": "Tái hiện thí nghiệm Search-o1 và HedgeGate",
+   "lead": "Demo đi lần lượt qua các thí nghiệm trong báo cáo. Ở mỗi bước, chúng em nêu cách làm, tham số, lý do chọn cách làm đó, rồi tính lại số liệu từ bản ghi thật trên Kaggle.",
+   "blocks": [
+    {"type": "list", "title": "Đề tài gồm hai phần", "items": [
+     "Tái hiện Search-o1 với mô hình nền nhỏ hơn và công cụ tìm kiếm khác bài báo (thí nghiệm E1).",
+     "HedgeGate, hướng phát triển của chúng em: chủ động tìm kiếm khi mô hình viết nhiều từ do dự. Hướng này được kiểm chứng qua ba thí nghiệm E2, E3, E4."]},
+    {"type": "note", "title": "Chúng em không huấn luyện lại mô hình ngôn ngữ", "text": "Qwen3-14B-AWQ được dùng nguyên trọng số đã công bố. Phần học từ dữ liệu chỉ gồm hai việc trên tập dev: hiệu chỉnh ngưỡng τ của HedgeGate, huấn luyện một bộ cổng hồi quy logistic nhỏ."},
+    {"type": "table", "title": "Các thí nghiệm", "columns": ["", "Câu hỏi nghiên cứu", "Dữ liệu", "Báo cáo"], "rows": [
+     ["E1", "Search-o1 có còn hơn suy luận trực tiếp khi đổi mô hình nền và công cụ tìm kiếm không?", "50 câu GPQA, 27 câu mỗi bộ hỏi đáp", "Mục 4.4, 4.5"],
+     ["E2", "Từ do dự có báo trước câu trả lời sai và lần mô hình tự tìm không?", "Tập dev: 49 câu GPQA, 80 câu hỏi đáp", "Mục 5.4.2"],
+     ["E3", "Ép tìm ở chỗ do dự có lợi hơn ở chỗ không do dự không?", "16 câu GPQA dev", "Mục 5.4.3"],
+     ["E4", "HedgeGate có chính xác hơn Search-o1 và một bộ kích hoạt ngẫu nhiên không?", "50 câu GPQA", "Mục 5.4.4"]]},
+    {"type": "list", "style": "why", "title": "Tránh quá khớp: tách tập dev khỏi tập kiểm tra", "items": [
+     "Tập dev dùng để chọn mô hình nền, khai phá tín hiệu, hiệu chỉnh τ. Tập kiểm tra chỉ được chạy sau khi mọi ngưỡng đã cố định.",
+     "Giả thuyết, tiêu chí thành công, quy tắc chuyển hướng đều được viết ra trước khi có kết quả.",
+     "Câu dev, câu kiểm tra của bốn bộ hỏi đáp được rút ngẫu nhiên từ tập đánh giá gốc. GPQA được chia phân tầng theo lĩnh vực.",
+     "Trong demo, câu ví dụ được máy bốc ngẫu nhiên từ tập kiểm tra. Chúng em không chọn trước những câu cho kết quả đẹp."]},
+    {"type": "note", "title": "Cách tái hiện trong demo", "text": "Nút \"Tái hiện\" chạy lại mã phân tích của chúng em trên bản ghi tải về từ Kaggle. Mỗi con số vừa tính được đặt cạnh số in trong báo cáo. Phần sinh văn bản của mô hình cần GPU nên không chạy lại trên máy cá nhân. Lệnh chạy lại trên Kaggle có ở bước Thiết lập chung."}
+   ]
+  },
+  {
+   "id": "thiet-lap",
+   "nav": "Thiết lập chung",
+   "title": "Thiết lập chung",
+   "lead": "Mọi thí nghiệm dùng chung cấu hình dưới đây. Các giá trị khớp với tệp cấu hình lưu cùng bản ghi của từng lượt chạy.",
+   "ref": "Báo cáo: Mục 4.4",
+   "blocks": [
+    {"type": "params", "title": "Mô hình và phần cứng", "rows": [
+     ["Mô hình nền", "Qwen3-14B-AWQ, chế độ suy nghĩ (bài báo dùng QwQ-32B-Preview)"],
+     ["Cách chọn mô hình", "Chạy thử bản 4B, 8B, 14B trên 12 câu GPQA cùng 12 câu Bamboogle của tập dev. Chọn 14B vì đây là cỡ gần QwQ-32B nhất mà hai GPU T4 còn chạy được ở ngữ cảnh đầy đủ."],
+     ["Phần cứng", "GPU miễn phí của Kaggle, 2 × NVIDIA T4"],
+     ["Phục vụ mô hình", "Máy chủ vLLM chia tensor trên 2 GPU, float16, ngữ cảnh tối đa 32 768 token, bật prefix caching"]]},
+    {"type": "params", "title": "Tham số sinh (giữ như bài báo)", "rows": [
+     ["Nhiệt độ", "0.7"], ["top-p", "0.8"], ["top-k", "20"], ["Hệ số phạt lặp", "1.05"],
+     ["Số token sinh tối đa", "20 480 mỗi câu"], ["Seed", "Mỗi lời gọi sinh có seed riêng"]]},
+    {"type": "params", "title": "Tìm kiếm và đọc trang", "rows": [
+     ["Công cụ tìm kiếm", "Google qua Serper cho GPQA; API tìm kiếm Wikipedia tiếng Anh cho 4 bộ hỏi đáp"],
+     ["Số tài liệu mỗi lần tìm", "10"],
+     ["Giới hạn số lần tìm", "5 lần mỗi câu với GPQA, 10 lần với hỏi đáp"],
+     ["Đọc trang", "Bộ trích xuất cục bộ thay Jina Reader, giữ khoảng 3 000 ký tự quanh đoạn trích"],
+     ["Tinh lọc", "Reason-in-Documents do chính mô hình nền thực hiện, tối đa 8 192 token đầu ra"]]},
+    {"type": "params", "title": "Dữ liệu và thống kê", "rows": [
+     ["GPQA diamond", "Chia phân tầng theo lĩnh vực: 49 câu dev, 149 câu kiểm tra. Thứ tự phương án được xáo với seed cố định."],
+     ["Hỏi đáp nhiều bước", "HotpotQA, 2WikiMultihopQA, MuSiQue, Bamboogle: mỗi bộ 20 câu dev, 80 câu kiểm tra, rút ngẫu nhiên từ tập gốc"],
+     ["Phần kiểm tra đã chạy", "50 câu đầu của GPQA, 27 câu đầu mỗi bộ hỏi đáp (khoảng một phần ba)"],
+     ["Khoảng tin cậy", "Bootstrap 10 000 lần lặp, seed 2026"],
+     ["Kiểm định", "McNemar chính xác, hiệu chỉnh Holm"]]},
+    {"type": "list", "style": "why", "title": "Vì sao chúng em thiết lập như vậy", "items": [
+     "Chỉ đổi những gì bắt buộc phải đổi. Chỉ dẫn, các thẻ, giới hạn tìm kiếm, tham số sinh, cách chấm điểm đều giữ như mã gốc, dù Qwen3 khuyến nghị tham số sinh khác.",
+     "Không chọn mô hình theo độ chính xác khi chạy thử, vì trên 12 câu, lệch một câu đã là 8.3 điểm.",
+     "Wikipedia miễn phí, lại là nguồn đáp án của HotpotQA và 2WikiMultihopQA. GPQA cần kiến thức chuyên môn nên dùng Google qua Serper.",
+     "Mọi so sánh ghép cặp trên cùng câu hỏi. Cỡ mẫu nhỏ nên chúng em báo cáo khoảng tin cậy bootstrap kèm McNemar chính xác, rồi hiệu chỉnh Holm vì có nhiều phép so sánh."]},
+    {"type": "list", "style": "exp", "title": "Điều chúng em gặp khi chạy", "items": [
+     "Bing Search API mà bài báo dùng đã ngừng từ 11/08/2025. Chúng em viết một lớp chuyển đổi đưa kết quả Serper, Wikipedia về đúng định dạng của Bing, nhờ đó phần đọc kết quả của mã gốc giữ nguyên.",
+     "Mã gốc sinh theo batch, mỗi lượt phải chờ chuỗi chậm nhất. Chúng em viết lại thành bộ điều phối bất đồng bộ: khi một câu chờ tìm kiếm, GPU vẫn sinh cho câu khác. Cách này cũng cho phép chèn gợi ý của HedgeGate giữa lúc sinh.",
+     "Khi chạy thử, API của Wikipedia từ chối các yêu cầu gửi quá dày. Lỗi này được sửa trước E1.",
+     "Các job chạy song song trên nhiều tài khoản Kaggle, điều khiển qua Kaggle API. Tính cả ba lượt chạy thử, các job hoàn tất dùng tổng cộng 26.3 giờ trên hai GPU T4.",
+     "Do hạn nộp cùng hạn mức GPU, phần kiểm tra được thu gọn còn khoảng một phần ba."]},
+    {"type": "code", "title": "Lệnh chạy lại trên Kaggle (cần GPU, chạy trong Code/search_01_develop)", "lines": [
+     "python kaggle/kaggle_ops.py push   --account TEN --job e1s-qa-hotpotqa    # E1 trên HotpotQA",
+     "python kaggle/kaggle_ops.py status --account TEN --job e1s-qa-hotpotqa",
+     "python kaggle/kaggle_ops.py pull   --account TEN --job e1s-qa-hotpotqa    # tải về results/",
+     "python kaggle/kaggle_ops.py push   --account TEN --job e4s-gpqa-hedge --with_prev   # E4, nhánh HedgeGate",
+     "bash analysis/finalize.sh                                                # tính lại mọi bảng số liệu"],
+     "note": "Khóa Kaggle và Serper đặt ngoài thư mục dự án. Hướng dẫn đầy đủ ở Code/search_01_develop/README.md."}
+   ]
+  },
+  {
+   "id": "e1",
+   "nav": "E1 · Tái hiện Search-o1",
+   "title": "E1 · Tái hiện Search-o1",
+   "lead": "So sánh suy luận trực tiếp, RAG tiêu chuẩn và Search-o1 trên cùng câu hỏi, cùng mô hình, cùng tham số sinh.",
+   "ref": "Báo cáo: Mục 4.4, 4.5",
+   "blocks": [
+    {"type": "steps", "title": "Cách làm", "items": [
+     "Suy luận trực tiếp: mô hình chỉ nhận câu hỏi cùng chỉ dẫn, không tìm kiếm.",
+     "RAG tiêu chuẩn: tìm một lần bằng chính câu hỏi, đưa 10 tài liệu đầu vào chỉ dẫn. Phương pháp này chỉ chạy trên GPQA.",
+     "Search-o1: mô hình tự viết truy vấn giữa hai thẻ tìm kiếm. Hệ thống tìm, tải trang, cho Reason-in-Documents tinh lọc rồi chèn kết quả vào chuỗi suy luận.",
+     "Chấm GPQA bằng độ chính xác, hỏi đáp bằng EM. So sánh ghép cặp theo từng câu: bootstrap, McNemar chính xác, Holm trên 7 phép so sánh."]},
+    {"type": "params", "title": "Tham số riêng", "rows": [
+     ["Chỉ dẫn", "Giữ nguyên chỉ dẫn của mã gốc, biến thể dành cho QwQ (Phụ lục A của báo cáo)"],
+     ["Bộ điều phối", "Bất đồng bộ: mỗi câu hỏi là một tác vụ riêng"],
+     ["Tiêu chí thành công (đặt trước)", "Search-o1 hơn suy luận trực tiếp ở cả 4 bộ hỏi đáp. Trên GPQA, Search-o1 hơn cả suy luận trực tiếp lẫn RAG tiêu chuẩn."]]},
+    {"type": "list", "style": "why", "title": "Vì sao chúng em làm như vậy", "items": [
+     "Mô hình nền, công cụ tìm kiếm, cỡ mẫu đều khác bài báo. Vì vậy chúng em so chiều của hiệu, không so giá trị tuyệt đối.",
+     "Tiêu chí thành công được cố định trước khi chạy tập kiểm tra, để không thể chỉnh tiêu chí theo kết quả.",
+     "RAgent không được chạy, RAG tiêu chuẩn chỉ chạy trên GPQA, để giới hạn chi phí tính toán. Đổi lại, kết quả không tách được đóng góp riêng của việc tự tìm với Reason-in-Documents."]},
+    {"type": "list", "style": "exp", "title": "Điều chúng em gặp khi chạy", "items": [
+     "Bản cài đặt đầu tiên chèn nhầm token kết thúc lượt <|im_end|> của Reason-in-Documents vào khối kết quả tìm kiếm. Lỗi này làm sai ranh giới lượt của mô hình ở các bước sau.",
+     "Chúng em phát hiện lỗi khi rà soát mã, sửa lỗi rồi chạy lại mọi lượt Search-o1. Các lượt bị lỗi không được dùng trong báo cáo.",
+     "Trên GPQA, mô hình rất ít khi tự tìm: trung bình 0.30 lần mỗi câu. Trên Bamboogle, phần lớn câu đều có truy vấn. Quan sát này dẫn chúng em tới HedgeGate."]},
+    {"type": "repro", "exp": "e1", "title": "Tái hiện kết quả E1", "button": "Tái hiện E1", "desc": "Đọc bản ghi của 8 job, giữ 50 câu đầu GPQA và 27 câu đầu mỗi bộ hỏi đáp, rồi tính độ chính xác, hiệu ghép cặp và giá trị p."},
+    {"type": "trace", "title": "Xem chuỗi suy luận Search-o1 của một câu kiểm tra bốc ngẫu nhiên"}
+   ]
+  },
+  {
+   "id": "hedgegate",
+   "nav": "HedgeGate và huấn luyện",
+   "title": "HedgeGate: tín hiệu và cách huấn luyện",
+   "lead": "HedgeGate theo dõi mật độ từ do dự trong chuỗi suy luận. Khi mật độ vượt ngưỡng τ, hệ thống chèn một câu gợi ý để mô hình tự viết truy vấn tìm kiếm.",
+   "ref": "Báo cáo: Mục 5.2",
+   "blocks": [
+    {"type": "steps", "title": "Cách hoạt động", "items": [
+     "Sinh theo khối 768 token. Sau mỗi khối, tách chuỗi thành các đoạn ở dòng trống.",
+     "Tại ranh giới sau mỗi đoạn, tính mật độ từ do dự trên cửa sổ 2 đoạn gần nhất: h = 1000 × số lần khớp / max(50, số từ).",
+     "Nếu h ≥ τ và còn lượt, cắt chuỗi sau đoạn đó. Hệ thống chèn câu gợi ý cùng thẻ mở truy vấn; mô hình viết tiếp truy vấn, tối đa 64 token.",
+     "Truy vấn đi qua vòng Search-o1 như bình thường. Truy vấn gần trùng với truy vấn đã tìm bị chặn."]},
+    {"type": "params", "title": "Tham số", "rows": [
+     ["Bộ từ (tiếng Anh)", "25 mẫu do dự nhận thức (perhaps, maybe, I think…), 11 mẫu kiểm tra (check, verify…), 7 mẫu phản tư (wait, hmm, alternatively…)"],
+     ["Câu gợi ý", "Hmm, I am not fully certain about this. Let me verify it with a quick search."],
+     ["Ngưỡng τ", "36.36 từ trên 1 000 từ (phân vị 95 trên GPQA dev)"],
+     ["Cửa sổ W", "2 đoạn"],
+     ["Thời gian chờ C", "600 token kể từ lần tìm gần nhất"],
+     ["Số lần kích hoạt tối đa M", "3 lần mỗi câu"],
+     ["Không kích hoạt khi", "Mô hình đã viết </think> hoặc \\boxed{, hoặc đang viết dở một truy vấn"],
+     ["Bộ lọc truy vấn gần trùng", "Chặn khi độ tương tự cosine ≥ 0.8, tính trên véc-tơ đếm chuỗi ký tự con dài 3 đến 5"]]},
+    {"type": "list", "style": "exp", "title": "Điều chúng em gặp khi chạy", "items": [
+     "Ở lượt chạy thử, chúng em dùng ngưỡng tạm τ = 8. HedgeGate kích hoạt 32 đến 34 lần trên 12 câu, gần mức trần 3 lần mỗi câu.",
+     "Mọi lần kích hoạt khi chạy thử đều cho ra truy vấn không rỗng. Tuy vậy, lượt HedgeGate chạy lâu gấp 2.7 đến 4.4 lần Search-o1.",
+     "Trên bốn bộ hỏi đáp, Qwen3 thường tự tìm ngay từ đầu. Kể cả ở ngưỡng thấp nhất, bộ kích hoạt chỉ bật 0.14 lần mỗi câu, nên E4 chỉ chạy trên GPQA."]},
+    {"type": "note", "title": "Phần \"huấn luyện\" gồm hai việc, đều trên tập dev, đều không cần GPU", "text": "Mô hình ngôn ngữ giữ nguyên. Chúng em chỉ hiệu chỉnh ngưỡng τ bằng mô phỏng, rồi huấn luyện một bộ cổng hồi quy logistic trên vết suy luận đã có."},
+    {"type": "steps", "title": "Việc 1 · Hiệu chỉnh ngưỡng τ", "items": [
+     "Lấy vết Search-o1 của 49 câu GPQA dev.",
+     "Mô phỏng ngoại tuyến bộ kích hoạt trên các vết này, áp đủ các điều kiện: cửa sổ, thời gian chờ, số lần tối đa, chưa viết đáp án.",
+     "Thử τ ở các phân vị 70 đến 99 của điểm h_epi. Chọn τ cho trung bình khoảng 1 lần kích hoạt mỗi câu.",
+     "Làm tương tự để chọn xác suất p của đối chứng ngẫu nhiên, sao cho số lần kích hoạt kỳ vọng bằng HedgeGate."]},
+    {"type": "repro", "exp": "calibrate", "title": "Chạy lại hiệu chỉnh τ", "button": "Hiệu chỉnh lại τ", "desc": "Mô phỏng trên toàn bộ vết dev, mất khoảng 30 giây."},
+    {"type": "list", "style": "why", "title": "Vì sao chúng em chọn τ như vậy", "items": [
+     "τ được chọn theo số lần kích hoạt trong mô phỏng, không theo độ chính xác. Tập kiểm tra không tham gia vào việc chọn τ.",
+     "Đối chứng ngẫu nhiên được hiệu chỉnh cùng cách, để hai bộ kích hoạt có cùng số lần kích hoạt kỳ vọng."]},
+    {"type": "steps", "title": "Việc 2 · Huấn luyện bộ cổng hồi quy logistic", "items": [
+     "Mỗi ranh giới đoạn có 20 đặc trưng, chia thành ba nhóm: từ vựng, phân phối token, ngữ cảnh (bảng bên dưới).",
+     "Nhãn tự giám sát: y = 1 nếu ngay sau đoạn đó mô hình tự mở thẻ truy vấn, ngược lại y = 0.",
+     "Chuẩn hóa đặc trưng, hồi quy logistic chính quy hóa L2, trọng số lớp cân bằng vì nhãn dương rất ít.",
+     "Kiểm định chéo 5 phần chia theo câu hỏi. Chọn C trong {0.01, 0.1, 1, 10} theo AUROC ngoài phần."]},
+    {"type": "params", "title": "20 đặc trưng (tên trong mã)", "rows": [
+     ["Từ vựng", "h_epi, h_verify, h_reflect, hvr, para_h_epi, qmark, fig1_perhaps, fig1_alternatively, fig1_wait, fig1_likely"],
+     ["Phân phối token", "mean_ent, ent_density, mean_nll, max_nll, frac_low"],
+     ["Ngữ cảnh", "para_words, rel_pos, searches_before, tok_since_search, last_result_empty"]]},
+    {"type": "repro", "exp": "gate", "title": "Huấn luyện lại bộ cổng", "button": "Huấn luyện lại", "desc": "Khoảng 4 giây cho cả hai nhóm GPQA và hỏi đáp."},
+    {"type": "list", "style": "why", "title": "Vì sao bộ cổng không được dùng ở E4", "items": [
+     "Kiểm định chéo chia theo câu hỏi, để các đoạn của cùng một câu không nằm ở cả phần học lẫn phần kiểm tra.",
+     "Trên GPQA, AUROC ngoài phần của bộ cổng thấp hơn h_epi. GPQA lại chỉ có 8 nhãn dương nên nguy cơ quá khớp cao. Vì vậy E4 dùng thẳng h_epi."]},
+    {"type": "signal", "title": "Thử tín hiệu trên một đoạn suy luận"}
+   ]
+  },
+  {
+   "id": "e2",
+   "nav": "E2 · Độ hợp lệ tín hiệu",
+   "title": "E2 · Độ hợp lệ của tín hiệu",
+   "lead": "Trước khi chạy HedgeGate, chúng em kiểm tra xem từ do dự có thật sự mang thông tin hay không.",
+   "ref": "Báo cáo: Mục 5.3.1, 5.4.2",
+   "blocks": [
+    {"type": "steps", "title": "Cách làm", "items": [
+     "Dùng lại vết của E1 trên tập dev, không tốn thêm GPU.",
+     "H1: tín hiệu có báo trước câu trả lời sai không? Tính AUROC mức câu trên vết suy luận trực tiếp. Độ dài vết là mốc so sánh.",
+     "H3: tín hiệu có báo trước lần mô hình tự tìm không? Tính AUROC mức đoạn trên vết Search-o1, chỉ xét các đoạn trước khi có đáp án.",
+     "Khoảng tin cậy 95% lấy bằng bootstrap theo câu hỏi."]},
+    {"type": "params", "title": "Tham số", "rows": [
+     ["Dữ liệu", "Tập dev: 49 câu GPQA, 80 câu hỏi đáp"],
+     ["Đặc trưng được so", "h_epi, HVR, h_ref, entropy, NLL, độ dài vết, hồi quy logistic"],
+     ["Mốc ngẫu nhiên", "AUROC = 0.5"],
+     ["Quy tắc chuyển hướng (đặt trước)", "Nếu AUROC tốt nhất không quá 0.55 cho cả hai nhãn, chuyển sang hướng Search-o1-Lite"]]},
+    {"type": "list", "style": "why", "title": "Vì sao chúng em làm như vậy", "items": [
+     "E4 tốn nhiều giờ GPU. Kiểm tra tín hiệu trên vết đã có trước giúp chúng em biết có nên chạy E4 hay không.",
+     "Quy tắc chuyển hướng được đặt trước, nên kết quả E2 quyết định hướng đi theo luật đã định, không theo cảm nhận.",
+     "Độ dài vết là mốc so sánh: tín hiệu do dự chỉ thêm giá trị khi vượt được mốc đơn giản này."]},
+    {"type": "list", "style": "exp", "title": "Điều chúng em thấy", "items": [
+     "Trên GPQA chỉ có 8 đoạn đứng ngay trước một truy vấn tự phát, nên khoảng tin cậy của AUROC còn rộng, từ 0.60 đến 0.91.",
+     "Riêng độ dài vết đã dự báo câu sai với AUROC 0.69, nên phần đóng góp thêm của từ do dự không lớn."]},
+    {"type": "repro", "exp": "e2", "title": "Tái hiện kết quả E2", "button": "Tái hiện E2", "desc": "Tính AUROC cho từng đặc trưng, kèm bộ cổng hồi quy logistic."}
+   ]
+  },
+  {
+   "id": "e3",
+   "nav": "E3 · Can thiệp rẽ nhánh",
+   "title": "E3 · Thí nghiệm can thiệp rẽ nhánh",
+   "lead": "Nhãn tự giám sát chỉ cho biết mô hình muốn tìm ở đâu. E3 kiểm tra việc tìm ở chỗ do dự có thật sự giúp trả lời đúng hơn không.",
+   "ref": "Báo cáo: Mục 5.3.1, 5.4.3",
+   "blocks": [
+    {"type": "steps", "title": "Cách làm", "items": [
+     "Từ mỗi vết Search-o1 trên tập dev, chọn hai ranh giới đoạn hợp lệ: nằm trong 70% đầu của đầu ra, trước </think>, không đứng ngay trước một truy vấn tự phát.",
+     "Ranh giới cao là nơi h_epi lớn nhất. Ranh giới thấp được chọn ngẫu nhiên có seed trong các đoạn có điểm dưới trung vị.",
+     "Từ mỗi ranh giới sinh hai nhánh. Nhánh cont chạy tiếp như Search-o1. Nhánh force chèn câu gợi ý cùng thẻ truy vấn rồi chạy tiếp.",
+     "Hiệu ứng tương tác: Δ = (force − cont) ở ranh giới cao trừ (force − cont) ở ranh giới thấp. Δ > 0 nghĩa là ép tìm ở chỗ do dự có lợi hơn."]},
+    {"type": "params", "title": "Tham số", "rows": [
+     ["Số câu", "16 câu GPQA dev, chọn cố định theo giá trị băm của mã câu"],
+     ["Số nhánh", "4 nhánh mỗi câu, mỗi nhánh một mẫu"],
+     ["Khoảng tin cậy", "Bootstrap theo câu hỏi"],
+     ["Giá trị p", "Kiểm định hoán vị đổi dấu"]]},
+    {"type": "list", "style": "why", "title": "Vì sao chúng em làm như vậy", "items": [
+     "Muốn biết tìm ở chỗ do dự có ích không thì phải can thiệp trực tiếp, chỉ quan sát là chưa đủ.",
+     "Cùng một thao tác ép tìm được áp ở cả hai loại ranh giới, nên số lần tìm được kiểm soát.",
+     "Hai nhánh xuất phát từ cùng một tiền tố. Ngoài thao tác ép tìm, chúng chỉ khác nhau do lấy mẫu ngẫu nhiên.",
+     "16 câu được chọn theo giá trị băm, không lấy 16 câu đầu của tệp vết. Tệp vết ghi theo thứ tự chạy xong nên thiên về các câu chạy nhanh."]},
+    {"type": "list", "style": "exp", "title": "Điều chúng em gặp khi chạy", "items": [
+     "Do hạn nộp cùng hạn mức GPU, E3 chỉ chạy được 16 câu, mỗi nhánh một mẫu. Vì vậy E3 chỉ mang tính thăm dò.",
+     "Ép tìm ở ranh giới thấp cũng có ước lượng dương, nên chưa thể kết luận tìm thêm ở vị trí tùy ý là vô ích."]},
+    {"type": "repro", "exp": "e3", "title": "Tái hiện kết quả E3", "button": "Tái hiện E3", "desc": "Đọc kết quả của 64 nhánh rẽ, tính độ đúng từng ô và Δ."}
+   ]
+  },
+  {
+   "id": "e4",
+   "nav": "E4 · Thử nghiệm trực tuyến",
+   "title": "E4 · Thử nghiệm trực tuyến",
+   "lead": "Chạy HedgeGate thật trên tập kiểm tra GPQA, so với Search-o1 và một bộ kích hoạt ngẫu nhiên có cùng số lần kích hoạt kỳ vọng.",
+   "ref": "Báo cáo: Mục 5.3.1, 5.4.4",
+   "blocks": [
+    {"type": "steps", "title": "Cách làm", "items": [
+     "Search-o1: dùng lại lượt chạy của E1.",
+     "HedgeGate: điểm h_epi với τ = 36.36, kèm bộ lọc truy vấn gần trùng.",
+     "Đối chứng ngẫu nhiên: kích hoạt ở mỗi ranh giới với xác suất p = 0.0232, cùng điều kiện, cùng bộ lọc.",
+     "So ghép cặp trên các câu mọi nhánh đều có: bootstrap, McNemar chính xác, Holm trên 2 phép so sánh xác nhận."]},
+    {"type": "params", "title": "Tham số", "rows": [
+     ["Dữ liệu", "50 câu đầu tập kiểm tra GPQA"],
+     ["HedgeGate", "τ = 36.36, W = 2, C = 600 token, M = 3, sinh theo khối 768 token"],
+     ["Tiêu chí không kém hơn (đặt trước)", "Cận dưới KTC 95% của hiệu so với Search-o1 lớn hơn −5 điểm"],
+     ["Chi phí được đo", "Số lần tìm, lời gọi mô hình, token, thời gian, token trên mỗi câu đúng (TPC)"]]},
+    {"type": "list", "style": "why", "title": "Vì sao chúng em làm như vậy", "items": [
+     "Đối chứng ngẫu nhiên tìm với cùng số lần kỳ vọng. Nếu HedgeGate hơn đối chứng, phần hơn đến từ thời điểm tìm chứ không phải từ việc tìm nhiều hơn.",
+     "Với 50 câu, nửa độ rộng KTC 95% vào khoảng 12.4 điểm, nên phép thử không kém hơn có lực kiểm định thấp.",
+     "Thiết kế ban đầu có 4 phép so sánh xác nhận. Phần hỏi đáp không chạy nên Holm chỉ tính trên 2 phép."]},
+    {"type": "list", "style": "exp", "title": "Điều chúng em gặp khi chạy", "items": [
+     "Khi chạy thật, HedgeGate chỉ kích hoạt 0.74 lần mỗi câu, ít hơn mức khoảng 1 lần trong mô phỏng. Một giải thích khả dĩ: vết lúc chạy có thêm gợi ý cùng kết quả tìm kiếm, nên khác vết dùng để hiệu chỉnh.",
+     "HedgeGate tốn hơn Search-o1: số lời gọi mô hình tăng từ 1.4 lên 8.2 mỗi câu, thời gian trung vị tăng khoảng 2.1 lần.",
+     "Ba đối chứng mô tả, phần hỏi đáp, nhánh AIME24, AMC23 chưa chạy được do hạn nộp cùng hạn mức GPU."]},
+    {"type": "repro", "exp": "e4", "title": "Tái hiện kết quả E4", "button": "Tái hiện E4", "desc": "Đọc bản ghi của 3 nhánh, tính độ chính xác, chi phí và các phép so sánh."},
+    {"type": "timeline", "title": "Điểm do dự theo đoạn trên một câu GPQA bốc ngẫu nhiên"}
+   ]
+  },
+  {
+   "id": "chay-thu",
+   "nav": "Chạy thử",
+   "title": "Chạy thử bộ điều phối",
+   "lead": "Chạy toàn bộ vòng lặp Search-o1 hoặc HedgeGate trên một câu hỏi, ngay trên máy này.",
+   "ref": "Báo cáo: Mục 4.4.2, 5.2.4",
+   "blocks": [
+    {"type": "note", "title": "Mô hình giả lập", "text": "Máy cá nhân không có GPU nên mặc định dùng mô hình giả lập viết theo kịch bản cố định. Đáp án của nó vì thế không có ý nghĩa. Mọi bước còn lại chạy thật: gửi truy vấn tới Wikipedia, tải trang, cắt đoạn ngữ cảnh, tinh lọc, chèn kết quả, chấm điểm. Nếu có máy chủ vLLM (ví dụ trên Kaggle), chọn \"Máy chủ vLLM\" để chạy với mô hình thật."},
+    {"type": "note", "title": "Câu kiểm tra ngẫu nhiên", "text": "Nút \"Câu kiểm tra ngẫu nhiên\" lấy một câu bất kỳ trong 108 câu kiểm tra hỏi đáp, kèm câu trả lời thật của Qwen3-14B trên Kaggle để đối chiếu. Với mô hình giả lập, văn bản của mô hình không phụ thuộc câu hỏi. Câu hỏi chỉ thật sự có ý nghĩa khi chạy với máy chủ vLLM."},
+    {"type": "live", "title": "Chạy một câu hỏi"}
+   ]
+  }
+ ]
+}

@@ -34,7 +34,7 @@ Gọi $\mathcal{R}_t$ là token thứ $t$ và $\mathcal{R}_{<t}$ là các token 
 trong đó $T_r$ là độ dài chuỗi suy luận, $T_a$ là độ dài câu trả lời, $a_t$ là token thứ $t$ của câu trả lời, còn $\mathcal{D}_{\leq t}$ là tập tài liệu đã được truy xuất tính tới token $t$ của chuỗi suy luận.
 
 Điểm khác biệt của công thức \eqref{eq:overall} so với RAG tiêu chuẩn (công thức \eqref{eq:rag}) là tập tài liệu không cố định trước khi suy luận bắt đầu mà phụ thuộc vào vị trí $t$: tài liệu có thể được bổ sung động bất cứ khi nào mô hình phát hiện nhu cầu tri thức mới.
-Cách hình thức hóa này là cơ sở cho cơ chế RAG tác tử, trong đó chính mô hình quyết định khi nào truy xuất và tạo truy vấn dựa trên trạng thái suy luận hiện tại.
+Cách hình thức hóa này là cơ sở cho cơ chế Agentic RAG, trong đó chính mô hình quyết định khi nào truy xuất và tạo truy vấn dựa trên trạng thái suy luận hiện tại.
 
 \subsection{Mục tiêu thiết kế}
 Từ phát biểu trên, mục tiêu của Search-o1 không đơn thuần là tăng lượng tài liệu cung cấp cho mô hình mà là tích hợp tri thức bên ngoài một cách có chọn lọc vào đúng thời điểm trong chuỗi suy luận.
@@ -43,13 +43,13 @@ Hệ thống cần đồng thời bảo đảm ba yêu cầu: (i) cung cấp tri
 \section{So sánh ba phương thức suy luận}
 \label{section:3.2}
 
-Khung Search-o1 được xây dựng từng bước thông qua so sánh ba phương thức: suy luận trực tiếp (Vanilla Reasoning), suy luận với RAG tác tử và khung Search-o1 hoàn chỉnh.
+Khung Search-o1 được xây dựng từng bước thông qua so sánh ba phương thức: suy luận trực tiếp (Vanilla Reasoning), suy luận với Agentic RAG và khung Search-o1 hoàn chỉnh.
 Hình \ref{fig:compare} minh họa ba phương thức trên cùng một bài toán hóa học yêu cầu xác định số nguyên tử carbon trong sản phẩm cuối của chuỗi ba phản ứng.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Hinhve/fig2_compare.png}
-    \caption{So sánh ba phương thức suy luận: (a) suy luận trực tiếp không truy xuất, (b) suy luận với RAG tác tử, (c) khung Search-o1 với mô-đun Reason-in-Documents (nguồn: \cite{li2025searcho1}).}
+    \caption{So sánh ba phương thức suy luận: (a) suy luận trực tiếp không truy xuất, (b) suy luận với Agentic RAG, (c) khung Search-o1 với module Reason-in-Documents (nguồn: \cite{li2025searcho1}).}
     \label{fig:compare}
 \end{figure}
 
@@ -58,26 +58,26 @@ Hình \ref{fig:compare} minh họa ba phương thức trên cùng một bài to�
 Khi gặp khoảng trống tri thức, cụ thể là cấu trúc của trans-cinnamaldehyde, mô hình đưa ra giả định ``Perhaps the structure of trans-Cinnamaldehyde is C$_6$H$_5$CH=CH-CO-CH$_3$''. Giả định này sai, nhưng mô hình vẫn tiếp tục suy luận dựa trên nó, dẫn tới đáp án sai là 10 nguyên tử carbon.
 Phương thức này có ưu điểm là đơn giản và không phát sinh chi phí truy xuất, nhưng không có cơ chế xác minh hay bổ sung tri thức, nên độ chính xác phụ thuộc hoàn toàn vào tri thức tham số.
 
-\subsection{Suy luận với RAG tác tử}
-Để khắc phục hạn chế trên, Search-o1 trước tiên xây dựng cơ chế RAG tác tử (Hình \ref{fig:compare}b).
+\subsection{Suy luận với Agentic RAG}
+Để khắc phục hạn chế trên, Search-o1 trước tiên xây dựng cơ chế Agentic RAG (Hình \ref{fig:compare}b).
 Khi xuất hiện sự không chắc chắn, mô hình sinh truy vấn có mục tiêu (ví dụ ``structure of trans-Cinnamaldehyde'') và nhận lại tài liệu từ công cụ tìm kiếm.
 Việc tìm kiếm có thể được kích hoạt nhiều lần trong một phiên suy luận.
 Tuy nhiên, tài liệu trả về thường dài và dư thừa; khi chèn trực tiếp vào chuỗi suy luận, chúng làm gián đoạn mạch suy luận.
 Trong ví dụ, mô hình vẫn đưa ra đáp án sai là 14 nguyên tử carbon.
 
 \subsection{Khung Search-o1}
-Search-o1 (Hình \ref{fig:compare}c) mở rộng RAG tác tử bằng mô-đun Reason-in-Documents.
-Thay vì chèn trực tiếp tài liệu, mô-đun này phân tích tài liệu dựa trên truy vấn hiện tại và các bước suy luận trước đó, rồi sinh ra một đoạn tri thức cô đọng (``Trans-Cinnamaldehyde has the structure C$_6$H$_5$CH=CHCHO'') để chèn vào chuỗi suy luận.
+Search-o1 (Hình \ref{fig:compare}c) mở rộng Agentic RAG bằng module Reason-in-Documents.
+Thay vì chèn trực tiếp tài liệu, module này phân tích tài liệu dựa trên truy vấn hiện tại và các bước suy luận trước đó, rồi sinh ra một đoạn tri thức cô đọng (``Trans-Cinnamaldehyde has the structure C$_6$H$_5$CH=CHCHO'') để chèn vào chuỗi suy luận.
 Nhờ thông tin chính xác và súc tích, mô hình tiếp tục suy luận mạch lạc và đi đến đáp án đúng là 11 nguyên tử carbon.
 Quy trình tổng quát của Search-o1 gồm các bước: nhận câu hỏi, LRM bắt đầu suy luận, phát hiện khoảng trống tri thức, sinh truy vấn, truy xuất tài liệu, Reason-in-Documents tinh lọc tài liệu, chèn tri thức đã tinh lọc vào chuỗi suy luận, tiếp tục suy luận và lặp lại khi cần, cuối cùng sinh đáp án.
 
-\section{Cơ chế RAG tác tử}
+\section{Cơ chế Agentic RAG}
 \label{section:3.3}
 
-Cơ chế RAG tác tử cho phép mô hình suy luận tự quyết định khi nào cần truy xuất tri thức bên ngoài: ở mỗi thời điểm, mô hình có thể chọn tiếp tục sinh bước suy luận hoặc khởi động một bước truy xuất.
+Cơ chế Agentic RAG cho phép mô hình suy luận tự quyết định khi nào cần truy xuất tri thức bên ngoài: ở mỗi thời điểm, mô hình có thể chọn tiếp tục sinh bước suy luận hoặc khởi động một bước truy xuất.
 
 \subsection{Sinh truy vấn tìm kiếm}
-Trong quá trình sinh chuỗi suy luận $\mathcal{R}$, mô hình có thể sinh xen kẽ các truy vấn $q_{\text{search}}^{(i)}$ được bao bởi hai ký hiệu \texttt{<|begin\_search\_query|>} và \texttt{<|end\_search\_query|>}, với $i$ là chỉ số của lần tìm kiếm thứ $i$.
+Trong quá trình sinh chuỗi suy luận $\mathcal{R}$, mô hình có thể sinh xen kẽ các truy vấn $q_{\text{search}}^{(i)}$ được bao bởi thẻ mở truy vấn (\texttt{<|begin\_search\_query|>}) và thẻ đóng truy vấn (\texttt{<|end\_search\_query|>}), với $i$ là chỉ số của lần tìm kiếm thứ $i$.
 Mỗi truy vấn được sinh dựa trên trạng thái hiện tại của quá trình suy luận và các tri thức đã truy xuất trước đó:
 \begin{equation}
     P\big(q_{\text{search}}^{(i)} \mid I, q, \mathcal{R}^{(<i)}\big)
@@ -88,13 +88,13 @@ trong đó $T_q^{(i)}$ là độ dài truy vấn thứ $i$, $q_{\text{search},t}
 Công thức \eqref{eq:query} cho thấy truy vấn không được tạo một lần từ câu hỏi gốc mà phụ thuộc vào ngữ cảnh suy luận tích lũy, nhờ đó có thể nhắm đúng vào khoảng trống tri thức ở bước hiện tại.
 
 \subsection{Truy xuất và chèn kết quả}
-Khi phát hiện ký hiệu \texttt{<|end\_search\_query|>} trong chuỗi sinh, hệ thống tạm dừng suy luận, trích xuất truy vấn và gọi hàm tìm kiếm để lấy tập tài liệu liên quan:
+Khi phát hiện thẻ đóng truy vấn (\texttt{<|end\_search\_query|>}) trong chuỗi sinh, hệ thống tạm dừng suy luận, trích xuất truy vấn và gọi hàm tìm kiếm để lấy tập tài liệu liên quan:
 \begin{equation}
     \mathcal{D}^{(i)} = \mathrm{Search}\big(q_{\text{search}}^{(i)}\big) = \big\{d^{(i)}_1, d^{(i)}_2, \ldots, d^{(i)}_{k_i}\big\},
     \label{eq:search_basic}
 \end{equation}
 trong đó $\mathcal{D}^{(i)}$ là tập top-$k_i$ tài liệu trả về cho truy vấn thứ $i$.
-Trong phiên bản RAG tác tử thuần, các tài liệu này được chèn vào chuỗi suy luận ngay sau truy vấn $q_{\text{search}}^{(i)}$, giữa hai ký hiệu \texttt{<|begin\_search\_result|>} và \texttt{<|end\_search\_result|>}, rồi mô hình tiếp tục suy luận.
+Trong phiên bản Agentic RAG thuần, các tài liệu này được chèn vào chuỗi suy luận ngay sau truy vấn $q_{\text{search}}^{(i)}$, giữa thẻ mở kết quả tìm kiếm (\texttt{<|begin\_search\_result|>}) và thẻ đóng kết quả tìm kiếm (\texttt{<|end\_search\_result|>}), rồi mô hình tiếp tục suy luận.
 Cơ chế này giúp mô hình bổ sung tri thức động và có thể lặp lại nhiều lần, nhưng như đã phân tích ở Mục \ref{section:3.2}, việc chèn nguyên văn tài liệu dài là nguồn gây nhiễu.
 
 \section{Tinh lọc tri thức với Reason-in-Documents}
@@ -105,8 +105,8 @@ Các tác giả của Search-o1 chỉ ra hai thách thức khi chèn trực ti�
 Thách thức thứ nhất là thông tin dư thừa trong tài liệu: trang Web thường dài, chứa quảng cáo, điều hướng và nhiều nội dung ngoài phạm vi truy vấn, có thể làm gián đoạn mạch suy luận và đưa nhiễu vào ngữ cảnh (xem các kết quả về nhiễu và ngữ cảnh dài ở Mục~\ref{section:2.4}).
 Thách thức thứ hai là năng lực hiểu tài liệu dài hạn chế của LRM, như đã nêu ở Mục~\ref{section:2.2}.
 Vì vậy, vấn đề không chỉ nằm ở việc tìm kiếm thông tin mà còn ở việc xác định và tinh lọc những thông tin hữu ích trước khi đưa trở lại chuỗi suy luận.
-Mô-đun Reason-in-Documents được thiết kế cho hai thách thức này.
-Mô-đun hoạt động như một quá trình sinh riêng biệt, tách khỏi chuỗi suy luận chính, sử dụng chính mô hình suy luận gốc với một chỉ dẫn riêng $I_{\text{docs}}$.
+Module Reason-in-Documents được thiết kế cho hai thách thức này.
+Module hoạt động như một quá trình sinh riêng biệt, tách khỏi chuỗi suy luận chính, sử dụng chính mô hình suy luận gốc với một chỉ dẫn riêng $I_{\text{docs}}$.
 Chỉ dẫn này yêu cầu mô hình phân tích các trang Web dựa trên các bước suy luận trước, truy vấn hiện tại và nội dung trang, nhằm trích xuất thông tin chính xác, liên quan và trực tiếp giúp tiến triển quá trình suy luận cho câu hỏi gốc.
 
 \subsection{Quá trình tinh lọc hai giai đoạn}
@@ -161,22 +161,22 @@ Thứ ba, việc tách riêng quá trình đọc tài liệu khỏi chuỗi suy 
 
 Với mỗi câu hỏi, chuỗi suy luận được khởi tạo bằng cách ghép chỉ dẫn nhiệm vụ $I$ với câu hỏi $q$.
 Khi mô hình suy luận $\mathcal{M}$ sinh chuỗi $\mathcal{R}$, nó có thể tạo các truy vấn tìm kiếm được bao bởi các ký hiệu đặc biệt.
-Khi phát hiện \texttt{<|end\_search\_query|>}, truy vấn $q_{\text{search}}$ được trích xuất và hàm Search được gọi để lấy tài liệu $\mathcal{D}$.
-Các tài liệu này, cùng chỉ dẫn $I_{\text{docs}}$ và chuỗi suy luận hiện tại, được đưa vào mô-đun Reason-in-Documents để sinh tri thức tinh lọc $r_{\text{final}}$.
+Khi phát hiện thẻ đóng truy vấn (\texttt{<|end\_search\_query|>}), truy vấn $q_{\text{search}}$ được trích xuất và hàm Search được gọi để lấy tài liệu $\mathcal{D}$.
+Các tài liệu này, cùng chỉ dẫn $I_{\text{docs}}$ và chuỗi suy luận hiện tại, được đưa vào module Reason-in-Documents để sinh tri thức tinh lọc $r_{\text{final}}$.
 Tri thức này được chèn vào chuỗi $\mathcal{R}$ giữa các ký hiệu kết quả tìm kiếm. Quá trình lặp lại cho tới khi mô hình sinh token kết thúc (EOS) kèm đáp án cuối cùng $a$.
 
-\subsection{Cơ chế suy luận theo lô}
+\subsection{Cơ chế suy luận theo batch}
 
-Để xử lý hiệu quả nhiều câu hỏi đồng thời, Search-o1 sử dụng cơ chế suy luận theo lô tối ưu cho cả việc sinh token lẫn tinh lọc tri thức.
-Ban đầu, tập các chuỗi chưa hoàn thành $\mathcal{S}$ được tạo bằng cách ghép $I$ với mỗi câu hỏi $q$ trong lô $\mathcal{Q}$.
+Để xử lý hiệu quả nhiều câu hỏi đồng thời, Search-o1 sử dụng cơ chế suy luận theo batch tối ưu cho cả việc sinh token lẫn tinh lọc tri thức.
+Ban đầu, tập các chuỗi chưa hoàn thành $\mathcal{S}$ được tạo bằng cách ghép $I$ với mỗi câu hỏi $q$ trong batch $\mathcal{Q}$.
 Mô hình $\mathcal{M}$ sinh token song song cho mọi chuỗi trong $\mathcal{S}$ cho tới khi mỗi chuỗi hoặc kết thúc hoặc cần truy xuất.
-Các truy vấn được trích xuất và xử lý theo lô qua hàm Search, sau đó các tài liệu được tinh lọc đồng thời bởi Reason-in-Documents.
+Các truy vấn được trích xuất và xử lý theo batch qua hàm Search, sau đó các tài liệu được tinh lọc đồng thời bởi Reason-in-Documents.
 Tri thức tinh lọc được chèn trở lại vào các chuỗi tương ứng.
 Chuỗi đã hoàn thành, hoặc đã vượt giới hạn số vòng hay ngân sách token, được chuyển vào tập $\mathcal{F}$, các chuỗi còn lại tiếp tục được xử lý.
 Thuật toán \ref{alg:searcho1} trình bày chi tiết quy trình này.
 
 \begin{algorithm}[!htbp]
-\caption[Quy trình suy luận theo lô của Search-o1]{Quy trình suy luận theo lô của Search-o1 (theo \cite{li2025searcho1})}
+\caption[Quy trình suy luận theo batch của Search-o1]{Quy trình suy luận theo batch của Search-o1 (theo \cite{li2025searcho1})}
 \label{alg:searcho1}
 \SetKwInOut{Input}{Đầu vào}
 \SetKwInOut{Output}{Đầu ra}
@@ -185,10 +185,10 @@ Thuật toán \ref{alg:searcho1} trình bày chi tiết quy trình này.
 $\mathcal{S} \leftarrow \{ I \oplus q \mid q \in \mathcal{Q} \}$\;
 $\mathcal{F} \leftarrow \emptyset$\;
 \While{$\mathcal{S} \neq \emptyset$}{
-    $\mathcal{T} \leftarrow \mathcal{M}(\mathcal{S})$ \tcp*{Sinh tới EOS hoặc \texttt{<|end\_search\_query|>}}
+    $\mathcal{T} \leftarrow \mathcal{M}(\mathcal{S})$ \tcp*{Sinh tới EOS hoặc thẻ đóng truy vấn (\texttt{<|end\_search\_query|>})}
     $\mathcal{S}_r \leftarrow \emptyset$\;
     \ForEach{$\mathrm{Seq} \in \mathcal{T}$}{
-        \uIf{$\mathrm{Seq}$ kết thúc bằng \texttt{<|end\_search\_query|>}}{
+        \uIf{$\mathrm{Seq}$ kết thúc bằng thẻ đóng truy vấn (\texttt{<|end\_search\_query|>})}{
             $q_{\text{search}} \leftarrow \mathrm{Extract}(\mathrm{Seq})$ \tcp*{Trích xuất truy vấn}
             $\mathcal{D} \leftarrow \mathrm{Search}(q_{\text{search}})$ \tcp*{Truy xuất}
             $I_{\mathcal{D}} \leftarrow I_{\text{docs}} \oplus \mathrm{Seq} \oplus q_{\text{search}} \oplus \mathcal{D}$\;
@@ -200,19 +200,19 @@ $\mathcal{F} \leftarrow \emptyset$\;
     }
     \If{$\mathcal{S}_r \neq \emptyset$}{
         $\mathcal{I}_r \leftarrow \{ I_{\mathcal{D}} \mid (I_{\mathcal{D}}, \mathrm{Seq}) \in \mathcal{S}_r \}$\;
-        $\mathcal{T}_r \leftarrow \mathcal{M}(\mathcal{I}_r)$ \tcp*{Reason-in-Documents theo lô}
+        $\mathcal{T}_r \leftarrow \mathcal{M}(\mathcal{I}_r)$ \tcp*{Reason-in-Documents theo batch}
         \ForEach{$r \in \mathcal{T}_r$ ứng với $\mathrm{Seq}$}{
             $r_{\text{final}} \leftarrow \mathrm{Extract}(r)$\;
             $\mathrm{Seq} \leftarrow \mathrm{Seq} \oplus \texttt{<|begin\_search\_result|>} \oplus r_{\text{final}} \oplus \texttt{<|end\_search\_result|>}$\;
         }
     }
-    Chuyển các chuỗi trong $\mathcal{S}$ đã vượt \texttt{MAX\_TURN} vòng hoặc hết ngân sách token sang $\mathcal{F}$\;
+    Chuyển các chuỗi trong $\mathcal{S}$ đã vượt số lượt tối đa (\texttt{MAX\_TURN}) hoặc hết ngân sách token sang $\mathcal{F}$\;
 }
 \Return{$\mathcal{F}$}
 \end{algorithm}
 
-Việc xử lý theo lô tận dụng tốt các thư viện phục vụ suy luận như vLLM, vốn tối ưu thông lượng khi sinh song song nhiều chuỗi.
-Bởi vì các chuỗi khác nhau cần truy xuất ở những thời điểm khác nhau, thuật toán gom tất cả các chuỗi đang chờ truy xuất trong cùng một vòng lặp để gọi tìm kiếm và Reason-in-Documents một lần, thay vì xử lý tuần tự từng chuỗi.
+Việc xử lý theo batch tận dụng tốt các thư viện phục vụ suy luận như vLLM, vốn tối ưu thông lượng khi sinh song song nhiều chuỗi.
+Bởi vì các chuỗi khác nhau cần truy xuất ở những thời điểm khác nhau, Thuật toán~\ref{alg:searcho1} gom tất cả các chuỗi đang chờ truy xuất trong cùng một vòng lặp để gọi tìm kiếm và Reason-in-Documents một lần, thay vì xử lý tuần tự từng chuỗi.
 
 \subsection{Thiết kế chỉ dẫn}
 \label{section:3.6}
@@ -221,11 +221,11 @@ Search-o1 không huấn luyện thêm mô hình mà điều khiển hành vi c�
 Phương pháp gốc sử dụng bốn loại chỉ dẫn chính \cite{li2025searcho1}, tất cả đều được đưa vào dưới dạng lời nhắc của người dùng (user prompt) thay vì lời nhắc hệ thống.
 Toàn văn các chỉ dẫn dùng trong thực nghiệm của đề tài có ở Phụ lục~\ref{appendix:Prompts}.
 
-Chỉ dẫn cho chuỗi suy luận chính của Search-o1 thông báo cho mô hình rằng nó có công cụ tìm kiếm, mô tả cú pháp viết truy vấn giữa \texttt{<|begin\_search\_query|>} và \texttt{<|end\_search\_query|>}, định dạng kết quả trả về, số lần tìm kiếm tối đa (\texttt{MAX\_SEARCH\_LIMIT}) và một ví dụ minh họa.
+Chỉ dẫn cho chuỗi suy luận chính của Search-o1 thông báo cho mô hình rằng nó có công cụ tìm kiếm, mô tả cú pháp viết truy vấn giữa thẻ mở truy vấn (\texttt{<|begin\_search\_query|>}) và thẻ đóng truy vấn (\texttt{<|end\_search\_query|>}), định dạng kết quả trả về, số lần tìm kiếm tối đa (\texttt{MAX\_SEARCH\_LIMIT}) và một ví dụ minh họa.
 Chỉ dẫn cho Reason-in-Documents yêu cầu mô hình đọc kỹ từng trang Web, xác định thông tin thực sự liên quan tới truy vấn hiện tại và có ích cho quá trình suy luận, rồi trình bày kết quả sau cụm ``Final Information''.
 Đầu vào của chỉ dẫn này gồm các bước suy luận trước đó, truy vấn hiện tại và nội dung trang Web.
-Chỉ dẫn cho đường cơ sở RAgent (RAG tác tử trong thực nghiệm gốc, theo kiểu ReAct \cite{yao2023react}, đọc đoạn trích rồi chọn trang để tải) ngoài cú pháp tìm kiếm còn cho phép mô hình yêu cầu lấy nội dung đầy đủ của một số URL thông qua cặp ký hiệu \texttt{<|begin\_url|>} và \texttt{<|end\_url|>}.
-Cuối cùng, chỉ dẫn theo từng loại nhiệm vụ quy định định dạng đáp án: với hỏi đáp miền mở và toán học, đáp án đặt trong \texttt{\textbackslash boxed\{\}}; với câu hỏi trắc nghiệm, đáp án là một chữ cái A, B, C hoặc D trong \texttt{\textbackslash boxed\{\}}; với bài toán lập trình, đáp án là một khối mã Python.
+Chỉ dẫn cho đường cơ sở RAgent (Agentic RAG trong thực nghiệm gốc, theo kiểu ReAct \cite{yao2023react}, đọc đoạn trích rồi chọn trang để tải) ngoài cú pháp tìm kiếm còn cho phép mô hình yêu cầu lấy nội dung đầy đủ của một số URL thông qua thẻ mở URL (\texttt{<|begin\_url|>}) và thẻ đóng URL (\texttt{<|end\_url|>}).
+Cuối cùng, chỉ dẫn theo từng loại nhiệm vụ quy định định dạng đáp án: với hỏi đáp miền mở và toán học, đáp án đặt trong lệnh đóng khung đáp án (\texttt{\textbackslash boxed\{\}}); với câu hỏi trắc nghiệm, đáp án là một chữ cái A, B, C hoặc D trong lệnh này; với bài toán lập trình, đáp án là một khối mã Python.
 Đối với các mô hình không được huấn luyện suy luận kiểu o1 như Qwen2.5-32B-Instruct, câu ``You should think step by step to solve it.'' được thêm vào trước câu hỏi để kích hoạt CoT.
 
 \section{Các chi tiết cài đặt}
@@ -235,31 +235,31 @@ Các chi tiết trong mục này được tổng hợp từ mã nguồn công kh
 
 \subsection{Điều khiển quá trình sinh}
 Mô hình được phục vụ bằng thư viện vLLM.
-Quá trình sinh của chuỗi suy luận chính được cấu hình với chuỗi dừng (stop sequence) là \texttt{<|end\_search\_query|>} và token EOS, nhờ đó vLLM tự dừng ngay khi mô hình viết xong một truy vấn.
-Toàn bộ vòng lặp sinh--truy xuất bị giới hạn bởi số lượt tối đa \texttt{MAX\_TURN} (giới hạn 15 vòng với các bộ hỏi đáp nhiều bước) để tránh vòng lặp vô hạn.
+Quá trình sinh của chuỗi suy luận chính được cấu hình với chuỗi dừng (stop sequence) là thẻ đóng truy vấn (\texttt{<|end\_search\_query|>}) và token EOS, nhờ đó vLLM tự dừng ngay khi mô hình viết xong một truy vấn.
+Toàn bộ vòng lặp sinh--truy xuất bị giới hạn bởi số lượt tối đa (\texttt{MAX\_TURN}) (giới hạn 15 vòng với các bộ hỏi đáp nhiều bước) để tránh vòng lặp vô hạn.
 Nhóm tác giả nêu độ dài sinh tối đa là 32\,768 token; tuy nhiên trong mã nguồn, với QwQ-32B-Preview giá trị này chỉ được dùng cho AIME, AMC và LiveCodeBench, còn các bộ dữ liệu khác dùng 20\,480 token. Các mô hình không phải QwQ dùng 8\,192 token.
 Đây là một chi tiết cần lưu ý khi tái lập kết quả.
 
 \subsection{Giới hạn và bộ nhớ đệm tìm kiếm}
-Số lần tìm kiếm của mỗi câu hỏi bị giới hạn bởi \texttt{MAX\_SEARCH\_LIMIT}, mặc định là 5 và được nâng lên 10 cho các bộ hỏi đáp nhiều bước (HotpotQA, 2WikiMultihopQA, MuSiQue, Bamboogle).
+Số lần tìm kiếm của mỗi câu hỏi bị giới hạn bởi số lần tìm kiếm tối đa (\texttt{MAX\_SEARCH\_LIMIT}), mặc định là 5 và được nâng lên 10 cho các bộ hỏi đáp nhiều bước (HotpotQA, 2WikiMultihopQA, MuSiQue, Bamboogle).
 Khi vượt giới hạn, hệ thống chèn thông báo ``The maximum search limit is exceeded.
 You are not allowed to search.'' vào vị trí kết quả để buộc mô hình tự kết luận.
 Nếu mô hình lặp lại một truy vấn đã thực hiện, hệ thống trả về thông báo yêu cầu tham khảo kết quả trước đó.
 Kết quả tìm kiếm và nội dung trang Web được lưu vào bộ nhớ đệm theo truy vấn và URL để tránh gọi API lặp lại, giúp giảm chi phí và bảo đảm tính tái lập.
 
 \subsection{Tiền xử lý tài liệu}
-Với mỗi kết quả tìm kiếm, hệ thống lấy nội dung trang Web đầy đủ qua Jina Reader, sau đó không đưa toàn bộ trang vào mô-đun Reason-in-Documents mà trích xuất một vùng văn bản quanh đoạn trích do Bing trả về.
-Cụ thể, trang Web (giới hạn 50\,000 ký tự đầu) được tách câu; câu có độ trùng lặp từ với đoạn trích cao nhất theo điểm F1 (với ngưỡng tối thiểu 0.2) được chọn làm tâm. Một cửa sổ khoảng \texttt{max\_doc\_len} = 3\,000 ký tự về hai phía được giữ lại.
-Nếu không tìm được câu phù hợp, hệ thống lấy $2 \times$ \texttt{max\_doc\_len} ký tự đầu tiên của trang.
+Với mỗi kết quả tìm kiếm, hệ thống lấy nội dung trang Web đầy đủ qua Jina Reader, sau đó không đưa toàn bộ trang vào module Reason-in-Documents mà trích xuất một vùng văn bản quanh đoạn trích do Bing trả về.
+Cụ thể, trang Web (giới hạn 50\,000 ký tự đầu) được tách câu; câu có độ trùng lặp từ với đoạn trích cao nhất theo điểm F1 (với ngưỡng tối thiểu 0.2) được chọn làm tâm. Một cửa sổ khoảng 3\,000 ký tự về hai phía, bằng độ dài tài liệu tối đa (\texttt{max\_doc\_len}), được giữ lại.
+Nếu không tìm được câu phù hợp, hệ thống lấy phần đầu trang, dài gấp đôi độ dài tài liệu tối đa (\texttt{max\_doc\_len}).
 Bước tiền xử lý dựa trên quy tắc này đóng vai trò như một bộ lọc thô trước khi LRM thực hiện tinh lọc ngữ nghĩa, giúp giới hạn độ dài đầu vào của Reason-in-Documents.
 
 \subsection{Phân tích chi phí tính toán}
 Gọi $n_s$ là số lần tìm kiếm trung bình mỗi câu hỏi, $k$ là số tài liệu mỗi lần và $L_d$ là độ dài trung bình một tài liệu sau tiền xử lý.
 Khi sinh có bộ nhớ đệm khóa--giá trị (KV cache), chi phí chú ý (công thức \eqref{eq:attention}) cho mỗi token mới sinh tăng tuyến tính theo độ dài ngữ cảnh, nên tổng chi phí chú ý của một lượt sinh tăng theo bình phương độ dài chuỗi.
-Với RAG tác tử chèn trực tiếp, ngữ cảnh của chuỗi chính tăng thêm khoảng $n_s k L_d$ token. Mọi token suy luận sinh sau đó đều phải chú ý tới phần ngữ cảnh này.
+Với Agentic RAG chèn trực tiếp, ngữ cảnh của chuỗi chính tăng thêm khoảng $n_s k L_d$ token. Mọi token suy luận sinh sau đó đều phải chú ý tới phần ngữ cảnh này.
 Với Search-o1, ngữ cảnh chuỗi chính chỉ tăng thêm $\sum_i |r_{\text{final}}^{(i)}|$, thường nhỏ hơn $n_s k L_d$.
 Đổi lại, hệ thống phải thực hiện thêm $n_s$ lượt sinh Reason-in-Documents; lượt thứ $i$ có ngữ cảnh đầu vào khoảng $|\mathcal{R}^{(<i)}| + k L_d$ token và sinh thêm $|r_{\text{docs}}^{(i)}| + |r_{\text{final}}^{(i)}|$ token.
-Như vậy, Search-o1 giữ ngữ cảnh chuỗi chính ngắn hơn nhưng bổ sung $n_s$ lượt sinh phụ có thể chạy song song theo lô, với độ dài sinh bao gồm cả $r_{\text{docs}}^{(i)}$.
+Như vậy, Search-o1 giữ ngữ cảnh chuỗi chính ngắn hơn nhưng bổ sung $n_s$ lượt sinh phụ có thể chạy song song theo batch, với độ dài sinh bao gồm cả $r_{\text{docs}}^{(i)}$.
 Tổng chi phí có giảm hay không phụ thuộc vào độ dài $|r_{\text{docs}}^{(i)}|$ và cần được đo trực tiếp (Mục~\ref{sec:ch4-cost}).
 Công trình gốc không báo cáo định lượng về thời gian hay số token tiêu thụ.
 

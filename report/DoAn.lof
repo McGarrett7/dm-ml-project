@@ -2,11 +2,11 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Phân tích mức độ không chắc chắn trong quá trình suy luận của LRM trên tập GPQA diamond (nguồn: \blx@tocontentsinit {0}\cite {li2025searcho1}).}}{8}{figure.caption.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces So sánh ba phương thức suy luận: (a) suy luận trực tiếp không truy xuất, (b) suy luận với RAG tác tử, (c) khung Search-o1 với mô-đun Reason-in-Documents (nguồn: \blx@tocontentsinit {0}\cite {li2025searcho1}).}}{17}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces So sánh ba phương thức suy luận: (a) suy luận trực tiếp không truy xuất, (b) suy luận với Agentic RAG, (c) khung Search-o1 với module Reason-in-Documents (nguồn: \blx@tocontentsinit {0}\cite {li2025searcho1}).}}{17}{figure.caption.11}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Tần suất từ do dự trong đầu ra của Qwen3 trên GPQA}}{38}{figure.caption.19}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Vòng lặp HedgeGate cho một câu hỏi. Nút xanh là bước xử lý, nút cam là điểm quyết định. Nhánh ``mô hình tự viết truy vấn'' giữ nguyên như Search-o1; nhánh ``đủ 768 token'' là phần HedgeGate thêm vào. $q'$ là truy vấn mới, $\tilde q$ chạy trên các truy vấn đã tìm.}}{43}{figure.caption.22}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Vòng lặp HedgeGate cho một câu hỏi. Hình thoi màu cam là điểm quyết định, hình chữ nhật là bước xử lý, nút bo tròn là điểm bắt đầu và kết thúc. Nhánh ``mô hình tự viết truy vấn'' giữ nguyên như Search-o1; nhánh ``đủ 768 token'' là phần HedgeGate thêm vào. Truy vấn mới $q'$ được coi là gần trùng khi $\max _{\tilde q}\cos (q',\tilde q)\geq 0.8$, với $\tilde q$ chạy trên các truy vấn đã tìm.}}{43}{figure.caption.22}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

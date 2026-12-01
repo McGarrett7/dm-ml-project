@@ -1,18 +1,19 @@
-"""Chương trình demo Search-o1 và HedgeGate (nhóm Tùng – Ngân – Nhung, môn Học máy và Khai phá dữ liệu).
+"""Chương trình demo tái hiện thí nghiệm Search-o1 và HedgeGate (môn Học máy và Khai phá dữ liệu).
 
 Chạy:  python demo/app.py            (mở trình duyệt tại http://127.0.0.1:8765)
        python demo/app.py --port 9000 --no-browser
 
 Chỉ dùng thư viện chuẩn của Python cùng mã nguồn của nhóm (Code/search_01_develop). Không cần GPU.
+Nút "Tái hiện" cần thêm các thư viện phân tích của mã nguồn (pandas, numpy, scipy, scikit-learn).
 API:
-  GET  /api/info                trạng thái (có mã nguồn, có khóa liên hệ Wikipedia hay không)
-  GET  /api/traces              vết suy luận thật để phát lại (tab 1)
-  GET  /api/signal/presets      đoạn văn mẫu cho tab 2
-  POST /api/signal              {"text", "tau", "window", "cooldown"} -> phân tích tín hiệu do dự (tab 2)
-  GET  /api/timeline            điểm do dự theo đoạn của HedgeGate trên GPQA, chỉ số liệu (tab 3)
-  GET  /api/search?q=...        tìm Wikipedia trực tiếp (tab 4)
-  GET  /api/run?...             chạy bộ điều phối, trả log theo thời gian thực (Server-Sent Events) (tab 4)
-  GET  /api/results             số liệu tổng hợp (tab 5)
+  GET  /api/info                trạng thái (có mã nguồn hay không)
+  GET  /api/steps               nội dung các bước của demo (data/steps.json)
+  GET  /api/repro?exp=e1        tái hiện số liệu một thí nghiệm từ bản ghi Kaggle, log theo thời gian thực (SSE)
+  GET  /api/traces              vết suy luận thật để xem từng bước
+  GET  /api/signal/presets      đoạn văn mẫu để thử tín hiệu do dự
+  POST /api/signal              {"text", "tau", "window", "cooldown"} -> phân tích tín hiệu do dự
+  GET  /api/timeline            điểm do dự theo đoạn của HedgeGate trên GPQA, chỉ số liệu
+  GET  /api/run?...             chạy bộ điều phối trên một câu hỏi, log theo thời gian thực (SSE)
 """
 import argparse
 import json
@@ -28,7 +29,8 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from demo_core import paths  # noqa: E402
 
-_RUN_LOCK = threading.Lock()       # chỉ một lượt chạy trực tiếp tại một thời điểm
+_RUN_LOCK = threading.Lock()       # mỗi lúc chỉ một tiến trình chạy (tái hiện hoặc chạy thử)
+DATA_FILES = ["steps.json", "traces.json", "hedge_timeline.json"]
 
 
 def _load(name):
@@ -37,7 +39,7 @@ def _load(name):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SearchO1Demo/1.0"
+    server_version = "SearchO1Demo/2.0"
 
     def log_message(self, fmt, *args):     # log gọn trên console
         if "/api/" in (args[0] if args else ""):
@@ -76,28 +78,53 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(f"event: {event}\ndata: {payload}\n\n".encode("utf-8"))
         self.wfile.flush()
 
+    def _stream(self, gen_factory):
+        """Phát một generator ("log" | "done" | "error", dữ liệu) dưới dạng Server-Sent Events."""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if not _RUN_LOCK.acquire(blocking=False):
+            self._sse("fail", "Đang có một tiến trình khác chạy, hãy đợi tiến trình đó xong.")
+            return
+        try:
+            for kind, val in gen_factory():
+                self._sse({"log": "log", "done": "done", "error": "fail"}[kind], val)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            try:
+                self._sse("fail", f"{type(e).__name__}: {e}")
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            _RUN_LOCK.release()
+
     # ------------------------------------------------------------------ định tuyến
     def do_GET(self):
         u = urlparse(self.path)
         q = {k: v[-1] for k, v in parse_qs(u.query).items()}
         try:
             if u.path == "/api/info":
-                return self._json({"code_available": paths.code_available(), "code_dir": paths.CODE,
-                                   "wiki_contact": os.path.exists(paths.KEYS_FILE)})
+                return self._json({"code_available": paths.code_available(), "code_dir": paths.CODE})
+            if u.path == "/api/steps":
+                return self._json(_load("steps.json"))
             if u.path == "/api/traces":
                 return self._json(_load("traces.json"))
             if u.path == "/api/timeline":
                 return self._json(_load("hedge_timeline.json"))
-            if u.path == "/api/results":
-                return self._json(_load("results.json"))
             if u.path == "/api/signal/presets":
                 from demo_core import signal
                 return self._json(signal.PRESETS)
-            if u.path == "/api/search":
-                from demo_core import live
-                return self._json(live.search(q.get("q", ""), num=int(q.get("n", 5)), with_context=q.get("ctx") == "1"))
+            if u.path == "/api/repro":
+                from demo_core import repro
+                return self._stream(lambda: repro.run(q.get("exp", "")))
             if u.path == "/api/run":
-                return self._run(q)
+                from demo_core import live
+                kw = {"method": q.get("method", "searcho1"), "n": 1, "backend": q.get("backend", "mock"),
+                      "api_base": q.get("api_base", ""), "question": q.get("question", ""), "gold": q.get("gold", "")}
+                return self._stream(lambda: live.run_pipeline(**kw))
             return self._static(u.path)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
@@ -117,40 +144,14 @@ class Handler(BaseHTTPRequestHandler):
             traceback.print_exc()
             return self._json({"error": f"{type(e).__name__}: {e}"}, 500)
 
-    def _run(self, q):
-        from demo_core import live
-        self.send_response(200)
-        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        if not _RUN_LOCK.acquire(blocking=False):
-            self._sse("fail", "Đang có một lượt chạy khác, hãy đợi lượt đó xong.")
-            return
-        try:
-            kw = {"method": q.get("method", "searcho1"), "n": max(1, min(3, int(q.get("n", 1)))),
-                  "backend": q.get("backend", "mock"), "api_base": q.get("api_base", ""),
-                  "question": q.get("question", ""), "gold": q.get("gold", "")}
-            for kind, val in live.run_pipeline(**kw):
-                self._sse({"log": "log", "done": "done", "error": "fail"}[kind], val)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
-        except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
-            try:
-                self._sse("fail", f"{type(e).__name__}: {e}")
-            except Exception:  # noqa: BLE001
-                pass
-        finally:
-            _RUN_LOCK.release()
-
 
 def main():
-    ap = argparse.ArgumentParser(description="Demo Search-o1 và HedgeGate")
+    ap = argparse.ArgumentParser(description="Demo tái hiện thí nghiệm Search-o1 và HedgeGate")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
-    for f in ["traces.json", "hedge_timeline.json", "results.json"]:
+    for f in DATA_FILES:
         if not os.path.exists(os.path.join(paths.DATA, f)):
             sys.exit(f"Thiếu demo/data/{f}. Chạy: python demo/tools/build_data.py")
     srv = ThreadingHTTPServer((a.host, a.port), Handler)

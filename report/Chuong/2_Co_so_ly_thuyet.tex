@@ -45,7 +45,7 @@ Có hai hướng chính để khắc phục các hạn chế này.
 Hướng thứ nhất là tăng cường năng lực suy luận của mô hình, dẫn tới sự ra đời của các mô hình suy luận lớn (Large Reasoning Model -- LRM).
 Hướng thứ hai là cho phép mô hình truy cập tri thức bên ngoài thông qua sinh tăng cường truy xuất (Retrieval-Augmented Generation -- RAG).
 Từ góc độ phát triển của hệ thống AI, có thể xem quá trình tiến hóa theo hướng LLM $\rightarrow$ LRM $\rightarrow$ LRM kết hợp khả năng truy xuất tri thức.
-Search-o1 \cite{li2025searcho1} được xây dựng trên định hướng này, khi kết hợp năng lực suy luận của LRM với cơ chế RAG tác tử (Agentic RAG).
+Search-o1 \cite{li2025searcho1} được xây dựng trên định hướng này, khi kết hợp năng lực suy luận của LRM với cơ chế Agentic RAG.
 
 \section{Mô hình suy luận lớn và chuỗi suy luận}
 \label{section:2.2}
@@ -96,7 +96,7 @@ Số lần xuất hiện của các từ do dự chỉ là tín hiệu gián ti�
 
 Hạn chế thứ hai là hiện tượng suy nghĩ quá mức (overthinking): Chen và cộng sự \cite{chen2025overthinking} chỉ ra rằng các mô hình kiểu o1 tiêu tốn rất nhiều token cho cả những câu hỏi đơn giản như ``2+3=?'', gây lãng phí tài nguyên tính toán.
 Hạn chế thứ ba, theo các tác giả của Search-o1 \cite{li2025searcho1}, là việc tối ưu mạnh cho tác vụ suy luận có thể làm suy giảm một phần năng lực tổng quát của mô hình, trong đó có khả năng đọc hiểu tài liệu dài.
-Hạn chế này cần được tính đến khi đưa tài liệu truy xuất vào ngữ cảnh của LRM. Đây cũng là một động lực của mô-đun Reason-in-Documents (Mục~\ref{section:3.4}).
+Hạn chế này cần được tính đến khi đưa tài liệu truy xuất vào ngữ cảnh của LRM. Đây cũng là một động lực của module Reason-in-Documents (Mục~\ref{section:3.4}).
 
 \subsubsection{Vai trò của LRM trong Search-o1}
 Trong Search-o1, LRM vừa thực hiện suy luận vừa đóng vai trò tác tử quyết định khi nào cần tìm kiếm, đồng thời được dùng lại để đọc tài liệu truy xuất; cơ chế này được trình bày ở Mục~\ref{section:3.3} và Mục~\ref{section:3.4}.
@@ -182,17 +182,17 @@ Với LRM, vốn đã có chuỗi suy luận rất dài, ngữ cảnh càng dài
 Để giảm nhiễu và độ dài ngữ cảnh, một nhánh nghiên cứu tập trung vào nén và tinh lọc tài liệu truy xuất.
 RECOMP \cite{xu2024recomp} huấn luyện các bộ nén trích xuất và tóm tắt để rút gọn tài liệu trước khi đưa vào mô hình. Bộ nén có thể trả về chuỗi rỗng khi tài liệu không hữu ích.
 LongRefiner tinh lọc tài liệu theo cấu trúc phân cấp cho RAG ngữ cảnh dài.
-Mô-đun Reason-in-Documents của Search-o1 cũng thuộc nhánh này; điểm khác biệt của nó so với RECOMP được phân tích ở Mục~\ref{section:3.4}.
+Module Reason-in-Documents của Search-o1 cũng thuộc nhánh này; điểm khác biệt của nó so với RECOMP được phân tích ở Mục~\ref{section:3.4}.
 
-\section{RAG tác tử và tìm kiếm Web}
+\section{Agentic RAG và tìm kiếm Web}
 \label{section:2.5}
 
 \subsection{Khái niệm và các phương pháp tiêu biểu}
 
-\subsubsection{Khái niệm RAG tác tử}
-RAG tác tử là hướng mở rộng của RAG, trong đó mô hình không chỉ sử dụng kết quả truy xuất mà còn đóng vai trò tác tử (agent), chủ động quyết định khi nào cần truy xuất, truy xuất cái gì và khi nào dừng.
-Khác với RAG tiêu chuẩn có luồng xử lý cố định, RAG tác tử biến quá trình truy xuất thành một hành động có thể được gọi nhiều lần, được điều khiển bởi trạng thái hiện tại của quá trình suy luận.
-Khảo sát của Singh và cộng sự khái quát các mẫu thiết kế cốt lõi của RAG tác tử gồm phản tỉnh (reflection), lập kế hoạch (planning), sử dụng công cụ (tool use) và cộng tác đa tác tử.
+\subsubsection{Khái niệm Agentic RAG}
+Agentic RAG là hướng mở rộng của RAG, trong đó mô hình không chỉ sử dụng kết quả truy xuất mà còn đóng vai trò tác tử (agent), chủ động quyết định khi nào cần truy xuất, truy xuất cái gì và khi nào dừng.
+Khác với RAG tiêu chuẩn có luồng xử lý cố định, Agentic RAG biến quá trình truy xuất thành một hành động có thể được gọi nhiều lần, được điều khiển bởi trạng thái hiện tại của quá trình suy luận.
+Khảo sát của Singh và cộng sự khái quát các mẫu thiết kế cốt lõi của Agentic RAG gồm phản tỉnh (reflection), lập kế hoạch (planning), sử dụng công cụ (tool use) và cộng tác đa tác tử.
 
 \subsubsection{Các phương pháp tiêu biểu}
 Ý tưởng xen kẽ suy luận và truy xuất đã được nghiên cứu trước Search-o1 qua nhiều công trình.
@@ -207,16 +207,16 @@ DRAGIN phát hiện nhu cầu thông tin thời gian thực dựa trên độ b�
 Self-RAG \cite{asai2024selfrag} huấn luyện mô hình sinh các token phản tỉnh đặc biệt để quyết định truy xuất và tự đánh giá chất lượng tài liệu cũng như câu trả lời.
 Adaptive-RAG dùng một bộ phân loại độ phức tạp của câu hỏi để chọn giữa không truy xuất, truy xuất một lần hoặc truy xuất nhiều bước.
 
-\subsubsection{RAG tác tử trong Search-o1}
-Search-o1 áp dụng RAG tác tử vào chuỗi suy luận dài của LRM: khi gặp khoảng trống tri thức, mô hình tự sinh truy vấn được bao bởi các ký hiệu đặc biệt, hệ thống tạm dừng sinh để tìm kiếm rồi chèn kết quả trở lại chuỗi suy luận (chi tiết ở Mục~\ref{section:3.3}).
+\subsubsection{Agentic RAG trong Search-o1}
+Search-o1 áp dụng Agentic RAG vào chuỗi suy luận dài của LRM: khi gặp khoảng trống tri thức, mô hình tự sinh truy vấn được bao bởi các ký hiệu đặc biệt, hệ thống tạm dừng sinh để tìm kiếm rồi chèn kết quả trở lại chuỗi suy luận (chi tiết ở Mục~\ref{section:3.3}).
 Khác với FLARE hay DRAGIN vốn quyết định truy xuất dựa trên tín hiệu xác suất ở mức token, quyết định truy xuất trong Search-o1 do mô hình tự diễn đạt bằng ngôn ngữ trong chuỗi suy luận, chỉ được hướng dẫn bằng chỉ dẫn mà không cần huấn luyện.
 Cách làm này dựa trên giả định rằng LRM có khả năng tự phản tỉnh để nhận ra lúc mình thiếu thông tin.
 Ví dụ trên GPQA được phân tích ở Mục~\ref{sec:ch4p-cases} minh họa giả định này: mô hình viết ``Wait, maybe I should look up...'' ngay trước khi sinh truy vấn \cite{li2025searcho1}; tuy nhiên một ví dụ không đủ để khẳng định hành vi này xảy ra ổn định.
 
 \subsubsection{Ưu điểm và hạn chế}
-RAG tác tử có ưu điểm là truy xuất theo nhu cầu thực tế của quá trình suy luận: mô hình chỉ tìm kiếm khi cần, với truy vấn cụ thể cho bước hiện tại, nên phù hợp hơn với các tác vụ suy luận nhiều bước.
+Agentic RAG có ưu điểm là truy xuất theo nhu cầu thực tế của quá trình suy luận: mô hình chỉ tìm kiếm khi cần, với truy vấn cụ thể cho bước hiện tại, nên phù hợp hơn với các tác vụ suy luận nhiều bước.
 Tuy nhiên, tài liệu truy xuất thường dài và dư thừa; nếu chèn trực tiếp vào chuỗi suy luận, chúng có thể gây nhiễu và làm gián đoạn mạch suy luận.
-Nói cách khác, RAG tác tử giải quyết câu hỏi ``tìm khi nào và tìm gì'' nhưng chưa giải quyết thỏa đáng câu hỏi ``dùng kết quả tìm được như thế nào''; Search-o1 bổ sung mô-đun Reason-in-Documents (Mục~\ref{section:3.4}) cho vấn đề thứ hai này.
+Nói cách khác, Agentic RAG giải quyết câu hỏi ``tìm khi nào và tìm gì'' nhưng chưa giải quyết thỏa đáng câu hỏi ``dùng kết quả tìm được như thế nào''; Search-o1 bổ sung module Reason-in-Documents (Mục~\ref{section:3.4}) cho vấn đề thứ hai này.
 
 \subsection{Tìm kiếm Web làm nguồn tri thức}
 \label{section:2.6}

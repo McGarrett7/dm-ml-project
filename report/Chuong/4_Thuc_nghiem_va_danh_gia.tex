@@ -44,7 +44,7 @@ Các mô hình đóng là DeepSeek-R1-Lite-Preview, GPT-4o và o1-preview~\cite{
 Kết quả của mô hình đóng lấy từ công bố chính thức.
 Loại phương pháp có truy xuất gồm RAG tiêu chuẩn (lấy 10 tài liệu cho câu hỏi gốc) và RAgent.
 RAgent để mô hình tự quyết định khi nào tìm; theo kiểu ReAct~\cite{yao2023react}, hệ thống trả về 10 đoạn trích và mô hình tự chọn URL cần tải toàn văn.
-Trong các bảng, tiền tố ``RAG-'' và ``RAgent-'' chỉ mô hình nền dùng với hai phương pháp này.
+Trong các bảng kết quả của công trình gốc (Bảng 1 đến Bảng 4 trong bản dịch), tiền tố ``RAG-'' và ``RAgent-'' chỉ mô hình nền dùng với hai phương pháp này.
 Nhóm tác giả mô tả một bộ tham số sinh chung cho mọi mô hình: tối đa 32\,768 token, nhiệt độ 0.7, top-$p$ 0.8, top-$k$ 20, hệ số phạt lặp 1.05.
 Trong mã nguồn chính thức, Search-o1 với QwQ-32B-Preview chỉ dùng mức 32\,768 token cho AIME, AMC và LiveCodeBench, còn các bộ khác dùng 20\,480 token (Mục~\ref{section:3.7}).
 Tìm kiếm dùng Bing (khu vực US-EN, $k=10$) và Jina Reader.
@@ -160,10 +160,10 @@ Search-o1 & 63.6 & 86.4 & 85.0 & 56.7 & 33.0 & 45.2 & 58.0 & 16.6 & 56.0 \\
 Trên GPQA, Search-o1 hơn suy luận trực tiếp 5.5 điểm, còn RAG tiêu chuẩn chỉ hơn 0.5 điểm.
 Trên toán, mức tăng chỉ từ 2.5 đến 3.4 điểm.
 Trên LiveCodeBench, Search-o1 bằng suy luận trực tiếp (33.0), nên phần tái hiện bỏ bộ này (Mục~\ref{sec:ch4-setup}).
-Khi đọc lại bảng gốc, nhóm nhận thấy thêm ba điểm mà công trình gốc chưa phân tích kỹ.
+Khi đọc lại bảng gốc (Bảng~\ref{tab:paper-main}), nhóm nhận thấy thêm ba điểm mà công trình gốc chưa phân tích kỹ.
 \begin{itemize}
     \item RAG tiêu chuẩn có thể gây hại. So với suy luận trực tiếp, RAG tiêu chuẩn giảm 3.3 điểm trên AIME24 và 8.9 điểm trên LiveCodeBench. Điều này phù hợp với tác hại đã biết của ngữ cảnh không liên quan~\cite{shi2023distracted}.
-    \item RAgent gần với Search-o1 bỏ Reason-in-Documents, nên hiệu giữa hai phương pháp là ước lượng gián tiếp cho mô-đun này. Hiệu chỉ rõ trên LiveCodeBench (+6.2 điểm, khoảng 7 trên 112 bài). Trên GPQA, hiệu +2.0 điểm chỉ ứng với khoảng 4 câu (Mục~\ref{sec:ch2-metrics}). Trên AMC23 và AIME24, hai phương pháp bằng nhau.
+    \item RAgent gần với Search-o1 bỏ Reason-in-Documents, nên hiệu giữa hai phương pháp là ước lượng gián tiếp cho module này. Hiệu chỉ rõ trên LiveCodeBench (+6.2 điểm, khoảng 7 trên 112 bài). Trên GPQA, hiệu +2.0 điểm chỉ ứng với khoảng 4 câu (Mục~\ref{sec:ch2-metrics}). Trên AMC23 và AIME24, hai phương pháp bằng nhau.
     \item Lời văn của công trình gốc ghi ngược hai mức cải thiện tương đối. Tính lại trung bình Pass@1 trên năm bộ, nhóm thu được 64.94 cho Search-o1, 63.02 cho RAgent và 62.02 cho suy luận trực tiếp. Search-o1 vì thế hơn RAgent khoảng 3.0\% và hơn suy luận trực tiếp khoảng 4.7\%. Bài báo ghi lần lượt là 4.7\% và 3.1\%~\cite{li2025searcho1}.
 \end{itemize}
 
@@ -251,14 +251,14 @@ Phương pháp này chỉ chạy trên GPQA, phục vụ phép đo tần suất 
 RAgent không được chạy để giới hạn chi phí tính toán.
 Vì vậy, kết quả không tách được đóng góp riêng của việc tự tìm kiếm và của Reason-in-Documents.
 
-Mã gốc sinh theo lô ở chế độ ngoại tuyến, mỗi lượt phải chờ chuỗi chậm nhất.
+Mã gốc sinh theo batch ở chế độ ngoại tuyến, mỗi lượt phải chờ chuỗi chậm nhất.
 Phần tái hiện viết lại vòng điều khiển thành một bộ điều phối bất đồng bộ, trong đó mỗi câu hỏi là một tác vụ riêng.
 Khi một câu chờ tìm kiếm, GPU vẫn sinh cho các câu khác.
 Cách này cũng cho phép can thiệp giữa quá trình sinh ở Chương~\ref{chapter:Development}.
 Chỉ dẫn, các thẻ, giới hạn tìm kiếm, định dạng tài liệu và cách chấm điểm được giữ như mã gốc.
 
 \subsubsection{Lỗi của bản cài đặt lại và lần chạy lại}\label{sec:ch4-rerun}
-Ở bản cài đặt ban đầu, token kết thúc lượt \tok{<|im\_end|>} từ đầu ra của Reason-in-Documents bị chèn vào khối kết quả tìm kiếm, làm sai ranh giới lượt của mô hình ở các bước sau.
+Ở bản cài đặt ban đầu, token kết thúc lượt (\tok{<|im\_end|>}) từ đầu ra của Reason-in-Documents bị chèn vào khối kết quả tìm kiếm, làm sai ranh giới lượt của mô hình ở các bước sau.
 Lỗi đã được sửa và mọi lượt Search-o1 đã được chạy lại. Các lượt bị lỗi không được dùng trong báo cáo.
 Suy luận trực tiếp và RAG tiêu chuẩn không bị ảnh hưởng vì không chèn nội dung vào giữa chuỗi.
 
@@ -355,7 +355,7 @@ KTC của Bamboogle chứa 0, nên ngay cả chiều của chênh lệch cũng c
 \subsection{Hành vi tìm kiếm và chi phí}\label{sec:ch4-cost}
 
 Bảng~\ref{tab:ch4-cost} đo hai loại đại lượng công trình gốc không báo cáo.
-Loại thứ nhất là mức tuân thủ giao thức thẻ tìm kiếm, tức tỉ lệ câu có ít nhất một thẻ \bsq{}.
+Loại thứ nhất là mức tuân thủ giao thức thẻ tìm kiếm, tức tỉ lệ câu có ít nhất một thẻ mở truy vấn (\bsq{}).
 Loại thứ hai là chi phí token và thời gian.
 Ở hỏi đáp, 70\% đến 100\% số câu có truy vấn, còn ở GPQA chỉ 10\%.
 Trên hỏi đáp, chuỗi chính của Search-o1 ngắn hơn suy luận trực tiếp.
@@ -366,7 +366,7 @@ Phần tăng thêm chủ yếu đến từ độ trễ tìm kiếm, việc tải
 Thời gian được đo khi nhiều câu chạy đồng thời trên cùng một máy chủ, nên chỉ có ý nghĩa để so tương đối giữa các phương pháp.
 Trên GPQA, RAG tiêu chuẩn tốn khoảng gấp đôi thời gian suy luận trực tiếp (1\,995 so với 947 giây); một giải thích khả dĩ, chưa được đo riêng, là chỉ dẫn dài hơn do chứa 10 tài liệu.
 
-Trong 318 thẻ mở truy vấn mà Search-o1 sinh ra trên tập kiểm tra (50 câu GPQA và 27 câu mỗi bộ hỏi đáp, tính cả truy vấn bị bỏ qua vì trùng lặp hoặc vượt giới hạn), chỉ 66 thẻ nằm trong khối \tok{<think>}.
+Trong 318 thẻ mở truy vấn mà Search-o1 sinh ra trên tập kiểm tra (50 câu GPQA và 27 câu mỗi bộ hỏi đáp, tính cả truy vấn bị bỏ qua vì trùng lặp hoặc vượt giới hạn), chỉ 66 thẻ nằm trong khối suy nghĩ (\tok{<think>}).
 Phần còn lại được Qwen3 viết sau khi đã đóng khối suy nghĩ.
 Như vậy, Qwen3 thường suy nghĩ xong rồi mới tìm kiếm, khác với giả định của Search-o1 rằng truy vấn được sinh ngay giữa chuỗi suy luận khi mô hình gặp chỗ thiếu tri thức (Chương~\ref{chapter:Method}).
 
@@ -388,7 +388,7 @@ Như vậy, Qwen3 thường suy nghĩ xong rồi mới tìm kiếm, khác với 
 \subsection{So sánh xu hướng với kết quả gốc}\label{sec:ch4-trend}
 
 Trong Bảng~\ref{tab:ch4-trend}, bốn chênh lệch cùng chiều với kết quả gốc đều thuộc các bộ hỏi đáp, còn cả ba chênh lệch trên GPQA ngược chiều.
-Bảng dùng cột không dự phòng (Mục~\ref{sec:ch4-results}).
+Bảng~\ref{tab:ch4-trend} dùng cột không dự phòng (Mục~\ref{sec:ch4-results}).
 KTC bootstrap ở HotpotQA, 2WikiMultihopQA và MuSiQue không chứa 0.
 Tuy vậy, sau hiệu chỉnh Holm, không chênh lệch nào có ý nghĩa ở mức 0.05; gần nhất là MuSiQue với $p = 0.055$.
 Hai kết quả này không mâu thuẫn: KTC bootstrap không được hiệu chỉnh cho bảy phép so sánh, còn giá trị $p$ đã qua hiệu chỉnh Holm.

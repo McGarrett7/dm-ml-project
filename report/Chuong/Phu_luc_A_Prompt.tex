@@ -92,12 +92,12 @@ Now you should analyze each web page and find helpful information based on the c
 \end{lstlisting}
 \end{promptbox}
 
-Reason-in-Documents là mô-đun đọc và tinh lọc tài liệu. Với mỗi truy vấn, chỉ dẫn trên được gửi tới chính mô hình nền trong một lượt riêng, kèm chuỗi suy luận đã rút gọn và tối đa 10 trang web đã cắt quanh đoạn trích. Chỉ phần sau dòng ``Final Information'' được chèn vào chuỗi suy luận chính, giữa \bsr{} và \esr{}.
+Reason-in-Documents là module đọc và tinh lọc tài liệu. Với mỗi truy vấn, chỉ dẫn trên được gửi tới chính mô hình nền trong một lượt riêng, kèm chuỗi suy luận đã rút gọn và tối đa 10 trang web đã cắt quanh đoạn trích. Chỉ phần sau dòng ``Final Information'' được chèn vào chuỗi suy luận chính, giữa thẻ mở kết quả (\bsr{}) và thẻ đóng kết quả (\esr{}).
 
 \section{Các prompt khác}
 \label{sec:plA-khac}
 
-Chỉ dẫn nhiệm vụ yêu cầu ghi đáp án cuối cùng trong \texttt{\textbackslash boxed\{\}} và có ba dạng: trắc nghiệm (GPQA), bài toán (AIME24, AMC23) và hỏi đáp miền mở. Thực nghiệm dùng biến thể mà mã gốc dành cho QwQ-32B-Preview~\cite{qwen2024qwq}, không có câu ``You should think step by step''. Suy luận trực tiếp chỉ nhận chỉ dẫn này; RAG tiêu chuẩn đặt trước nó câu hỏi kèm tối đa 10 tài liệu tìm được. Hai thông điệp cố định của mã gốc thay cho kết quả tìm kiếm khi mô hình hết lượt tìm hoặc lặp lại một truy vấn cũ.
+Chỉ dẫn nhiệm vụ yêu cầu ghi đáp án cuối cùng trong lệnh đóng khung đáp án (\texttt{\textbackslash boxed\{\}}) và có ba dạng: trắc nghiệm (GPQA), bài toán (AIME24, AMC23) và hỏi đáp miền mở. Thực nghiệm dùng biến thể mà mã gốc dành cho QwQ-32B-Preview~\cite{qwen2024qwq}, không có câu ``You should think step by step''. Suy luận trực tiếp chỉ nhận chỉ dẫn này; RAG tiêu chuẩn đặt trước nó câu hỏi kèm tối đa 10 tài liệu tìm được. Hai thông điệp cố định của mã gốc thay cho kết quả tìm kiếm khi mô hình hết lượt tìm hoặc lặp lại một truy vấn cũ.
 
 \section{Câu gợi ý của HedgeGate}
 \label{sec:plA-hint}
@@ -109,6 +109,6 @@ Hmm, I am not fully certain about this. Let me verify it with a quick search.
 \end{lstlisting}
 \end{promptbox}
 
-Khi chính sách kích hoạt của HedgeGate (Chương~\ref{chapter:Development}) quyết định tìm kiếm tại một ranh giới đoạn, bộ điều phối chèn câu gợi ý trên cùng thẻ \bsq{}. Mô hình tự viết tiếp truy vấn, dài tối đa 64 token. Nếu truy vấn rỗng, chuỗi suy luận quay về trạng thái trước khi chèn.
+Khi chính sách kích hoạt của HedgeGate (Chương~\ref{chapter:Development}) quyết định tìm kiếm tại một ranh giới đoạn, bộ điều phối chèn câu gợi ý trên cùng thẻ mở truy vấn (\bsq{}). Mô hình tự viết tiếp truy vấn, dài tối đa 64 token. Nếu truy vấn rỗng, chuỗi suy luận quay về trạng thái trước khi chèn.
 
 \end{document}
